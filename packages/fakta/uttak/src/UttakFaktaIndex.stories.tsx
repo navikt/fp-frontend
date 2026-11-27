@@ -230,6 +230,44 @@ export const VisOverføringsperiodeMedAksjonspunkt: Story = {
   },
 };
 
+export const VisGradertOverføringsperiodeMedAksjonspunkt: Story = {
+  args: {
+    aksjonspunkterForPanel: [
+      lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_MANUELT_SATT_STARTDATO_ULIK_SØKNAD_STARTDATO),
+    ],
+    ytelsefordeling: {
+      førsteUttaksdato: '2022-01-31',
+      dekningsgrader: {
+        annenPart: {
+          dekningsgrad: 80,
+          søknadsdato: '2022-01-31',
+        },
+        avklartDekningsgrad: 80,
+        søker: {
+          dekningsgrad: 80,
+          søknadsdato: '2022-01-31',
+        },
+      },
+      startDatoForPermisjon: '',
+    },
+    uttakKontrollerFaktaPerioder: [
+      {
+        fom: '2022-11-12',
+        tom: '2022-12-01',
+        overføringÅrsak: OverføringÅrsak.SYKDOM_ANNEN_FORELDER,
+        uttakPeriodeType: 'MØDREKVOTE',
+        arbeidstidsprosent: 40,
+        arbeidsforhold: {
+          arbeidsgiverReferanse: '910909088',
+          arbeidType: 'ORDINÆRT_ARBEID',
+        },
+        periodeKilde: 'SØKNAD',
+      },
+    ],
+    harSattEndringsdato: false,
+  },
+};
+
 export const VisAksjonspunktDerIngenPerioderFinnes: Story = {
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_INGEN_PERIODER)],
