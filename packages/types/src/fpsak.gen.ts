@@ -1875,9 +1875,15 @@ export type tjenester_registrering_dto_OppholdDto = {
 };
 
 export type tjenester_registrering_dto_OverføringsperiodeDto = {
+  arbeidsgiverIdentifikator?: string;
+  erArbeidstaker?: boolean;
+  erFrilanser?: boolean;
+  erSelvstNæringsdrivende?: boolean;
   overforingArsak: foreldrepenger_behandlingslager_behandling_ytelsefordeling_årsak_OverføringÅrsak;
   periodeFom: string;
   periodeTom: string;
+  prosentandelArbeid?: number;
+  skalGraderes?: boolean;
 };
 
 export type tjenester_registrering_dto_RettigheterDto =
