@@ -57,6 +57,7 @@ export const FellesDekorator = ({
 
   const gåTilRot = (e: React.SyntheticEvent) => {
     if (e.type === 'click') {
+      removeErrorMessages();
       gotToAppRoot();
     }
     if (e.type === 'contextmenu') {
@@ -79,6 +80,7 @@ export const FellesDekorator = ({
   return (
     <DekoratorMedFeilviserSakIndex
       tittel={tittel}
+      tittelLenke="/"
       tittelCallback={gåTilRot}
       navAnsattNavn={ansattnavn}
       feilmeldinger={hideErrorMessages ? [] : formaterFeilmeldinger(errorMessages, queryStrings, crashMessage)}

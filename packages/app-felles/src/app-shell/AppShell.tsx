@@ -8,9 +8,9 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Link as RouterLink, useLocation } from 'react-router';
 
-import { Theme } from '@navikt/ds-react';
+import { Link, Theme } from '@navikt/ds-react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
@@ -99,11 +99,19 @@ const AppShellInner = ({ onHeaderHeightChange, children }: AppShellInnerProps) =
   }, []);
 
   const errorMessages = useRestApiError();
+  const { removeErrorMessages } = useRestApiErrorDispatcher();
   const queryStrings = parseQueryString(location.search) as QueryStrings;
   const hasForbiddenErrors = errorMessages.some(o => o.type === ErrorType.REQUEST_FORBIDDEN);
   const hasUnauthorizedErrors = errorMessages.some(o => o.type === ErrorType.REQUEST_UNAUTHORIZED);
   const hasForbiddenOrUnauthorizedErrors = hasForbiddenErrors || hasUnauthorizedErrors;
   const shouldRenderHome = !crashMessage && !hasForbiddenOrUnauthorizedErrors;
+
+  // Feilene må fjernes, ellers blir feilsiden stående også når vi allerede er på forsiden
+  const renderForsideLenke = (tekst: ReactNode) => (
+    <Link as={RouterLink} to="/" onClick={removeErrorMessages}>
+      {tekst}
+    </Link>
+  );
 
   const contextValue = useMemo<AppShellContextValue>(
     () => ({
@@ -135,8 +143,8 @@ const AppShellInner = ({ onHeaderHeightChange, children }: AppShellInnerProps) =
       <Theme theme={theme}>
         <ErrorBoundary errorMessageCallback={addErrorMessageAndSetAsCrashed}>
           {children}
-          {hasForbiddenErrors && <ForbiddenPage renderSomLenke={tekst => <Link to="/">{tekst}</Link>} />}
-          {hasUnauthorizedErrors && <UnauthorizedPage renderSomLenke={tekst => <Link to="/">{tekst}</Link>} />}
+          {hasForbiddenErrors && <ForbiddenPage renderSomLenke={tekst => renderForsideLenke(tekst)} />}
+          {hasUnauthorizedErrors && <UnauthorizedPage renderSomLenke={tekst => renderForsideLenke(tekst)} />}
         </ErrorBoundary>
       </Theme>
     </AppShellContext>
