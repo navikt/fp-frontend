@@ -5,8 +5,9 @@ import { type AksjonspunktRefusjon, FaktaRefusjonIndex, type FaktaRefusjonIndexP
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
 
+import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { FaktaPanelCode } from '@navikt/fp-konstanter';
-import type { Aksjonspunkt, ArbeidsgiverOpplysningerPerId } from '@navikt/fp-types';
+import type { ArbeidsgiverOpplysningerPerId } from '@navikt/fp-types';
 import type { FaktaAksjonspunkt } from '@navikt/fp-types-avklar-aksjonspunkter';
 import { åpneDokument, useMellomlagretFormData } from '@navikt/fp-utils';
 
@@ -16,9 +17,7 @@ import { useBehandlingDataContext } from '../../felles/context/BehandlingDataCon
 import { FaktaDefaultInitPanel } from '../../felles/fakta/FaktaDefaultInitPanel';
 import { useStandardFaktaPanelProps } from '../../felles/fakta/useStandardFaktaPanelProps';
 
-const OVERSTYR_REFUSJONSKRAV_KODE = '6020';
-// Koden mangler foreløpig i de genererte fp-sak-typene (TFP-7267).
-const AKSJONSPUNKT_KODER = [OVERSTYR_REFUSJONSKRAV_KODE] as Aksjonspunkt['definisjon'][];
+const AKSJONSPUNKT_KODER = [AksjonspunktKode.OVERSTYRING_AV_REFUSJON];
 
 interface Props {
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
@@ -87,11 +86,11 @@ const Wrapper = (props: Omit<ComponentProps<typeof FaktaRefusjonIndex>, 'formDat
 
 type RefusjonSubmitType = Parameters<FaktaRefusjonIndexProps['submitCallback']>[0];
 
-// TODO(TFP-7267): Fjern castet når refusjonsaksjonspunktet er med i fp-saks genererte typer.
+// TODO(TFP-7267): Fjern castet når refusjonens overstyrings-DTO er med i fp-saks genererte typer.
 const lagModifisertCallback =
   (submitCallback: (aksjonspunkter: FaktaAksjonspunkt | FaktaAksjonspunkt[]) => Promise<void>) =>
   (aksjonspunktData: RefusjonSubmitType): Promise<void> =>
     submitCallback({
       ...aksjonspunktData,
-      kode: OVERSTYR_REFUSJONSKRAV_KODE,
+      kode: AksjonspunktKode.OVERSTYRING_AV_REFUSJON,
     } as unknown as FaktaAksjonspunkt);
