@@ -158,7 +158,7 @@ const finnIkon = (fagsak: Fagsak, erHovedsøker: boolean) => {
   if (rrType === 'FARA') {
     return <SilhouetteFillIcon width={20} height={20} color="var(--ax-text-accent-decoration)" />;
   }
-  return <FigureCombinationIcon width={20} height={20} />;
+  return <FigureCombinationIcon width={20} height={20} color="var(--ax-text-neutral-decoration)" />;
 };
 
 type PinData = {
