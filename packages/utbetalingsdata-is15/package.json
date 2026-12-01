@@ -21,7 +21,7 @@
     "@navikt/aksel-icons": "8.23.2",
     "@navikt/ds-react": "8.23.2",
     "@navikt/fp-types": "workspace:*",
-    "@navikt/ft-ui-komponenter": "10.0.6",
+    "@navikt/ft-ui-komponenter": "10.0.7",
     "@navikt/ft-utils": "8.0.5",
     "dayjs": "1.11.23",
     "react": "19.3.1",
