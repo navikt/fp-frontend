@@ -38,6 +38,10 @@ export const skjermlenkeCodes: SkjermlenkeData = {
     faktaNavn: FaktaPanelCode.FORDELING,
     punktNavn: '',
   },
+  FAKTA_OM_REFUSJON: {
+    faktaNavn: FaktaPanelCode.REFUSJON,
+    punktNavn: '',
+  },
   FAKTA_OM_MEDLEMSKAP: {
     faktaNavn: FaktaPanelCode.MEDLEMSKAPSVILKARET,
     punktNavn: '',
