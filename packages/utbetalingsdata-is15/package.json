@@ -21,28 +21,28 @@
     "@navikt/aksel-icons": "8.23.2",
     "@navikt/ds-react": "8.23.2",
     "@navikt/fp-types": "workspace:*",
-    "@navikt/ft-ui-komponenter": "10.0.6",
+    "@navikt/ft-ui-komponenter": "10.0.7",
     "@navikt/ft-utils": "8.0.5",
     "dayjs": "1.11.23",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-intl": "12.2.0"
+    "react-intl": "12.2.2"
   },
   "devDependencies": {
     "@navikt/fp-config-eslint": "workspace:*",
     "@navikt/fp-config-typescript": "workspace:*",
     "@navikt/fp-config-vite": "workspace:*",
     "@navikt/fp-utils-test": "workspace:*",
-    "@storybook/react": "10.6.8",
-    "@storybook/react-vite": "10.6.8",
+    "@storybook/react": "10.6.9",
+    "@storybook/react-vite": "10.6.9",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.13",
     "@types/react": "19.3.0",
     "eslint": "10.15.0",
-    "storybook": "10.6.8",
+    "storybook": "10.6.9",
     "typescript": "6.0.3",
-    "vite": "8.3.8",
-    "vitest": "5.1.1"
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   }
 }

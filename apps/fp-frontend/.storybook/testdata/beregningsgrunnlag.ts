@@ -340,7 +340,5 @@ export const beregningsgrunnlag: Beregningsgrunnlag = {
     sammenligningsgrunnlagInntekter: [],
     beregningsgrunnlagInntekter: [],
   },
-  skjæringstidspunkt: '',
-  andelerMedGraderingUtenBG: [],
   forlengelseperioder: [],
 };

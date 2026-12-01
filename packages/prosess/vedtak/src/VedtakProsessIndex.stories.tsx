@@ -99,7 +99,6 @@ const defaultBeregningsgrunnlag = {
   beregningsgrunnlagPeriode: [],
   erOverstyrtInntekt: false,
   skjaeringstidspunktBeregning: '2021-01-01',
-  skjæringstidspunkt: '2021-01-01',
 } satisfies Beregningsgrunnlag;
 
 type MetaArgs = PanelDataArgs & {
