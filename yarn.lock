@@ -2579,15 +2579,15 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-fakta-beregning": "npm:16.1.7"
     "@navikt/ft-fakta-fordel-beregningsgrunnlag": "npm:18.1.7"
-    "@navikt/ft-fakta-refusjon": "npm:1.1.7"
+    "@navikt/ft-fakta-refusjon": "npm:1.1.9"
     "@navikt/ft-fakta-tilbakekreving-feilutbetaling": "npm:12.1.7"
     "@navikt/ft-form-hooks": "npm:14.1.7"
     "@navikt/ft-form-validators": "npm:8.0.5"
     "@navikt/ft-plattform-komponenter": "npm:14.0.5"
     "@navikt/ft-prosess-beregning": "npm:4.1.7"
     "@navikt/ft-prosess-beregningsgrunnlag": "npm:15.1.7"
-    "@navikt/ft-prosess-tilbakekreving": "npm:13.1.7"
-    "@navikt/ft-prosess-tilbakekreving-foreldelse": "npm:12.1.7"
+    "@navikt/ft-prosess-tilbakekreving": "npm:13.1.8"
+    "@navikt/ft-prosess-tilbakekreving-foreldelse": "npm:12.1.8"
     "@navikt/ft-prosess-tilbakekreving-vedtak": "npm:11.1.7"
     "@navikt/ft-types": "npm:8.0.5"
     "@navikt/ft-ui-komponenter": "npm:10.0.7"
@@ -4618,9 +4618,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ft-fakta-refusjon@npm:1.1.7":
-  version: 1.1.7
-  resolution: "@navikt/ft-fakta-refusjon@npm:1.1.7::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-refusjon%2F1.1.7%2F99f0ac29a8296bfe14e14892d91221c731ae9434"
+"@navikt/ft-fakta-refusjon@npm:1.1.9":
+  version: 1.1.9
+  resolution: "@navikt/ft-fakta-refusjon@npm:1.1.9::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-refusjon%2F1.1.9%2F3cec18ed4ba83f9e81753907f639e9f1c9189705"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
@@ -4635,7 +4635,7 @@ __metadata:
     react-dom: 19.x
     react-hook-form: 7.x
     react-intl: 12.x
-  checksum: 10/6d3aad4587858491ea9eb295dd5b2350ebce87304ef6e8195468bbd871b8773dca12fdaa70bddd162d1f159cc48364447dfeaf84ef235d4dfbc02b5434a365fd
+  checksum: 10/3adfa5ec3e75f1a395b9d2d1b7e842cf9220f870b4aa1ba60448e2bffc74246af76d578723adbd6508d1f6cabd0954cf77f3dc5f79addf406303e7ce90610174
   languageName: node
   linkType: hard
 
@@ -4749,9 +4749,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ft-prosess-tilbakekreving-foreldelse@npm:12.1.7":
-  version: 12.1.7
-  resolution: "@navikt/ft-prosess-tilbakekreving-foreldelse@npm:12.1.7::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving-foreldelse%2F12.1.7%2F40c1517db209eac8a46c8dd12c55c974edaaf5c0"
+"@navikt/ft-prosess-tilbakekreving-foreldelse@npm:12.1.8":
+  version: 12.1.8
+  resolution: "@navikt/ft-prosess-tilbakekreving-foreldelse@npm:12.1.8::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving-foreldelse%2F12.1.8%2F31954c469e40bdf26c33278886b6c56d97067e51"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
@@ -4766,7 +4766,7 @@ __metadata:
     react-dom: 19.x
     react-hook-form: 7.x
     react-intl: 12.x
-  checksum: 10/cc4f714b4a178f7e0380905a99a4372aaf24aa0ce3aea5a7799a1e34d34a1a81f8a6c885b2732b04157f151b009cf09562ca601fc20389a7e2527aab055cd0f7
+  checksum: 10/4782c8ed58c21a83017f59d1fbc2c168d295d08a894ae72658ae7432c49825aca4904fcbd1c81f100c9154635b74f5027007370335a496eb2026498493d7199f
   languageName: node
   linkType: hard
 
@@ -4791,9 +4791,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ft-prosess-tilbakekreving@npm:13.1.7":
-  version: 13.1.7
-  resolution: "@navikt/ft-prosess-tilbakekreving@npm:13.1.7::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving%2F13.1.7%2F2c0c62515c12b3a75da5b49fb13716b22fc0fdd0"
+"@navikt/ft-prosess-tilbakekreving@npm:13.1.8":
+  version: 13.1.8
+  resolution: "@navikt/ft-prosess-tilbakekreving@npm:13.1.8::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving%2F13.1.8%2F1f4df55766be7964f9ec0484eaf6d8a430b21cda"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
@@ -4808,7 +4808,7 @@ __metadata:
     react-dom: 19.x
     react-hook-form: 7.x
     react-intl: 12.x
-  checksum: 10/86cabcee5052ece7f1f49dd0803ad2d943ef4ca679f94c0da744580264dbad409cef45962b5630ad0290d60be6f3cacf5c05d20f20d3dedd17172b8e8d02a0fc
+  checksum: 10/a8488603892e2a78dd8cc495abc14c907848e225adb50cf6683a90246eff10bb6ec471dc29b21d6cc76a1e883f4d164ccf9d2c3bdeffce08d2be05d42fcfc7ee
   languageName: node
   linkType: hard
 
