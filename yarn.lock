@@ -2579,7 +2579,7 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-fakta-beregning": "npm:16.1.7"
     "@navikt/ft-fakta-fordel-beregningsgrunnlag": "npm:18.1.7"
-    "@navikt/ft-fakta-refusjon": "npm:1.1.8"
+    "@navikt/ft-fakta-refusjon": "npm:1.1.9"
     "@navikt/ft-fakta-tilbakekreving-feilutbetaling": "npm:12.1.7"
     "@navikt/ft-form-hooks": "npm:14.1.7"
     "@navikt/ft-form-validators": "npm:8.0.5"
@@ -4618,9 +4618,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ft-fakta-refusjon@npm:1.1.8":
-  version: 1.1.8
-  resolution: "@navikt/ft-fakta-refusjon@npm:1.1.8::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-refusjon%2F1.1.8%2Ff318a294dab8a996c1add352135da0b9105ac629"
+"@navikt/ft-fakta-refusjon@npm:1.1.9":
+  version: 1.1.9
+  resolution: "@navikt/ft-fakta-refusjon@npm:1.1.9::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-refusjon%2F1.1.9%2F3cec18ed4ba83f9e81753907f639e9f1c9189705"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
@@ -4635,7 +4635,7 @@ __metadata:
     react-dom: 19.x
     react-hook-form: 7.x
     react-intl: 12.x
-  checksum: 10/321663aaeb83f0c254e475cb2e5ce61a7b78ab76567846c51dc065f1a27b43b7d82e618f550b49bcd97639123472aa01fc76e9c5f81265455e3584f72cf37cb2
+  checksum: 10/3adfa5ec3e75f1a395b9d2d1b7e842cf9220f870b4aa1ba60448e2bffc74246af76d578723adbd6508d1f6cabd0954cf77f3dc5f79addf406303e7ce90610174
   languageName: node
   linkType: hard
 
