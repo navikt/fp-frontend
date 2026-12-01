@@ -25,7 +25,7 @@ export const RefusjonFaktaInitPanel = ({ arbeidsgiverOpplysningerPerId }: Props)
 
   const standardPanelProps = useStandardFaktaPanelProps();
 
-  const { behandling, fagsak } = useBehandlingDataContext();
+  const { behandling, fagsak, rettigheter } = useBehandlingDataContext();
 
   const api = getBehandlingApi(behandling);
   const fagsakApi = useFagsakApi();
@@ -63,8 +63,7 @@ export const RefusjonFaktaInitPanel = ({ arbeidsgiverOpplysningerPerId }: Props)
           }
           arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
           readOnly={standardPanelProps.isReadOnly}
-          // TODO: Overstyring må vente til fp-sak støtter refusjonsaksjonspunktet (TFP-7267).
-          erOverstyrer={false}
+          erOverstyrer={rettigheter.kanOverstyreAccess.isEnabled}
           submitCallback={lagModifisertCallback(standardPanelProps.submitCallback)}
         />
       )}
@@ -81,7 +80,7 @@ const Wrapper = (props: Omit<ComponentProps<typeof FaktaRefusjonIndex>, 'formDat
 type RefusjonSubmitType = Parameters<FaktaRefusjonIndexProps['submitCallback']>[0];
 
 // TODO(TFP-7267): Fjern castet og map til fp-saks aksjonspunktkode når koden og AP-typen er på plass.
-// Inntil da videresendes pakkens submit-payload direkte, og panelet vises i praksis read-only
+// Inntil da videresendes pakkens submit-payload direkte.
 const lagModifisertCallback =
   (submitCallback: (aksjonspunkter: FaktaAksjonspunkt | FaktaAksjonspunkt[]) => Promise<void>) =>
   (aksjonspunktData: RefusjonSubmitType): Promise<void> =>
