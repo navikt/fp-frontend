@@ -97,6 +97,35 @@ const endrePeriodePåNytt = async () => {
 };
 
 describe('UttakProsessIndex', () => {
+  it('skal bruke felles tidslinjekontroller uten å endre valgt uttaksperiode', async () => {
+    render(<PeriodeMedGraderingUtenAksjonspunkt />);
+
+    await userEvent.click(screen.getByRole('button', { name: /fra 13\.12\.2019 til 23\.01\.2020/ }));
+
+    const forrige = screen.getByRole('button', { name: 'Scroll til venstre' });
+    const neste = screen.getByRole('button', { name: 'Scroll til høyre' });
+    const valgtPeriode = screen.getByText('13.12.2019 - 23.01.2020');
+    expect(forrige).toBeDisabled();
+    expect(neste).toBeDisabled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Zoom inn' }));
+
+    expect(forrige).toBeEnabled();
+    expect(neste).toBeEnabled();
+
+    await userEvent.click(neste);
+
+    expect(neste).toBeDisabled();
+    expect(valgtPeriode).toBeInTheDocument();
+
+    await userEvent.click(forrige);
+    await userEvent.click(screen.getByRole('button', { name: 'Zoom ut' }));
+
+    expect(forrige).toBeDisabled();
+    expect(neste).toBeDisabled();
+    expect(valgtPeriode).toBeInTheDocument();
+  });
+
   it('skal aktivere overstyring én gang med knapp for å redigere uttaksperioder', async () => {
     render(<PeriodeMedGraderingUtenAksjonspunkt />);
 

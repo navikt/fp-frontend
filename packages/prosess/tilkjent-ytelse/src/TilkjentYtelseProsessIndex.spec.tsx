@@ -8,6 +8,57 @@ const { UtenAksjonspunkt, UtførtAksjonspunkt, MedPeriodeUtenDagsats, MedAvslåt
   composeStories(stories);
 
 describe('TilkjentYtelseProsessIndex', () => {
+  it('skal bruke felles tidslinjekontroller uten å endre valgt beregningsperiode', async () => {
+    render(<UtenAksjonspunkt />);
+
+    await userEvent.click(screen.getByRole('button', { name: /fra 01\.01\.2018/ }));
+
+    const forrige = screen.getByRole('button', { name: 'Scroll til venstre' });
+    const neste = screen.getByRole('button', { name: 'Scroll til høyre' });
+    const valgtPeriode = screen.getByText('01.01.2018 - 10.01.2019');
+    expect(forrige).toBeDisabled();
+    expect(neste).toBeDisabled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Zoom inn' }));
+
+    expect(forrige).toBeEnabled();
+    expect(neste).toBeEnabled();
+
+    await userEvent.click(neste);
+
+    expect(neste).toBeDisabled();
+    expect(valgtPeriode).toBeInTheDocument();
+
+    await userEvent.click(forrige);
+    await userEvent.click(screen.getByRole('button', { name: 'Zoom ut' }));
+
+    expect(forrige).toBeDisabled();
+    expect(neste).toBeDisabled();
+    expect(valgtPeriode).toBeInTheDocument();
+  });
+
+  it('skal beholde sluttdatojusteringen ved zoom av en periode til og med månedsslutt', async () => {
+    const perioder = UtenAksjonspunkt.args.beregningresultat?.perioder
+      ?.slice(0, 1)
+      .map(periode => ({ ...periode, fom: '2019-01-01', tom: '2019-03-31' }));
+    render(
+      <UtenAksjonspunkt
+        beregningresultat={{
+          perioder,
+        }}
+      />,
+    );
+
+    const zoomInn = screen.getByRole('button', { name: 'Zoom inn' });
+    expect(zoomInn).toBeEnabled();
+
+    await userEvent.click(zoomInn);
+
+    expect(zoomInn).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Scroll til høyre' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Scroll til venstre' })).toBeEnabled();
+  });
+
   it('skal se på tilkjent ytelse uten aksjonspunkt', async () => {
     render(<UtenAksjonspunkt />);
 
