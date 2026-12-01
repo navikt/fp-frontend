@@ -1,10 +1,11 @@
 import { type ComponentProps } from 'react';
 import { useIntl } from 'react-intl';
 
-import { FaktaRefusjonIndex, type FaktaRefusjonIndexProps } from '@navikt/ft-fakta-refusjon';
+import { type AksjonspunktRefusjon, FaktaRefusjonIndex, type FaktaRefusjonIndexProps } from '@navikt/ft-fakta-refusjon';
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
 
+import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { FaktaPanelCode } from '@navikt/fp-konstanter';
 import type { ArbeidsgiverOpplysningerPerId } from '@navikt/fp-types';
 import type { FaktaAksjonspunkt } from '@navikt/fp-types-avklar-aksjonspunkter';
@@ -16,6 +17,8 @@ import { useBehandlingDataContext } from '../../felles/context/BehandlingDataCon
 import { FaktaDefaultInitPanel } from '../../felles/fakta/FaktaDefaultInitPanel';
 import { useStandardFaktaPanelProps } from '../../felles/fakta/useStandardFaktaPanelProps';
 
+const AKSJONSPUNKT_KODER = [AksjonspunktKode.OVERSTYRING_AV_REFUSJON];
+
 interface Props {
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
 }
@@ -23,7 +26,7 @@ interface Props {
 export const RefusjonFaktaInitPanel = ({ arbeidsgiverOpplysningerPerId }: Props) => {
   const intl = useIntl();
 
-  const standardPanelProps = useStandardFaktaPanelProps();
+  const standardPanelProps = useStandardFaktaPanelProps(AKSJONSPUNKT_KODER);
 
   const { behandling, fagsak, rettigheter } = useBehandlingDataContext();
 
@@ -49,7 +52,11 @@ export const RefusjonFaktaInitPanel = ({ arbeidsgiverOpplysningerPerId }: Props)
         <LoadingPanel />
       ) : (
         <Wrapper
-          aksjonspunkt={[]}
+          aksjonspunkt={standardPanelProps.aksjonspunkterForPanel.map<AksjonspunktRefusjon>(ap => ({
+            kode: 'OVERSTYR_REFUSJONSKRAV',
+            status: ap.status,
+            begrunnelse: ap.begrunnelse,
+          }))}
           refusjonsandeler={fordelingsgrunnlag?.refusjonsandeler ?? []}
           dokumenter={dokumenter}
           åpneDokument={(journalpostId, dokumentId) =>
@@ -79,9 +86,11 @@ const Wrapper = (props: Omit<ComponentProps<typeof FaktaRefusjonIndex>, 'formDat
 
 type RefusjonSubmitType = Parameters<FaktaRefusjonIndexProps['submitCallback']>[0];
 
-// TODO(TFP-7267): Fjern castet og map til fp-saks aksjonspunktkode når koden og AP-typen er på plass.
-// Inntil da videresendes pakkens submit-payload direkte.
+// TODO(TFP-7267): Fjern castet når refusjonens overstyrings-DTO er med i fp-saks genererte typer.
 const lagModifisertCallback =
   (submitCallback: (aksjonspunkter: FaktaAksjonspunkt | FaktaAksjonspunkt[]) => Promise<void>) =>
   (aksjonspunktData: RefusjonSubmitType): Promise<void> =>
-    submitCallback(aksjonspunktData as unknown as FaktaAksjonspunkt);
+    submitCallback({
+      ...aksjonspunktData,
+      kode: AksjonspunktKode.OVERSTYRING_AV_REFUSJON,
+    } as unknown as FaktaAksjonspunkt);

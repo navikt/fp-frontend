@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
-import { Link, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { Link as RouterLink, Route, Routes, useLocation, useNavigate } from 'react-router';
 
+import { Link } from '@navikt/ds-react';
 import { useMutation } from '@tanstack/react-query';
 
 import { ErrorType, skalPrøveLeseoperasjonPåNytt, useRestApiErrorDispatcher } from '@navikt/fp-app-felles';
@@ -108,7 +109,18 @@ export const Home = ({ headerHeight, navAnsatt }: Props) => {
           }
         />
         <Route path={aktoerRoutePath} element={<AktørIndex />} />
-        <Route path="*" element={<NotFoundPage renderSomLenke={tekst => <Link to="/">{tekst}</Link>} />} />
+        <Route
+          path="*"
+          element={
+            <NotFoundPage
+              renderSomLenke={tekst => (
+                <Link as={RouterLink} to="/">
+                  {tekst}
+                </Link>
+              )}
+            />
+          }
+        />
       </Routes>
     </main>
   );
