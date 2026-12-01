@@ -1,4 +1,6 @@
-import { Link, Route, Routes } from 'react-router';
+import { Link as RouterLink, Route, Routes } from 'react-router';
+
+import { Link } from '@navikt/ds-react';
 
 import { NotFoundPage } from '@navikt/fp-sak-infosider';
 import type { InitLinksDto } from '@navikt/fp-types';
@@ -20,7 +22,18 @@ export const Home = ({ headerHeight, initData }: Props) => {
     <main style={{ margin: `${headerHeight}px auto 0` }}>
       <Routes>
         <Route path="/" element={<AvdelingslederIndex initData={initData} />} />
-        <Route path="*" element={<NotFoundPage renderSomLenke={tekst => <Link to="/">{tekst}</Link>} />} />
+        <Route
+          path="*"
+          element={
+            <NotFoundPage
+              renderSomLenke={tekst => (
+                <Link as={RouterLink} to="/">
+                  {tekst}
+                </Link>
+              )}
+            />
+          }
+        />
       </Routes>
     </main>
   );
