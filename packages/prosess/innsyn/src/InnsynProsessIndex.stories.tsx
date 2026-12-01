@@ -95,3 +95,24 @@ export const InnsynSattPaVent: Story = {
     } satisfies Innsyn,
   },
 };
+
+export const MedFeltFeilFraServer: Story = {
+  args: {
+    behandling: lagBehandling({ fristBehandlingPåVent: '2021-12-25' }),
+    aksjonspunkterForPanel: [
+      lagAksjonspunkt(AksjonspunktKode.VURDER_INNSYN, {
+        status: 'UTFO',
+      }),
+    ],
+    feltFeil: [
+      { navn: 'fristDato', melding: 'Frist må være satt', kode: AksjonspunktKode.VURDER_INNSYN },
+      { navn: 'ukjentFelt', melding: 'Noe annet er feil', kode: AksjonspunktKode.VURDER_INNSYN },
+    ],
+    innsyn: {
+      dokumenter: [],
+      innsynResultatType: 'INNV',
+      innsynMottattDato: '2021-12-12',
+      vedtaksdokumentasjon: [],
+    } satisfies Innsyn,
+  },
+};

@@ -8,6 +8,7 @@ import type {
   Fagsak,
   FagsakBehandlingDto,
 } from '@navikt/fp-types';
+import type { FeltFeil } from '@navikt/fp-utils';
 
 import type { AksjonspunktArgs, OverstyrteAksjonspunktArgs } from '../../../data/behandlingApi';
 
@@ -18,6 +19,7 @@ type ContextData<T extends Behandling> = {
   rettigheter: AksessRettigheter;
   lagreAksjonspunkter: (params: AksjonspunktArgs) => Promise<T>;
   lagreOverstyrteAksjonspunkter: (params: OverstyrteAksjonspunktArgs) => Promise<T>;
+  feltFeil?: FeltFeil[];
   setSkalOppdatereEtterBekreftelseAvAp: (skalOppdatere: boolean) => void;
   alleKodeverk: AlleKodeverk;
   hentOgSettBehandling: () => void;
@@ -39,6 +41,7 @@ export const BehandlingDataProvider = <T extends Behandling>(props: Props<T>): J
     rettigheter,
     lagreAksjonspunkter,
     lagreOverstyrteAksjonspunkter,
+    feltFeil,
     setSkalOppdatereEtterBekreftelseAvAp,
     alleKodeverk,
     hentOgSettBehandling,
@@ -53,6 +56,7 @@ export const BehandlingDataProvider = <T extends Behandling>(props: Props<T>): J
       rettigheter,
       lagreAksjonspunkter,
       lagreOverstyrteAksjonspunkter,
+      feltFeil,
       setSkalOppdatereEtterBekreftelseAvAp,
       alleKodeverk,
       hentOgSettBehandling,
@@ -65,6 +69,7 @@ export const BehandlingDataProvider = <T extends Behandling>(props: Props<T>): J
       rettigheter,
       lagreAksjonspunkter,
       lagreOverstyrteAksjonspunkter,
+      feltFeil,
       setSkalOppdatereEtterBekreftelseAvAp,
       alleKodeverk,
       hentOgSettBehandling,

@@ -3,6 +3,8 @@ import { createContext, type ReactElement, use, useMemo } from 'react';
 import type { Aksjonspunkt, AlleKodeverk, Behandling, BehandlingFpSak, Fagsak, Vilkår } from '@navikt/fp-types';
 import type { FaktaAksjonspunkt, ProsessAksjonspunkt } from '@navikt/fp-types-avklar-aksjonspunkter';
 
+import type { FeltFeil } from '../feltFeil/useFeltFeilFraServer';
+
 type AksjonspunktType = FaktaAksjonspunkt | FaktaAksjonspunkt[] | ProsessAksjonspunkt | ProsessAksjonspunkt[];
 
 type Props<AP_TYPE extends AksjonspunktType, B extends Behandling> = {
@@ -16,6 +18,7 @@ type Props<AP_TYPE extends AksjonspunktType, B extends Behandling> = {
   isReadOnly: boolean;
   isSubmittable: boolean;
   submitCallback: (aksjonspunktData: AP_TYPE) => Promise<void>;
+  feltFeil?: FeltFeil[];
 };
 
 const PanelDataContext = createContext<unknown>(null);

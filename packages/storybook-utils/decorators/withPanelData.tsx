@@ -4,7 +4,7 @@ import type { DecoratorFunction } from 'storybook/internal/types';
 
 import type { Aksjonspunkt, BehandlingFpSak, Fagsak, Vilkår } from '@navikt/fp-types';
 import type { FaktaAksjonspunkt, ProsessAksjonspunkt } from '@navikt/fp-types-avklar-aksjonspunkter';
-import { erAksjonspunktÅpent, PanelDataProvider } from '@navikt/fp-utils';
+import { erAksjonspunktÅpent, type FeltFeil, PanelDataProvider } from '@navikt/fp-utils';
 
 import { alleKodeverk } from '../mocks/alleKodeverk';
 
@@ -19,6 +19,7 @@ export type PanelDataArgs = {
   isReadOnly?: boolean;
   isSubmittable?: boolean;
   submitCallback?: (data: AksjonspunktType) => Promise<void>;
+  feltFeil?: FeltFeil[];
 };
 
 const promiseAction =
@@ -98,6 +99,7 @@ export const withPanelData: DecoratorFunction<ReactRenderer> = (Story, context) 
     isReadOnly,
     isSubmittable,
     submitCallback,
+    feltFeil,
   } = context.args as PanelDataArgs;
 
   const aksjonspunkter = aksjonspunkterForPanel ?? [];
@@ -114,6 +116,7 @@ export const withPanelData: DecoratorFunction<ReactRenderer> = (Story, context) 
       isReadOnly={isReadOnly ?? false}
       isSubmittable={isSubmittable ?? true}
       submitCallback={submitCallback ?? promiseAction()}
+      feltFeil={feltFeil}
     >
       <Story />
     </PanelDataProvider>

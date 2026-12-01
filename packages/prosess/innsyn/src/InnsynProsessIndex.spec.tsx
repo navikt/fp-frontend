@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 
 import * as stories from './InnsynProsessIndex.stories';
 
-const { PanelForVurderingAvInnsyn } = composeStories(stories);
+const { PanelForVurderingAvInnsyn, MedFeltFeilFraServer } = composeStories(stories);
 
 describe('InnsynProsessIndex', () => {
   it('skal fylle ut og så bekrefte avslått innsyn', async () => {
@@ -166,5 +166,13 @@ describe('InnsynProsessIndex', () => {
       mottattDato: '2021-12-23',
       sattPåVent: true,
     });
+  });
+
+  it('skal vise feil fra server på feltet og samlet for feil uten felt', async () => {
+    render(<MedFeltFeilFraServer />);
+
+    expect(await screen.findByText('Frist må være satt')).toBeInTheDocument();
+    expect(screen.getByLabelText('Behandling blir satt på vent med frist')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText('Noe annet er feil')).toBeInTheDocument();
   });
 });

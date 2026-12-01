@@ -16,6 +16,7 @@ import { useBehandlingPollingOperasjoner } from '../data/polling/useBehandlingPo
 import { FagsakData } from '../fagsak/FagsakData';
 import { BehandlingPanelerIndex } from './BehandlingPanelerIndex';
 import { BehandlingDataProvider } from './felles/context/BehandlingDataContext';
+import { useFeltFeilFraLagring } from './felles/context/useFeltFeilFraLagring';
 import { lazyNamedWithRetry } from './lazyUtils';
 import { useErMontert } from './useErMontert';
 
@@ -80,14 +81,14 @@ const BehandlingIndexWrapper = ({
 
   const [skalOppdatereEtterBekreftelseAvAp, setSkalOppdatereEtterBekreftelseAvAp] = useState(true);
 
-  const { lagreAksjonspunkter, lagreOverstyrteAksjonspunkter } = useBehandlingPollingOperasjoner(
-    behandling,
-    oppdatertBehandling => {
+  const { lagreAksjonspunkter: lagreAksjonspunkterUtenFeltFeil, lagreOverstyrteAksjonspunkter } =
+    useBehandlingPollingOperasjoner(behandling, oppdatertBehandling => {
       if (skalOppdatereEtterBekreftelseAvAp) {
         setBehandling(oppdatertBehandling);
       }
-    },
-  );
+    });
+
+  const { feltFeil, lagreAksjonspunkter } = useFeltFeilFraLagring(behandling, lagreAksjonspunkterUtenFeltFeil);
 
   const fagsakApi = useFagsakApi();
   const { data: kodeverk } = useQuery(fagsakApi.kodeverkOptions());
@@ -120,6 +121,7 @@ const BehandlingIndexWrapper = ({
       alleKodeverk={kodeverk}
       lagreAksjonspunkter={lagreAksjonspunkter}
       lagreOverstyrteAksjonspunkter={lagreOverstyrteAksjonspunkter}
+      feltFeil={feltFeil}
       setSkalOppdatereEtterBekreftelseAvAp={setSkalOppdatereEtterBekreftelseAvAp}
       hentOgSettBehandling={hentOgSettBehandling}
       oppdaterProsessStegOgFaktaPanelIUrl={oppdaterProsessStegOgFaktaPanelIUrl}

@@ -1,7 +1,7 @@
-import { useForm, useWatch } from 'react-hook-form';
+import { type FieldPath, useForm, useWatch } from 'react-hook-form';
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import { Heading, HStack, Radio, VStack } from '@navikt/ds-react';
+import { Alert, Heading, HStack, Radio, VStack } from '@navikt/ds-react';
 import { RhfDatepicker, RhfForm, RhfRadioGroup } from '@navikt/ft-form-hooks';
 import { hasValidDate, required } from '@navikt/ft-form-validators';
 import { AksjonspunktHelpTextHTML, ArrowBox } from '@navikt/ft-ui-komponenter';
@@ -12,11 +12,24 @@ import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { ProsessStegBegrunnelseTextField, ProsessStegSubmitButton } from '@navikt/fp-prosess-felles';
 import type { Aksjonspunkt, Dokument, Innsyn, InnsynDokument } from '@navikt/fp-types';
 import type { VurderInnsynAp } from '@navikt/fp-types-avklar-aksjonspunkter';
-import { notEmpty, sortKodeverkByNavn, useMellomlagretFormData, usePanelDataContext } from '@navikt/fp-utils';
+import {
+  notEmpty,
+  sortKodeverkByNavn,
+  useFeltFeilFraServer,
+  useMellomlagretFormData,
+  usePanelDataContext,
+} from '@navikt/fp-utils';
 
 import { DocumentListInnsyn } from './DocumentListInnsyn';
 import type { FormValues } from './formValues';
 import { VedtakDocuments } from './VedtakDocuments';
+
+const FELTNAVN_FRA_SERVER: Partial<Record<string, FieldPath<FormValues>>> = {
+  fristDato: 'fristDato',
+  mottattDato: 'mottattDato',
+  innsynResultatType: 'innsynResultatType',
+  begrunnelse: 'begrunnelse',
+};
 
 const hentDokumenterMedNavnOgFikkInnsyn = (dokumenter: InnsynDokument[]): Record<string, boolean> =>
   dokumenter.reduce((acc: Record<string, boolean>, d: InnsynDokument) => {
@@ -70,6 +83,8 @@ export const InnsynForm = ({ innsyn, alleDokumenter = [] }: Props) => {
     defaultValues:
       mellomlagretFormData ?? buildInitialValues(aksjonspunkterForPanel, behandling.fristBehandlingPåVent, innsyn),
   });
+
+  const feilUtenFelt = useFeltFeilFraServer(formMethods.setError, FELTNAVN_FRA_SERVER);
 
   const documents = getFilteredReceivedDocuments(alleDokumenter);
 
@@ -168,6 +183,14 @@ export const InnsynForm = ({ innsyn, alleDokumenter = [] }: Props) => {
             </ArrowBox>
           )}
         </VStack>
+
+        {feilUtenFelt.length > 0 && (
+          <Alert variant="error" size="small">
+            {feilUtenFelt.map(f => (
+              <div key={f.navn}>{f.melding}</div>
+            ))}
+          </Alert>
+        )}
 
         <ProsessStegSubmitButton
           isReadOnly={isReadOnly}

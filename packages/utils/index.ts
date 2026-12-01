@@ -1,5 +1,6 @@
 export { MellomlagretFormDataProvider, useMellomlagretFormData } from './src/context/MellomlagretFormDataContext';
 export { PanelDataProvider, usePanelDataContext } from './src/context/PanelDataContext';
+export { useFeltFeilFraServer, hentFeltFeil, type FeltFeil } from './src/feltFeil/useFeltFeilFraServer';
 export { PanelOverstyringProvider, usePanelOverstyring } from './src/context/PanelOverstyringContext';
 export { classNames } from './src/classNames';
 export { notEmpty } from './src/notEmpty';

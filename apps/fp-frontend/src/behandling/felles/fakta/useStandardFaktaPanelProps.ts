@@ -4,6 +4,7 @@ import { erAksjonspunktÅpent } from '@navikt/fp-utils';
 
 import { type AksjonspunktArgs, type OverstyrteAksjonspunktArgs } from '../../../data/behandlingApi';
 import { useBehandlingDataContext } from '../context/BehandlingDataContext';
+import { useFeltFeilForPanel } from '../context/useFeltFeilFraLagring';
 import type { FellesPanelData } from '../panelData/BehandlingPanelDataProvider';
 import { hentAksjonspunkterTilBekreftelse, hentAksjonspunkterTilOverstyring } from '../utils/aksjonspunktEndepunkt';
 import { getAlleMerknaderFraBeslutter } from '../utils/getAlleMerknaderFraBeslutter';
@@ -25,11 +26,13 @@ export const useStandardFaktaPanelProps = <T extends Behandling = BehandlingFpSa
     fagsak,
     lagreAksjonspunkter,
     lagreOverstyrteAksjonspunkter,
+    feltFeil,
     oppdaterProsessStegOgFaktaPanelIUrl,
     alleKodeverk,
   } = useBehandlingDataContext<T>();
 
   const aksjonspunkterForPanel = behandling.aksjonspunkt.filter(ap => aksjonspunktKoder.includes(ap.definisjon));
+  const feltFeilForPanel = useFeltFeilForPanel(feltFeil, aksjonspunktKoder);
   const overstyringKoder = aksjonspunktKoder.filter(kode => kode.startsWith('6'));
 
   const vilkårTypeFraAP = new Set(
@@ -60,6 +63,7 @@ export const useStandardFaktaPanelProps = <T extends Behandling = BehandlingFpSa
     isReadOnly,
     alleMerknaderFraBeslutter,
     submitCallback,
+    feltFeil: feltFeilForPanel,
   };
 };
 

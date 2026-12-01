@@ -2,7 +2,7 @@ import { type ReactElement } from 'react';
 
 import type { Aksjonspunkt, AlleKodeverk, Behandling, BehandlingFpSak, Fagsak, Vilkår } from '@navikt/fp-types';
 import type { FaktaAksjonspunkt, ProsessAksjonspunkt } from '@navikt/fp-types-avklar-aksjonspunkter';
-import { PanelDataProvider } from '@navikt/fp-utils';
+import { type FeltFeil, PanelDataProvider } from '@navikt/fp-utils';
 
 type AksjonspunktData = FaktaAksjonspunkt | FaktaAksjonspunkt[] | ProsessAksjonspunkt | ProsessAksjonspunkt[];
 
@@ -22,6 +22,7 @@ export type FellesPanelData<AP extends AksjonspunktData, T extends Behandling = 
   isReadOnly: boolean;
   isSubmittable: boolean;
   submitCallback: (aksjonspunkter: AP) => Promise<void>;
+  feltFeil?: FeltFeil[];
 };
 
 interface Props<AP extends AksjonspunktData, T extends Behandling> {
@@ -44,6 +45,7 @@ export const BehandlingPanelDataProvider = <AP extends AksjonspunktData, T exten
     isReadOnly={panelData.isReadOnly}
     isSubmittable={panelData.isSubmittable}
     submitCallback={panelData.submitCallback}
+    feltFeil={panelData.feltFeil}
   >
     {children}
   </PanelDataProvider>
