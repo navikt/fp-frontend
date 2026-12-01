@@ -114,9 +114,9 @@ export const TilkjentYtelse = ({
           label={finnRolle(fagsak, alleKodeverk)}
           icon={
             hovedsøkerKjønnKode === 'K' ? (
-              <FigureOutwardFillIcon width={20} height={20} color="var(--ax-danger-300)" />
+              <FigureOutwardFillIcon width={20} height={20} color="var(--ax-text-danger-decoration)" />
             ) : (
-              <SilhouetteFillIcon width={20} height={20} color="var(--ax-accent-700)" />
+              <SilhouetteFillIcon width={20} height={20} color="var(--ax-text-accent-decoration)" />
             )
           }
         >

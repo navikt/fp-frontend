@@ -153,10 +153,10 @@ const lagGruppeIder = (perioder: PeriodeSøkerMedTidslinjedata[] = []) => {
 const finnIkon = (fagsak: Fagsak, erHovedsøker: boolean) => {
   const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
   if (rrType === 'MORA' || rrType === 'MMOR') {
-    return <FigureOutwardFillIcon width={20} height={20} color="var(--ax-bg-danger-strong)" />;
+    return <FigureOutwardFillIcon width={20} height={20} color="var(--ax-text-danger-decoration)" />;
   }
   if (rrType === 'FARA') {
-    return <SilhouetteFillIcon width={20} height={20} color="var(--ax-accent-700)" />;
+    return <SilhouetteFillIcon width={20} height={20} color="var(--ax-text-accent-decoration)" />;
   }
   return <FigureCombinationIcon width={20} height={20} />;
 };
