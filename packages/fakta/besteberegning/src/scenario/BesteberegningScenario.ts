@@ -160,7 +160,5 @@ export const beregningsgrunnlag: Beregningsgrunnlag = {
   grunnbeløp: 99_858,
   dekningsgrad: 100,
   erOverstyrtInntekt: false,
-  skjæringstidspunkt: '',
-  andelerMedGraderingUtenBG: [],
   forlengelseperioder: [],
 };
