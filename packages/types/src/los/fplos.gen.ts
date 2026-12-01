@@ -6,27 +6,27 @@ export type ClientOptions = {
 
 export type tjenester_avdelingsleder_dto_AvdelingDto = {
   avdelingEnhet: string;
-  kreverKode6: boolean;
   navn: string;
+  kreverKode6: boolean;
 };
 
 export type avdelingsleder_innlogget_InnloggetNavAnsattDto = {
   brukernavn?: string;
-  kanOppgavestyre?: boolean;
   navn: string;
+  kanOppgavestyre?: boolean;
 };
 
 export type tjenester_avdelingsleder_dto_InitLinksDto = {
-  avdelinger: Array<tjenester_avdelingsleder_dto_AvdelingDto>;
   innloggetBruker: avdelingsleder_innlogget_InnloggetNavAnsattDto;
+  avdelinger: Array<tjenester_avdelingsleder_dto_AvdelingDto>;
 };
 
 export type statistikk_KøStatistikkDto = {
-  aktive: number;
-  avsluttet: number;
   tidspunkt: string;
+  aktive: number;
   tilgjengelige: number;
   ventende: number;
+  avsluttet: number;
 };
 
 export type tjenester_felles_dto_SakslisteIdDto = {
@@ -38,10 +38,10 @@ export type oppgave_BehandlingType = 'BT-002' | 'BT-003' | 'BT-004' | 'BT-006' |
 export type tjenester_avdelingsleder_nøkkeltall_dto_BehandlingVenteStatus = 'PÅ_VENT' | 'IKKE_PÅ_VENT';
 
 export type tjenester_avdelingsleder_nøkkeltall_dto_NøkkeltallBehandlingFørsteUttakDto = {
-  antall: number;
   behandlingType: oppgave_BehandlingType;
   behandlingVenteStatus: tjenester_avdelingsleder_nøkkeltall_dto_BehandlingVenteStatus;
   førsteUttakMåned?: string;
+  antall: number;
 };
 
 export type tjenester_avdelingsleder_dto_AvdelingEnhetDto = {
@@ -51,31 +51,31 @@ export type tjenester_avdelingsleder_dto_AvdelingEnhetDto = {
 export type oppgave_FagsakYtelseType = 'ES' | 'FP' | 'SVP';
 
 export type tjenester_avdelingsleder_nøkkeltall_dto_OppgaverForAvdeling = {
-  antall: number;
-  behandlingType: oppgave_BehandlingType;
   fagsakYtelseType: oppgave_FagsakYtelseType;
+  behandlingType: oppgave_BehandlingType;
   tilBehandling: boolean;
+  antall: number;
 };
 
 export type tjenester_avdelingsleder_nøkkeltall_dto_NøkkeltallBehandlingVentefristUtløperDto = {
-  antall: number;
   fagsakYtelseType: oppgave_FagsakYtelseType;
   fristUke: string;
+  antall: number;
 };
 
 export type tjenester_avdelingsleder_nøkkeltall_dto_OppgaverForAvdelingPerDato = {
-  antall: number;
-  avsluttet: number;
-  behandlingType: oppgave_BehandlingType;
   fagsakYtelseType: oppgave_FagsakYtelseType;
-  opprettet: number;
+  behandlingType: oppgave_BehandlingType;
   statistikkDato: string;
+  antall: number;
+  opprettet: number;
+  avsluttet: number;
 };
 
 export type tjenester_avdelingsleder_nøkkeltall_dto_OppgaverForFørsteStønadsdagUkeMåned = {
-  antall: number;
   fagsakYtelseType: oppgave_FagsakYtelseType;
   førsteStønadsdag: string;
+  antall: number;
 };
 
 export type oppgave_AndreKriterierType =
@@ -111,14 +111,14 @@ export type oppgave_AndreKriterierType =
   | 'HASTER';
 
 export type tjenester_avdelingsleder_reservasjon_AvdelingReservasjonDto = {
-  andreKriterier: Array<oppgave_AndreKriterierType>;
-  behandlingType: oppgave_BehandlingType;
-  oppgaveId: number;
-  oppgaveSaksNr: string;
+  reservertTilTidspunkt: string;
   reservertAvIdent: string;
   reservertAvNavn: string;
-  reservertTilTidspunkt: string;
+  oppgaveId: number;
+  oppgaveSaksNr: string;
+  behandlingType: oppgave_BehandlingType;
   ytelseType: oppgave_FagsakYtelseType;
+  andreKriterier: Array<oppgave_AndreKriterierType>;
 };
 
 export type tjenester_saksbehandler_oppgave_dto_OppgaveIdDto = {
@@ -126,21 +126,21 @@ export type tjenester_saksbehandler_oppgave_dto_OppgaveIdDto = {
 };
 
 export type tjenester_avdelingsleder_saksbehandler_dto_SaksbehandlerGruppeNavneEndringRequestDto = {
-  avdelingEnhet?: string;
   gruppeId?: number;
   gruppeNavn: string;
+  avdelingEnhet?: string;
 };
 
 export type tjenester_avdelingsleder_dto_SaksbehandlerOgGruppeDto = {
-  avdelingEnhet: string;
   brukerIdent: string;
+  avdelingEnhet: string;
   gruppeId?: number;
 };
 
 export type tjenester_felles_dto_SaksbehandlerDto = {
-  ansattAvdeling?: string;
   brukerIdent: string;
   navn: string;
+  ansattAvdeling?: string;
 };
 
 export type tjenester_avdelingsleder_saksbehandler_dto_SaksbehandlerGruppeDto = {
@@ -159,8 +159,8 @@ export type tjenester_avdelingsleder_dto_SaksbehandlerOgAvdelingDto = {
 };
 
 export type tjenester_avdelingsleder_saksbehandler_dto_SaksbehandlerGruppeSletteRequestDto = {
-  avdelingEnhet?: string;
   gruppeId?: number;
+  avdelingEnhet?: string;
 };
 
 export type tjenester_felles_dto_SaksbehandlerBrukerIdentDto = {
@@ -175,78 +175,78 @@ export type oppgavekø_KøSortering =
 export type oppgavekø_KøSortering_FeltType = 'HELTALL' | 'DATO' | 'DATO_UTEN_FILTER';
 
 export type tjenester_avdelingsleder_saksliste_dto_SorteringDto = {
-  fomDato?: string;
   fra?: number;
-  periodefilter: oppgave_Periodefilter;
-  sorteringType: oppgavekø_KøSortering;
   til?: number;
+  fomDato?: string;
   tomDato?: string;
+  sorteringType: oppgavekø_KøSortering;
+  periodefilter: oppgave_Periodefilter;
 };
 
 export type tjenester_felles_dto_KøSorteringFeltDto = {
-  feltType: oppgavekø_KøSortering_FeltType;
   sorteringType: oppgavekø_KøSortering;
+  feltType: oppgavekø_KøSortering_FeltType;
 };
 
 export type tjenester_felles_dto_SakslisteDto = {
-  andreKriterie: tjenester_felles_dto_SakslisteDto_AndreKriterieDto;
-  behandlingTyper: Array<oppgave_BehandlingType>;
-  beskrivelse?: string;
-  fagsakYtelseTyper: Array<oppgave_FagsakYtelseType>;
-  gjeldendeStatistikk?: tjenester_felles_dto_SakslisteDto_StatistikkDto;
-  navn: string;
-  saksbehandlere: Array<tjenester_felles_dto_SaksbehandlerDto>;
   sakslisteId: number;
+  navn: string;
+  beskrivelse?: string;
   sortering: tjenester_avdelingsleder_saksliste_dto_SorteringDto;
+  behandlingTyper: Array<oppgave_BehandlingType>;
+  fagsakYtelseTyper: Array<oppgave_FagsakYtelseType>;
+  andreKriterie: tjenester_felles_dto_SakslisteDto_AndreKriterieDto;
   sorteringTyper: Array<tjenester_felles_dto_KøSorteringFeltDto>;
+  saksbehandlere: Array<tjenester_felles_dto_SaksbehandlerDto>;
+  gjeldendeStatistikk?: tjenester_felles_dto_SakslisteDto_StatistikkDto;
 };
 
 export type tjenester_felles_dto_SakslisteDto_AndreKriterieDto = {
-  ekskluder: Array<oppgave_AndreKriterierType>;
   inkluder: Array<oppgave_AndreKriterierType>;
+  ekskluder: Array<oppgave_AndreKriterierType>;
 };
 
 export type tjenester_felles_dto_SakslisteDto_StatistikkDto = {
   alleOppgaver: number;
-  behandlingerPåVent?: number;
   tilgjengeligeOppgaver: number;
+  behandlingerPåVent?: number;
 };
 
 export type tjenester_avdelingsleder_saksliste_dto_SakslisteLagreDto = {
-  andreKriterie: tjenester_avdelingsleder_saksliste_dto_SakslisteLagreDto_AndreKriterieDto;
   avdelingEnhet: string;
-  behandlingTyper?: Array<oppgave_BehandlingType>;
-  beskrivelse?: string;
-  fagsakYtelseTyper?: Array<oppgave_FagsakYtelseType>;
-  navn: string;
   sakslisteId: number;
+  navn: string;
+  beskrivelse?: string;
   sortering: tjenester_avdelingsleder_saksliste_dto_SakslisteLagreDto_SorteringDto;
+  behandlingTyper?: Array<oppgave_BehandlingType>;
+  fagsakYtelseTyper?: Array<oppgave_FagsakYtelseType>;
+  andreKriterie: tjenester_avdelingsleder_saksliste_dto_SakslisteLagreDto_AndreKriterieDto;
 };
 
 export type tjenester_avdelingsleder_saksliste_dto_SakslisteLagreDto_AndreKriterieDto = {
-  ekskluder?: Array<oppgave_AndreKriterierType>;
   inkluder?: Array<oppgave_AndreKriterierType>;
+  ekskluder?: Array<oppgave_AndreKriterierType>;
 };
 
 export type tjenester_avdelingsleder_saksliste_dto_SakslisteLagreDto_SorteringDto = {
-  fomDato?: string;
-  fra?: number;
-  periodefilter: oppgave_Periodefilter;
   sorteringType: oppgavekø_KøSortering;
+  periodefilter: oppgave_Periodefilter;
+  fra?: number;
   til?: number;
+  fomDato?: string;
   tomDato?: string;
 };
 
 export type tjenester_avdelingsleder_saksliste_dto_SakslisteSaksbehandlerDto = {
-  avdelingEnhet: string;
+  sakslisteId: number;
   brukerIdent: string;
   checked?: boolean;
-  sakslisteId: number;
+  avdelingEnhet: string;
 };
 
 export type tjenester_avdelingsleder_saksliste_dto_SakslisteOgAvdelingDto = {
-  avdelingEnhet: string;
   sakslisteId: number;
+  avdelingEnhet: string;
 };
 
 export type tjenester_kodeverk_KodeverkRestTjeneste_KriterieFilterDto = {
@@ -256,19 +256,19 @@ export type tjenester_kodeverk_KodeverkRestTjeneste_KriterieFilterDto = {
 };
 
 export type tjenester_felles_dto_FlyttetReservasjonDto = {
-  begrunnelse: string;
+  tidspunkt: string;
   flyttetAvIdent: string;
   navn: string;
-  tidspunkt: string;
+  begrunnelse: string;
 };
 
 export type tjenester_felles_dto_ReservasjonStatusDto = {
   erReservert: boolean;
+  reservertTilTidspunkt?: string;
   erReservertAvInnloggetBruker?: boolean;
-  flyttetReservasjon?: tjenester_felles_dto_FlyttetReservasjonDto;
   reservertAvIdent?: string;
   reservertAvNavn?: string;
-  reservertTilTidspunkt?: string;
+  flyttetReservasjon?: tjenester_felles_dto_FlyttetReservasjonDto;
 };
 
 export type tjenester_reservasjon_dto_ReservasjonEndringRequestDto = {
