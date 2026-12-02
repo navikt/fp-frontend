@@ -17,7 +17,7 @@ export const DekningsgradVisning = ({ navn, kjønn, søknadsdato, dekningsgrad }
   <Box background="brand-blue-moderateA" padding="space-20" borderColor="neutral" borderRadius="4">
     <VStack gap="space-8">
       <HStack gap="space-16" align="center">
-        <GenderIcon gender={kjønn} />
+        <GenderIcon gender={kjønn} size="medium" />
         <VStack gap="space-0">
           <Label size="medium">{navn}</Label>
           <Detail>

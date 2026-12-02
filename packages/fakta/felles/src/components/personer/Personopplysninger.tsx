@@ -45,7 +45,7 @@ export const Personopplysninger = ({
           <HStack gap="space-20">
             {showIcon && (
               <div>
-                <GenderIcon gender={kjønn} isChild={isChild} />
+                <GenderIcon gender={kjønn} isChild={isChild} size="medium" />
               </div>
             )}
             <div>
