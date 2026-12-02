@@ -38,7 +38,6 @@ export const TilkjentYtelseProsessStegInitPanel = ({ arbeidsgiverOpplysningerPer
   const { data: familiehendelse } = useQuery(api.familiehendelseOptions(behandling, skalHenteData));
   const { data: søknad } = useQuery(api.søknadOptions(behandling));
   const { data: feriepengegrunnlag } = useQuery(api.feriepengegrunnlagOptions(behandling, skalHenteData));
-  const { data: personoversikt } = useQuery(api.behandlingPersonoversiktOptions(behandling));
 
   return (
     <ProsessDefaultInitPanel
@@ -48,10 +47,9 @@ export const TilkjentYtelseProsessStegInitPanel = ({ arbeidsgiverOpplysningerPer
       skalPanelVisesIMeny
       overstyrtStatus={overstyrtStatus}
     >
-      {beregningsresultatDagytelse && familiehendelse && søknad && personoversikt ? (
+      {beregningsresultatDagytelse && familiehendelse && søknad ? (
         <TilkjentYtelseProsessIndex
           arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
-          personoversikt={personoversikt}
           beregningresultat={beregningsresultatDagytelse}
           familiehendelse={familiehendelse}
           søknad={søknad}

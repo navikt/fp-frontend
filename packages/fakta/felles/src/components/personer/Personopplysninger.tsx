@@ -1,7 +1,7 @@
 import { FormattedMessage, RawIntlProvider } from 'react-intl';
 
 import { BodyShort, Box, Detail, HStack, Label, VStack } from '@navikt/ds-react';
-import { Gender, GenderIcon } from '@navikt/ft-plattform-komponenter';
+import { GenderIcon } from '@navikt/ft-ui-komponenter';
 import { createIntl, dateFormat } from '@navikt/ft-utils';
 
 import type { AlleKodeverk, NavBrukerKjønn, Personadresse, SivilstandType } from '@navikt/fp-types';
@@ -25,20 +25,6 @@ interface Props {
   showIcon?: boolean;
 }
 
-const hentKjønn = (kjønn: NavBrukerKjønn | undefined): Gender => {
-  switch (kjønn) {
-    case 'K': {
-      return Gender.female;
-    }
-    case 'M': {
-      return Gender.male;
-    }
-    default: {
-      return Gender.unknown;
-    }
-  }
-};
-
 export const Personopplysninger = ({
   rolle = 'BRUKER',
   alleKodeverk,
@@ -59,7 +45,7 @@ export const Personopplysninger = ({
           <HStack gap="space-20">
             {showIcon && (
               <div>
-                <GenderIcon gender={hentKjønn(kjønn)} isChild={isChild} />
+                <GenderIcon gender={isChild ? '-' : kjønn} isChild={isChild} size="medium" />
               </div>
             )}
             <div>

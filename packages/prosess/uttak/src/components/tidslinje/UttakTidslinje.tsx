@@ -4,17 +4,14 @@ import { FormattedMessage, type IntlShape, useIntl } from 'react-intl';
 import {
   DoorOpenIcon,
   EarthIcon,
-  FigureCombinationIcon,
-  FigureOutwardFillIcon,
   PauseIcon,
   PercentIcon,
   PersonPencilIcon,
   PersonPregnantIcon,
-  SilhouetteFillIcon,
   StrollerIcon,
 } from '@navikt/aksel-icons';
 import { BodyShort, HStack, Label, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel, useTidslinje } from '@navikt/ft-ui-komponenter';
+import { DateLabel, GenderIcon, useTidslinje } from '@navikt/ft-ui-komponenter';
 import { calcDaysAndWeeks, createWeekAndDay, ISO_DATE_FORMAT, periodFormat } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -148,17 +145,6 @@ const lagGruppeIder = (perioder: PeriodeSøkerMedTidslinjedata[] = []) => {
       return accPerioder;
     }, [])
     .map(activity => activity.group);
-};
-
-const finnIkon = (fagsak: Fagsak, erHovedsøker: boolean) => {
-  const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
-  if (rrType === 'MORA' || rrType === 'MMOR') {
-    return <FigureOutwardFillIcon width={20} height={20} color="var(--ax-bg-danger-strong)" />;
-  }
-  if (rrType === 'FARA') {
-    return <SilhouetteFillIcon width={20} height={20} color="var(--ax-accent-700)" />;
-  }
-  return <FigureCombinationIcon width={20} height={20} />;
 };
 
 type PinData = {
@@ -307,24 +293,6 @@ const finnIkonForPeriode = (periode: PeriodeMedStartOgSlutt, behandlingStatusKod
   return periode.erOpphold ? <DoorOpenIcon /> : PERIODE_TYPE_IKON_MAP[periode.periodeType];
 };
 
-const finnRolle = (fagsak: Fagsak, alleKodeverk: AlleKodeverk, erHovedsøker: boolean): string => {
-  const kodeverk = alleKodeverk['RelasjonsRolleType'];
-  if (!erHovedsøker && !fagsak.annenpartBehandling?.relasjonsRolleType) {
-    const rrType: RelasjonsRolleType = fagsak.relasjonsRolleType === 'FARA' ? 'MORA' : 'FARA';
-    return kodeverk.find(k => k.kode === rrType)?.navn ?? '-';
-  }
-  const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
-  return kodeverk.find(k => k.kode === rrType)?.navn ?? '-';
-};
-
-const rolleAnnenpart = (fagsak: Fagsak): RelasjonsRolleType => {
-  if (fagsak.relasjonsRolleType === 'MORA') {
-    const kjønnAnnenpart = fagsak.annenPart?.kjønn;
-    return kjønnAnnenpart === 'K' ? 'MMOR' : 'FARA';
-  }
-  return 'MORA';
-};
-
 interface TidslinjeProps {
   tidslinjeTider: TidslinjeTimes;
   selectedPeriod?: PeriodeSøkerMedTidslinjedata;
@@ -396,7 +364,13 @@ export const UttakTidslinje = ({
             <Timeline.Row
               key={radId}
               label={finnRolle(fagsak, alleKodeverk, erHovedsøker)}
-              icon={finnIkon(fagsak, erHovedsøker)}
+              icon={
+                <GenderIcon
+                  aria-hidden
+                  gender={erHovedsøker ? fagsak.bruker.kjønn : fagsak.annenPart?.kjønn}
+                  size="small"
+                />
+              }
             >
               {perioder
                 .filter(periode => periode.group === radId)
@@ -421,4 +395,19 @@ export const UttakTidslinje = ({
       <HStack justify="end">{controllerElement}</HStack>
     </VStack>
   );
+};
+
+const finnRolle = (fagsak: Fagsak, alleKodeverk: AlleKodeverk, erHovedsøker: boolean): string => {
+  const relasjonsRolleType = finnRelasjonsRolleType(fagsak, erHovedsøker);
+  return alleKodeverk['RelasjonsRolleType'].find(k => k.kode === relasjonsRolleType)?.navn ?? '-';
+};
+
+const finnRelasjonsRolleType = (fagsak: Fagsak, erHovedsøker: boolean): RelasjonsRolleType => {
+  if (erHovedsøker) {
+    return fagsak.relasjonsRolleType;
+  }
+  if (fagsak.annenpartBehandling?.relasjonsRolleType) {
+    return fagsak.annenpartBehandling.relasjonsRolleType;
+  }
+  return fagsak.relasjonsRolleType === 'FARA' ? 'MORA' : 'FARA';
 };

@@ -3,14 +3,14 @@ import { type ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
-import { lagAksjonspunkt, lagArbeidsgiver, type PanelDataArgs, withPanelData } from '@navikt/fp-storybook-utils';
-import type {
-  BeregningsresultatDagytelse,
-  FamilieHendelse,
-  Personoversikt,
-  Soknad,
-  StønadskontoType,
-} from '@navikt/fp-types';
+import {
+  lagAksjonspunkt,
+  lagArbeidsgiver,
+  lagFagsak,
+  type PanelDataArgs,
+  withPanelData,
+} from '@navikt/fp-storybook-utils';
+import type { BeregningsresultatDagytelse, FamilieHendelse, Soknad, StønadskontoType } from '@navikt/fp-types';
 
 import { TilkjentYtelseProsessIndex } from './TilkjentYtelseProsessIndex';
 
@@ -20,16 +20,6 @@ const defaultFamiliehendelse = {
     termindato: '2019-01-01',
   },
 } satisfies FamilieHendelse;
-
-const personoversikt = {
-  barn: [],
-  bruker: {
-    adresser: [],
-    fødselsdato: '1979-01-01',
-    kjønn: 'K',
-    sivilstand: 'UGIF',
-  },
-} satisfies Personoversikt;
 
 const beregningresultat: BeregningsresultatDagytelse = {
   perioder: [
@@ -93,11 +83,11 @@ const meta = {
   args: {
     beregningresultat,
     familiehendelse: defaultFamiliehendelse,
-    personoversikt,
     søknad,
     arbeidsgiverOpplysningerPerId: {
       123_456_789: lagArbeidsgiver('123456789', 'EQUINOR ASA AVD STATOIL SOKKELVIRKSOMHET'),
     },
+    fagsak: lagFagsak(),
   },
   render: args => <TilkjentYtelseProsessIndex {...args} />,
 } satisfies Meta<PanelDataArgs & ComponentProps<typeof TilkjentYtelseProsessIndex>>;

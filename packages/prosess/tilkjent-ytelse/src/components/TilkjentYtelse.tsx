@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import { CheckmarkCircleIcon, FigureOutwardFillIcon, PercentIcon, SilhouetteFillIcon } from '@navikt/aksel-icons';
+import { CheckmarkCircleIcon, PercentIcon } from '@navikt/aksel-icons';
 import { BodyShort, HStack, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel, useTidslinje } from '@navikt/ft-ui-komponenter';
+import { DateLabel, GenderIcon, useTidslinje } from '@navikt/ft-ui-komponenter';
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
-import type {
-  AlleKodeverk,
-  ArbeidsgiverOpplysningerPerId,
-  BeregningsresultatPeriode,
-  Fagsak,
-  FamilieHendelse,
-  NavBrukerKjønn,
+import {
+  type AlleKodeverk,
+  type ArbeidsgiverOpplysningerPerId,
+  type BeregningsresultatPeriode,
+  type Fagsak,
+  type FamilieHendelse,
+  type RelasjonsRolleType,
 } from '@navikt/fp-types';
 
 import { erAlleAndelerAvslått } from '../utils/tilkjentYtelseUtils';
@@ -33,7 +33,6 @@ interface Props {
   beregningsresultatPeriode?: BeregningsresultatPeriode[];
   søknadsdato: string;
   familieHendelse: FamilieHendelse;
-  hovedsøkerKjønnKode?: NavBrukerKjønn;
   alleKodeverk: AlleKodeverk;
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
   fagsak: Fagsak;
@@ -48,7 +47,6 @@ export const TilkjentYtelse = ({
   beregningsresultatPeriode,
   søknadsdato,
   familieHendelse,
-  hovedsøkerKjønnKode,
   alleKodeverk,
   arbeidsgiverOpplysningerPerId,
   fagsak,
@@ -111,14 +109,8 @@ export const TilkjentYtelse = ({
           </Timeline.Pin>
         )}
         <Timeline.Row
-          label={finnRolle(fagsak, alleKodeverk)}
-          icon={
-            hovedsøkerKjønnKode === 'K' ? (
-              <FigureOutwardFillIcon width={20} height={20} color="var(--ax-danger-300)" />
-            ) : (
-              <SilhouetteFillIcon width={20} height={20} color="var(--ax-accent-700)" />
-            )
-          }
+          label={finnRolle(fagsak.relasjonsRolleType, alleKodeverk)}
+          icon={<GenderIcon aria-hidden gender={fagsak.bruker.kjønn} size="small" />}
         >
           {perioder.map(periode => (
             <Timeline.Period
@@ -181,9 +173,9 @@ const formatPerioder = (perioder: BeregningsresultatPeriode[] = []): Periode[] =
       periode,
     }));
 
-const finnRolle = (fagsak: Fagsak, alleKodeverk: AlleKodeverk): string => {
+const finnRolle = (relasjonsRolleType: RelasjonsRolleType, alleKodeverk: AlleKodeverk): string => {
   const kodeverk = alleKodeverk['RelasjonsRolleType'];
-  return kodeverk.find(k => k.kode === fagsak.relasjonsRolleType)?.navn ?? '';
+  return kodeverk.find(k => k.kode === relasjonsRolleType)?.navn ?? '';
 };
 
 const finnFamiliehendelsePinDato = (familiehendelsedato: string, førstePeriodeFom: dayjs.Dayjs): dayjs.Dayjs => {
