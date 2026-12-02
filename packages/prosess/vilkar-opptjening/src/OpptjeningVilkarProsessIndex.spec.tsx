@@ -9,6 +9,7 @@ const {
   HarIkkeAksjonspunkt,
   ÅpentAksjonspunktMenUtenAktiviteter,
   ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold,
+  TidligereOppfyltMenKunUtenlandskArbeidsforhold,
 } = composeStories(stories);
 
 describe('OpptjeningVilkarProsessIndex', () => {
@@ -81,6 +82,19 @@ describe('OpptjeningVilkarProsessIndex', () => {
       screen.getByRole('radio', { name: 'Søker har oppfylt krav om 6 mnd opptjening, vilkåret er oppfylt.' }),
     ).toBeDisabled();
     expect(screen.getByText(/fordi det ikke finnes noen aktiviteter/)).toBeInTheDocument();
+  });
+
+  it('skal ikke sende inn oppfylt når verdien er forhåndsutfylt og opptjeningen kun har utenlandske arbeidsforhold', async () => {
+    const lagre = vi.fn();
+
+    render(<TidligereOppfyltMenKunUtenlandskArbeidsforhold submitCallback={lagre} />);
+
+    expect(await screen.findByText('01.01.2018 - 01.10.2018')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('Vurdering'), ' endret');
+    await userEvent.click(screen.getByText('Bekreft og fortsett'));
+
+    expect(await screen.findByText('Vilkåret kan ikke vurderes som oppfylt')).toBeInTheDocument();
+    expect(lagre).not.toHaveBeenCalled();
   });
 
   it('skal ikke ha aksjonspunkt men vise aktiviteter i opptjeningsperioden', async () => {

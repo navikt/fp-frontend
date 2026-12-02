@@ -124,6 +124,17 @@ export const ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold: Story = {
   },
 };
 
+export const TidligereOppfyltMenKunUtenlandskArbeidsforhold: Story = {
+  args: {
+    status: 'OPPFYLT',
+    fastsattOpptjening: defaultFastsattOpptjening,
+    harAktivitetSomKanGiOpptjening: false,
+    aksjonspunkterForPanel: [
+      lagAksjonspunkt(AksjonspunktKode.VURDER_OPPTJENINGSVILKÅRET, { status: 'UTFO', kanLoses: true }),
+    ],
+  },
+};
+
 export const HarIkkeAksjonspunkt: Story = {
   args: {
     fastsattOpptjening: defaultFastsattOpptjening,

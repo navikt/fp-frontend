@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { OpptjeningVilkarProsessIndex } from '@navikt/fp-prosess-vilkar-opptjening';
-import type { VilkårType } from '@navikt/fp-types';
+import type { Opptjening, VilkårType } from '@navikt/fp-types';
 
 import { getBehandlingApi } from '../../../../data/behandlingApi';
 import {
@@ -29,6 +29,7 @@ export const OpptjeningInngangsvilkarInitPanel = () => {
   const {
     data: opptjening,
     isSuccess: erOpptjeningHentet,
+    isError: kunneIkkeHenteOpptjening,
     isFetching: henterOpptjening,
   } = useQuery(
     api.opptjeningOptions(
@@ -50,9 +51,11 @@ export const OpptjeningInngangsvilkarInitPanel = () => {
           <OverstyringPanelDef
             vilkårKoder={VILKAR_KODER}
             panelTekstKode="Inngangsvilkar.Opptjeningsvilkaret"
-            harAktivitetSomKanGiOpptjening={
-              erOpptjeningHentet ? (opptjening ? opptjening.harAktivitetSomKanGiOpptjening : false) : undefined
-            }
+            harAktivitetSomKanGiOpptjening={finnHarAktivitetSomKanGiOpptjening(
+              erOpptjeningHentet,
+              kunneIkkeHenteOpptjening,
+              opptjening,
+            )}
           />
         )}
       </>
@@ -75,4 +78,18 @@ export const OpptjeningInngangsvilkarInitPanel = () => {
       </>
     </InngangsvilkarDefaultInitPanel>
   );
+};
+
+const finnHarAktivitetSomKanGiOpptjening = (
+  erHentet: boolean,
+  harFeilet: boolean,
+  opptjening: Opptjening | undefined,
+): boolean | undefined => {
+  if (harFeilet) {
+    return false;
+  }
+  if (!erHentet) {
+    return undefined;
+  }
+  return opptjening ? opptjening.harAktivitetSomKanGiOpptjening : false;
 };

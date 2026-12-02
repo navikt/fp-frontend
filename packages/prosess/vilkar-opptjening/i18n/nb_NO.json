@@ -12,6 +12,7 @@
   "OpptjeningVilkarAksjonspunktPanel.ErIkkeOppfylt": "Søker har ikke oppfylt krav om {erSvpFagsak, select, true {4 uker} other {6 mnd}} opptjening, vilkåret er <b>ikke</b> oppfylt.",
   "OpptjeningVilkarAksjonspunktPanel.Opptjeningsvilkaret": "Opptjening",
   "OpptjeningVilkarAksjonspunktPanel.KanIkkeVelgeOppfylt": "Du kan ikke velge at opptjeningsvilkåret er oppfylt, fordi det ikke finnes noen aktiviteter å beregne inntekten fra utenom utenlandske arbeidsforhold. Kontakt bruker for å avklare om bruker har noen opptjening.",
+  "OpptjeningVilkarAksjonspunktPanel.VelgIkkeOppfylt": "Vilkåret kan ikke vurderes som oppfylt",
 
   "OpptjeningTimeLineLight.StartDato": "Start opptjeningsperiode",
   "OpptjeningTimeLineLight.SluttDato": "Slutt opptjeningsperiode",
