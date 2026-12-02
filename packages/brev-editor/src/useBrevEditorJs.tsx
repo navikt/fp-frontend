@@ -6,12 +6,12 @@ import EditorjsList from '@editorjs/list';
 import Paragraph from '@editorjs/paragraph';
 import { createIntl } from '@navikt/ft-utils';
 import edjsHTML from 'editorjs-html';
-import Undo from 'editorjs-undo';
 import { debounce } from 'es-toolkit';
 
 import { notEmpty } from '@navikt/fp-utils';
 
 import { erRedigertHtmlGyldig, konverterHtmlToEditorJsFormat, lagRedigerbartInnholdWrapper } from './redigeringsUtils';
+import { SikkerUndo } from './SikkerUndo';
 
 import messages from '../i18n/nb_NO.json';
 
@@ -37,7 +37,7 @@ export const useBrevEditorJs = (
   const mountedRef = useRef<boolean>(false);
   const destroyedRef = useRef<boolean>(false);
   const editorJsRef = useRef<EditorJS>(null);
-  const undoRef = useRef<Undo>(null);
+  const undoRef = useRef<SikkerUndo>(null);
   const currentHtmlRef = useRef('');
 
   // Refs for å unngå stale closures i EditorJS onChange-callback
@@ -76,7 +76,7 @@ export const useBrevEditorJs = (
           if (destroyedRef.current) {
             return;
           }
-          undoRef.current = new Undo({ editor });
+          undoRef.current = new SikkerUndo({ editor });
 
           // For å seinare kunne finna ut om innhaldet er endra
           const innhold = await editor.save();
