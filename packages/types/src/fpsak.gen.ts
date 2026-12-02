@@ -5061,7 +5061,6 @@ export type foreldrepenger_tilganger_InnloggetNavAnsattDto = {
   kanVeilede: boolean;
   kanOverstyre: boolean;
   kanOppgavestyre: boolean;
-  kanBehandleKode6: boolean;
   funksjonellTid?: string;
 };
 
