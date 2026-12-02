@@ -1,5 +1,5 @@
 import { useForm, useWatch } from 'react-hook-form';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 import { CheckmarkCircleFillIcon, XMarkOctagonFillIcon } from '@navikt/aksel-icons';
 import { Alert, BodyShort, Detail, Heading, HStack, Label, VStack } from '@navikt/ds-react';
@@ -86,6 +86,7 @@ export const VilkarresultatMedOverstyringForm = ({
   harAktivitetSomKanGiOpptjening,
 }: Props) => {
   const { behandling, fagsak, submitCallback, alleMerknaderFraBeslutter } = usePanelDataContext<OverstyringVilkår>();
+  const intl = useIntl();
 
   const { erOverstyrt, toggleOverstyring, overstyringApKode, overrideReadOnly, kanOverstyreAccess } =
     usePanelOverstyring<VilkårOverstyringAksjonspunkter>();
@@ -112,6 +113,18 @@ export const VilkarresultatMedOverstyringForm = ({
 
   const erVilkårOk = useWatch({ control: formMethods.control, name: 'erVilkårOk' });
 
+  const kanIkkeInnvilge = harAktivitetSomKanGiOpptjening === false && erOverstyrt && !overrideReadOnly;
+
+  const lagre = (values: FormValues) => {
+    if (kanIkkeInnvilge && values.erVilkårOk) {
+      formMethods.setError('erVilkårOk', {
+        message: intl.formatMessage({ id: 'VilkarresultatMedOverstyringForm.VelgIkkeOppfylt' }),
+      });
+      return undefined;
+    }
+    return submitCallback(transformValues(values, overstyringApKode));
+  };
+
   const aksjonspunkt = behandling.aksjonspunkt.find(ap => ap.definisjon === overstyringApKode);
   const hasAksjonspunkt = aksjonspunkt !== undefined;
   const isSolvable = aksjonspunkt === undefined ? false : !erAksjonspunktÅpent(aksjonspunkt) || aksjonspunkt.kanLoses;
@@ -119,11 +132,7 @@ export const VilkarresultatMedOverstyringForm = ({
   const originalErVilkårOk = 'IKKE_VURDERT' === status ? undefined : 'OPPFYLT' === status;
 
   return (
-    <RhfForm
-      formMethods={formMethods}
-      onSubmit={values => submitCallback(transformValues(values, overstyringApKode))}
-      setDataOnUnmount={setMellomlagretFormData}
-    >
+    <RhfForm formMethods={formMethods} onSubmit={lagre} setDataOnUnmount={setMellomlagretFormData}>
       <HStack gap="space-16">
         {!erOverstyrt && originalErVilkårOk !== undefined && (
           <>
@@ -195,7 +204,7 @@ export const VilkarresultatMedOverstyringForm = ({
                       <FormattedMessage id="VilkarresultatMedOverstyringForm.VilkarIkkeOppfylt" values={{ b: BTag }} />
                     }
                   />
-                  {harAktivitetSomKanGiOpptjening === false && erOverstyrt && !overrideReadOnly && (
+                  {kanIkkeInnvilge && (
                     <Alert inline variant="warning" size="small">
                       <FormattedMessage id="VilkarresultatMedOverstyringForm.KanIkkeOverstyreOpptjeningTilOppfylt" />
                     </Alert>

@@ -26,8 +26,15 @@ export const OpptjeningInngangsvilkarInitPanel = () => {
 
   const api = getBehandlingApi(standardPanelProps.behandling);
 
-  const { data: opptjening, isSuccess: erOpptjeningHentet } = useQuery(
-    api.opptjeningOptions(standardPanelProps.behandling, true),
+  const {
+    data: opptjening,
+    isSuccess: erOpptjeningHentet,
+    isFetching: henterOpptjening,
+  } = useQuery(
+    api.opptjeningOptions(
+      standardPanelProps.behandling,
+      !harIngenAksjonspunkt || standardPanelProps.vilkårForPanel.length > 0,
+    ),
   );
 
   return harIngenAksjonspunkt ? (
@@ -38,13 +45,17 @@ export const OpptjeningInngangsvilkarInitPanel = () => {
       hentInngangsvilkårPanelTekst={intl.formatMessage({ id: 'OpptjeningVilkarView.VurderOmSøkerHarRett' })}
       overstyringApKode={AksjonspunktKode.OVERSTYRING_AV_OPPTJENINGSVILKÅRET}
     >
-      <OverstyringPanelDef
-        vilkårKoder={VILKAR_KODER}
-        panelTekstKode="Inngangsvilkar.Opptjeningsvilkaret"
-        harAktivitetSomKanGiOpptjening={
-          erOpptjeningHentet ? (opptjening?.harAktivitetSomKanGiOpptjening ?? false) : undefined
-        }
-      />
+      <>
+        {!henterOpptjening && (
+          <OverstyringPanelDef
+            vilkårKoder={VILKAR_KODER}
+            panelTekstKode="Inngangsvilkar.Opptjeningsvilkaret"
+            harAktivitetSomKanGiOpptjening={
+              erOpptjeningHentet ? (opptjening ? opptjening.harAktivitetSomKanGiOpptjening : false) : undefined
+            }
+          />
+        )}
+      </>
     </InngangsvilkarOverstyringDefaultInitPanel>
   ) : (
     <InngangsvilkarDefaultInitPanel

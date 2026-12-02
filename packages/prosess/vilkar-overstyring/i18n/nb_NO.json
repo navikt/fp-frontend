@@ -5,6 +5,7 @@
   "VilkarresultatMedOverstyringForm.IkkeBehandlet": "Ikke behandlet",
   "VilkarresultatMedOverstyringForm.VilkarIkkeOppfylt": "Vilkåret er <b>ikke</b> oppfylt",
   "VilkarresultatMedOverstyringForm.KanIkkeOverstyreOpptjeningTilOppfylt": "Du kan ikke overstyre opptjeningsvilkåret til oppfylt, fordi det ikke finnes noen aktiviteter å beregne inntekten fra utenom utenlandske arbeidsforhold. Kontakt bruker for å avklare om bruker har noen opptjening.",
+  "VilkarresultatMedOverstyringForm.VelgIkkeOppfylt": "Vilkåret kan ikke overstyres til oppfylt",
 
   "Behandlingspunkt.FortsattMedlemskap": "Fortsatt medlem",
   "Inngangsvilkar.Fodselsvilkaret": "Fødsel",

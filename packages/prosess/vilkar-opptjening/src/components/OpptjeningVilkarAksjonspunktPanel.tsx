@@ -86,7 +86,7 @@ export const OpptjeningVilkarAksjonspunktPanel = ({
             // trenger ikke vilkår til avslagsårsak fordi det finnes kun en avslagsårsak for opptjeningsvilkåret
             vilkår={undefined}
             legend={<FormattedMessage id="OpptjeningVilkarAksjonspunktPanel.VilkårLabel" values={{ erSvpFagsak }} />}
-            skalKunneInnvilge={harAktivitetSomKanGiOpptjening}
+            skalKunneInnvilge={harAktivitetSomKanGiOpptjening !== false}
             isReadOnly={isReadOnly}
             vilkårOppfyltLabel={
               <FormattedMessage id="OpptjeningVilkarAksjonspunktPanel.ErOppfylt" values={{ erSvpFagsak }} />
@@ -98,7 +98,7 @@ export const OpptjeningVilkarAksjonspunktPanel = ({
               />
             }
           />
-          {!harAktivitetSomKanGiOpptjening && !isReadOnly && (
+          {harAktivitetSomKanGiOpptjening === false && !isReadOnly && (
             <Alert inline variant="warning" size="small">
               {intl.formatMessage({ id: 'OpptjeningVilkarAksjonspunktPanel.KanIkkeVelgeOppfylt' })}
             </Alert>
