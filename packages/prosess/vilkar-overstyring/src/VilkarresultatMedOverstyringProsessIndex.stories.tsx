@@ -141,6 +141,16 @@ export const OverstyringAvOpptjeningsvilkåretSomIkkeErVurdert: Story = {
   },
 };
 
+export const OverstyringAvOpptjeningUtenAktivitetSomKanGiOpptjening: Story = {
+  args: {
+    status: 'IKKE_OPPFYLT',
+    panelTekstKode: 'Inngangsvilkar.Opptjeningsvilkaret',
+    overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_OPPTJENINGSVILKÅRET,
+    vilkår: lagVilkår('FP_VK_23'),
+    harAktivitetSomKanGiOpptjening: false,
+  },
+};
+
 export const LøpendeMedlemskapSomErOverstyrtVisesBareIReadOnlyMode: Story = {
   args: {
     panelTekstKode: 'Behandlingspunkt.FortsattMedlemskap',

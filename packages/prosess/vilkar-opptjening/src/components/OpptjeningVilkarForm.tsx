@@ -6,6 +6,7 @@ import { OpptjeningVilkarView } from './OpptjeningVilkarView';
 
 interface Props {
   fastsattOpptjening: FastsattOpptjening;
+  harAktivitetSomKanGiOpptjening: boolean;
   status: VilkårUtfallType;
 }
 
@@ -14,11 +15,15 @@ interface Props {
  *
  * Presentasjonskomponent. Viser resultatet av opptjeningsvilkåret.
  */
-export const OpptjeningVilkarForm = ({ fastsattOpptjening, status }: Props) => {
+export const OpptjeningVilkarForm = ({ fastsattOpptjening, harAktivitetSomKanGiOpptjening, status }: Props) => {
   const { aksjonspunkterForPanel } = usePanelDataContext();
 
   return aksjonspunkterForPanel.length > 0 ? (
-    <OpptjeningVilkarAksjonspunktPanel status={status} fastsattOpptjening={fastsattOpptjening} />
+    <OpptjeningVilkarAksjonspunktPanel
+      status={status}
+      fastsattOpptjening={fastsattOpptjening}
+      harAktivitetSomKanGiOpptjening={harAktivitetSomKanGiOpptjening}
+    />
   ) : (
     <OpptjeningVilkarView fastsattOpptjening={fastsattOpptjening} />
   );

@@ -11,9 +11,15 @@ interface Props {
   vilkårKoder: VilkårType[];
   medlemskap?: Medlemskap;
   panelTekstKode: ComponentProps<typeof VilkarresultatMedOverstyringProsessIndex>['panelTekstKode'];
+  harAktivitetSomKanGiOpptjening?: boolean;
 }
 
-export const OverstyringPanelDef = ({ vilkårKoder, panelTekstKode, medlemskap }: Props) => {
+export const OverstyringPanelDef = ({
+  vilkårKoder,
+  panelTekstKode,
+  medlemskap,
+  harAktivitetSomKanGiOpptjening,
+}: Props) => {
   const { overstyringApKode } = usePanelOverstyring();
 
   const { status, aksjonspunkterForPanel, vilkårForPanel } = useStandardProsessPanelProps(
@@ -33,6 +39,7 @@ export const OverstyringPanelDef = ({ vilkårKoder, panelTekstKode, medlemskap }
       vilkår={vilkårForPanel[0]}
       panelTekstKode={panelTekstKode}
       status={status}
+      harAktivitetSomKanGiOpptjening={harAktivitetSomKanGiOpptjening}
     />
   );
 };

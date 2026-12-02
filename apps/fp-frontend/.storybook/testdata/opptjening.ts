@@ -1,6 +1,7 @@
 import type { Opptjening } from '@navikt/fp-types';
 
 export const opptjening: Opptjening = {
+  harAktivitetSomKanGiOpptjening: true,
   fastsattOpptjening: {
     opptjeningFom: '2024-04-12',
     opptjeningTom: '2025-02-11',

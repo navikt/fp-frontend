@@ -23,6 +23,7 @@ type FormValues = VilkarResultPickerFormValues & ProsessStegBegrunnelseTextField
 
 interface Props {
   fastsattOpptjening: FastsattOpptjening;
+  harAktivitetSomKanGiOpptjening: boolean;
   status: VilkårUtfallType;
 }
 
@@ -31,7 +32,11 @@ interface Props {
  *
  * Viser panel for å løse aksjonspunkt for avslått opptjeningsvilkår
  */
-export const OpptjeningVilkarAksjonspunktPanel = ({ status, fastsattOpptjening }: Props) => {
+export const OpptjeningVilkarAksjonspunktPanel = ({
+  status,
+  fastsattOpptjening,
+  harAktivitetSomKanGiOpptjening,
+}: Props) => {
   const {
     fagsak,
     behandling,
@@ -81,7 +86,7 @@ export const OpptjeningVilkarAksjonspunktPanel = ({ status, fastsattOpptjening }
             // trenger ikke vilkår til avslagsårsak fordi det finnes kun en avslagsårsak for opptjeningsvilkåret
             vilkår={undefined}
             legend={<FormattedMessage id="OpptjeningVilkarAksjonspunktPanel.VilkårLabel" values={{ erSvpFagsak }} />}
-            skalKunneInnvilge={fastsattOpptjening.fastsattOpptjeningAktivitetList.length > 0}
+            skalKunneInnvilge={harAktivitetSomKanGiOpptjening}
             isReadOnly={isReadOnly}
             vilkårOppfyltLabel={
               <FormattedMessage id="OpptjeningVilkarAksjonspunktPanel.ErOppfylt" values={{ erSvpFagsak }} />
@@ -93,7 +98,7 @@ export const OpptjeningVilkarAksjonspunktPanel = ({ status, fastsattOpptjening }
               />
             }
           />
-          {fastsattOpptjening.fastsattOpptjeningAktivitetList.length === 0 && !isReadOnly && (
+          {!harAktivitetSomKanGiOpptjening && !isReadOnly && (
             <Alert inline variant="warning" size="small">
               {intl.formatMessage({ id: 'OpptjeningVilkarAksjonspunktPanel.KanIkkeVelgeOppfylt' })}
             </Alert>

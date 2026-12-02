@@ -3676,6 +3676,7 @@ export type foreldrepenger_domene_opptjening_dto_OpptjeningAktivitetDto = {
 export type foreldrepenger_domene_opptjening_dto_OpptjeningDto = {
   fastsattOpptjening: foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto;
   ferdiglignetNæring?: Array<foreldrepenger_domene_opptjening_dto_FerdiglignetNæringDto>;
+  harAktivitetSomKanGiOpptjening: boolean;
   opptjeningAktivitetList: Array<foreldrepenger_domene_opptjening_dto_OpptjeningAktivitetDto>;
 };
 

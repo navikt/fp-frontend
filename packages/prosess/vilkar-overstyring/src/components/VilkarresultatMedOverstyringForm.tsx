@@ -2,7 +2,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { FormattedMessage } from 'react-intl';
 
 import { CheckmarkCircleFillIcon, XMarkOctagonFillIcon } from '@navikt/aksel-icons';
-import { BodyShort, Detail, Heading, HStack, Label, VStack } from '@navikt/ds-react';
+import { Alert, BodyShort, Detail, Heading, HStack, Label, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
 import { OverstyringKnapp } from '@navikt/ft-ui-komponenter';
 import { BTag, decodeHtmlEntity } from '@navikt/ft-utils';
@@ -69,6 +69,7 @@ interface Props {
   vilkår: Vilkår | undefined;
   status: VilkårUtfallType;
   panelTekstKode: keyof typeof messages;
+  harAktivitetSomKanGiOpptjening?: boolean;
 }
 
 /**
@@ -82,6 +83,7 @@ export const VilkarresultatMedOverstyringForm = ({
   vilkår,
   medlemskapManuellBehandlingResultat,
   status,
+  harAktivitetSomKanGiOpptjening,
 }: Props) => {
   const { behandling, fagsak, submitCallback, alleMerknaderFraBeslutter } = usePanelDataContext<OverstyringVilkår>();
 
@@ -182,15 +184,23 @@ export const VilkarresultatMedOverstyringForm = ({
                   erForutgående={overstyringApKode === AksjonspunktKode.OVERSTYRING_AV_FORUTGÅENDE_MEDLEMSKAPSVILKÅR}
                 />
               ) : (
-                <VilkarResultPicker
-                  vilkår={vilkår}
-                  legend={<FormattedMessage id="VilkarresultatMedOverstyringForm.ErVilkåretOppfylt" />}
-                  isReadOnly={overrideReadOnly || !erOverstyrt}
-                  vilkårOppfyltLabel={<FormattedMessage id="VilkarresultatMedOverstyringForm.ErOppfylt" />}
-                  vilkårIkkeOppfyltLabel={
-                    <FormattedMessage id="VilkarresultatMedOverstyringForm.VilkarIkkeOppfylt" values={{ b: BTag }} />
-                  }
-                />
+                <>
+                  <VilkarResultPicker
+                    vilkår={vilkår}
+                    legend={<FormattedMessage id="VilkarresultatMedOverstyringForm.ErVilkåretOppfylt" />}
+                    isReadOnly={overrideReadOnly || !erOverstyrt}
+                    skalKunneInnvilge={harAktivitetSomKanGiOpptjening !== false}
+                    vilkårOppfyltLabel={<FormattedMessage id="VilkarresultatMedOverstyringForm.ErOppfylt" />}
+                    vilkårIkkeOppfyltLabel={
+                      <FormattedMessage id="VilkarresultatMedOverstyringForm.VilkarIkkeOppfylt" values={{ b: BTag }} />
+                    }
+                  />
+                  {harAktivitetSomKanGiOpptjening === false && erOverstyrt && !overrideReadOnly && (
+                    <Alert inline variant="warning" size="small">
+                      <FormattedMessage id="VilkarresultatMedOverstyringForm.KanIkkeOverstyreOpptjeningTilOppfylt" />
+                    </Alert>
+                  )}
+                </>
               )}
             </OverstyringPanel>
           )}

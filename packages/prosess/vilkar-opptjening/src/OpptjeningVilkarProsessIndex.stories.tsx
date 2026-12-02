@@ -47,6 +47,7 @@ const meta = {
     status: 'IKKE_VURDERT',
     fagsak: lagFagsak(),
     vilkårForPanel: [lagVilkår('FP_VK_21')],
+    harAktivitetSomKanGiOpptjening: true,
   },
   render: args => <OpptjeningVilkarProsessIndex {...args} />,
 } satisfies Meta<PanelDataArgs & ComponentProps<typeof OpptjeningVilkarProsessIndex>>;
@@ -110,6 +111,15 @@ export const ÅpentAksjonspunktMenUtenAktiviteter: Story = {
       },
       fastsattOpptjeningAktivitetList: [],
     },
+    harAktivitetSomKanGiOpptjening: false,
+    aksjonspunkterForPanel: [defaultAksjonspunkt],
+  },
+};
+
+export const ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold: Story = {
+  args: {
+    fastsattOpptjening: defaultFastsattOpptjening,
+    harAktivitetSomKanGiOpptjening: false,
     aksjonspunkterForPanel: [defaultAksjonspunkt],
   },
 };

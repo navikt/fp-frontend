@@ -11,9 +11,22 @@ const {
   OverstyringspanelForMedlemskap,
   OverstyringForForutgåendeMedlemskap,
   OverstyrtAksjonspunktSomErBekreftet,
+  OverstyringAvOpptjeningUtenAktivitetSomKanGiOpptjening,
 } = composeStories(stories);
 
 describe('VilkarresultatMedOverstyringProsessIndex', () => {
+  it('skal ikke kunne overstyre opptjeningsvilkåret til oppfylt uten aktivitet som kan gi opptjening', async () => {
+    render(<OverstyringAvOpptjeningUtenAktivitetSomKanGiOpptjening />);
+
+    expect(await screen.findByText('Opptjening')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button'));
+
+    expect(await screen.findByText('Manuell overstyring av automatisk vurdering')).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Vilkåret er oppfylt' })).toBeDisabled();
+    expect(screen.getByText(/Du kan ikke overstyre opptjeningsvilkåret til oppfylt/)).toBeInTheDocument();
+  });
+
   it('skal overstyre og fylle ut fødselsvilkåret ikke er oppfylt og så lagre', async () => {
     const lagre = vi.fn();
 
