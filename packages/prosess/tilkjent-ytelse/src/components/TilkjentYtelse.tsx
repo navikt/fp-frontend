@@ -112,7 +112,7 @@ export const TilkjentYtelse = ({
         )}
         <Timeline.Row
           label={finnRolle(fagsak, alleKodeverk)}
-          icon={<GenderIcon aria-hidden gender={hovedsøkerKjønnKode === 'K' ? 'K' : 'M'} size="small" />}
+          icon={<GenderIcon aria-hidden gender={hovedsøkerKjønnKode} size="small" />}
         >
           {perioder.map(periode => (
             <Timeline.Period

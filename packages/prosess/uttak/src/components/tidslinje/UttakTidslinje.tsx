@@ -11,7 +11,7 @@ import {
   StrollerIcon,
 } from '@navikt/aksel-icons';
 import { BodyShort, HStack, Label, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel, type Gender, GenderIcon, useTidslinje } from '@navikt/ft-ui-komponenter';
+import { DateLabel, GenderIcon, useTidslinje } from '@navikt/ft-ui-komponenter';
 import { calcDaysAndWeeks, createWeekAndDay, ISO_DATE_FORMAT, periodFormat } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -382,7 +382,13 @@ export const UttakTidslinje = ({
             <Timeline.Row
               key={radId}
               label={finnRolle(fagsak, alleKodeverk, erHovedsøker)}
-              icon={<GenderIcon aria-hidden gender={finnKjønnForIkon(fagsak, erHovedsøker)} size="small" />}
+              icon={
+                <GenderIcon
+                  aria-hidden
+                  gender={erHovedsøker ? fagsak.bruker.kjønn : fagsak.annenPart?.kjønn}
+                  size="small"
+                />
+              }
             >
               {perioder
                 .filter(periode => periode.group === radId)
@@ -407,15 +413,4 @@ export const UttakTidslinje = ({
       <HStack justify="end">{controllerElement}</HStack>
     </VStack>
   );
-};
-
-const finnKjønnForIkon = (fagsak: Fagsak, erHovedsøker: boolean): Gender => {
-  const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
-  if (rrType === 'MORA' || rrType === 'MMOR') {
-    return 'K';
-  }
-  if (rrType === 'FARA') {
-    return 'M';
-  }
-  return '-';
 };
