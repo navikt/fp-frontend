@@ -227,7 +227,6 @@ export const Default: Story = {
     navAnsatt: {
       brukernavn: 'T232332',
       kanSaksbehandle: true,
-      kanBehandleKode6: false,
       kanOppgavestyre: false,
       kanOverstyre: false,
       kanVeilede: false,
