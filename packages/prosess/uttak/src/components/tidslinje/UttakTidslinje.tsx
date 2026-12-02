@@ -293,24 +293,6 @@ const finnIkonForPeriode = (periode: PeriodeMedStartOgSlutt, behandlingStatusKod
   return periode.erOpphold ? <DoorOpenIcon /> : PERIODE_TYPE_IKON_MAP[periode.periodeType];
 };
 
-const finnRolle = (fagsak: Fagsak, alleKodeverk: AlleKodeverk, erHovedsøker: boolean): string => {
-  const kodeverk = alleKodeverk['RelasjonsRolleType'];
-  if (!erHovedsøker && !fagsak.annenpartBehandling?.relasjonsRolleType) {
-    const rrType: RelasjonsRolleType = fagsak.relasjonsRolleType === 'FARA' ? 'MORA' : 'FARA';
-    return kodeverk.find(k => k.kode === rrType)?.navn ?? '-';
-  }
-  const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
-  return kodeverk.find(k => k.kode === rrType)?.navn ?? '-';
-};
-
-const rolleAnnenpart = (fagsak: Fagsak): RelasjonsRolleType => {
-  if (fagsak.relasjonsRolleType === 'MORA') {
-    const kjønnAnnenpart = fagsak.annenPart?.kjønn;
-    return kjønnAnnenpart === 'K' ? 'MMOR' : 'FARA';
-  }
-  return 'MORA';
-};
-
 interface TidslinjeProps {
   tidslinjeTider: TidslinjeTimes;
   selectedPeriod?: PeriodeSøkerMedTidslinjedata;
@@ -413,4 +395,19 @@ export const UttakTidslinje = ({
       <HStack justify="end">{controllerElement}</HStack>
     </VStack>
   );
+};
+
+const finnRolle = (fagsak: Fagsak, alleKodeverk: AlleKodeverk, erHovedsøker: boolean): string => {
+  const relasjonsRolleType = finnRelasjonsRolleType(fagsak, erHovedsøker);
+  return alleKodeverk['RelasjonsRolleType'].find(k => k.kode === relasjonsRolleType)?.navn ?? '-';
+};
+
+const finnRelasjonsRolleType = (fagsak: Fagsak, erHovedsøker: boolean): RelasjonsRolleType => {
+  if (erHovedsøker) {
+    return fagsak.relasjonsRolleType;
+  }
+  if (fagsak.annenpartBehandling?.relasjonsRolleType) {
+    return fagsak.annenpartBehandling.relasjonsRolleType;
+  }
+  return fagsak.relasjonsRolleType === 'FARA' ? 'MORA' : 'FARA';
 };

@@ -10,7 +10,6 @@ import type {
   BeregningsresultatDagytelse,
   FamilieHendelse,
   Feriepengegrunnlag,
-  Personoversikt,
   Soknad,
 } from '@navikt/fp-types';
 import { usePanelDataContext } from '@navikt/fp-utils';
@@ -22,7 +21,6 @@ import { TilkjentYtelse } from './TilkjentYtelse';
 interface Props {
   beregningresultat: BeregningsresultatDagytelse;
   familiehendelse: FamilieHendelse;
-  personoversikt: Personoversikt;
   søknad: Soknad;
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
   feriepengegrunnlag?: Feriepengegrunnlag;
@@ -33,7 +31,6 @@ export const TilkjentYtelsePanel = ({
   arbeidsgiverOpplysningerPerId,
   feriepengegrunnlag,
   familiehendelse,
-  personoversikt,
   søknad,
 }: Props) => {
   const { alleKodeverk, fagsak, aksjonspunkterForPanel } = usePanelDataContext();
@@ -59,7 +56,6 @@ export const TilkjentYtelsePanel = ({
         beregningsresultatPeriode={beregningresultat.perioder}
         søknadsdato={søknadMottattDato}
         familieHendelse={familiehendelse}
-        hovedsøkerKjønnKode={personoversikt.bruker.kjønn}
         alleKodeverk={alleKodeverk}
         arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
         fagsak={fagsak}
