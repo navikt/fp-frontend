@@ -14,7 +14,9 @@ type FeilType =
   | 'HarIkkeValgtArbeidsforhold'
   | 'PeriodeIkkeLagtTil'
   | 'ArbeidsforholdUtenTilrettelegging'
-  | 'ValgtSvpVedGyldig100Permisjon';
+  | 'ValgtSvpVedGyldig100Permisjon'
+  | 'DuplikateTilretteleggingDatoer'
+  | 'DelvisTilretteleggingUtenProsent';
 
 // Hvert feil-felt registreres individuelt i RHF — ett felt per FeilType —
 // slik at validering og feilvisning henger naturlig sammen uten join/split.
@@ -38,6 +40,20 @@ const harGyldig100Permisjon = (a: BekreftTilrettelegging) =>
 
 const erArbeidsforholdUtenTilrettelegging = (a: BekreftTilrettelegging) =>
   a.skalBrukes && a.tilretteleggingDatoer.length === 0;
+
+const harDuplikateTilretteleggingDatoer = (a: BekreftTilrettelegging) => {
+  const fomDatoer = a.tilretteleggingDatoer.map(td => td.fom).filter(Boolean);
+  return a.skalBrukes && new Set(fomDatoer).size !== fomDatoer.length;
+};
+
+const harDelvisTilretteleggingUtenProsent = (a: BekreftTilrettelegging) =>
+  a.skalBrukes &&
+  a.tilretteleggingDatoer.some(
+    td =>
+      td.type === 'DELVIS_TILRETTELEGGING' &&
+      !Number.isFinite(td.stillingsprosent) &&
+      !Number.isFinite(td.overstyrtUtbetalingsgrad),
+  );
 
 type FeilSjekk = {
   type: FeilType;
@@ -70,6 +86,16 @@ const FEIL_SJEKKER: FeilSjekk[] = [
     type: 'ValgtSvpVedGyldig100Permisjon',
     harFeil: af => af.some(harGyldig100Permisjon),
     melding: <FormattedMessage id="TilretteleggingFormFeil.ValgtSvpVedGyldig100Permisjon" />,
+  },
+  {
+    type: 'DuplikateTilretteleggingDatoer',
+    harFeil: af => af.some(harDuplikateTilretteleggingDatoer),
+    melding: <FormattedMessage id="TilretteleggingFormFeil.DuplikateTilretteleggingDatoer" />,
+  },
+  {
+    type: 'DelvisTilretteleggingUtenProsent',
+    harFeil: af => af.some(harDelvisTilretteleggingUtenProsent),
+    melding: <FormattedMessage id="TilretteleggingFormFeil.DelvisTilretteleggingUtenProsent" />,
   },
 ];
 

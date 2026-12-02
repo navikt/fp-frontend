@@ -39,6 +39,7 @@ interface Props {
     kanBehandlingOpprettes: boolean;
     kanRevurderingOpprettes: boolean;
   };
+  harKlagebehandling: boolean;
   uuidForSistLukkede?: string;
   lukkModal: () => void;
 }

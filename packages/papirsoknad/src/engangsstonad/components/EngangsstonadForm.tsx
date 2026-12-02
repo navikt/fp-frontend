@@ -19,7 +19,7 @@ interface Props {
   readOnly: boolean;
   soknadData: SoknadData;
   alleKodeverk: AlleKodeverk;
-  onSubmitUfullstendigsoknad: () => Promise<void>;
+  onSubmitUfullstendigsoknad?: () => Promise<void>;
   onSubmit: (values: EngangsstønadValues) => Promise<void>;
   onMellomlagre?: (values: Record<string, unknown>) => void;
   mellomlagretData?: Record<string, unknown>;

@@ -58,12 +58,19 @@ export const writeAccess = accessSelector([kanSaksbehandle], ['OPPR', 'UBEH'], [
 
 export const kanOverstyreAccess = accessSelector([kanOverstyre], ['UBEH'], ['UTRED']);
 
+const BEHANDLINGÅRSAKER_SOM_IKKE_KAN_OVERSTYRES = new Set<string>(['REBEREGN-FERIEPENGER', 'RE-UTSATT-START']);
+
 export const getAccessRights = (
   navAnsatt: NavAnsatt,
   fagsakStatus: FagsakStatus,
   behandlingStatus?: BehandlingStatus,
   behandlingType?: BehandlingType,
-): AksessRettigheter => ({
-  writeAccess: writeAccess(navAnsatt, fagsakStatus, behandlingStatus, behandlingType),
-  kanOverstyreAccess: kanOverstyreAccess(navAnsatt, fagsakStatus, behandlingStatus, behandlingType),
-});
+  behandlingÅrsakTyper: string[] = [],
+): AksessRettigheter => {
+  const overstyring = kanOverstyreAccess(navAnsatt, fagsakStatus, behandlingStatus, behandlingType);
+  const kanIkkeOverstyres = behandlingÅrsakTyper.some(type => BEHANDLINGÅRSAKER_SOM_IKKE_KAN_OVERSTYRES.has(type));
+  return {
+    writeAccess: writeAccess(navAnsatt, fagsakStatus, behandlingStatus, behandlingType),
+    kanOverstyreAccess: kanIkkeOverstyres ? { ...overstyring, isEnabled: false } : overstyring,
+  };
+};

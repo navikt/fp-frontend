@@ -81,7 +81,7 @@ interface Props {
   alleKodeverk: AlleKodeverk;
   fagsakPersonnummer: string;
   onSubmit: (values: ForeldrepengerValues) => Promise<void>;
-  onSubmitUfullstendigsoknad: () => Promise<void>;
+  onSubmitUfullstendigsoknad?: () => Promise<void>;
   onMellomlagre?: (values: Record<string, unknown>) => void;
   mellomlagretData?: Record<string, unknown>;
 }

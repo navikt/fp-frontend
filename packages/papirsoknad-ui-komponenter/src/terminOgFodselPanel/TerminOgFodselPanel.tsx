@@ -13,7 +13,8 @@ import {
   required,
 } from '@navikt/ft-form-validators';
 import { BorderBox } from '@navikt/ft-ui-komponenter';
-import { createIntl } from '@navikt/ft-utils';
+import { createIntl, ISO_DATE_FORMAT } from '@navikt/ft-utils';
+import dayjs from 'dayjs';
 
 import {
   maxFodselsdato,
@@ -69,6 +70,11 @@ const validateTermin = (getValues: UseFormGetValues<FormValues>) => (termindato:
 const validerTerminBekreftelse =
   (getValues: UseFormGetValues<{ termindato?: string }>) => (terminbekreftelseDato: string) => {
     const termindato = getValues('termindato');
+    const termin = dayjs(termindato, ISO_DATE_FORMAT);
+    const bekreftelse = dayjs(terminbekreftelseDato, ISO_DATE_FORMAT);
+    if (termindato && termin.isValid() && bekreftelse.isValid() && !bekreftelse.isBefore(termin)) {
+      return intl.formatMessage({ id: 'Registrering.TerminOgFodsel.UtstedtDatoForTermindato' });
+    }
     return terminBekreftelseBeforeTodayOrTermindato(termindato, terminbekreftelseDato);
   };
 

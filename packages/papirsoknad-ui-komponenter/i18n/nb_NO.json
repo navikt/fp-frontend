@@ -27,6 +27,7 @@
   "Registrering.TerminOgFodsel.Termindato": "Termindato",
   "Registrering.TerminOgFodsel.AntallBarn": "Antall barn",
   "Registrering.TerminOgFodsel.UtstedtDato": "Utstedt dato fra terminbekreftelsen",
+  "Registrering.TerminOgFodsel.UtstedtDatoForTermindato": "Utstedt dato må være før termindato",
   "Registrering.TerminOgFodsel.Fodselsdato": "Fødselsdato",
   "Registrering.TerminOgFodsel.RettTilPrematuruker": "Rett til prematuruker vil kun sjekkes når du også oppgir termindato",
 

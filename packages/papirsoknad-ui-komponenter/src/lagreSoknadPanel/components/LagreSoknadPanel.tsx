@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { FormattedMessage, useIntl } from 'react-intl';
 
@@ -15,7 +16,7 @@ type LagreSoknadFormValues = {
 };
 
 interface Props {
-  onSubmitUfullstendigsoknad: () => Promise<void>;
+  onSubmitUfullstendigsoknad?: () => Promise<void>;
   onMellomlagre?: () => void;
   readOnly?: boolean;
   submitting: boolean;
@@ -31,8 +32,16 @@ export const LagreSoknadPanel = ({
 }: Props) => {
   const intl = useIntl();
 
-  const { watch, control } = useFormContext<LagreSoknadFormValues>();
-  const ufullstendigSøknad = watch('ufullstendigSøknad') || false;
+  const { watch, control, setValue } = useFormContext<LagreSoknadFormValues>();
+  const kanVæreUfullstendig = onSubmitUfullstendigsoknad !== undefined;
+  const ufullstendigSøknad = kanVæreUfullstendig && (watch('ufullstendigSøknad') || false);
+
+  // Mellomlagret data kan ha ufullstendigSøknad satt fra før, og det avvises av backend ved revurdering.
+  useEffect(() => {
+    if (!kanVæreUfullstendig) {
+      setValue('ufullstendigSøknad', false);
+    }
+  }, [kanVæreUfullstendig, setValue]);
 
   return (
     <BorderBox>
@@ -57,12 +66,14 @@ export const LagreSoknadPanel = ({
               label={intl.formatMessage({ id: 'Registrering.Verge' })}
               readOnly={readOnly}
             />
-            <RhfCheckbox
-              name="ufullstendigSøknad"
-              control={control}
-              label={intl.formatMessage({ id: 'Registrering.SaveApplication.OpplysningspliktErIkkeOverholdt' })}
-              readOnly={readOnly}
-            />
+            {onSubmitUfullstendigsoknad && (
+              <RhfCheckbox
+                name="ufullstendigSøknad"
+                control={control}
+                label={intl.formatMessage({ id: 'Registrering.SaveApplication.OpplysningspliktErIkkeOverholdt' })}
+                readOnly={readOnly}
+              />
+            )}
           </div>
         )}
         <HStack justify="space-between">
