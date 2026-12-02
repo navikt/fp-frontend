@@ -4,17 +4,14 @@ import { FormattedMessage, type IntlShape, useIntl } from 'react-intl';
 import {
   DoorOpenIcon,
   EarthIcon,
-  FigureCombinationFillIcon,
-  FigureOutwardFillIcon,
   PauseIcon,
   PercentIcon,
   PersonPencilIcon,
   PersonPregnantIcon,
-  SilhouetteFillIcon,
   StrollerIcon,
 } from '@navikt/aksel-icons';
 import { BodyShort, HStack, Label, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel, useTidslinje } from '@navikt/ft-ui-komponenter';
+import { DateLabel, type Gender, GenderIcon, useTidslinje } from '@navikt/ft-ui-komponenter';
 import { calcDaysAndWeeks, createWeekAndDay, ISO_DATE_FORMAT, periodFormat } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -148,17 +145,6 @@ const lagGruppeIder = (perioder: PeriodeSøkerMedTidslinjedata[] = []) => {
       return accPerioder;
     }, [])
     .map(activity => activity.group);
-};
-
-const finnIkon = (fagsak: Fagsak, erHovedsøker: boolean) => {
-  const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
-  if (rrType === 'MORA' || rrType === 'MMOR') {
-    return <FigureOutwardFillIcon width={20} height={20} color="var(--ax-text-danger-decoration)" />;
-  }
-  if (rrType === 'FARA') {
-    return <SilhouetteFillIcon width={20} height={20} color="var(--ax-text-accent-decoration)" />;
-  }
-  return <FigureCombinationFillIcon width={20} height={20} color="var(--ax-text-neutral-decoration)" />;
 };
 
 type PinData = {
@@ -396,7 +382,7 @@ export const UttakTidslinje = ({
             <Timeline.Row
               key={radId}
               label={finnRolle(fagsak, alleKodeverk, erHovedsøker)}
-              icon={finnIkon(fagsak, erHovedsøker)}
+              icon={<GenderIcon aria-hidden gender={finnKjønnForIkon(fagsak, erHovedsøker)} size="small" />}
             >
               {perioder
                 .filter(periode => periode.group === radId)
@@ -421,4 +407,15 @@ export const UttakTidslinje = ({
       <HStack justify="end">{controllerElement}</HStack>
     </VStack>
   );
+};
+
+const finnKjønnForIkon = (fagsak: Fagsak, erHovedsøker: boolean): Gender => {
+  const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
+  if (rrType === 'MORA' || rrType === 'MMOR') {
+    return 'K';
+  }
+  if (rrType === 'FARA') {
+    return 'M';
+  }
+  return '-';
 };

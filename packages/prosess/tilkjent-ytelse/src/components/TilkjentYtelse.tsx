@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import { CheckmarkCircleIcon, FigureOutwardFillIcon, PercentIcon, SilhouetteFillIcon } from '@navikt/aksel-icons';
+import { CheckmarkCircleIcon, PercentIcon } from '@navikt/aksel-icons';
 import { BodyShort, HStack, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel, useTidslinje } from '@navikt/ft-ui-komponenter';
+import { DateLabel, GenderIcon, useTidslinje } from '@navikt/ft-ui-komponenter';
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -112,13 +112,7 @@ export const TilkjentYtelse = ({
         )}
         <Timeline.Row
           label={finnRolle(fagsak, alleKodeverk)}
-          icon={
-            hovedsøkerKjønnKode === 'K' ? (
-              <FigureOutwardFillIcon width={20} height={20} color="var(--ax-text-danger-decoration)" />
-            ) : (
-              <SilhouetteFillIcon width={20} height={20} color="var(--ax-text-accent-decoration)" />
-            )
-          }
+          icon={<GenderIcon aria-hidden gender={hovedsøkerKjønnKode === 'K' ? 'K' : 'M'} size="small" />}
         >
           {perioder.map(periode => (
             <Timeline.Period
