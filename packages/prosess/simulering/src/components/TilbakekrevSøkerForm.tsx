@@ -28,7 +28,7 @@ interface Props {
 export const TilbakekrevSøkerForm = ({ readOnly, språkkode, previewCallback, aksjonspunkt, fagsak }: Props) => {
   const intl = useIntl();
 
-  const { watch, control } = useFormContext<FeilutbetalingFormValues>();
+  const { watch, control, setError } = useFormContext<FeilutbetalingFormValues>();
 
   const varseltekst = watch('varseltekst');
   const videreBehandling = watch('videreBehandling');
@@ -36,8 +36,13 @@ export const TilbakekrevSøkerForm = ({ readOnly, språkkode, previewCallback, a
   const isForeldrepenger = fagsak.fagsakYtelseType === 'FP';
 
   const previewMessage = (e: React.MouseEvent): void => {
-    previewCallback({ mottaker: '', fritekst: varseltekst ?? ' ' });
     e.preventDefault();
+    const ugyldigTekst = varseltekst ? hasValidText(varseltekst) : null;
+    if (ugyldigTekst) {
+      setError('varseltekst', { type: 'validate', message: ugyldigTekst });
+      return;
+    }
+    previewCallback({ mottaker: '', fritekst: varseltekst ?? ' ' });
   };
 
   if (!aksjonspunkt || aksjonspunkt.definisjon !== AksjonspunktKode.VURDER_FEILUTBETALING) {
