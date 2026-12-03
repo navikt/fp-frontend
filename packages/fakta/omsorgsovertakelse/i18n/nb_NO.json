@@ -17,6 +17,7 @@
   "Label.ErEndret": "Er endret av saksbehandler",
   "VurderOmsorgsovertakelseVilkåretForm.Tittel": "Vurder opplysningene om omsorgsovertakelse",
   "VurderOmsorgsovertakelseVilkåretForm.EktefellesBarn.Label": "Er det ektefelles barn?",
+  "VurderOmsorgsovertakelseVilkåretForm.EktefellesBarn.UgyldigKombinasjon": "Må være «Nei» ved adopsjon og «Ja» ved stebarnsadopsjon",
   "VurderOmsorgsovertakelseVilkåretForm.BarnSomSkalVurderes.Tittel": "Hvilke barn skal med i vurderingen?",
   "VurderOmsorgsovertakelseVilkåretForm.BarnSomSkalVurderes.Required": "Minst ett barn må velges",
   "VurderOmsorgsovertakelseVilkåretForm.BarnSomSkalVurderes.Rad": "Barn {nummer} født {fødseldato}",

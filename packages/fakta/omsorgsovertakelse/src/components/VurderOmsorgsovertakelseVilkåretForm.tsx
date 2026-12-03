@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { FormattedMessage, useIntl } from 'react-intl';
 
@@ -51,6 +51,13 @@ export const VurderOmsorgsovertakelseVilkåretForm = ({ omsorgsovertakelse }: Pr
   });
 
   const delvilkår = useWatch({ control: formMethods.control, name: 'delvilkår' });
+  const { isSubmitted } = formMethods.formState;
+  const { trigger } = formMethods;
+  useEffect(() => {
+    if (isSubmitted) {
+      void trigger('ektefellesBarn');
+    }
+  }, [delvilkår, isSubmitted, trigger]);
   const vilkårUtfallType = useWatch({ control: formMethods.control, name: 'vilkårUtfallType' });
   const begrunnelse = useWatch({ control: formMethods.control, name: 'begrunnelse' });
   const avslagsÅrsaker = useMemo(() => {
@@ -88,7 +95,13 @@ export const VurderOmsorgsovertakelseVilkåretForm = ({ omsorgsovertakelse }: Pr
             name="ektefellesBarn"
             control={formMethods.control}
             legend={<FormattedMessage id="VurderOmsorgsovertakelseVilkåretForm.EktefellesBarn.Label" />}
-            validate={[required]}
+            validate={[
+              required,
+              (ektefellesBarn: boolean | undefined) =>
+                erUgyldigKombinasjon(formMethods.getValues('delvilkår'), ektefellesBarn)
+                  ? intl.formatMessage({ id: 'VurderOmsorgsovertakelseVilkåretForm.EktefellesBarn.UgyldigKombinasjon' })
+                  : undefined,
+            ]}
             readOnly={isReadOnly}
           >
             <Radio value={true}>
@@ -251,6 +264,11 @@ const sortByNavn = (a: { navn: string } | undefined, b: { navn: string } | undef
   if (!b) return -1;
   return sortKodeverkByNavn(a, b);
 };
+
+const erUgyldigKombinasjon = (
+  delvilkår: OmsorgsovertakelseVilkårType | undefined,
+  ektefellesBarn: boolean | undefined,
+) => (delvilkår === 'FP_VK_16' && ektefellesBarn === true) || (delvilkår === 'FP_VK_16S' && ektefellesBarn === false);
 
 const mapEktefellesBarn = (gjeldende: OmsorgsovertakelseDto['gjeldende']) => {
   if (gjeldende.erEktefellesBarn === undefined) {

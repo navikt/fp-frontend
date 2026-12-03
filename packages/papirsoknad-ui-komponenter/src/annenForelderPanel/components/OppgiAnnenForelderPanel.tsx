@@ -8,6 +8,7 @@ import {
   harSammeFodselsnummerSomSoker,
   hasValidFodselsnummer,
   hasValidFodselsnummerFormat,
+  maxLength,
   required,
 } from '@navikt/ft-form-validators';
 import { ArrowBox } from '@navikt/ft-ui-komponenter';
@@ -18,6 +19,8 @@ import { notEmpty, sortKodeverkByNavn } from '@navikt/fp-utils';
 import { ANNEN_FORELDER_NAME_PREFIX, KAN_IKKE_OPPGI_NAME_PREFIX } from '../constant';
 import type { AnnenForelderFormValues, AnnenForelderSubFormValues } from '../types';
 import type { KanIkkeOppgiAnnenForelderArsak } from './kanIkkeOppgiAnnenForelderArsak';
+
+const maxLength20 = maxLength(20);
 
 const filtrerLandOgLagOptions = (landkoder: KodeverkMedNavn<'Landkoder'>[]): ReactElement[] =>
   landkoder
@@ -116,7 +119,7 @@ export const OppgiAnnenForelderPanel = ({ readOnly = true, alleKodeverk, fagsakP
                     label={
                       <FormattedMessage id="Registrering.TheOtherParent.CannotSpecifyOtherParent.UtenlandsFodselsnummer" />
                     }
-                    validate={[required]}
+                    validate={[required, maxLength20]}
                     htmlSize={20}
                     readOnly={readOnly}
                   />

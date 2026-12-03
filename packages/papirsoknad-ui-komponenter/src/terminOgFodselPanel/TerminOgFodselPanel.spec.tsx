@@ -121,7 +121,7 @@ describe('TerminOgFodselPanel', () => {
 
     await userEvent.click(screen.getByText('Lagreknapp (Kun for test)'));
 
-    expect(await screen.findByText(/Dato må være før eller lik/)).toBeInTheDocument();
+    expect(await screen.findByText('Utstedt dato må være før termindato')).toBeInTheDocument();
 
     await userEvent.clear(utstedtDatoInput);
     await userEvent.type(utstedtDatoInput, '27.05.2022');

@@ -34,6 +34,30 @@ describe('SoknadsfristVilkarProsessIndex', () => {
     });
   });
 
+  it('skal kreve avslagsårsak når vilkåret ikke er oppfylt', async () => {
+    const lagre = vi.fn();
+
+    render(<ÅpentAksjonspunkt submitCallback={lagre} />);
+
+    await userEvent.click(screen.getByRole('radio', { name: 'Vilkåret er ikke oppfylt' }));
+    await userEvent.type(screen.getByLabelText('Vurdering'), 'Dette er en vurdering');
+    await userEvent.click(screen.getByText('Bekreft og fortsett'));
+
+    expect(await screen.findByText('Feltet må fylles ut')).toBeInTheDocument();
+    expect(lagre).not.toHaveBeenCalled();
+
+    await userEvent.selectOptions(screen.getByLabelText('Avslagsårsak'), '1007');
+    await userEvent.click(screen.getByText('Bekreft og fortsett'));
+
+    await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
+    expect(lagre).toHaveBeenNthCalledWith(1, {
+      begrunnelse: 'Dette er en vurdering',
+      erVilkårOk: false,
+      avslagskode: '1007',
+      kode: '5007',
+    });
+  });
+
   it('skal vise at vilkår er oppfylt', () => {
     render(<OppfyltVilkår />);
 

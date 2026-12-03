@@ -27,6 +27,7 @@ interface Props {
   lagrePapirsøknad: (transformedValues: PapirsøknadAp) => Promise<BehandlingFpSak>;
   lagreUfullstendigPapirsøknad: (transformedValues: PapirsøknadAp) => Promise<BehandlingFpSak>;
   aksjonspunktKode: PapirsøknadKode;
+  erRevurdering: boolean;
   mellomlagretData?: PapirsøknadMellomlagring;
   onMellomlagre?: (values: PapirsøknadMellomlagring) => void;
 }
@@ -34,6 +35,7 @@ interface Props {
 export const RegistrerPapirsoknadPanel = ({
   fagsak,
   aksjonspunktKode,
+  erRevurdering,
   kodeverk,
   readOnly,
   lagrePapirsøknad,
@@ -110,7 +112,7 @@ export const RegistrerPapirsoknadPanel = ({
         />
         {soknadData?.getFagsakYtelseType() === 'ES' && (
           <EngangsstonadForm
-            onSubmitUfullstendigsoknad={lagreUfullstendigSøknadOgAvslutt}
+            onSubmitUfullstendigsoknad={erRevurdering ? undefined : lagreUfullstendigSøknadOgAvslutt}
             onSubmit={lagreFullstendigSøknad}
             onMellomlagre={mellomlagreWrapped}
             mellomlagretData={mellomlagretData}
@@ -121,7 +123,7 @@ export const RegistrerPapirsoknadPanel = ({
         )}
         {soknadData?.getFagsakYtelseType() === 'FP' && (
           <ForeldrepengerPapirsoknadIndex
-            onSubmitUfullstendigsoknad={lagreUfullstendigSøknadOgAvslutt}
+            onSubmitUfullstendigsoknad={erRevurdering ? undefined : lagreUfullstendigSøknadOgAvslutt}
             onSubmit={lagreFullstendigSøknad}
             onMellomlagre={mellomlagreWrapped}
             mellomlagretData={mellomlagretData}
@@ -134,7 +136,7 @@ export const RegistrerPapirsoknadPanel = ({
         )}
         {soknadData?.getFagsakYtelseType() === 'SVP' && (
           <SvangerskapspengerForm
-            onSubmitUfullstendigsoknad={lagreUfullstendigSøknadOgAvslutt}
+            onSubmitUfullstendigsoknad={erRevurdering ? undefined : lagreUfullstendigSøknadOgAvslutt}
             onSubmit={lagreFullstendigSøknad}
             onMellomlagre={mellomlagreWrapped}
             mellomlagretData={mellomlagretData}

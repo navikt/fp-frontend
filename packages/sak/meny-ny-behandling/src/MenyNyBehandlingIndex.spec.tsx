@@ -58,6 +58,15 @@ describe('MenyNyBehandlingIndex', () => {
     });
   });
 
+  it('skal ikke vise valg for klagebehandling når fagsaken ikke har klagebehandling', async () => {
+    render(<Default harKlagebehandling={false} />);
+    expect(await screen.findByText('Opprett ny behandling')).toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByLabelText('Behandlingstype'), 'BT-002');
+
+    expect(screen.queryByLabelText('Behandlingen opprettes som et resultat av klagebehandling')).not.toBeInTheDocument();
+  });
+
   it('skal opprette ny førstegangssøknad og ikke krysse av for at den er et resultat av klagebehandling', async () => {
     const lagNyBehandling = vi.fn();
     const lukkModal = vi.fn();

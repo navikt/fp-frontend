@@ -8,7 +8,7 @@ import {
 import { ForeldrepengerForm, type ForeldrepengerValues } from './components/ForeldrepengerForm';
 
 interface Props {
-  onSubmitUfullstendigsoknad: () => Promise<void>;
+  onSubmitUfullstendigsoknad?: () => Promise<void>;
   onSubmit: (values: ForeldrepengerValues | ForeldrepengerEndringssøknadValues) => Promise<void>;
   onMellomlagre?: (values: Record<string, unknown>) => void;
   mellomlagretData?: Record<string, unknown>;

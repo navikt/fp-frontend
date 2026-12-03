@@ -143,7 +143,7 @@ export const UtenlandsOppholdField = ({ erTidligereOpphold = false, mottattDato,
                   () => {
                     const fomVerdi = getValues(`${name}.${index}.periodeFom`);
                     if (erTidligereOpphold) {
-                      return dateBeforeOrEqual(dayjs().format(ISO_DATE_FORMAT))(fomVerdi);
+                      return dateBeforeOrEqual(dayjs().subtract(1, 'day').format(ISO_DATE_FORMAT))(fomVerdi);
                     }
                     return mottattDato ? dateAfterOrEqual(mottattDato)(fomVerdi) : undefined;
                   },

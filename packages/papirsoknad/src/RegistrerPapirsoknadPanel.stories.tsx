@@ -41,6 +41,7 @@ const meta = {
   args: {
     readOnly: false,
     kodeverk: alleKodeverk,
+    erRevurdering: false,
     lagrePapirsøknad: values => {
       action('lagrePapirsøknad')(values);
       return Promise.resolve(DEFAULT_BEHANDLING_FPSAK);
