@@ -11,6 +11,8 @@ import { erJuletid } from './components/jul/adventUtils';
 import { Julekrans } from './components/jul/Julekrans';
 import { NisseNavn } from './components/jul/NisseNavn';
 import { PyntetTittel } from './components/jul/PyntetTittel';
+import { VtpTestdataModal } from './components/vtp/VtpTestdataModal';
+import type { VtpLenker } from './components/vtp/vtpTyper';
 import type { DekoratorLenke } from './typer/dekoratorLenke';
 import type { Feilmelding } from './typer/feilmeldingTsType';
 
@@ -35,6 +37,8 @@ interface Props {
   visTastatursnarveier?: () => void;
   /** Overstyrer dagens dato, f.eks. for å vise juledekoren i Storybook */
   dato?: Date;
+  /** Lenker fra testdata-modalen (kun lokalt) til sak/person i appen */
+  vtpLenker?: VtpLenker;
 }
 
 /**
@@ -58,6 +62,7 @@ export const DekoratorMedFeilviserSakIndex = ({
   setTheme,
   visTastatursnarveier,
   dato,
+  vtpLenker,
 }: Props) => {
   const [idag] = useState(() => new Date());
   const dagensDato = dato ?? idag;
@@ -122,9 +127,12 @@ export const DekoratorMedFeilviserSakIndex = ({
           </Dropdown>
           <InternalHeader.User name={visJuledekor ? <NisseNavn navn={navAnsattNavn} /> : navAnsattNavn} />
           {location.hostname.includes('localhost') && (
-            <InternalHeader.Button href={`${location.origin}/oauth2/login?redirect=${location.pathname}`} as={Link}>
-              <FormattedMessage id="DekoratorMedFeilviserSakIndex.ByttBruker" />
-            </InternalHeader.Button>
+            <>
+              <VtpTestdataModal lenker={vtpLenker} />
+              <InternalHeader.Button href={`${location.origin}/oauth2/login?redirect=${location.pathname}`} as={Link}>
+                <FormattedMessage id="DekoratorMedFeilviserSakIndex.ByttBruker" />
+              </InternalHeader.Button>
+            </>
           )}
           {visTastatursnarveier && (
             <InternalHeader.Button
