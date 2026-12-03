@@ -10,6 +10,7 @@ const {
   AksjonspunktSomErBekreftetOgBehandlingAvsluttet,
   AksjonspunktErBekreftetMenBehandlingErÅpen,
   UavklartePerioderMenIkkeAksjonspunktEnnå,
+  ReadonlyAutomatiskAvklartPeriodeAAReg,
 } = composeStories(stories);
 
 describe('UttakDokumentasjonFaktaIndex', () => {
@@ -211,6 +212,15 @@ describe('UttakDokumentasjonFaktaIndex', () => {
     expect(screen.queryByRole('columnheader', { name: 'Vurdering' })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByText('08.01.2022 – 13.02.2022'));
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
+  });
+
+  it('skal ikke vise vurderingsalternativer for automatisk godkjent periode i lesemodus', async () => {
+    render(<ReadonlyAutomatiskAvklartPeriodeAAReg />);
+    expect(screen.getByText('Automatisk godkjent (Aa-reg)')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('18.11.2022 – 03.12.2022'));
+    expect(await screen.findByText('Mors arbeid i denne perioden (Aa-reg)')).toBeInTheDocument();
     expect(screen.queryAllByRole('radio')).toHaveLength(0);
   });
 });

@@ -121,18 +121,19 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
 
   const aktivitetskravGrunnlagArbeids = behov.aktivitetskravGrunnlag ?? [];
   const morsArbeid = aktivitetskravGrunnlagArbeids.toSorted((a, b) => a.orgNummer.localeCompare(b.orgNummer));
+  // Automatisk godkjente perioder har ikke noe valgt vurderingsalternativ å vise i lesemodus
+  const visVurderingsvalg = !readOnly || behov.vurdering !== 'GODKJENT_AUTOMATISK';
   return (
     <Boks harBorderLeft={harAksjonspunkt && !behov.vurdering && fields.length === 1}>
       <RhfForm formMethods={formMethods} onSubmit={handleSubmit}>
         <VStack gap="space-24">
           {fields.length === 1 && (
             <VStack gap="space-24">
-              <div>
-                <DelOppPeriodeButton
-                  display={!readOnly && periodeErMerEnnEnDag(fields[0]!)}
-                  onClick={() => setValgtPeriodeIndex(0)}
-                />
-              </div>
+              {!readOnly && periodeErMerEnnEnDag(fields[0]!) && (
+                <div>
+                  <DelOppPeriodeButton display onClick={() => setValgtPeriodeIndex(0)} />
+                </div>
+              )}
               {aktivitetskravGrunnlagArbeids.length > 0 && (
                 <Table size="small">
                   <Table.Header>
@@ -150,14 +151,14 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
                     {morsArbeid.map(ag => {
                       return (
                         <Table.Row key={ag.orgNummer}>
-                          <Table.DataCell>{ag.orgNummer}</Table.DataCell>
-                          <Table.DataCell>
+                          <Table.DataCell textSize="small">{ag.orgNummer}</Table.DataCell>
+                          <Table.DataCell textSize="small">
                             <FormattedMessage
                               id="UttakDokumentasjonFaktaDetailForm.AktivitetskravGrunnlagProsent"
                               values={{ value: ag.stillingsprosent }}
                             />
                           </Table.DataCell>
-                          <Table.DataCell>
+                          <Table.DataCell textSize="small">
                             {ag.permisjon.prosent > 0 ? (
                               <FormattedMessage
                                 id="UttakDokumentasjonFaktaDetailForm.PermisjonsprosentJa"
@@ -178,20 +179,24 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
                   </Table.Body>
                 </Table>
               )}
-              <RhfRadioGroup
-                name={`perioder.0.vurdering`}
-                control={formMethods.control}
-                legend={<FormattedMessage id="UttakDokumentasjonFaktaDetailForm.Vurdering" />}
-                validate={[required]}
-                readOnly={readOnly}
-              >
-                {vurderingsalternativ.map(alt => (
-                  <Radio key={alt.value} value={alt.value} size="small">
-                    {alt.label}
-                  </Radio>
-                ))}
-              </RhfRadioGroup>
-              <MorsStillingsprosentField control={formMethods.control} index={0} readOnly={readOnly} />
+              {visVurderingsvalg && (
+                <>
+                  <RhfRadioGroup
+                    name={`perioder.0.vurdering`}
+                    control={formMethods.control}
+                    legend={<FormattedMessage id="UttakDokumentasjonFaktaDetailForm.Vurdering" />}
+                    validate={[required]}
+                    readOnly={readOnly}
+                  >
+                    {vurderingsalternativ.map(alt => (
+                      <Radio key={alt.value} value={alt.value} size="small">
+                        {alt.label}
+                      </Radio>
+                    ))}
+                  </RhfRadioGroup>
+                  <MorsStillingsprosentField control={formMethods.control} index={0} readOnly={readOnly} />
+                </>
+              )}
             </VStack>
           )}
 
@@ -200,7 +205,7 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
               <Card key={periode.fom}>
                 <Card.Header>
                   <HStack gap="space-16">
-                    <Label>
+                    <Label size="small">
                       <FormattedMessage
                         id="UttakDokumentasjonFaktaDetailForm.PeriodeMedIndex"
                         values={{ index: index + 1 }}
@@ -221,8 +226,8 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
                 </Card.Header>
                 <Card.Content>
                   <HStack gap="space-24">
-                    <BodyShort weight="semibold">{getFormatertPeriode(periode)}</BodyShort>
-                    <BodyShort>{calcDaysAndWeeks(periode.fom, periode.tom).formattedString}</BodyShort>
+                    <BodyShort size="small">{getFormatertPeriode(periode)}</BodyShort>
+                    <BodyShort size="small">{calcDaysAndWeeks(periode.fom, periode.tom).formattedString}</BodyShort>
                   </HStack>
                   <RhfRadioGroup
                     name={`perioder.${index}.vurdering`}
