@@ -49,7 +49,6 @@
   "UttakDokumentasjonFaktaDetailForm.IkkeDokumentert": "Mangler dokumentasjon",
   "UttakDokumentasjonFaktaDetailForm.SlåSammenPeriode": "Slå sammen med periode over",
   "UttakDokumentasjonFaktaDetailForm.PeriodeMedIndex": "Periode {index}",
-  "UttakDokumentasjonFaktaDetailForm.PeriodeMedInnhold": "Periode {index}: {periode}",
   "UttakDokumentasjonFaktaDetailForm.AktivitetskravGrunnlagArbeid": "Mors arbeid i denne perioden (Aa-reg)",
   "UttakDokumentasjonFaktaDetailForm.AktivitetskravGrunnlagStillingsprosent": "Stillingsprosent",
   "UttakDokumentasjonFaktaDetailForm.AktivitetskravGrunnlagPermisjon": "Permisjon/permittering",

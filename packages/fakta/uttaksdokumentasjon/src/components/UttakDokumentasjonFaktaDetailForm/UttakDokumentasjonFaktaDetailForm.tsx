@@ -2,20 +2,19 @@ import { type ReactNode, useState } from 'react';
 import { type Control, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import { BodyShort, Button, HStack, Label, Link, Radio, ReadMore, Table, VStack } from '@navikt/ds-react';
+import { BodyShort, Box, Button, HStack, Label, Link, Radio, ReadMore, Spacer, Table, VStack } from '@navikt/ds-react';
 import { RhfForm, RhfNumericField, RhfRadioGroup } from '@navikt/ft-form-hooks';
 import { maxValue, minValue, required } from '@navikt/ft-form-validators';
+import { PeriodLabel } from '@navikt/ft-ui-komponenter';
 import { calcDaysAndWeeks, ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
-import { Boks } from '@navikt/fp-fakta-felles';
 import { FOLKETRYGDLOVEN_KAP14_13_URL } from '@navikt/fp-konstanter';
 import { type DokumentasjonVurderingBehov } from '@navikt/fp-types';
 import { usePanelDataContext } from '@navikt/fp-utils';
 
 import { type FormValues, VurderingsAlternativ } from '../../types/FormValues';
-import { getFormatertPeriode, periodeErMerEnnEnDag } from '../../utils/periodeUtils';
-import { Card } from '../Card';
+import { periodeErMerEnnEnDag } from '../../utils/periodeUtils';
 import { DelOppPeriodeButton, DelOppPeriodeModal } from '../DelOppPeriode';
 import { SlåSammenPeriodeButton } from '../SlåSammenPeriodeButton';
 import {
@@ -66,12 +65,11 @@ const MorsStillingsprosentField = ({
 interface Props {
   behov: DokumentasjonVurderingBehov;
   readOnly: boolean;
-  harAksjonspunkt: boolean;
   submit: (dokBehov: { perioder: DokumentasjonVurderingBehov[] }) => void;
   cancel: () => void;
 }
 
-export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonspunkt, cancel, submit }: Props) => {
+export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, cancel, submit }: Props) => {
   const intl = useIntl();
 
   const [valgtPeriodeIndex, setValgtPeriodeIndex] = useState<number | undefined>();
@@ -124,11 +122,11 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
   // Automatisk godkjente perioder har ikke noe valgt vurderingsalternativ å vise i lesemodus
   const visVurderingsvalg = !readOnly || behov.vurdering !== 'GODKJENT_AUTOMATISK';
   return (
-    <Boks harBorderLeft={harAksjonspunkt && !behov.vurdering && fields.length === 1}>
+    <Box background="neutral-soft" borderRadius="8" padding="space-16">
       <RhfForm formMethods={formMethods} onSubmit={handleSubmit}>
-        <VStack gap="space-24">
+        <VStack gap="space-16">
           {fields.length === 1 && (
-            <VStack gap="space-24">
+            <VStack gap="space-16">
               {!readOnly && periodeErMerEnnEnDag(fields[0]!) && (
                 <div>
                   <DelOppPeriodeButton display onClick={() => setValgtPeriodeIndex(0)} />
@@ -202,15 +200,16 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
 
           {fields.length > 1 &&
             fields.map((periode, index) => (
-              <Card key={periode.fom}>
-                <Card.Header>
-                  <HStack gap="space-16">
-                    <Label size="small">
+              <VStack key={periode.fom} gap="space-16" asChild>
+                <Box borderRadius="8" background="neutral-moderateA" padding="space-16">
+                  <HStack>
+                    <Label>
                       <FormattedMessage
                         id="UttakDokumentasjonFaktaDetailForm.PeriodeMedIndex"
                         values={{ index: index + 1 }}
                       />
                     </Label>
+                    <Spacer />
                     <HStack gap="space-8">
                       <DelOppPeriodeButton
                         display={!readOnly && periodeErMerEnnEnDag(periode)}
@@ -223,12 +222,14 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
                       />
                     </HStack>
                   </HStack>
-                </Card.Header>
-                <Card.Content>
-                  <HStack gap="space-24">
-                    <BodyShort size="small">{getFormatertPeriode(periode)}</BodyShort>
+
+                  <HStack gap="space-16">
+                    <Label size="small">
+                      <PeriodLabel dateStringFom={periode.fom} dateStringTom={periode.tom} />
+                    </Label>
                     <BodyShort size="small">{calcDaysAndWeeks(periode.fom, periode.tom).formattedString}</BodyShort>
                   </HStack>
+
                   <RhfRadioGroup
                     name={`perioder.${index}.vurdering`}
                     control={formMethods.control}
@@ -242,9 +243,10 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
                       </Radio>
                     ))}
                   </RhfRadioGroup>
+
                   <MorsStillingsprosentField control={formMethods.control} index={index} readOnly={readOnly} />
-                </Card.Content>
-              </Card>
+                </Box>
+              </VStack>
             ))}
           {erUttaksperiodeMedAktivitetskravArbeid(fields[0]!.type, fields[0]!.årsak) && (
             <ReadMore
@@ -284,6 +286,6 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonsp
           cancel={() => setValgtPeriodeIndex(undefined)}
         />
       )}
-    </Boks>
+    </Box>
   );
 };
