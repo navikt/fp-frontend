@@ -81,11 +81,16 @@ export const UttakDokumentasjonFaktaTable = ({
     setDirty(true);
   };
 
+  // Automatisk avklarte perioder kan ha vurdering selv om aksjonspunktet ikke finnes
+  const visVurdering = harAksjonspunkt || dokumentasjonVurderingBehov.some(behov => !!behov.vurdering);
+
   return (
     <Table>
       <Table.Header>
         <Table.Row>
-          {HEADER_TEXT_CODES.map(headerId => (
+          {HEADER_TEXT_CODES.filter(
+            headerId => visVurdering || headerId !== 'UttakDokumentasjonFaktaTable.Vurdering',
+          ).map(headerId => (
             <Table.HeaderCell key={headerId} scope="col">
               <FormattedMessage id={headerId} />
             </Table.HeaderCell>
@@ -98,7 +103,7 @@ export const UttakDokumentasjonFaktaTable = ({
           const kolonner = (
             <>
               <Table.DataCell>
-                <BodyShort weight="semibold">{getFormatertPeriode(behov)}</BodyShort>
+                <BodyShort>{getFormatertPeriode(behov)}</BodyShort>
               </Table.DataCell>
               <Table.DataCell>
                 <BodyShort>{calcDaysAndWeeks(behov.fom, behov.tom).formattedString}</BodyShort>
@@ -107,13 +112,15 @@ export const UttakDokumentasjonFaktaTable = ({
               <Table.DataCell>
                 <FormattedMessage id={getUttakÅrsakTekst(behov.årsak)} />
               </Table.DataCell>
-              <Table.DataCell>
-                <UttakVurderingStatus
-                  vurdering={behov.vurdering}
-                  morsStillingsprosent={behov.morsStillingsprosent}
-                  harAksjonspunkt={harAksjonspunkt}
-                />
-              </Table.DataCell>
+              {visVurdering && (
+                <Table.DataCell>
+                  <UttakVurderingStatus
+                    vurdering={behov.vurdering}
+                    morsStillingsprosent={behov.morsStillingsprosent}
+                    harAksjonspunkt={harAksjonspunkt}
+                  />
+                </Table.DataCell>
+              )}
             </>
           );
 

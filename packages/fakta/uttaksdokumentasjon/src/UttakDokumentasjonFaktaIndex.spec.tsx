@@ -209,6 +209,7 @@ describe('UttakDokumentasjonFaktaIndex', () => {
     expect(screen.queryByText('Kontroller dokumentasjon')).not.toBeInTheDocument();
     expect(screen.queryByAltText('Åpne rad')).not.toBeInTheDocument();
     expect(screen.queryByText('Til vurdering')).not.toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Vurdering' })).not.toBeInTheDocument();
     expect(screen.queryAllByRole('radio')).toHaveLength(0);
   });
 });
