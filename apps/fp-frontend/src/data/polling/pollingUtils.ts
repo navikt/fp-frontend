@@ -39,7 +39,7 @@ export const doPolling = async <T>(response: KyResponse<T>, setPollingPending: P
       const data = error.data as AsyncPollingStatus | undefined;
       if (data && isPollingDelayedOrHalted(data) && data.location) {
         //Ikke vent på at behandling blir oppdatert, men hent gammel versjon (som da er read only)
-        return await doGetRequest<Behandling>(data.location);
+        return await doGetRequest<Behandling>(tilRelativUrl(data.location));
       }
     }
     throw error;
@@ -103,6 +103,17 @@ const calculatePollingInterval = (pollIntervalMillis: number | undefined, pollin
 
 const isPollingResponse = (response: AsyncPollingStatus | Behandling): response is AsyncPollingStatus => {
   return ['PENDING', 'COMPLETE', 'DELAYED', 'CANCELLED', 'HALTED'].includes(response.status);
+};
+
+// fpsak kan returnere absolutt location med intern vertsadresse (f.eks. http://fpsak:8080 lokalt), som nettleseren ikke når.
+// Absolutte adresser kortes ned til sti + query, slik at kallet går til samme opphav som frontenden.
+// Relative adresser (som i prod) brukes uendret.
+const tilRelativUrl = (location: string): string => {
+  if (!URL.canParse(location)) {
+    return location;
+  }
+  const url = new URL(location);
+  return `${url.pathname}${url.search}`;
 };
 
 const isPollingDelayedOrHalted = (pollingResponse: AsyncPollingStatus): boolean => {
