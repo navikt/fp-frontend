@@ -26,5 +26,6 @@ declare module 'editorjs-undo' {
   export default class Undo {
     constructor(options: UndoConfig);
     initialize?(initialData: unknown): void;
+    getCaretIndex(index: number): number | null;
   }
 }
