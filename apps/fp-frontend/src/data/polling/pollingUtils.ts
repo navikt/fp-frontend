@@ -105,7 +105,9 @@ const isPollingResponse = (response: AsyncPollingStatus | Behandling): response 
   return ['PENDING', 'COMPLETE', 'DELAYED', 'CANCELLED', 'HALTED'].includes(response.status);
 };
 
-// fpsak kan returnere absolutt location med intern vertsadresse (f.eks. http://fpsak:8080 lokalt), som nettleseren ikke når
+// fpsak kan returnere absolutt location med intern vertsadresse (f.eks. http://fpsak:8080 lokalt), som nettleseren ikke når.
+// Absolutte adresser kortes ned til sti + query, slik at kallet går til samme opphav som frontenden.
+// Relative adresser (som i prod) brukes uendret.
 const tilRelativUrl = (location: string): string => {
   if (!URL.canParse(location)) {
     return location;
