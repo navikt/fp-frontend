@@ -11,10 +11,9 @@ import type { NavAnsatt } from '@navikt/fp-types';
 
 import { GLOBALE_SNARVEG_IDER } from '../../snarveger/snarvegDefinisjoner';
 import { useRegistrerSnarveg, useSnarvegerContextValgfri } from '../../snarveger/SnarvegerContext';
-import { getFagsakHref, utbetalingsdataIs15RoutePath } from '../paths';
+import { utbetalingsdataIs15RoutePath } from '../paths';
 
 const VTP_LENKER: VtpLenker = {
-  tilSak: saksnummer => getFagsakHref(saksnummer),
   tilPerson: aktørId => `/aktoer/${aktørId}`,
 };
 

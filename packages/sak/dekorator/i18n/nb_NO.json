@@ -16,13 +16,12 @@
   "VtpTestdataModal.Knapp": "Testdata",
   "VtpTestdataModal.Tittel": "Testpersoner i VTP",
   "VtpTestdataModal.Ingress": "Personer i VTP sitt minne, gruppert per testscenario. Nyeste scenario øverst.",
-  "VtpTestdataModal.Sok": "Søk på navn, fnr, aktørId eller saksnummer",
+  "VtpTestdataModal.Sok": "Søk på navn, fnr eller aktørId",
   "VtpTestdataModal.Oppdater": "Oppdater",
   "VtpTestdataModal.Laster": "Henter testpersoner fra VTP",
   "VtpTestdataModal.Feilet": "Klarte ikke hente testpersoner fra VTP ({melding}). Kjører du fp-autotest sitt lokale docker-oppsett med VTP-proxy?",
   "VtpTestdataModal.Tom": "Ingen personer i VTP ennå – kjør en autotest eller opprett et testscenario først.",
   "VtpTestdataModal.IngenTreff": "Ingen testpersoner matcher søket.",
   "VtpTestdataModal.Ovrige": "Øvrige i scenarioet:",
-  "VtpTestdataModal.Saker": "Saker:",
   "VtpTestdataModal.KopierFnr": "Kopier fødselsnummer"
 }

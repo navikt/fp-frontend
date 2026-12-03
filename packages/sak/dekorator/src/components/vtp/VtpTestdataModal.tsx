@@ -19,10 +19,8 @@ import {
   Tag,
   VStack,
 } from '@navikt/ds-react';
-import dayjs from 'dayjs';
 
 import { hentVtpScenarioer } from './hentVtpScenarioer';
-import { filtrerScenarioer, merkelapper, øvrigPersonMeta, personMeta, visningsnavn } from './vtpFormatering';
 import type { VtpLenker, VtpPerson, VtpScenario } from './vtpTyper';
 
 type Resultat = { versjon: number } & (
@@ -68,7 +66,6 @@ const Innhold = ({ lenker }: Props) => {
   const [versjon, setVersjon] = useState(0);
   const [resultat, setResultat] = useState<Resultat>();
   const [søk, setSøk] = useState('');
-  const [dagensDato] = useState(() => dayjs());
 
   useEffect(() => {
     let aktiv = true;
@@ -135,7 +132,6 @@ const Innhold = ({ lenker }: Props) => {
             key={[...scenario.innloggbare, ...scenario.øvrige].map(p => p.fnr).join('-')}
             scenario={scenario}
             lenker={lenker}
-            idag={dagensDato}
           />
         ))}
       </HGrid>
@@ -143,10 +139,20 @@ const Innhold = ({ lenker }: Props) => {
   );
 };
 
-const ScenarioKort = ({ scenario, lenker, idag }: { scenario: VtpScenario; lenker?: VtpLenker; idag: dayjs.Dayjs }) => {
+const visningsnavn = (p: VtpPerson) => (p.navn?.trim() ? p.navn : p.fnr);
+
+const søkbarTekst = (p: VtpPerson) => [p.navn, p.fnr, p.aktørId].join(' ').toLowerCase();
+
+const filtrerScenarioer = (scenarioer: VtpScenario[], søk: string): VtpScenario[] => {
+  const ord = søk.trim().toLowerCase();
+  return ord
+    ? scenarioer.filter(s => [...s.innloggbare, ...s.øvrige].some(p => søkbarTekst(p).includes(ord)))
+    : scenarioer;
+};
+
+const ScenarioKort = ({ scenario, lenker }: { scenario: VtpScenario; lenker?: VtpLenker }) => {
   const hovedpersoner = scenario.innloggbare.length > 0 ? scenario.innloggbare : scenario.øvrige;
   const øvrige = scenario.innloggbare.length > 0 ? scenario.øvrige : [];
-  const iScenarioet = new Set([...scenario.innloggbare, ...scenario.øvrige].map(p => p.fnr));
   return (
     <Box
       as="section"
@@ -158,7 +164,7 @@ const ScenarioKort = ({ scenario, lenker, idag }: { scenario: VtpScenario; lenke
     >
       <VStack gap="space-16">
         {hovedpersoner.map(p => (
-          <PersonRad key={p.fnr} person={p} iScenarioet={iScenarioet} lenker={lenker} idag={idag} />
+          <PersonRad key={p.fnr} person={p} lenker={lenker} />
         ))}
         {øvrige.length > 0 && (
           <BodyShort size="small" textColor="subtle">
@@ -166,7 +172,7 @@ const ScenarioKort = ({ scenario, lenker, idag }: { scenario: VtpScenario; lenke
             {øvrige.map((p, index) => (
               <span key={p.fnr}>
                 {index > 0 && ', '}
-                {visningsnavn(p)} ({øvrigPersonMeta(p, idag)})
+                {visningsnavn(p)} ({p.beskrivelse})
               </span>
             ))}
           </BodyShort>
@@ -176,25 +182,14 @@ const ScenarioKort = ({ scenario, lenker, idag }: { scenario: VtpScenario; lenke
   );
 };
 
-const PersonRad = ({
-  person,
-  iScenarioet,
-  lenker,
-  idag,
-}: {
-  person: VtpPerson;
-  iScenarioet: Set<string>;
-  lenker?: VtpLenker;
-  idag: dayjs.Dayjs;
-}) => {
+const PersonRad = ({ person, lenker }: { person: VtpPerson; lenker?: VtpLenker }) => {
   const intl = useIntl();
   const navn = visningsnavn(person);
-  const saksnummer = person.saksnummer ?? [];
   return (
     <VStack gap="space-4">
       <HStack gap="space-8" align="center">
         <Heading size="xsmall" level="3">
-          {lenker?.tilPerson && person.aktørId ? <Link href={lenker.tilPerson(person.aktørId)}>{navn}</Link> : navn}
+          {lenker?.tilPerson ? <Link href={lenker.tilPerson(person.aktørId)}>{navn}</Link> : navn}
         </Heading>
         <CopyButton
           size="xsmall"
@@ -204,28 +199,10 @@ const PersonRad = ({
         />
       </HStack>
       <BodyShort size="small" textColor="subtle">
-        {personMeta(person, idag).join(' · ')}
+        {person.beskrivelse}
       </BodyShort>
-      {saksnummer.length > 0 && (
-        <HStack gap="space-8" align="center">
-          <BodyShort size="small">
-            <FormattedMessage id="VtpTestdataModal.Saker" />
-          </BodyShort>
-          {saksnummer.map(s =>
-            lenker?.tilSak ? (
-              <Link key={s} href={lenker.tilSak(s)}>
-                {s}
-              </Link>
-            ) : (
-              <BodyShort key={s} size="small">
-                {s}
-              </BodyShort>
-            ),
-          )}
-        </HStack>
-      )}
       <HStack gap="space-4" as="ul" className="m-0 list-none p-0">
-        {merkelapper(person, iScenarioet, idag).map(lapp => (
+        {person.merkelapper.map(lapp => (
           <li key={lapp.tekst}>
             <Tag size="xsmall" variant="moderate" data-color={lapp.avvik ? 'warning' : 'neutral'}>
               {lapp.tekst}
