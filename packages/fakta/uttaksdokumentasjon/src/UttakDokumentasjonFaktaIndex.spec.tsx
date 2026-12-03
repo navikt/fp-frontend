@@ -203,13 +203,14 @@ describe('UttakDokumentasjonFaktaIndex', () => {
     await waitFor(() => expect(lagre).toHaveBeenCalledTimes(2));
   });
 
-  it('skal vise tabellrader uten aksjonspunktmarkeringer når det ikke er aksjonspunkt', () => {
+  it('skal vise tabellrader uten aksjonspunktmarkeringer som ikke kan åpnes når det ikke er aksjonspunkt', async () => {
     render(<UavklartePerioderMenIkkeAksjonspunktEnnå />);
     expect(screen.getByRole('heading', { name: 'Uttaksdokumentasjon' })).toBeInTheDocument();
     expect(screen.queryByText('Kontroller dokumentasjon')).not.toBeInTheDocument();
-    expect(screen.queryByAltText('Åpne rad')).not.toBeInTheDocument();
     expect(screen.queryByText('Til vurdering')).not.toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: 'Vurdering' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('08.01.2022 – 13.02.2022'));
     expect(screen.queryAllByRole('radio')).toHaveLength(0);
   });
 });

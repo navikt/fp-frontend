@@ -129,6 +129,7 @@ export const UttakDokumentasjonFaktaTable = ({
               key={behov.fom + behov.tom}
               open={valgtDokBehovFomDatoer.includes(behov.fom)}
               onOpenChange={() => velgDokBehovFomDato(behov.fom)}
+              expansionDisabled={!harAksjonspunkt && !behov.vurdering}
               expandOnRowClick
               shadeOnHover
               togglePlacement="right"
