@@ -35,6 +35,7 @@ interface Props {
   dokumentasjonVurderingBehov: DokumentasjonVurderingBehov[];
   oppdaterDokBehov: (dokBehov: DokumentasjonVurderingBehov[]) => void;
   readOnly: boolean;
+  harAksjonspunkt: boolean;
   setDirty: (isDirty: boolean) => void;
 }
 
@@ -42,9 +43,13 @@ export const UttakDokumentasjonFaktaTable = ({
   dokumentasjonVurderingBehov,
   oppdaterDokBehov,
   readOnly,
+  harAksjonspunkt,
   setDirty,
 }: Props) => {
   const [valgtDokBehovFomDatoer, setValgtDokBehovFomDatoer] = useState<string[]>(() => {
+    if (!harAksjonspunkt) {
+      return [];
+    }
     const fom = dokumentasjonVurderingBehov.find(oa => !oa.vurdering)?.fom;
     return fom ? [fom] : [];
   });
@@ -103,7 +108,11 @@ export const UttakDokumentasjonFaktaTable = ({
                 <FormattedMessage id={getUttakÅrsakTekst(behov.årsak)} />
               </Table.DataCell>
               <Table.DataCell>
-                <UttakVurderingStatus vurdering={behov.vurdering} morsStillingsprosent={behov.morsStillingsprosent} />
+                <UttakVurderingStatus
+                  vurdering={behov.vurdering}
+                  morsStillingsprosent={behov.morsStillingsprosent}
+                  harAksjonspunkt={harAksjonspunkt}
+                />
               </Table.DataCell>
             </>
           );
@@ -124,6 +133,7 @@ export const UttakDokumentasjonFaktaTable = ({
                       key={behov.fom}
                       behov={behov}
                       readOnly={readOnly}
+                      harAksjonspunkt={harAksjonspunkt}
                       submit={oppdaterPeriode}
                       cancel={() => velgDokBehovFomDato(behov.fom)}
                     />

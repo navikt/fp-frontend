@@ -19,6 +19,7 @@ describe('UttakDokumentasjonFaktaIndex', () => {
     render(<AksjonspunktMedUavklartePerioder submitCallback={lagre} />);
 
     expect(screen.getByText('Kontroller dokumentasjon')).toBeInTheDocument();
+    expect(screen.getAllByText('Til vurdering').length).toBeGreaterThan(0);
     expect(screen.getByText('Bekreft og fortsett').closest('button')).toBeDisabled();
 
     expect(screen.getByText('08.01.2022 – 13.02.2022')).toBeInTheDocument();
@@ -202,9 +203,12 @@ describe('UttakDokumentasjonFaktaIndex', () => {
     await waitFor(() => expect(lagre).toHaveBeenCalledTimes(2));
   });
 
-  it('skal vise tabellrader som ikke kan ekspanderes når det ikke er aksjonspunkt', () => {
+  it('skal vise tabellrader uten aksjonspunktmarkeringer når det ikke er aksjonspunkt', () => {
     render(<UavklartePerioderMenIkkeAksjonspunktEnnå />);
+    expect(screen.getByRole('heading', { name: 'Uttaksdokumentasjon' })).toBeInTheDocument();
     expect(screen.queryByText('Kontroller dokumentasjon')).not.toBeInTheDocument();
     expect(screen.queryByAltText('Åpne rad')).not.toBeInTheDocument();
+    expect(screen.queryByText('Til vurdering')).not.toBeInTheDocument();
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
   });
 });

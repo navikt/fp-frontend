@@ -66,11 +66,12 @@ const MorsStillingsprosentField = ({
 interface Props {
   behov: DokumentasjonVurderingBehov;
   readOnly: boolean;
+  harAksjonspunkt: boolean;
   submit: (dokBehov: { perioder: DokumentasjonVurderingBehov[] }) => void;
   cancel: () => void;
 }
 
-export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, cancel, submit }: Props) => {
+export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, harAksjonspunkt, cancel, submit }: Props) => {
   const intl = useIntl();
 
   const [valgtPeriodeIndex, setValgtPeriodeIndex] = useState<number | undefined>();
@@ -121,7 +122,7 @@ export const UttakDokumentasjonFaktaDetailForm = ({ behov, readOnly, cancel, sub
   const aktivitetskravGrunnlagArbeids = behov.aktivitetskravGrunnlag ?? [];
   const morsArbeid = aktivitetskravGrunnlagArbeids.toSorted((a, b) => a.orgNummer.localeCompare(b.orgNummer));
   return (
-    <Boks harBorderLeft={!behov.vurdering && fields.length === 1}>
+    <Boks harBorderLeft={harAksjonspunkt && !behov.vurdering && fields.length === 1}>
       <RhfForm formMethods={formMethods} onSubmit={handleSubmit}>
         <VStack gap="space-24">
           {fields.length === 1 && (
