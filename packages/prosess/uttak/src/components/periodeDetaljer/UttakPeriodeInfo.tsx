@@ -5,7 +5,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { BodyShort, Detail, HStack, Label, VStack } from '@navikt/ds-react';
 import { RhfCheckbox, RhfNumericField, RhfSelect } from '@navikt/ft-form-hooks';
 import { hasValidDecimal, maxValue, notDash, required } from '@navikt/ft-form-validators';
-import { calcDaysAndWeeks, dateFormat, periodFormat } from '@navikt/ft-utils';
+import { calcDaysAndWeeks, dateFormat } from '@navikt/ft-utils';
 
 import type {
   AlleKodeverk,
@@ -19,6 +19,7 @@ import { uttakArbeidTypeTekstCodes } from '../../utils/uttakArbeidTypeCodes';
 import type { UttakAktivitetType } from './UttakAktivitetType';
 
 import styles from './uttakPeriodeInfo.module.css';
+import { LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
 
 const maxValue100 = maxValue(100);
 
@@ -187,7 +188,7 @@ export const UttakPeriodeInfo = ({
       {valgtPeriode.oppholdÅrsak === '-' && (
         <HStack justify="space-between">
           <div>
-            <Label size="small">{typePeriode(valgtPeriode, alleKodeverk, kontoIkkeSatt)}</Label>
+            <Label>{typePeriode(valgtPeriode, alleKodeverk, kontoIkkeSatt)}</Label>
             <BodyShort>{stonadskonto(valgtPeriode, alleKodeverk, kontoIkkeSatt)}</BodyShort>
           </div>
           <div>{isReadOnly && isInnvilgetText(valgtPeriode, alleKodeverk)}</div>
@@ -196,6 +197,7 @@ export const UttakPeriodeInfo = ({
               <RhfCheckbox
                 name="flerbarnsdager"
                 control={control}
+                size="medium"
                 label={intl.formatMessage({ id: 'UttakActivity.Flerbarnsdager' })}
                 readOnly={isReadOnly}
               />
@@ -204,6 +206,7 @@ export const UttakPeriodeInfo = ({
               key="samtidigUttak"
               name="samtidigUttak"
               control={control}
+              size="medium"
               label={intl.formatMessage({ id: 'UttakActivity.SamtidigUttak' })}
               readOnly={isReadOnly}
               validate={[
@@ -218,6 +221,7 @@ export const UttakPeriodeInfo = ({
                 <RhfNumericField
                   name="samtidigUttaksprosent"
                   control={control}
+                  size="medium"
                   htmlSize={6}
                   readOnly={isReadOnly}
                   label={<FormattedMessage id="UttakInfo.SamtidigUttaksprosent" />}
@@ -231,12 +235,13 @@ export const UttakPeriodeInfo = ({
         </HStack>
       )}
       <HStack gap="space-40">
-        <div>
-          <Label size="small">{periodFormat(valgtPeriode.fom, valgtPeriode.tom)}</Label>
-          {valgtPeriode.oppholdÅrsak === '-' && (
-            <BodyShort>{calcDaysAndWeeks(valgtPeriode.fom, valgtPeriode.tom).formattedString}</BodyShort>
-          )}
-        </div>
+        <HStack gap="space-8">
+          <Label as="span">
+            <PeriodLabel dateStringFom={valgtPeriode.fom} dateStringTom={valgtPeriode.tom} />
+          </Label>
+          <BodyShort as="span">({calcDaysAndWeeks(valgtPeriode.fom, valgtPeriode.tom).formattedString})</BodyShort>
+        </HStack>
+
         <div>
           {valgtPeriode.gradertAktivitet && (
             <Detail>
@@ -249,25 +254,23 @@ export const UttakPeriodeInfo = ({
           {gradertArbforhold(valgtPeriode, arbeidsgiverOpplysningerPerId)}
         </div>
         {visGraderingIkkeInnvilget(valgtPeriode, isReadOnly, graderingInnvilget) && (
-          <div>
-            <b>
-              <FormattedMessage id="UttakActivity.GraderingIkkeOppfylt" />:
-            </b>
-            {alleKodeverk['GraderingAvslagÅrsak'].find(k => k.kode === valgtPeriode.graderingAvslagÅrsak)?.navn}
-          </div>
+          <LabeledValue
+            horizontal
+            size="medium"
+            label={<FormattedMessage id="UttakActivity.GraderingIkkeOppfylt" />}
+            value={
+              alleKodeverk['GraderingAvslagÅrsak'].find(k => k.kode === valgtPeriode.graderingAvslagÅrsak)?.navn ?? ''
+            }
+          />
         )}
       </HStack>
       {valgtPeriode.oppholdÅrsak !== '-' && (
         <VStack gap="space-8">
-          <Detail>
-            <FormattedMessage id="UttakInfo.Opphold.AnnenForelder" />
-          </Detail>
           <RhfSelect
             name="oppholdÅrsak"
             control={control}
             selectValues={mapPeriodeTyper(oppholdArsakTyper)}
-            label={<FormattedMessage id="UttakInfo.Opphold.Årsak" />}
-            hideLabel
+            label={<FormattedMessage id="UttakInfo.Opphold.AnnenForelder" />}
             className="w-48"
             readOnly={isReadOnly}
             validate={[required, notDash]}
@@ -275,9 +278,12 @@ export const UttakPeriodeInfo = ({
         </VStack>
       )}
       {valgtPeriode.mottattDato && (
-        <BodyShort>
-          <FormattedMessage id="UttakInfo.MottattDato" values={{ dato: dateFormat(valgtPeriode.mottattDato) }} />
-        </BodyShort>
+        <LabeledValue
+          horizontal
+          size="medium"
+          label={<FormattedMessage id="UttakInfo.MottattDato" />}
+          value={dateFormat(valgtPeriode.mottattDato)}
+        />
       )}
     </VStack>
   );

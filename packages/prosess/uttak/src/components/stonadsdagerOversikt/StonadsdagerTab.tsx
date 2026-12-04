@@ -4,7 +4,6 @@ import { BodyShort, Detail, VStack } from '@navikt/ds-react';
 import { BTag } from '@navikt/ft-utils';
 
 import type { Stonadskonto, StønadskontoType } from '@navikt/fp-types';
-import { classNames } from '@navikt/fp-utils';
 
 import styles from './stonadsdagerTab.module.css';
 
@@ -67,40 +66,30 @@ export const StonadsdagerTab = ({ stønadskonto, visDagerForKonto, aktiv = false
   const uker = Math.floor(stønadskonto.maxDager / 5);
 
   return (
-    <div className={styles['tabs']}>
-      <li
-        className={classNames(styles['tab'], aktiv && styles['aktiv'], !stønadskonto.gyldigForbruk && styles['error'])}
-      >
-        <button
-          role="tab"
-          className={classNames(styles['tabInner'], !stønadskonto.gyldigForbruk && styles['error'])}
-          type="button"
-          onClick={velgKonto}
-          aria-selected={aktiv}
-        >
-          <VStack gap="space-4">
-            <Detail>
-              <FormattedMessage
-                id={kontonavnTekst}
-                values={{
-                  uker,
-                  dager: stønadskonto.maxDager - uker * 5,
-                }}
-              />
-            </Detail>
-            <BodyShort size="small">
-              <FormattedMessage
-                id="TimeLineTab.Stonadinfo.UkerDager"
-                values={{
-                  ukerVerdi: fordelteDager.uker,
-                  dagerVerdi: fordelteDager.dager,
-                  b: BTag,
-                }}
-              />
-            </BodyShort>
-          </VStack>
-        </button>
-      </li>
-    </div>
+    <li className={styles['tab']} data-has-error={!stønadskonto.gyldigForbruk} data-is-active={aktiv}>
+      <button role="tab" type="button" onClick={velgKonto} aria-selected={aktiv}>
+        <VStack gap="space-4">
+          <Detail>
+            <FormattedMessage
+              id={kontonavnTekst}
+              values={{
+                uker,
+                dager: stønadskonto.maxDager - uker * 5,
+              }}
+            />
+          </Detail>
+          <BodyShort size="small">
+            <FormattedMessage
+              id="TimeLineTab.Stonadinfo.UkerDager"
+              values={{
+                ukerVerdi: fordelteDager.uker,
+                dagerVerdi: fordelteDager.dager,
+                b: BTag,
+              }}
+            />
+          </BodyShort>
+        </VStack>
+      </button>
+    </li>
   );
 };

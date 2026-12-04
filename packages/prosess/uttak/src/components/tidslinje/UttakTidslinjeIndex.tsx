@@ -11,7 +11,6 @@ import type {
   FamilieHendelse,
   OppholdÅrsakType,
   PeriodeSoker,
-  Personoversikt,
   Soknad,
   UttakPeriodeType,
 } from '@navikt/fp-types';
@@ -48,7 +47,7 @@ const finnTidslinjeTider = (
   behandling: BehandlingFpSak,
   søknad: Soknad,
   familiehendelse: FamilieHendelse,
-  personoversikt: Personoversikt,
+  fagsak: Fagsak,
   endringsdato: string,
 ): TidslinjeTimes => {
   const familiehendelseDato = utledFamiliehendelseDato(familiehendelse);
@@ -59,7 +58,7 @@ const finnTidslinjeTider = (
     soknad: finnSøknadsdato(søknad),
     fodsel: familiehendelseDato,
     revurdering: isRevurdering ? endringsdato : undefined,
-    dodSoker: personoversikt.bruker.dødsdato,
+    dodSoker: fagsak.bruker.dødsdato,
   };
 };
 
@@ -99,7 +98,6 @@ const lagUttakMedOpphold = (perioderSøker: PeriodeSoker[]): PeriodeSoker[] =>
 interface Props {
   behandling: BehandlingFpSak;
   søknad: Soknad;
-  personoversikt: Personoversikt;
   perioderSøker: PeriodeSoker[];
   perioderAnnenpart: PeriodeSoker[] | AnnenforelderUttakEøsPeriode[];
   valgtPeriodeIndex: number | undefined;
@@ -114,7 +112,6 @@ interface Props {
 export const UttakTidslinjeIndex = ({
   behandling,
   søknad,
-  personoversikt,
   perioderSøker,
   perioderAnnenpart,
   valgtPeriodeIndex,
@@ -136,8 +133,7 @@ export const UttakTidslinjeIndex = ({
       id: p.id + annenForelderPerioder.length,
     })),
   );
-
-  const tidslinjeTider = finnTidslinjeTider(behandling, søknad, familiehendelse, personoversikt, endringsdato);
+  const tidslinjeTider = finnTidslinjeTider(behandling, søknad, familiehendelse, fagsak, endringsdato);
 
   return (
     <UttakTidslinje

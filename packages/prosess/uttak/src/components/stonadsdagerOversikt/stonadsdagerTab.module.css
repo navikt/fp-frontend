@@ -1,35 +1,39 @@
-.tabs .tab {
-  border: 1px solid #c9c9c9;
-  border-radius: 4px;
-  margin-bottom: 15px;
-  margin-right: 0.5rem;
-  top: 0;
-}
-.tabs .tab.aktiv {
-  background-color: var(--ax-bg-default);
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  border-color: transparent;
-  height: 78px;
-  margin-bottom: 0;
-  position: relative;
-}
-.tabs .tab.error {
-  border-color: transparent;
-}
-.tabs .tab .tabInner {
-  align-items: flex-end;
-  background: none;
-  border: 1px solid transparent;
-  cursor: pointer;
-  display: flex;
-  padding: 0.75rem 1rem 0.3rem 1rem;
-  text-align: left;
-  text-decoration: none;
-  width: 110px;
-}
-.tabs .tab .tabInner.error {
-  background-color: var(--ax-bg-danger-moderate);
-  border-color: var(--ax-bg-danger-strong);
-  border-radius: 4px;
+.tab {
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    margin-right: 0.5rem;
+    top: 0;
+
+    &[data-is-active='true'] {
+        background-color: var(--ax-bg-default);
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-color: transparent;
+        height: 78px;
+        margin-bottom: 0;
+        position: relative;
+    }
+
+    &[data-has-error='true'] {
+        border-color: transparent;
+    }
+
+    button {
+        align-items: flex-end;
+        background: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        display: flex;
+        padding: 0.75rem 1rem 0.3rem 1rem;
+        text-align: left;
+        text-decoration: none;
+        width: 110px;
+    }
+
+    &[data-has-error='true'] > button {
+        background-color: var(--ax-bg-danger-moderate);
+        border-color: var(--ax-bg-danger-strong);
+        border-radius: 4px;
+    }
 }
