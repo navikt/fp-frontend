@@ -56,6 +56,7 @@ const MorsStillingsprosentField = ({
       name={`perioder.${index}.morsStillingsprosent`}
       control={control}
       label={<FormattedMessage id="UttakDokumentasjonFaktaDetailForm.MorsStillingsprosent.Label" />}
+      htmlSize={8}
       validate={[required, minValue(0.01), maxValue(74.99)]}
       readOnly={readOnly}
     />
