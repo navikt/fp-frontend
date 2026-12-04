@@ -16,7 +16,6 @@ import type {
   ArbeidsgiverOpplysningerPerId,
   BehandlingFpSak,
   FamilieHendelse,
-  Personoversikt,
   Soknad,
   StønadskontoType,
   UttakStonadskontoer,
@@ -150,21 +149,13 @@ const meta = {
   component: UttakProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
   args: {
+    fagsak: lagFagsak({ annenPart: { kjønn: 'M', fødselsnummer: '', navn: '', fødselsdato: '', språkkode: 'NB' } }),
     behandling,
     uttakStonadskontoer,
     soknad,
-    personoversikt: {
-      barn: [],
-      bruker: {
-        adresser: [],
-        fødselsdato: '1979-01-01',
-        kjønn: 'K',
-        sivilstand: 'UGIF',
-      },
-    } satisfies Personoversikt,
     familiehendelse,
     oppdaterStønadskontoer: v => {
-      action('button-click')(v);
+      action('oppdaterStønadskontoer')(v);
       return Promise.resolve<UttakStonadskontoer>(uttakStonadskontoer);
     },
     arbeidsgiverOpplysningerPerId,
@@ -843,15 +834,11 @@ export const ProsessUttakToParter: Story = {
 export const AksjonspunktForFar: Story = {
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
-    personoversikt: {
-      barn: [],
-      bruker: {
-        adresser: [],
-        fødselsdato: '1979-01-01',
-        kjønn: 'M',
-        sivilstand: 'UGIF',
-      },
-    } satisfies Personoversikt,
+    fagsak: lagFagsak({
+      relasjonsRolleType: 'FARA',
+      bruker: { kjønn: 'M', fødselsnummer: '', navn: '', fødselsdato: '', språkkode: 'NB' },
+      annenPart: { kjønn: 'K', fødselsnummer: '', navn: '', fødselsdato: '', språkkode: 'NB' },
+    }),
     uttaksresultat: {
       perioderSøker: [
         {
@@ -1336,16 +1323,11 @@ export const VisOppholdsperiode: Story = {
 
 export const MorPerioderI_EØSFarSamtidigUttak: Story = {
   args: {
-    personoversikt: {
-      barn: [],
-      bruker: {
-        adresser: [],
-        fødselsdato: '1979-01-01',
-        kjønn: 'M',
-        sivilstand: 'UGIF',
-      },
-    } satisfies Personoversikt,
-    fagsak: lagFagsak({ relasjonsRolleType: 'FARA' }),
+    fagsak: lagFagsak({
+      relasjonsRolleType: 'FARA',
+      bruker: { kjønn: 'M', fødselsnummer: '', navn: '', fødselsdato: '', språkkode: 'NB' },
+      annenPart: { kjønn: 'K', fødselsnummer: '', navn: '', fødselsdato: '', språkkode: 'NB' },
+    }),
     uttakStonadskontoer: {
       ...uttakStonadskontoer,
       stønadskonti: {

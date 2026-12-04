@@ -4,10 +4,40 @@ import userEvent from '@testing-library/user-event';
 
 import * as stories from './TilkjentYtelseProsessIndex.stories';
 
-const { UtenAksjonspunkt, UtførtAksjonspunkt, MedPeriodeUtenDagsats, MedAvslåttPeriodeUtenDagsats } =
-  composeStories(stories);
+const {
+  UtenAksjonspunkt,
+  UtførtAksjonspunkt,
+  MedPeriodeUtenDagsats,
+  MedAvslåttPeriodeUtenDagsats,
+  MedFeriepengegrunnlagFlereÅrOgAndeler,
+} = composeStories(stories);
 
 describe('TilkjentYtelseProsessIndex', () => {
+  it('skal samle feriepengegrunnlaget i én tabell med opptjeningsår over tilhørende andeler', async () => {
+    render(<MedFeriepengegrunnlagFlereÅrOgAndeler />);
+
+    const panel = screen.getByRole('region', { name: 'Feriepengegrunnlag' });
+    await userEvent.click(within(panel).getByRole('button', { name: 'Vis mer' }));
+
+    const tabell = screen.getByRole('table', { name: 'Feriepengegrunnlag' });
+    const årsceller = within(tabell).getAllByRole('rowheader');
+    expect(årsceller).toHaveLength(3);
+    expect(årsceller[0]).toHaveTextContent('2018');
+    expect(årsceller[0]).toHaveAttribute('rowspan', '2');
+    expect(årsceller[0]).toHaveAttribute('scope', 'rowgroup');
+    expect(årsceller[1]).toHaveTextContent('2019');
+    expect(årsceller[1]).toHaveAttribute('rowspan', '2');
+    expect(årsceller[2]).toHaveTextContent('2020');
+    expect(årsceller[2]).toHaveAttribute('rowspan', '1');
+
+    const rader = within(tabell).getAllByRole('row');
+    expect(rader).toHaveLength(6);
+    const andelsceller = within(rader[1]!).getAllByRole('cell');
+    expect(andelsceller[1]).toHaveTextContent(/12\s*000\s*kr/);
+    expect(andelsceller[2]).toHaveTextContent(/8\s*000\s*kr/);
+    expect(within(rader[5]!).getAllByRole('cell')[2]).toHaveTextContent(/11\s*000\s*kr/);
+  });
+
   it('skal bruke felles tidslinjekontroller uten å endre valgt beregningsperiode', async () => {
     render(<UtenAksjonspunkt />);
 
@@ -69,7 +99,7 @@ describe('TilkjentYtelseProsessIndex', () => {
 
     expect(await screen.findByText('Detaljer for valgt periode')).toBeInTheDocument();
     expect(screen.getByText('01.01.2018 - 10.01.2019')).toBeInTheDocument();
-    expect(screen.getByText('1000')).toBeInTheDocument();
+    expect(screen.getByText(/^1\s*000$/)).toHaveTextContent(/1\s*000\s*kr/);
     expect(screen.getByText('Fellesperiode')).toBeInTheDocument();
     expect(screen.getByText('Nei')).toBeInTheDocument();
   });
@@ -102,7 +132,7 @@ describe('TilkjentYtelseProsessIndex', () => {
 
     expect(screen.getByText('Detaljer for valgt periode')).toBeInTheDocument();
     expect(screen.getByText('11.06.2019 - 01.07.2019')).toBeInTheDocument();
-    expect(screen.getByText('0', { selector: 'b' })).toBeInTheDocument();
+    expect(screen.getByText(/^0$/)).toHaveTextContent(/0\s*kr/);
     expect(screen.getByText('Foreldrepenger')).toBeInTheDocument();
     expect(screen.getByText('Nei')).toBeInTheDocument();
   });

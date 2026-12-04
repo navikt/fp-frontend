@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
 import { CheckmarkCircleIcon, PercentIcon } from '@navikt/aksel-icons';
-import { BodyShort, HStack, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel, GenderIcon, useTidslinje } from '@navikt/ft-ui-komponenter';
+import { HStack, Timeline, VStack } from '@navikt/ds-react';
+import { DateLabel, GenderIcon, LabeledValue, useTidslinje } from '@navikt/ft-ui-komponenter';
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -91,21 +91,17 @@ export const TilkjentYtelse = ({
     <VStack gap="space-16">
       <Timeline {...timelineProps}>
         <Timeline.Pin date={finnSøknadsdatoPinDato(søknadsdato, startDato).toDate()}>
-          <BodyShort>
-            <FormattedMessage id="TilkjentYtelse.Soknadsdato" />
-          </BodyShort>
-          <BodyShort>
-            <DateLabel dateString={søknadsdato} />
-          </BodyShort>
+          <LabeledValue
+            label={<FormattedMessage id="TilkjentYtelse.Soknadsdato" />}
+            value={<DateLabel dateString={søknadsdato} />}
+          />
         </Timeline.Pin>
         {familiehendelseData.dato && (
           <Timeline.Pin date={finnFamiliehendelsePinDato(familiehendelseData.dato, startDato).toDate()}>
-            <BodyShort>
-              <FormattedMessage id={familiehendelseData.textId} />
-            </BodyShort>
-            <BodyShort>
-              <DateLabel dateString={familiehendelseData.dato} />
-            </BodyShort>
+            <LabeledValue
+              label={<FormattedMessage id={familiehendelseData.textId} />}
+              value={<DateLabel dateString={familiehendelseData.dato} />}
+            />
           </Timeline.Pin>
         )}
         <Timeline.Row

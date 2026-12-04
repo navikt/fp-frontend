@@ -19,7 +19,7 @@ const {
 } = composeStories(stories);
 
 const settUtbetalingsgrader = async (verdier: string[]) => {
-  const inputFelter = screen.getAllByLabelText('Utbetalingsgrad (%)');
+  const inputFelter = screen.getAllByRole('textbox', { name: 'Utbetalingsgrad i prosent' });
   for (const [index, verdi] of verdier.entries()) {
     await userEvent.clear(inputFelter[index]!);
     await userEvent.type(inputFelter[index]!, verdi);
@@ -81,7 +81,7 @@ const forventetInnsendingEtterNyVurdering = [
 const fullførForespørsel = (fullfør: () => void) => act(() => Promise.resolve().then(fullfør));
 
 const oppdaterManuellPeriode = async () => {
-  for (const input of screen.getAllByLabelText('Utbetalingsgrad (%)')) {
+  for (const input of screen.getAllByRole('textbox', { name: 'Utbetalingsgrad i prosent' })) {
     await userEvent.clear(input);
     await userEvent.type(input, '0');
   }
@@ -482,8 +482,9 @@ describe('UttakProsessIndex', () => {
     expect(await screen.findByText('Detaljer for valgt periode')).toBeInTheDocument();
     expect(screen.getAllByText('Foreldrepenger før fødsel')).toHaveLength(2);
     expect(screen.getByText('11.10.2019 - 31.10.2019')).toBeInTheDocument();
-    expect(screen.getByText('3 uker')).toBeInTheDocument();
-    expect(screen.getByText('Mottatt dato: 01.11.2019')).toBeInTheDocument();
+    expect(screen.getByText('(3 uker)')).toBeInTheDocument();
+    expect(screen.getByText('Mottatt dato:')).toBeInTheDocument();
+    expect(screen.getByText('01.11.2019')).toBeInTheDocument();
     expect(screen.getByText(/§ 14-10: Innvilget foreldrepenger før fødsel/)).toBeInTheDocument();
 
     expect(screen.getByText('BEDRIFT AS (910909088)...-001')).toBeInTheDocument();
@@ -542,7 +543,7 @@ describe('UttakProsessIndex', () => {
       ),
     ).toBeInTheDocument();
 
-    const inputFelter = screen.getAllByLabelText('Utbetalingsgrad (%)');
+    const inputFelter = screen.getAllByRole('textbox', { name: 'Utbetalingsgrad i prosent' });
     expect(inputFelter).toHaveLength(2);
 
     await userEvent.clear(inputFelter[0]!);
@@ -693,7 +694,7 @@ describe('UttakProsessIndex', () => {
 
     expect(await screen.findByText('20.10.2022 - 28.10.2022')).toBeInTheDocument();
 
-    const inputFelter = screen.getAllByLabelText('Utbetalingsgrad (%)');
+    const inputFelter = screen.getAllByRole('textbox', { name: 'Utbetalingsgrad i prosent' });
     expect(inputFelter).toHaveLength(2);
 
     await userEvent.clear(inputFelter[0]!);
@@ -707,7 +708,7 @@ describe('UttakProsessIndex', () => {
 
     expect(await screen.findByText('29.10.2022 - 09.11.2022')).toBeInTheDocument();
 
-    const inputFelter2 = screen.getAllByLabelText('Utbetalingsgrad (%)');
+    const inputFelter2 = screen.getAllByRole('textbox', { name: 'Utbetalingsgrad i prosent' });
     expect(inputFelter2).toHaveLength(2);
 
     await userEvent.clear(inputFelter2[0]!);
@@ -962,6 +963,7 @@ describe('UttakProsessIndex', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: /fra 15.02.2021 til 05.05.2021/ }));
 
+    expect(screen.getAllByText(/^\(?11 uker 3 dager\)?$/)).toHaveLength(1);
     expect(screen.getByLabelText('Vurdering')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Oppdater' })).toBeInTheDocument();
     expect(screen.queryByRole('radio', { name: 'Oppfylt' })).not.toBeInTheDocument();
