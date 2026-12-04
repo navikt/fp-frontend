@@ -248,9 +248,6 @@ export const UttakPeriodeInfo = ({
               <FormattedMessage id="UttakActivity.Gradering" />
             </Detail>
           )}
-          {valgtPeriode.oppholdÅrsak !== '-' && (
-            <div>{calcDaysAndWeeks(valgtPeriode.fom, valgtPeriode.tom).formattedString}</div>
-          )}
           {gradertArbforhold(valgtPeriode, arbeidsgiverOpplysningerPerId)}
         </div>
         {visGraderingIkkeInnvilget(valgtPeriode, isReadOnly, graderingInnvilget) && (
