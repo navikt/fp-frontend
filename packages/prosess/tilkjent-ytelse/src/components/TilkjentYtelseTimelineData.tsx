@@ -3,6 +3,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 
 import { ArrowLeftIcon, ArrowRightIcon, XMarkIcon } from '@navikt/aksel-icons';
 import { BodyShort, Box, Button, Heading, HStack, Label, Table, VStack } from '@navikt/ds-react';
+import { BeløpLabel, DateLabel, LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
 import { calcDaysAndWeeks, formaterArbeidsgiver } from '@navikt/ft-utils';
 
 import type {
@@ -12,7 +13,6 @@ import type {
   BeregningsresultatPeriodeAndel,
   StønadskontoType,
 } from '@navikt/fp-types';
-import { BeløpLabel, DateLabel, LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
 
 // TODO Kva er dette? Kodeverk-navn skal hentast fra databasen!
 const UttakPeriodeNavn = {

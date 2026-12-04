@@ -69,7 +69,7 @@ export const FeriepengerPanel = ({ feriepengegrunnlag, alleKodeverk, arbeidsgive
   );
 };
 
-const finnListeMedOpptjeningsår = (andeler: FeriepengegrunnlagAndel[])=> {
+const finnListeMedOpptjeningsår = (andeler: FeriepengegrunnlagAndel[]) => {
   const årsliste = andeler.map(andel => andel.opptjeningsår).sort((a, b) => a - b);
   return [...new Set(årsliste)];
 };

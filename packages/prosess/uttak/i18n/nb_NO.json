@@ -97,7 +97,6 @@
   "UttakPeriodePanel.LukkPeriode": "Lukk periode",
   "UttakInfo.SamtidigUttaksprosent": "Uttak",
   "UttakInfo.Opphold.AnnenForelder": "Opphold i uttak grunnet annen foreldres uttak",
-  "UttakInfo.Opphold.Årsak": "Oppholdsårsak",
   "ValidationMessage.ukerOgDagerVidNullUtbetalningsgradMessage": "Trekk minst en dag når utbetalingsgraden er høyre enn 0%",
   "ValidationMessage.utbetalingsgradErMerSamtidigUttaksprosent": "Feltet kan ikke være høyere enn samtidig uttaksprosent",
   "ValidationMessage.trekkdagerErMerEnnNullUtsettelse": "Ingen trekkdager for utsettelse",

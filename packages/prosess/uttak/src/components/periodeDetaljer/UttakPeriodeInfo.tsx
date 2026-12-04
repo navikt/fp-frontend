@@ -5,6 +5,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { BodyShort, Detail, HStack, Label, VStack } from '@navikt/ds-react';
 import { RhfCheckbox, RhfNumericField, RhfSelect } from '@navikt/ft-form-hooks';
 import { hasValidDecimal, maxValue, notDash, required } from '@navikt/ft-form-validators';
+import { LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
 import { calcDaysAndWeeks, dateFormat } from '@navikt/ft-utils';
 
 import type {
@@ -19,7 +20,6 @@ import { uttakArbeidTypeTekstCodes } from '../../utils/uttakArbeidTypeCodes';
 import type { UttakAktivitetType } from './UttakAktivitetType';
 
 import styles from './uttakPeriodeInfo.module.css';
-import { LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
 
 const maxValue100 = maxValue(100);
 
