@@ -23,6 +23,8 @@ type FormValues = VilkarResultPickerFormValues & ProsessStegBegrunnelseTextField
 
 interface Props {
   fastsattOpptjening: FastsattOpptjening;
+  // Kan mangle i svar fra eldre fp-sak
+  harAktivitetSomKanGiOpptjening?: boolean;
   status: VilkårUtfallType;
 }
 
@@ -31,7 +33,11 @@ interface Props {
  *
  * Viser panel for å løse aksjonspunkt for avslått opptjeningsvilkår
  */
-export const OpptjeningVilkarAksjonspunktPanel = ({ status, fastsattOpptjening }: Props) => {
+export const OpptjeningVilkarAksjonspunktPanel = ({
+  status,
+  fastsattOpptjening,
+  harAktivitetSomKanGiOpptjening,
+}: Props) => {
   const {
     fagsak,
     behandling,
@@ -58,12 +64,20 @@ export const OpptjeningVilkarAksjonspunktPanel = ({ status, fastsattOpptjening }
 
   const originalErVilkårOk = harÅpentAksjonspunkt ? undefined : 'OPPFYLT' === status;
 
+  const kanInnvilge = harAktivitetSomKanGiOpptjening ?? fastsattOpptjening.fastsattOpptjeningAktivitetList.length > 0;
+
+  const lagre = (values: FormValues) => {
+    if (!kanInnvilge && values.erVilkårOk) {
+      formMethods.setError('erVilkårOk', {
+        message: intl.formatMessage({ id: 'OpptjeningVilkarAksjonspunktPanel.VelgIkkeOppfylt' }),
+      });
+      return undefined;
+    }
+    return submitCallback(transformValues(values));
+  };
+
   return (
-    <RhfForm
-      formMethods={formMethods}
-      onSubmit={values => submitCallback(transformValues(values))}
-      setDataOnUnmount={setMellomlagretFormData}
-    >
+    <RhfForm formMethods={formMethods} onSubmit={lagre} setDataOnUnmount={setMellomlagretFormData}>
       <ProsessPanelTemplate
         title={<FormattedMessage id="OpptjeningVilkarAksjonspunktPanel.Opptjeningsvilkaret" />}
         harÅpentAksjonspunkt={harÅpentAksjonspunkt}
@@ -81,7 +95,7 @@ export const OpptjeningVilkarAksjonspunktPanel = ({ status, fastsattOpptjening }
             // trenger ikke vilkår til avslagsårsak fordi det finnes kun en avslagsårsak for opptjeningsvilkåret
             vilkår={undefined}
             legend={<FormattedMessage id="OpptjeningVilkarAksjonspunktPanel.VilkårLabel" values={{ erSvpFagsak }} />}
-            skalKunneInnvilge={fastsattOpptjening.fastsattOpptjeningAktivitetList.length > 0}
+            skalKunneInnvilge={kanInnvilge}
             isReadOnly={isReadOnly}
             vilkårOppfyltLabel={
               <FormattedMessage id="OpptjeningVilkarAksjonspunktPanel.ErOppfylt" values={{ erSvpFagsak }} />
@@ -93,7 +107,7 @@ export const OpptjeningVilkarAksjonspunktPanel = ({ status, fastsattOpptjening }
               />
             }
           />
-          {fastsattOpptjening.fastsattOpptjeningAktivitetList.length === 0 && !isReadOnly && (
+          {!kanInnvilge && !isReadOnly && (
             <Alert inline variant="warning" size="small">
               {intl.formatMessage({ id: 'OpptjeningVilkarAksjonspunktPanel.KanIkkeVelgeOppfylt' })}
             </Alert>

@@ -12,6 +12,7 @@ const intl = createIntl(messages);
 
 interface Props {
   fastsattOpptjening: FastsattOpptjening;
+  harAktivitetSomKanGiOpptjening: boolean;
   status: VilkårUtfallType;
 }
 

@@ -16,6 +16,7 @@ interface Props {
   vilkår: Vilkår | undefined;
   panelTekstKode: MessageId;
   status: VilkårUtfallType;
+  harAktivitetSomKanGiOpptjening?: boolean;
 }
 
 export const VilkarresultatMedOverstyringProsessIndex = (props: Props) => {
