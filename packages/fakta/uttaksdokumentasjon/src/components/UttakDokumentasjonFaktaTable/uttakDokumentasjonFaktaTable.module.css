@@ -1,8 +1,0 @@
-.image {
-  height: 20px;
-  width: 25px;
-}
-
-.expansionContentInner {
-  margin: calc(0rem - var(--ax-space-16)) calc(0rem - var(--ax-space-8));
-}
