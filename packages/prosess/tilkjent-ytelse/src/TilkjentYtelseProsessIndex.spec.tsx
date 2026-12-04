@@ -99,7 +99,7 @@ describe('TilkjentYtelseProsessIndex', () => {
 
     expect(await screen.findByText('Detaljer for valgt periode')).toBeInTheDocument();
     expect(screen.getByText('01.01.2018 - 10.01.2019')).toBeInTheDocument();
-    expect(screen.getByText(/1\s*000\s*kr/)).toBeInTheDocument();
+    expect(screen.getByText(/^1\s*000$/)).toHaveTextContent(/1\s*000\s*kr/);
     expect(screen.getByText('Fellesperiode')).toBeInTheDocument();
     expect(screen.getByText('Nei')).toBeInTheDocument();
   });
@@ -132,7 +132,7 @@ describe('TilkjentYtelseProsessIndex', () => {
 
     expect(screen.getByText('Detaljer for valgt periode')).toBeInTheDocument();
     expect(screen.getByText('11.06.2019 - 01.07.2019')).toBeInTheDocument();
-    expect(screen.getByText(/^0\s*kr$/)).toBeInTheDocument();
+    expect(screen.getByText(/^0$/)).toHaveTextContent(/0\s*kr/);
     expect(screen.getByText('Foreldrepenger')).toBeInTheDocument();
     expect(screen.getByText('Nei')).toBeInTheDocument();
   });
