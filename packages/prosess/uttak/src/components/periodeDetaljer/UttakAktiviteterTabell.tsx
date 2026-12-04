@@ -320,6 +320,7 @@ export const UttakAktiviteterTabell = ({
                     readOnly={isReadOnly}
                     forceTwoDecimalDigits
                   />
+                  %
                 </HStack>
               </Table.DataCell>
             </Table.Row>

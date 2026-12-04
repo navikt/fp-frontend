@@ -17,7 +17,7 @@ export const UttakPeriodeInfoEØS = ({ valgtPeriode, alleKodeverk }: Props) => {
     <VStack gap="space-16" className={styles['greenDetailsPeriod']}>
       <VStack>
         <HStack justify="space-between">
-          <Label size="small">
+          <Label>
             <FormattedMessage id="UttakPeriodeInfoEØS.Uttak" />
           </Label>
           <BodyShort>
@@ -29,14 +29,13 @@ export const UttakPeriodeInfoEØS = ({ valgtPeriode, alleKodeverk }: Props) => {
       </VStack>
 
       <VStack>
-        <Label size="small">{periodFormat(valgtPeriode.fom, valgtPeriode.tom)}</Label>
+        <Label>{periodFormat(valgtPeriode.fom, valgtPeriode.tom)}</Label>
         <BodyShort>
           <FormattedMessage
             id="UttakPeriodeInfoEØS.Trekkdager"
             values={{
               trekkdager: createWeekAndDay(Math.floor(valgtPeriode.trekkdager / 5), valgtPeriode.trekkdager % 5)
                 .formattedString,
-              b: BTag,
             }}
           />
         </BodyShort>
