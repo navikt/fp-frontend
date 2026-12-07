@@ -47,7 +47,9 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(screen.queryAllByTestId(/^card-select-option-/)).toHaveLength(0);
     expect(screen.getByTestId('card-select-selected')).toHaveTextContent('Revurdering');
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Åpne behandlingsliste' })).toHaveAttribute('aria-expanded', 'false');
+    const utløser = hentUtløser();
+    expect(utløser).toHaveAttribute('aria-expanded', 'false');
+    expect(utløser).toHaveAccessibleDescription(/^Åpne behandlingsliste/);
     expect(screen.getByText('Behandlingsstatus')).toBeInTheDocument();
     expect(screen.queryByText('Avsluttet')).not.toBeInTheDocument();
     expect(screen.queryByText('Resultat')).not.toBeInTheDocument();
@@ -86,7 +88,7 @@ describe('BehandlingVelgerSakIndex', () => {
     render(<AlleBehandlinger behandlingUuid="1" />);
     expect(await screen.findByText('Førstegangsbehandling')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByText('Åpne behandlingsliste'));
+    await userEvent.click(hentUtløser());
 
     expect(await screen.findByText('Revurdering')).toBeInTheDocument();
     expect(screen.getByText('Dokumentinnsyn')).toBeInTheDocument();
@@ -106,8 +108,7 @@ describe('BehandlingVelgerSakIndex', () => {
 
     const valgtBehandling = screen.getByTestId('card-select-selected');
     expect(valgtBehandling.querySelector('[data-pressed]')).toBeNull();
-    const åpneKnapp = screen.getByRole('button', { name: /Åpne behandlingsliste/ });
-    expect(screen.getByRole('button', { name: 'Førstegangsbehandling' })).toHaveAttribute('aria-expanded', 'false');
+    const åpneKnapp = screen.getByRole('button', { name: 'Førstegangsbehandling' });
     expect(åpneKnapp).toHaveAttribute('aria-expanded', 'false');
     expect(åpneKnapp).toHaveAttribute('aria-controls', screen.getByRole('list', { hidden: true }).id);
 
@@ -118,9 +119,10 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(aktivBoks).toHaveAttribute('data-color', 'accent');
     expect(valgtBehandling.querySelector('[data-pressed]')).toBeNull();
     expect(screen.getByTestId('card-select-option-2').querySelector('[data-pressed]')).toBeNull();
-    expect(screen.getByRole('button', { name: /Lukk behandlingsliste/ })).toHaveAttribute('aria-expanded', 'true');
+    expect(åpneKnapp).toHaveAttribute('aria-expanded', 'true');
+    expect(åpneKnapp).toHaveAccessibleDescription(/^Lukk behandlingsliste/);
 
-    await userEvent.click(screen.getByText('Lukk behandlingsliste'));
+    await userEvent.click(åpneKnapp);
 
     expect(screen.queryByTestId('card-select-option-1')).not.toBeInTheDocument();
     expect(valgtBehandling.querySelector('[data-pressed]')).toBeNull();
@@ -129,20 +131,20 @@ describe('BehandlingVelgerSakIndex', () => {
   it('skal bare vise lenke til nytt vindu for andre behandlinger uten å endre behandlingslisten', async () => {
     render(<AlleBehandlinger behandlingUuid="1" />);
 
-    expect(screen.queryByRole('link', { name: 'Åpne i ny fane' })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByText('Åpne behandlingsliste'));
+    expect(screen.queryByRole('link', { name: /i ny fane$/ })).not.toBeInTheDocument();
+    await userEvent.click(hentUtløser());
 
     const rader = screen.getAllByTestId(/^card-select-option-/);
     expect(rader).toHaveLength(4);
     expect(
       within(screen.getByTestId('card-select-option-1')).queryByRole('link', {
-        name: 'Åpne i ny fane',
+        name: /i ny fane$/,
       }),
     ).not.toBeInTheDocument();
 
     for (const rad of rader.filter(behandlingRad => behandlingRad.dataset['testid'] !== 'card-select-option-1')) {
       const uuid = rad.dataset['testid']?.replace('card-select-option-', '');
-      const lenke = within(rad).getByRole('link', { name: 'Åpne i ny fane' });
+      const lenke = within(rad).getByRole('link', { name: /i ny fane$/ });
       expect(lenke).toHaveAttribute('href', `/fagsak/123/behandling/${uuid}/?punkt=default&fakta=default`);
       expect(lenke).toHaveAttribute('target', '_blank');
       expect(lenke).toHaveAttribute('rel', 'noopener noreferrer');
@@ -154,25 +156,25 @@ describe('BehandlingVelgerSakIndex', () => {
     }
   });
 
-  it('skal ha en egen chevronknapp og fortsatt kunne åpne listen fra tittelen', async () => {
+  it('skal ha én knapp i feltet som åpner og lukker listen', async () => {
     render(<AlleBehandlinger behandlingUuid="1" />);
 
-    const tittelKnapp = screen.getByRole('button', { name: 'Førstegangsbehandling' });
-    const chevronKnapp = screen.getByRole('button', { name: 'Åpne behandlingsliste' });
-    expect(tittelKnapp).not.toContainElement(chevronKnapp);
-    expect(chevronKnapp).not.toContainElement(tittelKnapp);
+    const valgtBehandling = within(screen.getByTestId('card-select-selected'));
+    const utløser = valgtBehandling.getByRole('button');
+    expect(utløser).toHaveAccessibleName('Førstegangsbehandling');
+    expect(utløser).toHaveAccessibleDescription(/^Åpne behandlingsliste/);
 
-    await userEvent.click(tittelKnapp);
+    await userEvent.click(utløser);
     expect(screen.getAllByTestId(/^card-select-option-/)).toHaveLength(4);
-    expect(tittelKnapp).toHaveAttribute('aria-expanded', 'true');
-    expect(tittelKnapp).toHaveFocus();
+    expect(utløser).toHaveAttribute('aria-expanded', 'true');
+    expect(utløser).toHaveAccessibleDescription(/^Lukk behandlingsliste/);
+    expect(utløser).toHaveFocus();
+    expect(valgtBehandling.getAllByRole('button')).toHaveLength(1);
 
-    const lukkKnapp = screen.getByRole('button', { name: 'Lukk behandlingsliste' });
-    lukkKnapp.focus();
     await userEvent.keyboard('{Enter}');
     expect(screen.queryAllByTestId(/^card-select-option-/)).toHaveLength(0);
-    expect(chevronKnapp).toHaveAttribute('aria-expanded', 'false');
-    expect(chevronKnapp).toHaveFocus();
+    expect(utløser).toHaveAttribute('aria-expanded', 'false');
+    expect(utløser).toHaveFocus();
 
     await userEvent.keyboard(' ');
     expect(screen.getAllByTestId(/^card-select-option-/)).toHaveLength(4);
@@ -180,9 +182,9 @@ describe('BehandlingVelgerSakIndex', () => {
 
   it.each([
     { utløser: 'Førstegangsbehandling', tast: '{Enter}', uuid: '1' },
-    { utløser: 'Åpne behandlingsliste', tast: ' ', uuid: '1' },
+    { utløser: 'Førstegangsbehandling', tast: ' ', uuid: '1' },
     { utløser: 'Revurdering', tast: ' ', uuid: '3' },
-    { utløser: 'Åpne behandlingsliste', tast: '{Enter}', uuid: '3' },
+    { utløser: 'Revurdering', tast: '{Enter}', uuid: '3' },
   ])('skal fokusere første behandling ved åpning med $tast fra $utløser', async ({ utløser, tast, uuid }) => {
     render(<AlleBehandlinger behandlingUuid={uuid} />);
     const valgtKnapp = within(screen.getByTestId('card-select-selected')).getByRole('button', {
@@ -215,7 +217,9 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(første).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');
-    expect(within(rader[0]!).getByRole('link', { name: 'Åpne i ny fane' })).toHaveFocus();
+    expect(
+      within(rader[0]!).getByRole('link', { name: 'Åpne Revurdering - Ny inntektsmelding i ny fane' }),
+    ).toHaveFocus();
 
     await userEvent.keyboard('{ArrowLeft}');
     expect(første).toHaveFocus();
@@ -244,9 +248,9 @@ describe('BehandlingVelgerSakIndex', () => {
   it('skal ikke vise lenke til nytt vindu når saken bare har den aktive behandlingen', () => {
     render(<EnBehandling />);
 
-    expect(screen.queryByRole('link', { name: 'Åpne i ny fane' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /i ny fane$/ })).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
-    expect(screen.getByTestId('card-select-selected')).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('group')).toHaveAttribute('aria-current', 'true');
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 
@@ -304,7 +308,7 @@ describe('BehandlingVelgerSakIndex', () => {
     render(<AlleBehandlinger behandlingUuid="1" />);
     expect(await screen.findByText('Førstegangsbehandling')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByText('Åpne behandlingsliste'));
+    await userEvent.click(hentUtløser());
 
     expect(await screen.findByText('Revurdering')).toBeInTheDocument();
 
@@ -332,7 +336,6 @@ describe('BehandlingVelgerSakIndex', () => {
     const velgKnapp = valgtRad.getByRole('button', { name: /Revurdering/ });
     expect(velgKnapp).toHaveAttribute('aria-current', 'true');
     expect(velgKnapp).not.toHaveAttribute('aria-expanded');
-    expect(valgtRad.queryByRole('button', { name: 'Lukk behandlingsliste' })).not.toBeInTheDocument();
     velgKnapp.focus();
 
     await userEvent.keyboard('{Enter}');
@@ -363,7 +366,7 @@ describe('BehandlingVelgerSakIndex', () => {
         <button type="button">Utenfor</button>
       </>,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Åpne behandlingsliste' }));
+    await userEvent.click(hentUtløser());
     screen.getByRole('button', { name: /Dokumentinnsyn/ }).focus();
 
     await userEvent.click(screen.getByRole('button', { name: 'Utenfor' }));
@@ -416,3 +419,5 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 });
+
+const hentUtløser = () => within(screen.getByTestId('card-select-selected')).getByRole('button');

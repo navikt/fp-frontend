@@ -16,7 +16,7 @@ const meta = {
           <div>
             <strong>E-post</strong>
             <p>Varsel i innboksen</p>
-            <button type="button" onClick={action('vis-detaljer')}>
+            <button type="button" tabIndex={-1} onClick={action('vis-detaljer')}>
               Vis detaljer
             </button>
           </div>

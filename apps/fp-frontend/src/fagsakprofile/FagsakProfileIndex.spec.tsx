@@ -49,7 +49,7 @@ describe('FagsakProfileIndex', () => {
 
     const rad = within(screen.getByTestId('card-select-option-2'));
     expect(rad.getByRole('button', { name: /Revurdering/ })).toBeVisible();
-    const eksternLenke = rad.getByRole('link', { name: 'Åpne i ny fane' });
+    const eksternLenke = rad.getByRole('link', { name: 'Åpne Revurdering i ny fane' });
     const url = new URL(eksternLenke.getAttribute('href') ?? '', window.location.origin);
     expect(url.pathname).toBe('/fagsak/123/behandling/2/');
     expect(url.searchParams.get('punkt')).toBe('default');
@@ -77,9 +77,9 @@ describe('FagsakProfileIndex', () => {
     expect(screen.getByText('Tilbakekreving')).toBeInTheDocument();
   });
 
-  it('skal navigere mellom behandlinger uten at containerens tastaturhåndtering flytter fokus en gang til', async () => {
+  it('skal navigere mellom behandlinger med piltaster', async () => {
     await BehandlingErValgt.run();
-    const utløser = await screen.findByRole('button', { name: 'Åpne behandlingsliste' });
+    const utløser = within(await screen.findByTestId('card-select-selected')).getByRole('button');
     utløser.focus();
 
     await userEvent.keyboard('{Enter}');

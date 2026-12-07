@@ -30,7 +30,7 @@ export const BehandlingInformasjon = ({
 
   return (
     <VStack gap="space-4" className={styles['innhold']}>
-      <HStack gap="space-4 space-8" align="center">
+      <HStack gap="space-4 space-8" align="center" className={styles['tittel']}>
         <Label as="span" size="small">
           {navn.type}
         </Label>

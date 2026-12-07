@@ -44,9 +44,10 @@ export const BehandlingerListe = ({
       klageTekst,
       klageTilbakekrevingTekst,
     );
+    const ariaLabel = [navn.type, navn.årsak].filter(Boolean).join(' - ');
     return {
       value: behandling.uuid,
-      ariaLabel: [navn.type, navn.årsak].filter(Boolean).join(' - '),
+      ariaLabel,
       label: (
         <BehandlingInformasjon
           behandling={behandling}
@@ -57,7 +58,10 @@ export const BehandlingerListe = ({
             behandling.uuid !== behandlingUuid && (
               <Link
                 href={behandlingHref(behandling.uuid)}
-                aria-label={intl.formatMessage({ id: 'BehandlingPickerItemContent.OpenInNewTab' })}
+                aria-label={intl.formatMessage(
+                  { id: 'BehandlingPickerItemContent.OpenInNewTab' },
+                  { behandling: ariaLabel },
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={-1}

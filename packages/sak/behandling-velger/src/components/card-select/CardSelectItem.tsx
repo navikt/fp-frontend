@@ -21,6 +21,7 @@ export const CardSelectItem = ({ option, selected, onSelect }: Props) => {
       background="raised"
       paddingBlock="space-8"
       paddingInline="space-16"
+      borderRadius="8"
       data-interactive
       data-pressed={selected || undefined}
       className={styles['card']}

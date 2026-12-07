@@ -13,13 +13,14 @@ import {
 import { Box, Popover } from '@navikt/ds-react';
 
 import { CardSelectItem } from './CardSelectItem';
-import { CardSelectTrigger } from './CardSelectTrigger';
+import { CardSelectTrigger, type CardSelectTriggerHandle } from './CardSelectTrigger';
 import { useAvailableMenuHeight } from './useAvailableMenuHeight';
 
 import styles from './cardSelect.module.css';
 
 export type CardSelectOption = {
   value: string;
+  /** Lenker og knapper i label må ha tabIndex={-1}. De nås med venstre/høyre piltast. */
   label: ReactNode;
   ariaLabel?: string;
 };
@@ -55,25 +56,14 @@ export const CardSelect = ({
 }: Props) => {
   const listeId = useId();
   const [utløserElement, setUtløserElement] = useState<HTMLDivElement | null>(null);
+  const utløserRef = useRef<CardSelectTriggerHandle>(null);
   const menyRef = useRef<HTMLDivElement>(null);
   const listeRef = useRef<HTMLUListElement>(null);
   const fokusIndexRef = useRef<number | undefined>(undefined);
   const [fokusForespørsel, setFokusForespørsel] = useState(0);
-  const fokusEtterValgRef = useRef<Element | null>(null);
   const valgt = options.find(option => option.value === value);
   const erStatisk = options.length === 0 || (options.length === 1 && !!valgt);
   const erMenyÅpen = open && !erStatisk;
-
-  useLayoutEffect(() => {
-    const forrigeFokus = fokusEtterValgRef.current;
-    if (!erStatisk || !valgt || !forrigeFokus) {
-      return;
-    }
-    fokusEtterValgRef.current = null;
-    if (!forrigeFokus.isConnected && document.activeElement === document.body) {
-      utløserElement?.querySelector<HTMLElement>('[data-trigger]')?.focus();
-    }
-  }, [erStatisk, utløserElement, valgt]);
 
   useAvailableMenuHeight(utløserElement, menyRef, erMenyÅpen);
 
@@ -95,23 +85,18 @@ export const CardSelect = ({
   );
 
   useLayoutEffect(() => {
-    listeRef.current
-      ?.querySelectorAll<HTMLElement>('a:not([data-primary]), button:not([data-primary])')
-      .forEach(handling => {
-        handling.tabIndex = -1;
-      });
     const fokusIndex = fokusIndexRef.current;
     if (fokusIndex === undefined || (!erMenyÅpen && !erStatisk)) {
       return;
     }
     fokusIndexRef.current = undefined;
     if (erStatisk) {
-      utløserElement?.querySelector<HTMLElement>('[data-trigger]')?.focus();
+      utløserRef.current?.focus();
     } else {
       const index = Math.min(fokusIndex, options.length - 1);
       listeRef.current?.children[index]?.querySelector<HTMLElement>('[data-primary]')?.focus();
     }
-  }, [erMenyÅpen, erStatisk, fokusForespørsel, options, utløserElement]);
+  }, [erMenyÅpen, erStatisk, fokusForespørsel, options]);
 
   const toggleMeny: MouseEventHandler<HTMLButtonElement> = event => {
     fokusIndexRef.current = !erMenyÅpen && event.detail === 0 ? 0 : undefined;
@@ -121,15 +106,17 @@ export const CardSelect = ({
   const lukkMeny = () => {
     onOpenChange(false);
     if (listeRef.current?.contains(document.activeElement)) {
-      utløserElement?.querySelector<HTMLButtonElement>('button[data-primary]')?.focus();
+      utløserRef.current?.focus();
     }
   };
 
   const velg = (nyVerdi: string) => {
     lukkMeny();
     if (nyVerdi !== value) {
-      fokusEtterValgRef.current =
-        options.length === 1 && utløserElement?.contains(document.activeElement) ? document.activeElement : null;
+      // Det eneste valget gjør kortet statisk, så fokus må flyttes til kortet når primærknappen forsvinner.
+      if (options.length === 1) {
+        fokusIndexRef.current = 0;
+      }
       onChange(nyVerdi);
     }
   };
@@ -146,8 +133,6 @@ export const CardSelect = ({
     }
 
     event.preventDefault();
-    // Unngå at en overordnet container også flytter fokus.
-    event.stopPropagation();
 
     if (!erMenyÅpen) {
       switch (event.key) {
@@ -227,20 +212,16 @@ export const CardSelect = ({
   );
 
   return (
-    <Box data-color="neutral" width="100%" className={styles['root']} onKeyDownCapture={håndterTast}>
+    <Box data-color="neutral" width="100%" className={styles['root']} onKeyDown={håndterTast}>
       {options.length === 0 && (
         <Box background="raised" borderWidth="1" borderColor="neutral" borderRadius="8" padding="space-16">
           {emptyContent}
         </Box>
       )}
       {options.length > 0 && (
-        <div
-          ref={setUtløserElement}
-          className={styles['selected']}
-          data-testid="card-select-selected"
-          aria-current={erStatisk && valgt ? true : undefined}
-        >
+        <div ref={setUtløserElement} className={styles['selected']} data-testid="card-select-selected">
           <CardSelectTrigger
+            ref={utløserRef}
             listeId={listeId}
             label={valgt?.label ?? placeholder}
             ariaLabel={valgt?.ariaLabel}

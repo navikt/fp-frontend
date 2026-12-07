@@ -3,7 +3,7 @@
   "BehandlingPickerItemContent.Avsluttet": "Avsluttet",
   "BehandlingPickerItemContent.Open": "Åpne behandlingsliste",
   "BehandlingPickerItemContent.Close": "Lukk behandlingsliste",
-  "BehandlingPickerItemContent.OpenInNewTab": "Åpne i ny fane",
+  "BehandlingPickerItemContent.OpenInNewTab": "Åpne {behandling} i ny fane",
   "BehandlingPickerItemContent.GjeldendeVedtak": "Gjeldende vedtak",
   "BehandlingPickerItemContent.Behandlingstatus": "Behandlingsstatus",
   "BehandlingPickerItemContent.Resultat": "Resultat",

@@ -56,7 +56,7 @@ describe('CardSelect', () => {
     const felt = screen.getByTestId('card-select-selected');
     const målFelt = vi.spyOn(felt, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 50, 500, 100));
 
-    await userEvent.click(screen.getByRole('button', { name: 'Åpne valg' }));
+    await userEvent.click(within(screen.getByTestId('card-select-selected')).getByRole('button'));
 
     const meny = screen.getByRole('list').parentElement;
     expect(meny).toHaveStyle({ '--card-select-available-height': `${window.innerHeight - 166}px` });
@@ -92,7 +92,7 @@ describe('CardSelect', () => {
     expect(screen.queryByText('Hvordan vil du bli varslet?')).not.toBeInTheDocument();
     expect(onChange).toHaveBeenCalledExactlyOnceWith('sms');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Åpne valg' }));
+    await userEvent.click(within(screen.getByTestId('card-select-selected')).getByRole('button'));
     await userEvent.click(within(screen.getByRole('list')).getByRole('button', { name: 'SMS Til mobil' }));
 
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
@@ -152,16 +152,15 @@ describe('CardSelect', () => {
     expect(liste.getByRole('button', { name: 'Valg 1' })).toHaveFocus();
   });
 
-  it('skal ta handlinger inni etiketten ut av tabbrekkefølgen og la Tab forlate menyen', async () => {
+  it('skal la Tab forlate menyen', async () => {
     render(
       <>
         <Default />
         <button type="button">Etter velgeren</button>
       </>,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Åpne valg' }));
+    await userEvent.click(within(screen.getByTestId('card-select-selected')).getByRole('button'));
     const liste = within(screen.getByRole('list'));
-    expect(liste.getByRole('button', { name: 'Vis detaljer' })).toHaveAttribute('tabindex', '-1');
     liste.getByRole('button', { name: 'E-post' }).focus();
 
     await userEvent.tab();
