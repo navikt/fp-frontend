@@ -4815,6 +4815,7 @@ export type tjenester_behandling_dto_behandling_FagsakBehandlingDto = {
   toTrinnsBehandling: boolean;
   versjon: number;
   type: foreldrepenger_behandlingslager_behandling_BehandlingType;
+  klageTilbakekreving: boolean;
   status: foreldrepenger_behandlingslager_behandling_BehandlingStatus;
   behandlendeEnhetId: string;
   aktivPapirsøknad: boolean;

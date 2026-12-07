@@ -85,6 +85,8 @@ const FAGSAK = lagFagsak({
 
       gjeldendeVedtak: false,
 
+      klageTilbakekreving: false,
+
       behandlingHenlagt: false,
 
       språkkode: '-',

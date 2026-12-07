@@ -73,6 +73,7 @@ const ALLE_BEHANDLINGER = [
     opprettet: '2024-08-02T00:54:25.455',
     behandlingTillatteOperasjoner: BEHANDLING_TILLATTE_OPERASJONER,
     gjeldendeVedtak: false,
+    klageTilbakekreving: false,
     behandlingHenlagt: false,
     språkkode: '-',
     toTrinnsBehandling: false,
