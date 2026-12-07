@@ -6,10 +6,22 @@ import { lagFagsakBehandling } from '@navikt/fp-storybook-utils';
 
 import * as stories from './BehandlingVelgerSakIndex.stories';
 
-const { IngenBehandlinger, EnBehandling, AlleBehandlinger, TilbakekrevingUtenFptilbakeKodeverk } =
-  composeStories(stories);
+const {
+  IngenBehandlinger,
+  EnBehandling,
+  AlleBehandlinger,
+  KlageOgKlageTilbakekreving,
+  TilbakekrevingUtenFptilbakeKodeverk,
+} = composeStories(stories);
 
 describe('BehandlingVelgerSakIndex', () => {
+  it('skal vise klage tilbakekreving som egen behandlingstittel', () => {
+    render(<KlageOgKlageTilbakekreving />);
+    const liste = within(screen.getByRole('list'));
+    expect(liste.getByRole('button', { name: 'Klage' })).toBeInTheDocument();
+    expect(liste.getByRole('button', { name: 'Klage tilbakekreving' })).toBeInTheDocument();
+  });
+
   it('skal beskrive dato og resultat på kort og utløser når behandlinger har samme navn', () => {
     render(<AlleBehandlinger behandlingUuid="1" skalViseAlleBehandlinger />);
     const første = within(screen.getByTestId('card-select-option-1')).getByRole('button', {

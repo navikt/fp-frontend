@@ -35,8 +35,15 @@ export const BehandlingerListe = ({
 }: Props) => {
   const intl = useIntl();
   const klageTekst = intl.formatMessage({ id: 'Behandlingspunkt.Årsak.Klage' });
+  const klageTilbakekrevingTekst = intl.formatMessage({ id: 'BehandlingPickerItemContent.KlageTilbakekreving' });
   const valg: CardSelectOption[] = behandlinger.toSorted(sorterBehandlinger).map(behandling => {
-    const navn = finnBehandlingNavn(behandling, alleKodeverk, alleKodeverkTilbakekreving, klageTekst);
+    const navn = finnBehandlingNavn(
+      behandling,
+      alleKodeverk,
+      alleKodeverkTilbakekreving,
+      klageTekst,
+      klageTilbakekrevingTekst,
+    );
     return {
       value: behandling.uuid,
       ariaLabel: [navn.type, navn.årsak].filter(Boolean).join(' - '),

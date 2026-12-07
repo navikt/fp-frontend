@@ -56,12 +56,6 @@ export const CardSelectTrigger = ({ listeId, label, ariaLabel, isStatic, open, o
           size="small"
           className={styles['iconAction']}
           onClick={onToggle}
-          onKeyDown={event => {
-            if (event.key === ' ') {
-              // Aksel håndterer mellomrom selv; unngå et ekstra klikk fra nettleseren.
-              event.preventDefault();
-            }
-          }}
           aria-expanded={open}
           aria-controls={listeId}
           icon={

@@ -102,6 +102,7 @@ export const finnBehandlingNavn = (
   alleKodeverk: AlleKodeverk,
   alleKodeverkTilbakekreving: AlleKodeverkTilbakekreving | undefined,
   klageTekst: string,
+  klageTilbakekrevingTekst: string,
 ): Props['navn'] => {
   const erTilbakekreving = behandling.type === 'BT-007' || behandling.type === 'BT-009';
   const behandlingType = erTilbakekreving
@@ -114,5 +115,9 @@ export const finnBehandlingNavn = (
   } else if (behandling.type === 'BT-009' && (årsakKode === 'RE_KLAGE_KA' || årsakKode === 'RE_KLAGE_NFP')) {
     årsak = klageTekst;
   }
-  return { type: behandlingType.find(bt => bt.kode === behandling.type)?.navn ?? '', årsak };
+  const type =
+    behandling.type === 'BT-003' && 'klageTilbakekreving' in behandling && behandling.klageTilbakekreving
+      ? klageTilbakekrevingTekst
+      : (behandlingType.find(bt => bt.kode === behandling.type)?.navn ?? '');
+  return { type, årsak };
 };
