@@ -21,6 +21,7 @@ export const lagFagsakBehandling = (overrides?: Partial<FagsakBehandlingDtoFpSak
   behandlingÅrsaker: [],
   brevmaler: [],
   gjeldendeVedtak: false,
+  klageTilbakekreving: false,
   links: [],
   opprettet: '2020-01-01',
   språkkode: 'NB',

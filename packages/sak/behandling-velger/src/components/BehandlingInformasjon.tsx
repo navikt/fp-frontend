@@ -1,16 +1,33 @@
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage, type IntlShape, useIntl } from 'react-intl';
 
 import { ChevronDownIcon, ChevronUpIcon, StarFillIcon } from '@navikt/aksel-icons';
 import { BodyShort, Box, HStack, Label, Spacer, Tooltip, VStack } from '@navikt/ds-react';
 import { DateTimeLabel } from '@navikt/ft-ui-komponenter';
 
-import type { AlleKodeverk, AlleKodeverkTilbakekreving, FagsakBehandlingDto } from '@navikt/fp-types';
+import type {
+  AlleKodeverk,
+  AlleKodeverkTilbakekreving,
+  FagsakBehandlingDto,
+  KodeverkMedNavn,
+  KodeverkMedNavnTilbakekreving,
+} from '@navikt/fp-types';
 
 import styles from './behandlingInformasjon.module.css';
 
 const tilbakekrevingÅrsakTyperKlage = new Set<string>(['RE_KLAGE_KA', 'RE_KLAGE_NFP']);
 
 const erTilbakekrevingÅrsakKlage = (årsak?: string): boolean => !!årsak && tilbakekrevingÅrsakTyperKlage.has(årsak);
+
+const utledBehandlingTittel = (
+  behandling: FagsakBehandlingDto,
+  behandlingTyper: KodeverkMedNavn<'BehandlingType'>[] | KodeverkMedNavnTilbakekreving<'BehandlingType'>[],
+  intl: IntlShape,
+): string => {
+  if (behandling.type === 'BT-003' && 'klageTilbakekreving' in behandling && behandling.klageTilbakekreving) {
+    return intl.formatMessage({ id: 'BehandlingPickerItemContent.KlageTilbakekreving' });
+  }
+  return behandlingTyper.find(bt => bt.kode === behandling.type)?.navn ?? '';
+};
 
 interface Props {
   withChevronDown?: boolean;
@@ -49,7 +66,7 @@ export const BehandlingInformasjon = ({
       <VStack gap="space-4">
         <HStack gap="space-16" align="center">
           <div className={styles['arsakPadding']}>
-            <Label size="small">{behandlingType.find(bt => bt.kode === behandling.type)?.navn ?? ''}</Label>
+            <Label size="small">{utledBehandlingTittel(behandling, behandlingType, intl)}</Label>
           </div>
           {(behandling.type === 'BT-004' || behandling.type === 'BT-003') &&
             behandling.førsteÅrsak?.behandlingArsakType && (
