@@ -72,6 +72,7 @@ export const fagsakFullFpsak: Fagsak = {
       aktivPapirsøknad: false,
       ugunstAksjonspunkt: false,
       gjeldendeVedtak: false,
+      klageTilbakekreving: false,
       behandlingHenlagt: false,
       behandlingPåVent: false,
 

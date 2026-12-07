@@ -11,10 +11,14 @@ import { IconLabel } from '../IconLabel';
 interface Props {
   vurdering?: UttakVurdering | null;
   morsStillingsprosent?: number;
+  harAksjonspunkt: boolean;
 }
 
-export const UttakVurderingStatus = ({ vurdering, morsStillingsprosent }: Props) => {
+export const UttakVurderingStatus = ({ vurdering, morsStillingsprosent, harAksjonspunkt }: Props) => {
   if (!vurdering) {
+    if (!harAksjonspunkt) {
+      return null;
+    }
     return (
       <IconLabel
         icon={<CircleFillIcon color="var(--ax-warning-500)" />}

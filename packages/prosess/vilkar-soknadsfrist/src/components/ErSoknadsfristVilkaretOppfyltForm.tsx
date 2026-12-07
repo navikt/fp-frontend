@@ -110,7 +110,7 @@ export const ErSoknadsfristVilkaretOppfyltForm = ({ soknad, gjeldendeFamiliehend
             </AksjonspunktHelpTextHTML>
           )}
           <VilkarResultPicker
-            vilkår={undefined}
+            vilkår={vilkårForPanel[0]}
             legend={<FormattedMessage id="ErSoknadsfristVilkaretOppfyltForm.VilkårTittel" />}
             isReadOnly={isReadOnly}
             vilkårOppfyltLabel={<FormattedMessage id="ErSoknadsfristVilkaretOppfyltForm.VilkarOppfylt" />}

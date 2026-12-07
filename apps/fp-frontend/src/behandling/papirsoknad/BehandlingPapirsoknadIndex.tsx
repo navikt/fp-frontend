@@ -94,6 +94,7 @@ export const BehandlingPapirsoknadIndex = () => {
         lagrePapirsøknad={lagrePapirsøknad}
         lagreUfullstendigPapirsøknad={lagreUfullstendigPapirsøknad}
         aksjonspunktKode={apKode}
+        erRevurdering={behandling.type === 'BT-004'}
         mellomlagretData={mellomlagretData}
         onMellomlagre={onMellomlagre}
       />

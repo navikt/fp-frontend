@@ -4,7 +4,13 @@ import userEvent from '@testing-library/user-event';
 
 import * as stories from './OpptjeningVilkarProsessIndex.stories';
 
-const { ÅpentAksjonspunkt, HarIkkeAksjonspunkt, ÅpentAksjonspunktMenUtenAktiviteter } = composeStories(stories);
+const {
+  ÅpentAksjonspunkt,
+  HarIkkeAksjonspunkt,
+  ÅpentAksjonspunktMenUtenAktiviteter,
+  ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold,
+  TidligereOppfyltMenKunUtenlandskArbeidsforhold,
+} = composeStories(stories);
 
 describe('OpptjeningVilkarProsessIndex', () => {
   it('skal løse aksjonspunkt', async () => {
@@ -50,7 +56,8 @@ describe('OpptjeningVilkarProsessIndex', () => {
     expect(
       await screen.findByText(
         'Du kan ikke velge at opptjeningsvilkåret er oppfylt, fordi det ikke finnes noen aktiviteter ' +
-          'å beregne inntekten fra. Kontakt bruker for å avklare om bruker har noen opptjening.',
+          'å beregne inntekten fra utenom utenlandske arbeidsforhold. ' +
+          'Kontakt bruker for å avklare om bruker har noen opptjening.',
       ),
     ).toBeInTheDocument();
 
@@ -65,6 +72,29 @@ describe('OpptjeningVilkarProsessIndex', () => {
       kode: '5089',
       avslagskode: undefined,
     });
+  });
+
+  it('skal ikke kunne velge oppfylt når opptjeningen kun har utenlandske arbeidsforhold', async () => {
+    render(<ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold />);
+
+    expect(await screen.findByText('01.01.2018 - 01.10.2018')).toBeInTheDocument();
+    expect(
+      screen.getByRole('radio', { name: 'Søker har oppfylt krav om 6 mnd opptjening, vilkåret er oppfylt.' }),
+    ).toBeDisabled();
+    expect(screen.getByText(/fordi det ikke finnes noen aktiviteter/)).toBeInTheDocument();
+  });
+
+  it('skal ikke sende inn oppfylt når verdien er forhåndsutfylt og opptjeningen kun har utenlandske arbeidsforhold', async () => {
+    const lagre = vi.fn();
+
+    render(<TidligereOppfyltMenKunUtenlandskArbeidsforhold submitCallback={lagre} />);
+
+    expect(await screen.findByText('01.01.2018 - 01.10.2018')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('Vurdering'), ' endret');
+    await userEvent.click(screen.getByText('Bekreft og fortsett'));
+
+    expect(await screen.findByText('Vilkåret kan ikke vurderes som oppfylt')).toBeInTheDocument();
+    expect(lagre).not.toHaveBeenCalled();
   });
 
   it('skal ikke ha aksjonspunkt men vise aktiviteter i opptjeningsperioden', async () => {

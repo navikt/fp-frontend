@@ -56,7 +56,6 @@ export const UttakProsessStegInitPanel = ({ arbeidsgiverOpplysningerPerId }: Pro
   const { data: familieHendelse } = useQuery(api.familiehendelseOptions(behandling, skalHenteData));
   const { data: uttakStønadskontoer } = useQuery(api.uttakStønadskontoerOptions(behandling));
   const { data: annenForelderUttakEøs } = useQuery(api.uttakAnnenpartEøsOptions(behandling));
-  const { data: personoversikt } = useQuery(api.behandlingPersonoversiktOptions(behandling));
 
   const { mutateAsync: oppdaterStønadskontoer } = useMutation({
     mutationFn: api.oppdaterStønadskontoer,
@@ -70,10 +69,9 @@ export const UttakProsessStegInitPanel = ({ arbeidsgiverOpplysningerPerId }: Pro
       skalPanelVisesIMeny
       overstyrtStatus={overstyrtStatus}
     >
-      {uttaksresultat && søknad && familieHendelse && uttakStønadskontoer && personoversikt ? (
+      {uttaksresultat && søknad && familieHendelse && uttakStønadskontoer ? (
         <UttakProsessIndex
           arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
-          personoversikt={personoversikt}
           oppdaterStønadskontoer={oppdaterStønadskontoer}
           uttaksresultat={uttaksresultat}
           familiehendelse={familieHendelse}

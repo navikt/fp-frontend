@@ -1,24 +1,17 @@
-import React, { type ReactElement, type ReactNode, useState } from 'react';
+import React, { type ReactElement, type ReactNode } from 'react';
 import { FormattedMessage, type IntlShape, useIntl } from 'react-intl';
 
 import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
   DoorOpenIcon,
   EarthIcon,
-  FigureCombinationIcon,
-  FigureOutwardFillIcon,
-  MinusIcon,
   PauseIcon,
   PercentIcon,
   PersonPencilIcon,
   PersonPregnantIcon,
-  PlusIcon,
-  SilhouetteFillIcon,
   StrollerIcon,
 } from '@navikt/aksel-icons';
-import { BodyShort, Button, HStack, Label, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel } from '@navikt/ft-ui-komponenter';
+import { BodyShort, HStack, Label, Timeline, VStack } from '@navikt/ds-react';
+import { DateLabel, GenderIcon, useTidslinje } from '@navikt/ft-ui-komponenter';
 import { calcDaysAndWeeks, createWeekAndDay, ISO_DATE_FORMAT, periodFormat } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -152,17 +145,6 @@ const lagGruppeIder = (perioder: PeriodeSøkerMedTidslinjedata[] = []) => {
       return accPerioder;
     }, [])
     .map(activity => activity.group);
-};
-
-const finnIkon = (fagsak: Fagsak, erHovedsøker: boolean) => {
-  const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
-  if (rrType === 'MORA' || rrType === 'MMOR') {
-    return <FigureOutwardFillIcon width={20} height={20} color="var(--ax-bg-danger-strong)" />;
-  }
-  if (rrType === 'FARA') {
-    return <SilhouetteFillIcon width={20} height={20} color="var(--ax-accent-700)" />;
-  }
-  return <FigureCombinationIcon width={20} height={20} />;
 };
 
 type PinData = {
@@ -311,24 +293,6 @@ const finnIkonForPeriode = (periode: PeriodeMedStartOgSlutt, behandlingStatusKod
   return periode.erOpphold ? <DoorOpenIcon /> : PERIODE_TYPE_IKON_MAP[periode.periodeType];
 };
 
-const finnRolle = (fagsak: Fagsak, alleKodeverk: AlleKodeverk, erHovedsøker: boolean): string => {
-  const kodeverk = alleKodeverk['RelasjonsRolleType'];
-  if (!erHovedsøker && !fagsak.annenpartBehandling?.relasjonsRolleType) {
-    const rrType: RelasjonsRolleType = fagsak.relasjonsRolleType === 'FARA' ? 'MORA' : 'FARA';
-    return kodeverk.find(k => k.kode === rrType)?.navn ?? '-';
-  }
-  const rrType = erHovedsøker ? fagsak.relasjonsRolleType : rolleAnnenpart(fagsak);
-  return kodeverk.find(k => k.kode === rrType)?.navn ?? '-';
-};
-
-const rolleAnnenpart = (fagsak: Fagsak): RelasjonsRolleType => {
-  if (fagsak.relasjonsRolleType === 'MORA') {
-    const kjønnAnnenpart = fagsak.annenPart?.kjønn;
-    return kjønnAnnenpart === 'K' ? 'MMOR' : 'FARA';
-  }
-  return 'MORA';
-};
-
 interface TidslinjeProps {
   tidslinjeTider: TidslinjeTimes;
   selectedPeriod?: PeriodeSøkerMedTidslinjedata;
@@ -359,6 +323,9 @@ export const UttakTidslinje = ({
 
   const radIder = lagGruppeIder(uttakPerioder);
   const perioder = formatPaneler(tilknyttetStortinget, uttakPerioder);
+  const { timelineProps, controllerElement } = useTidslinje({
+    perioder: uttakPerioder.map(periode => periode.periode),
+  });
 
   const sorterteUttaksperioder = [...uttakPerioder].sort(sortByDate);
 
@@ -371,43 +338,12 @@ export const UttakTidslinje = ({
     : undefined;
 
   const originalFomDato = dayjs(sorterteUttaksperioder[0]?.periode.fom);
-  const originalTomDato = dayjs(sorterteUttaksperioder.at(-1)?.periode.tom);
 
   const pinData = lagPinData(tidslinjeTider, originalFomDato);
 
-  const [fomDato, setFomDato] = useState(originalFomDato);
-  const [tomDato, setTomDato] = useState(originalTomDato);
-
-  const goBackward = () => {
-    if (!fomDato.subtract(1, 'month').isBefore(originalFomDato)) {
-      setFomDato(fomDato.subtract(1, 'month'));
-      setTomDato(tomDato.subtract(1, 'month'));
-    }
-  };
-  const goForward = () => {
-    if (!tomDato.add(1, 'month').isAfter(originalTomDato)) {
-      setFomDato(fomDato.add(1, 'month'));
-      setTomDato(tomDato.add(1, 'month'));
-    }
-  };
-
-  const zoomIn = () => {
-    if (!fomDato.add(3, 'month').isAfter(tomDato)) {
-      setFomDato(fomDato.add(1, 'month'));
-      setTomDato(tomDato.subtract(1, 'month'));
-    }
-  };
-
-  const zoomOut = () => {
-    if (tomDato.add(1, 'month').diff(fomDato.subtract(1, 'month'), 'months') < 36) {
-      setFomDato(fomDato.subtract(1, 'month'));
-      setTomDato(tomDato.add(1, 'month'));
-    }
-  };
-
   return (
     <VStack gap="space-24">
-      <Timeline startDate={dayjs(fomDato).toDate()} endDate={dayjs(tomDato).add(1, 'days').toDate()}>
+      <Timeline {...timelineProps}>
         {pinData.map(data => (
           <Timeline.Pin key={data.dato} date={dayjs(data.datoITidslinjen).toDate()}>
             <VStack gap="space-4">
@@ -428,7 +364,13 @@ export const UttakTidslinje = ({
             <Timeline.Row
               key={radId}
               label={finnRolle(fagsak, alleKodeverk, erHovedsøker)}
-              icon={finnIkon(fagsak, erHovedsøker)}
+              icon={
+                <GenderIcon
+                  aria-hidden
+                  gender={erHovedsøker ? fagsak.bruker.kjønn : fagsak.annenPart?.kjønn}
+                  size="small"
+                />
+              }
             >
               {perioder
                 .filter(periode => periode.group === radId)
@@ -450,44 +392,22 @@ export const UttakTidslinje = ({
           );
         })}
       </Timeline>
-      <HStack gap="space-8" justify="end">
-        <Button
-          data-color="neutral"
-          size="small"
-          icon={<PlusIcon aria-hidden />}
-          onClick={zoomIn}
-          variant="primary"
-          type="button"
-          title={intl.formatMessage({ id: 'UttakTidslinje.ZoomInn' })}
-        />
-        <Button
-          data-color="neutral"
-          size="small"
-          icon={<MinusIcon aria-hidden />}
-          onClick={zoomOut}
-          variant="primary"
-          type="button"
-          title={intl.formatMessage({ id: 'UttakTidslinje.ZoomUt' })}
-        />
-        <Button
-          data-color="neutral"
-          size="small"
-          icon={<ArrowLeftIcon aria-hidden />}
-          onClick={goBackward}
-          variant="primary"
-          type="button"
-          title={intl.formatMessage({ id: 'UttakTidslinje.ScrollTilVenstre' })}
-        />
-        <Button
-          data-color="neutral"
-          size="small"
-          icon={<ArrowRightIcon aria-hidden />}
-          onClick={goForward}
-          variant="primary"
-          type="button"
-          title={intl.formatMessage({ id: 'UttakTidslinje.ScrollTilHogre' })}
-        />
-      </HStack>
+      <HStack justify="end">{controllerElement}</HStack>
     </VStack>
   );
+};
+
+const finnRolle = (fagsak: Fagsak, alleKodeverk: AlleKodeverk, erHovedsøker: boolean): string => {
+  const relasjonsRolleType = finnRelasjonsRolleType(fagsak, erHovedsøker);
+  return alleKodeverk['RelasjonsRolleType'].find(k => k.kode === relasjonsRolleType)?.navn ?? '-';
+};
+
+const finnRelasjonsRolleType = (fagsak: Fagsak, erHovedsøker: boolean): RelasjonsRolleType => {
+  if (erHovedsøker) {
+    return fagsak.relasjonsRolleType;
+  }
+  if (fagsak.annenpartBehandling?.relasjonsRolleType) {
+    return fagsak.annenpartBehandling.relasjonsRolleType;
+  }
+  return fagsak.relasjonsRolleType === 'FARA' ? 'MORA' : 'FARA';
 };

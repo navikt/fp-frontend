@@ -8,7 +8,6 @@ export const initFetchFpsak: InitDataFpSak = {
     kanVeilede: false,
     kanOverstyre: false,
     kanOppgavestyre: false,
-    kanBehandleKode6: false,
     funksjonellTid: '',
   },
   behandlendeEnheter: [

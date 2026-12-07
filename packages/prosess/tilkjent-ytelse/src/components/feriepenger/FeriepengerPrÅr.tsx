@@ -1,6 +1,5 @@
-import { FormattedMessage } from 'react-intl';
-
-import { BodyShort, Label, Table } from '@navikt/ds-react';
+import { Table } from '@navikt/ds-react';
+import { BeløpLabel } from '@navikt/ft-ui-komponenter';
 import { dateFormat } from '@navikt/ft-utils';
 
 import type { AlleKodeverk, ArbeidsgiverOpplysningerPerId, FeriepengegrunnlagAndel } from '@navikt/fp-types';
@@ -21,41 +20,24 @@ export const FeriepengerPrÅr = ({ alleAndeler, opptjeningsår, alleKodeverk, ar
   const andelerPrId = lagAndelerPrIdMap(alleAndelerForÅret, arbeidsgiverOpplysningerPerId, alleKodeverk);
 
   return (
-    <div>
-      <Label size="small">
-        <FormattedMessage id="TilkjentYtelse.Feriepenger.Opptjeningsår" values={{ år: opptjeningsår }} />
-      </Label>
-      <Table>
-        <Table.Header>
-          <Table.Row>
-            <Table.HeaderCell scope="col">
-              <FormattedMessage id="TilkjentYtelse.Feriepenger.AndelNavn" />
+    <Table.Body>
+      {andelerPrId.map((andel, index) => (
+        <Table.Row key={andel.identifikator} shadeOnHover={false}>
+          {index === 0 && (
+            <Table.HeaderCell scope="rowgroup" rowSpan={andelerPrId.length} textSize="small">
+              {opptjeningsår}
             </Table.HeaderCell>
-            <Table.HeaderCell scope="col">
-              <FormattedMessage id="TilkjentYtelse.Feriepenger.GrunnlagRefusjon" />
-            </Table.HeaderCell>
-            <Table.HeaderCell scope="col">
-              <FormattedMessage id="TilkjentYtelse.Feriepenger.GrunnlagSøker" />
-            </Table.HeaderCell>
-          </Table.Row>
-        </Table.Header>
-        <Table.Body>
-          {andelerPrId.map(andel => (
-            <Table.Row key={andel.identifikator}>
-              <Table.DataCell>
-                <BodyShort size="small">{andel.visningsnavn}</BodyShort>
-              </Table.DataCell>
-              <Table.DataCell>
-                <BodyShort size="small">{andel.utbetaltIRefusjon}</BodyShort>
-              </Table.DataCell>
-              <Table.DataCell>
-                <BodyShort size="small">{andel.utbetaltTilSøker}</BodyShort>
-              </Table.DataCell>
-            </Table.Row>
-          ))}
-        </Table.Body>
-      </Table>
-    </div>
+          )}
+          <Table.DataCell textSize="small">{andel.visningsnavn}</Table.DataCell>
+          <Table.DataCell textSize="small" align="right">
+            <BeløpLabel beløp={andel.utbetaltIRefusjon} kr />
+          </Table.DataCell>
+          <Table.DataCell textSize="small" align="right">
+            <BeløpLabel beløp={andel.utbetaltTilSøker} kr />
+          </Table.DataCell>
+        </Table.Row>
+      ))}
+    </Table.Body>
   );
 };
 

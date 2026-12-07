@@ -7,7 +7,6 @@ import type {
   BeregningsresultatDagytelse,
   FamilieHendelse,
   Feriepengegrunnlag,
-  Personoversikt,
   Soknad,
 } from '@navikt/fp-types';
 
@@ -20,7 +19,6 @@ const intl = createIntl(messages);
 interface Props {
   beregningresultat: BeregningsresultatDagytelse;
   familiehendelse: FamilieHendelse;
-  personoversikt: Personoversikt;
   søknad: Soknad;
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
   feriepengegrunnlag?: Feriepengegrunnlag;

@@ -1,7 +1,7 @@
 import { Detail, Heading, HStack, VStack } from '@navikt/ds-react';
-import { Gender, GenderIcon } from '@navikt/ft-plattform-komponenter';
+import { GenderIcon } from '@navikt/ft-ui-komponenter';
 
-import type { NavBrukerKjønn, Person } from '@navikt/fp-types';
+import type { Person } from '@navikt/fp-types';
 
 import { Aldersvisning } from './Aldersvisning';
 import { MerkePanel } from './Merkepanel';
@@ -14,7 +14,7 @@ export const PersonInfo = ({
   person: { kjønn, dødsdato, diskresjonskode, fødselsdato, navn, fødselsnummer },
 }: Props) => (
   <HStack gap="space-16" align="center">
-    <GenderIcon gender={getGender(kjønn)} size={40} />
+    <GenderIcon gender={kjønn} size="large" />
     <HStack gap="space-16" align="baseline">
       <VStack>
         <Heading size="small" level="2">
@@ -26,13 +26,6 @@ export const PersonInfo = ({
     </HStack>
   </HStack>
 );
-
-const getGender = (kjønn: NavBrukerKjønn | undefined) => {
-  if (kjønn === 'K') {
-    return Gender.female;
-  }
-  return kjønn === 'M' ? Gender.male : Gender.unknown;
-};
 
 const formaterFnr = (fnr: string) => {
   return fnr.slice(0, 6) + ' ' + fnr.slice(6);

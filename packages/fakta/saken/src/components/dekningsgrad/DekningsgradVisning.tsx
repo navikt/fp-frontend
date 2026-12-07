@@ -1,12 +1,14 @@
 import { FormattedMessage } from 'react-intl';
 
 import { Box, Detail, HStack, Label, VStack } from '@navikt/ds-react';
-import { Gender, GenderIcon } from '@navikt/ft-plattform-komponenter';
+import { GenderIcon } from '@navikt/ft-ui-komponenter';
 import { dateFormat } from '@navikt/ft-utils';
+
+import type { NavBrukerKjønn } from '@navikt/fp-types';
 
 interface PartBoxProps {
   navn: string;
-  kjønn: string;
+  kjønn: NavBrukerKjønn;
   søknadsdato: string;
   dekningsgrad: number | undefined;
 }
@@ -15,7 +17,7 @@ export const DekningsgradVisning = ({ navn, kjønn, søknadsdato, dekningsgrad }
   <Box background="brand-blue-moderateA" padding="space-20" borderColor="neutral" borderRadius="4">
     <VStack gap="space-8">
       <HStack gap="space-16" align="center">
-        <GenderIcon gender={finnIkonForKjønn(kjønn)} />
+        <GenderIcon gender={kjønn} size="medium" />
         <VStack gap="space-0">
           <Label size="medium">{navn}</Label>
           <Detail>
@@ -32,10 +34,3 @@ export const DekningsgradVisning = ({ navn, kjønn, søknadsdato, dekningsgrad }
     </VStack>
   </Box>
 );
-
-const finnIkonForKjønn = (kjonn: string) => {
-  if (kjonn === 'K') {
-    return Gender.female;
-  }
-  return kjonn === 'M' ? Gender.male : Gender.unknown;
-};

@@ -147,6 +147,7 @@ interface Props {
     kanBehandlingOpprettes: boolean;
     kanRevurderingOpprettes: boolean;
   };
+  harKlagebehandling: boolean;
   uuidForSistLukkede?: string;
 }
 
@@ -166,6 +167,7 @@ export const NyBehandlingModal = ({
   kanTilbakekrevingOpprettes,
   revurderingArsaker,
   tilbakekrevingRevurderingArsaker,
+  harKlagebehandling,
 }: Props) => {
   const formMethods = useForm<FormValues>();
 
@@ -207,7 +209,7 @@ export const NyBehandlingModal = ({
                 selectValues={behandlingTyper.map(bt => createOptions(bt, enabledBehandlingstyper))}
                 className={styles['typeBredde']}
               />
-              {valgtBehandlingTypeKode === 'BT-002' && (
+              {valgtBehandlingTypeKode === 'BT-002' && harKlagebehandling && (
                 <RhfCheckbox
                   name="nyBehandlingEtterKlage"
                   control={formMethods.control}

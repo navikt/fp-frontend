@@ -47,7 +47,7 @@ interface Props {
   soknadData: SoknadData;
   alleKodeverk: AlleKodeverk;
   onSubmit: (values: ForeldrepengerEndringssøknadValues) => Promise<void>;
-  onSubmitUfullstendigsoknad: () => Promise<void>;
+  onSubmitUfullstendigsoknad?: () => Promise<void>;
   onMellomlagre?: (values: Record<string, unknown>) => void;
   mellomlagretData?: Record<string, unknown>;
 }

@@ -74,8 +74,15 @@ const BehandlingIndexWrapper = ({
   const fagsak = fagsakData.getFagsak();
   const innloggetBruker = notEmpty(initFetchQuery.data).innloggetBruker;
   const rettigheter = useMemo(
-    () => getAccessRights(innloggetBruker, fagsak.status, behandling.status, behandling.type),
-    [innloggetBruker, fagsak.status, behandling.status, behandling.type],
+    () =>
+      getAccessRights(
+        innloggetBruker,
+        fagsak.status,
+        behandling.status,
+        behandling.type,
+        behandling.behandlingÅrsaker.map(årsak => årsak.behandlingArsakType),
+      ),
+    [innloggetBruker, fagsak.status, behandling.status, behandling.type, behandling.behandlingÅrsaker],
   );
 
   const [skalOppdatereEtterBekreftelseAvAp, setSkalOppdatereEtterBekreftelseAvAp] = useState(true);

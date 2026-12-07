@@ -33,6 +33,7 @@ const meta = {
     behandlingstyper: alleKodeverk.BehandlingType,
     behandlingOppretting: BEHANDLING_OPPRETTING,
     revurderingArsaker: alleKodeverk.BehandlingÅrsakType,
+    harKlagebehandling: true,
   },
 } satisfies Meta<typeof MenyNyBehandlingIndex>;
 export default meta;

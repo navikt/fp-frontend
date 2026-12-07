@@ -102,6 +102,7 @@ export const NyBehandlingMenyModal = ({ fagsakData, behandlingUuid, lukkModal }:
       tilbakekrevingRevurderingArsaker={tilbakekrevingRevurderingsårsaker}
       revurderingArsaker={revurderingsårsaker}
       ytelseType={fagsak.fagsakYtelseType}
+      harKlagebehandling={alleBehandlinger.some(b => b.type === 'BT-003')}
       lagNyBehandling={lagNyBehandling}
       lukkModal={lukkModal}
     />

@@ -1,27 +1,19 @@
 import { useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  CheckmarkCircleIcon,
-  FigureOutwardFillIcon,
-  MinusIcon,
-  PercentIcon,
-  PlusIcon,
-  SilhouetteFillIcon,
-} from '@navikt/aksel-icons';
-import { BodyShort, Button, HStack, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel } from '@navikt/ft-ui-komponenter';
+import { CheckmarkCircleIcon, PercentIcon } from '@navikt/aksel-icons';
+import { HStack, Timeline, VStack } from '@navikt/ds-react';
+import { DateLabel, GenderIcon, LabeledValue, useTidslinje } from '@navikt/ft-ui-komponenter';
+import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
-import type {
-  AlleKodeverk,
-  ArbeidsgiverOpplysningerPerId,
-  BeregningsresultatPeriode,
-  Fagsak,
-  FamilieHendelse,
-  NavBrukerKjønn,
+import {
+  type AlleKodeverk,
+  type ArbeidsgiverOpplysningerPerId,
+  type BeregningsresultatPeriode,
+  type Fagsak,
+  type FamilieHendelse,
+  type RelasjonsRolleType,
 } from '@navikt/fp-types';
 
 import { erAlleAndelerAvslått } from '../utils/tilkjentYtelseUtils';
@@ -41,7 +33,6 @@ interface Props {
   beregningsresultatPeriode?: BeregningsresultatPeriode[];
   søknadsdato: string;
   familieHendelse: FamilieHendelse;
-  hovedsøkerKjønnKode?: NavBrukerKjønn;
   alleKodeverk: AlleKodeverk;
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
   fagsak: Fagsak;
@@ -56,7 +47,6 @@ export const TilkjentYtelse = ({
   beregningsresultatPeriode,
   søknadsdato,
   familieHendelse,
-  hovedsøkerKjønnKode,
   alleKodeverk,
   arbeidsgiverOpplysningerPerId,
   fagsak,
@@ -65,6 +55,13 @@ export const TilkjentYtelse = ({
   const [valgtPeriode, setValgtPeriode] = useState<Periode | null>();
 
   const perioder = formatPerioder(beregningsresultatPeriode);
+  const { timelineProps, controllerElement } = useTidslinje({
+    perioder: perioder.map(periode => ({
+      fom: dayjs(periode.start).format(ISO_DATE_FORMAT),
+      tom: dayjs(periode.end).format(ISO_DATE_FORMAT),
+    })),
+  });
+  const startDato = dayjs(timelineProps.startDate);
 
   const lukkPeriode = (): void => {
     setValgtPeriode(null);
@@ -88,71 +85,28 @@ export const TilkjentYtelse = ({
     setValgtPeriode(perioder.find(periode => periode.id === id));
   };
 
-  const originalStartDato = dayjs(perioder[0]?.start);
-  const originalEndDato = dayjs(perioder.at(-1)?.end);
-
-  const [startDato, setStartDato] = useState(originalStartDato);
-  const [endDato, setEndDato] = useState(originalEndDato);
-
-  const goBackward = () => {
-    if (!startDato.subtract(1, 'month').isBefore(originalStartDato)) {
-      setStartDato(startDato.subtract(1, 'month'));
-      setEndDato(endDato.subtract(1, 'month'));
-    }
-  };
-  const goForward = () => {
-    if (!endDato.add(1, 'month').isAfter(originalEndDato)) {
-      setStartDato(startDato.add(1, 'month'));
-      setEndDato(endDato.add(1, 'month'));
-    }
-  };
-
-  const zoomIn = () => {
-    if (!startDato.add(3, 'month').isAfter(endDato)) {
-      setStartDato(startDato.add(1, 'month'));
-      setEndDato(endDato.subtract(1, 'month'));
-    }
-  };
-
-  const zoomOut = () => {
-    if (endDato.add(1, 'month').diff(startDato.subtract(1, 'month'), 'months') < 36) {
-      setStartDato(startDato.subtract(1, 'month'));
-      setEndDato(endDato.add(1, 'month'));
-    }
-  };
-
   const familiehendelseData = getFamiliehendelseData(familieHendelse);
 
   return (
     <VStack gap="space-16">
-      <Timeline startDate={startDato.toDate()} endDate={endDato.add(1, 'days').toDate()}>
+      <Timeline {...timelineProps}>
         <Timeline.Pin date={finnSøknadsdatoPinDato(søknadsdato, startDato).toDate()}>
-          <BodyShort>
-            <FormattedMessage id="TilkjentYtelse.Soknadsdato" />
-          </BodyShort>
-          <BodyShort>
-            <DateLabel dateString={søknadsdato} />
-          </BodyShort>
+          <LabeledValue
+            label={<FormattedMessage id="TilkjentYtelse.Soknadsdato" />}
+            value={<DateLabel dateString={søknadsdato} />}
+          />
         </Timeline.Pin>
         {familiehendelseData.dato && (
           <Timeline.Pin date={finnFamiliehendelsePinDato(familiehendelseData.dato, startDato).toDate()}>
-            <BodyShort>
-              <FormattedMessage id={familiehendelseData.textId} />
-            </BodyShort>
-            <BodyShort>
-              <DateLabel dateString={familiehendelseData.dato} />
-            </BodyShort>
+            <LabeledValue
+              label={<FormattedMessage id={familiehendelseData.textId} />}
+              value={<DateLabel dateString={familiehendelseData.dato} />}
+            />
           </Timeline.Pin>
         )}
         <Timeline.Row
-          label={finnRolle(fagsak, alleKodeverk)}
-          icon={
-            hovedsøkerKjønnKode === 'K' ? (
-              <FigureOutwardFillIcon width={20} height={20} color="var(--ax-danger-300)" />
-            ) : (
-              <SilhouetteFillIcon width={20} height={20} color="var(--ax-accent-700)" />
-            )
-          }
+          label={finnRolle(fagsak.relasjonsRolleType, alleKodeverk)}
+          icon={<GenderIcon aria-hidden gender={fagsak.bruker.kjønn} size="small" />}
         >
           {perioder.map(periode => (
             <Timeline.Period
@@ -168,44 +122,7 @@ export const TilkjentYtelse = ({
           ))}
         </Timeline.Row>
       </Timeline>
-      <HStack gap="space-8" justify="end">
-        <Button
-          data-color="neutral"
-          size="small"
-          icon={<PlusIcon aria-hidden />}
-          onClick={zoomIn}
-          variant="primary"
-          type="button"
-          title={intl.formatMessage({ id: 'TilkjentYtelse.ZoomInn' })}
-        />
-        <Button
-          data-color="neutral"
-          size="small"
-          icon={<MinusIcon aria-hidden />}
-          onClick={zoomOut}
-          variant="primary"
-          type="button"
-          title={intl.formatMessage({ id: 'TilkjentYtelse.ZoomUt' })}
-        />
-        <Button
-          data-color="neutral"
-          size="small"
-          icon={<ArrowLeftIcon aria-hidden />}
-          onClick={goBackward}
-          variant="primary"
-          type="button"
-          title={intl.formatMessage({ id: 'TilkjentYtelse.ScrollTilVenstre' })}
-        />
-        <Button
-          data-color="neutral"
-          size="small"
-          icon={<ArrowRightIcon aria-hidden />}
-          onClick={goForward}
-          variant="primary"
-          type="button"
-          title={intl.formatMessage({ id: 'TilkjentYtelse.ScrollTilHogre' })}
-        />
-      </HStack>
+      <HStack justify="end">{controllerElement}</HStack>
       {valgtPeriode && (
         <TilkjentYtelseTimelineData
           alleKodeverk={alleKodeverk}
@@ -252,9 +169,9 @@ const formatPerioder = (perioder: BeregningsresultatPeriode[] = []): Periode[] =
       periode,
     }));
 
-const finnRolle = (fagsak: Fagsak, alleKodeverk: AlleKodeverk): string => {
+const finnRolle = (relasjonsRolleType: RelasjonsRolleType, alleKodeverk: AlleKodeverk): string => {
   const kodeverk = alleKodeverk['RelasjonsRolleType'];
-  return kodeverk.find(k => k.kode === fagsak.relasjonsRolleType)?.navn ?? '';
+  return kodeverk.find(k => k.kode === relasjonsRolleType)?.navn ?? '';
 };
 
 const finnFamiliehendelsePinDato = (familiehendelsedato: string, førstePeriodeFom: dayjs.Dayjs): dayjs.Dayjs => {

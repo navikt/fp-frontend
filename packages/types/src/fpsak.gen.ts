@@ -260,6 +260,7 @@ export type foreldrepenger_behandlingslager_behandling_aksjonspunkt_Aksjonspunkt
   | '6016'
   | '6018'
   | '6019'
+  | '6020'
   | '6017'
   | '6103'
   | '7001'
@@ -517,12 +518,12 @@ export type tjenester_behandling_dto_behandling_UtvidetBehandlingDto = {
 };
 
 export type tjenester_behandling_vilkår_VilkårDto = {
-  aktuelleAvslagsårsaker: Array<foreldrepenger_behandlingslager_behandling_vilkår_Avslagsårsak>;
-  avslagKode?: string;
-  lovReferanse?: string;
-  overstyrbar: boolean;
-  vilkarStatus: foreldrepenger_behandlingslager_behandling_vilkår_VilkårUtfallType;
   vilkarType: foreldrepenger_behandlingslager_behandling_vilkår_VilkårType;
+  lovReferanse?: string;
+  aktuelleAvslagsårsaker: Array<foreldrepenger_behandlingslager_behandling_vilkår_Avslagsårsak>;
+  vilkarStatus: foreldrepenger_behandlingslager_behandling_vilkår_VilkårUtfallType;
+  avslagKode?: string;
+  overstyrbar: boolean;
 };
 
 export type tjenester_behandling_dto_NyBehandlingDto = {
@@ -1389,8 +1390,8 @@ export type foreldrepenger_domene_uttak_fakta_uttak_DokumentasjonVurderingBehov_
   | 'TIDLIG_OPPSTART_FAR';
 
 export type foreldrepenger_familiehendelse_aksjonspunkt_fødsel_dto_DokumentertBarnDto = {
-  dødsdato?: string;
   fødselsdato: string;
+  dødsdato?: string;
 };
 
 export type foreldrepenger_familiehendelse_aksjonspunkt_fødsel_dto_SjekkManglendeFødselAksjonspunktDto = {
@@ -1407,8 +1408,8 @@ export type foreldrepenger_familiehendelse_aksjonspunkt_fødsel_dto_SjekkTerminb
 };
 
 export type foreldrepenger_familiehendelse_aksjonspunkt_omsorgsovertakelse_dto_OmsorgsovertakelseBarnDto = {
-  barnNummer: number;
   fødselsdato: string;
+  barnNummer: number;
 };
 
 export type foreldrepenger_familiehendelse_aksjonspunkt_omsorgsovertakelse_dto_VurderOmsorgsovertakelseVilkårAksjonspunktDto =
@@ -1472,9 +1473,9 @@ export type tjenester_behandling_klage_aksjonspunkt_KlageFormkravAksjonspunktDto
 };
 
 export type tjenester_behandling_klage_aksjonspunkt_KlageTilbakekrevingDto = {
-  tilbakekrevingBehandlingType?: string;
   tilbakekrevingUuid: string;
   tilbakekrevingVedtakDato?: string;
+  tilbakekrevingBehandlingType?: string;
 };
 
 export type tjenester_behandling_klage_aksjonspunkt_KlageVurderingResultatAksjonspunktDto = {
@@ -1544,10 +1545,10 @@ export type tjenester_behandling_svp_BekreftTilrettelegging = {
 
 export type tjenester_behandling_svp_SvpAvklartOppholdPeriodeDto = {
   fom: string;
-  forVisning?: boolean;
-  oppholdKilde?: tjenester_behandling_svp_SvpAvklartOppholdPeriodeDto_SvpOppholdKilde;
-  oppholdÅrsak: foreldrepenger_behandlingslager_behandling_tilrettelegging_SvpOppholdÅrsak;
   tom: string;
+  oppholdÅrsak: foreldrepenger_behandlingslager_behandling_tilrettelegging_SvpOppholdÅrsak;
+  oppholdKilde?: tjenester_behandling_svp_SvpAvklartOppholdPeriodeDto_SvpOppholdKilde;
+  forVisning?: boolean;
 };
 
 export type tjenester_behandling_svp_SvpAvklartOppholdPeriodeDto_SvpOppholdKilde =
@@ -1593,19 +1594,19 @@ export type tjenester_behandling_tilbakekreving_aksjonspunkt_VurderFeilutbetalin
 };
 
 export type tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto = {
-  aktivitetskravGrunnlag?: Array<tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto_AktivitetskravGrunnlagArbeid>;
   fom: string;
-  morsStillingsprosent?: number;
   tom: string;
   type: foreldrepenger_domene_uttak_fakta_uttak_DokumentasjonVurderingBehov_Behov_Type;
-  vurdering?: tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto_Vurdering;
   årsak: foreldrepenger_domene_uttak_fakta_uttak_DokumentasjonVurderingBehov_Behov_Årsak;
+  vurdering?: tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto_Vurdering;
+  morsStillingsprosent?: number;
+  aktivitetskravGrunnlag?: Array<tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto_AktivitetskravGrunnlagArbeid>;
 };
 
 export type tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto_AktivitetskravGrunnlagArbeid = {
   orgNummer: string;
-  permisjon: tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto_Permisjon;
   stillingsprosent: number;
+  permisjon: tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto_Permisjon;
 };
 
 export type tjenester_behandling_uttak_dokumentasjon_DokumentasjonVurderingBehovDto_Permisjon = {
@@ -1622,8 +1623,8 @@ export type tjenester_behandling_uttak_dokumentasjon_VurderUttakDokumentasjonDto
 };
 
 export type tjenester_behandling_uttak_dto_ArbeidsforholdDto = {
-  arbeidType?: foreldrepenger_behandlingslager_uttak_UttakArbeidType;
   arbeidsgiverReferanse?: string;
+  arbeidType?: foreldrepenger_behandlingslager_uttak_UttakArbeidType;
 };
 
 export type tjenester_behandling_uttak_dto_ArbeidsgiverLagreDto = {
@@ -1732,19 +1733,19 @@ export type tjenester_behandling_uttak_fakta_FaktaUttakDto_ManueltSattStartdatoD
 };
 
 export type tjenester_behandling_uttak_fakta_FaktaUttakPeriodeDto = {
-  arbeidsforhold?: tjenester_behandling_uttak_dto_ArbeidsforholdDto;
-  arbeidstidsprosent?: number;
-  begrunnelse?: string;
-  flerbarnsdager?: boolean;
   fom: string;
-  morsAktivitet?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_MorsAktivitet;
-  oppholdÅrsak?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_årsak_OppholdÅrsak;
-  overføringÅrsak?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_årsak_OverføringÅrsak;
-  periodeKilde: foreldrepenger_behandlingslager_behandling_ytelsefordeling_periode_FordelingPeriodeKilde;
-  samtidigUttaksprosent?: number;
   tom: string;
-  utsettelseÅrsak?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_årsak_UtsettelseÅrsak;
   uttakPeriodeType?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_periode_UttakPeriodeType;
+  utsettelseÅrsak?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_årsak_UtsettelseÅrsak;
+  overføringÅrsak?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_årsak_OverføringÅrsak;
+  oppholdÅrsak?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_årsak_OppholdÅrsak;
+  arbeidstidsprosent?: number;
+  arbeidsforhold?: tjenester_behandling_uttak_dto_ArbeidsforholdDto;
+  samtidigUttaksprosent?: number;
+  flerbarnsdager?: boolean;
+  morsAktivitet?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_MorsAktivitet;
+  periodeKilde: foreldrepenger_behandlingslager_behandling_ytelsefordeling_periode_FordelingPeriodeKilde;
+  begrunnelse?: string;
 };
 
 export type tjenester_behandling_vedtak_aksjonspunkt_AksjonspunktGodkjenningDto = {
@@ -2301,29 +2302,29 @@ export type foreldrepenger_behandlingslager_behandling_anke_AnkeVurderingOmgjør
   'ANKE_TIL_GUNST' | 'ANKE_DELVIS_OMGJOERING_TIL_GUNST' | 'ANKE_TIL_UGUNST' | '-';
 
 export type tjenester_behandling_anke_AnkeVurderingResultatDto = {
-  ankeOmgjørÅrsak?: foreldrepenger_behandlingslager_behandling_anke_AnkeOmgjørÅrsak;
   ankeVurdering?: foreldrepenger_behandlingslager_behandling_anke_AnkeVurdering;
-  ankeVurderingOmgjør?: foreldrepenger_behandlingslager_behandling_anke_AnkeVurderingOmgjør;
   begrunnelse: string;
+  fritekstTilBrev?: string;
+  ankeOmgjørÅrsak?: foreldrepenger_behandlingslager_behandling_anke_AnkeOmgjørÅrsak;
+  ankeVurderingOmgjør?: foreldrepenger_behandlingslager_behandling_anke_AnkeVurderingOmgjør;
   erAnkerIkkePart: boolean;
   erFristIkkeOverholdt: boolean;
   erIkkeKonkret: boolean;
   erIkkeSignert: boolean;
-  erMerknaderMottatt?: boolean;
   erSubsidiartRealitetsbehandles: boolean;
-  fritekstTilBrev?: string;
+  erMerknaderMottatt?: boolean;
   merknadKommentar?: string;
   påAnketKlageBehandlingUuid?: string;
-  trygderettOmgjørÅrsak?: foreldrepenger_behandlingslager_behandling_anke_AnkeOmgjørÅrsak;
   trygderettVurdering?: foreldrepenger_behandlingslager_behandling_anke_AnkeVurdering;
+  trygderettOmgjørÅrsak?: foreldrepenger_behandlingslager_behandling_anke_AnkeOmgjørÅrsak;
   trygderettVurderingOmgjør?: foreldrepenger_behandlingslager_behandling_anke_AnkeVurderingOmgjør;
 };
 
 export type tjenester_behandling_anke_AnkebehandlingDto = {
   ankeVurderingResultat?: tjenester_behandling_anke_AnkeVurderingResultatDto;
-  behandletAvKabal?: boolean;
   underBehandlingKabal?: boolean;
   underBehandlingKabalTrygderett?: boolean;
+  behandletAvKabal?: boolean;
 };
 
 export type foreldrepenger_behandlingslager_behandling_arbeidsforhold_ArbeidsforholdKomplettVurderingType =
@@ -2343,33 +2344,33 @@ export type foreldrepenger_behandlingslager_behandling_arbeidsforhold_Arbeidsfor
   | '-';
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_InntektsmeldingDto = {
-  aktiveNaturalytelser: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_NaturalYtelseDto>;
-  arbeidsgiverIdent: string;
-  begrunnelse?: string;
-  dokumentId?: string;
-  eksternArbeidsforholdId?: string;
-  innsendingstidspunkt: string;
-  innsendingsårsak: foreldrepenger_domene_iay_modell_kodeverk_InntektsmeldingInnsendingsårsak;
   inntektPrMnd: number;
+  refusjonPrMnd?: number;
+  arbeidsgiverIdent: string;
+  eksternArbeidsforholdId?: string;
   internArbeidsforholdId?: string;
-  journalpostId?: string;
-  kildeSystem: string;
   kontaktpersonNavn: string;
   kontaktpersonNummer: string;
+  journalpostId?: string;
+  dokumentId?: string;
   mottattDato: string;
-  refusjonPrMnd?: number;
-  refusjonsperioder: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_RefusjonDto>;
-  saksbehandlersVurdering?: foreldrepenger_behandlingslager_behandling_arbeidsforhold_ArbeidsforholdKomplettVurderingType;
-  startDatoPermisjon?: string;
-  tilknyttedeBehandlingIder: Array<string>;
+  innsendingstidspunkt: string;
   årsak?: foreldrepenger_domene_arbeidsforhold_impl_AksjonspunktÅrsak;
+  begrunnelse?: string;
+  saksbehandlersVurdering?: foreldrepenger_behandlingslager_behandling_arbeidsforhold_ArbeidsforholdKomplettVurderingType;
+  kildeSystem: string;
+  startDatoPermisjon?: string;
+  aktiveNaturalytelser: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_NaturalYtelseDto>;
+  refusjonsperioder: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_RefusjonDto>;
+  innsendingsårsak: foreldrepenger_domene_iay_modell_kodeverk_InntektsmeldingInnsendingsårsak;
+  tilknyttedeBehandlingIder: Array<string>;
 };
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_NaturalYtelseDto = {
-  beløpPerMnd: foreldrepenger_domene_arbeidInntektsmelding_dto_NaturalYtelseDto_Beløp;
-  indexKey: string;
   periode: foreldrepenger_domene_arbeidInntektsmelding_dto_NaturalYtelseDto_Periode;
+  beløpPerMnd: foreldrepenger_domene_arbeidInntektsmelding_dto_NaturalYtelseDto_Beløp;
   type: foreldrepenger_domene_iay_modell_kodeverk_NaturalYtelseType;
+  indexKey: string;
 };
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_NaturalYtelseDto_Beløp = {
@@ -2383,8 +2384,8 @@ export type foreldrepenger_domene_arbeidInntektsmelding_dto_NaturalYtelseDto_Per
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_RefusjonDto = {
   fom: string;
-  indexKey: string;
   refusjonsbeløpMnd: foreldrepenger_domene_arbeidInntektsmelding_dto_RefusjonDto_Beløp;
+  indexKey: string;
 };
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_RefusjonDto_Beløp = {
@@ -2422,25 +2423,25 @@ export type foreldrepenger_domene_iay_modell_kodeverk_NaturalYtelseType =
   | 'UTENLANDSK_PENSJONSORDNING';
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_ArbeidOgInntektsmeldingDto = {
+  inntektsmeldinger: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_InntektsmeldingDto>;
   arbeidsforhold: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_ArbeidsforholdDto>;
   inntekter: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_InntektDto>;
-  inntektsmeldinger: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_InntektsmeldingDto>;
   skjæringstidspunkt: string;
 };
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_ArbeidsforholdDto = {
   arbeidsgiverIdent: string;
-  begrunnelse?: string;
+  internArbeidsforholdId?: string;
   eksternArbeidsforholdId?: string;
   fom: string;
-  inaktivÅrsak?: foreldrepenger_domene_arbeidsforhold_impl_InaktivArbeidsforholdÅrsak;
-  internArbeidsforholdId?: string;
+  tom: string;
+  stillingsprosent?: number;
+  årsak?: foreldrepenger_domene_arbeidsforhold_impl_AksjonspunktÅrsak;
+  saksbehandlersVurdering?: foreldrepenger_behandlingslager_behandling_arbeidsforhold_ArbeidsforholdKomplettVurderingType;
   permisjonOgMangel?: foreldrepenger_domene_arbeidInntektsmelding_dto_PermisjonOgMangelDto;
   permisjoner: Array<foreldrepenger_domene_arbeidInntektsmelding_dto_PermisjonDto>;
-  saksbehandlersVurdering?: foreldrepenger_behandlingslager_behandling_arbeidsforhold_ArbeidsforholdKomplettVurderingType;
-  stillingsprosent?: number;
-  tom: string;
-  årsak?: foreldrepenger_domene_arbeidsforhold_impl_AksjonspunktÅrsak;
+  begrunnelse?: string;
+  inaktivÅrsak?: foreldrepenger_domene_arbeidsforhold_impl_InaktivArbeidsforholdÅrsak;
 };
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_InntektDto = {
@@ -2457,17 +2458,17 @@ export type foreldrepenger_domene_arbeidInntektsmelding_dto_InntektspostDto = {
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_PermisjonDto = {
   fom: string;
-  permisjonsprosent: number;
   tom?: string;
+  permisjonsprosent: number;
   type: foreldrepenger_domene_iay_modell_kodeverk_PermisjonsbeskrivelseType;
 };
 
 export type foreldrepenger_domene_arbeidInntektsmelding_dto_PermisjonOgMangelDto = {
   permisjonFom: string;
-  permisjonStatus?: foreldrepenger_domene_iay_modell_kodeverk_BekreftetPermisjonStatus;
   permisjonTom?: string;
   type: foreldrepenger_domene_iay_modell_kodeverk_PermisjonsbeskrivelseType;
   årsak?: foreldrepenger_domene_arbeidsforhold_impl_AksjonspunktÅrsak;
+  permisjonStatus?: foreldrepenger_domene_iay_modell_kodeverk_BekreftetPermisjonStatus;
 };
 
 export type foreldrepenger_domene_arbeidsforhold_impl_InaktivArbeidsforholdÅrsak =
@@ -2477,25 +2478,25 @@ export type foreldrepenger_domene_iay_modell_kodeverk_InntektspostType =
   'LØNN' | 'YTELSE' | 'SELVSTENDIG_NÆRINGSDRIVENDE' | 'NÆRING_FISKE_FANGST_FAMBARNEHAGE';
 
 export type foreldrepenger_domene_arbeidInntektsmelding_ManueltArbeidsforholdDto = {
-  arbeidsgiverIdent: string;
-  arbeidsgiverNavn?: string;
-  begrunnelse?: string;
   behandlingUuid: string;
-  behandlingVersjon: number;
-  fom: string;
+  begrunnelse?: string;
+  arbeidsgiverIdent: string;
   internArbeidsforholdRef?: string;
-  stillingsprosent: number;
+  arbeidsgiverNavn?: string;
+  fom: string;
   tom?: string;
+  stillingsprosent: number;
   vurdering: foreldrepenger_behandlingslager_behandling_arbeidsforhold_ArbeidsforholdKomplettVurderingType;
+  behandlingVersjon: number;
 };
 
 export type foreldrepenger_domene_arbeidInntektsmelding_ManglendeOpplysningerVurderingDto = {
-  arbeidsgiverIdent: string;
-  begrunnelse?: string;
   behandlingUuid: string;
-  behandlingVersjon: number;
-  internArbeidsforholdRef?: string;
   vurdering?: foreldrepenger_behandlingslager_behandling_arbeidsforhold_ArbeidsforholdKomplettVurderingType;
+  begrunnelse?: string;
+  arbeidsgiverIdent: string;
+  internArbeidsforholdRef?: string;
+  behandlingVersjon: number;
 };
 
 export type tjenester_behandling_dto_BehandlingIdVersjonDto = {
@@ -2531,8 +2532,8 @@ export type foreldrepenger_domene_arbeidsforhold_dto_RelaterteYtelserDto = {
 export type foreldrepenger_domene_arbeidsforhold_dto_RelaterteYtelserDto_TilgrensendeYtelserDto = {
   periodeFraDato: string;
   periodeTilDato: string;
-  saksNummer?: string;
   statusNavn: string;
+  saksNummer?: string;
 };
 
 export type folketrygdloven_kalkulus_felles_Arbeidsgiver = {
@@ -2588,6 +2589,7 @@ export type folketrygdloven_kalkulus_kodeverk_AvklaringsbehovDefinisjon =
   | 'VURDER_REFUSJONSKRAV'
   | 'OVST_BEREGNINGSAKTIVITETER'
   | 'OVST_INNTEKT'
+  | 'OVST_REFUSJON'
   | 'AUTO_VENT_PAA_INNTKT_RAP_FRST'
   | 'AUTO_VENT_PAA_SISTE_AAP_DP_MELDKRT'
   | 'AUTO_VENT_FRISINN'
@@ -2614,34 +2616,6 @@ export type folketrygdloven_kalkulus_kodeverk_FaktaOmBeregningTilfelle =
   | 'FASTSETT_BG_KUN_YTELSE'
   | 'TILSTØTENDE_YTELSE'
   | 'FASTSETT_ENDRET_BEREGNINGSGRUNNLAG'
-  | '-';
-
-export type folketrygdloven_kalkulus_kodeverk_Hjemmel =
-  | 'F_9_9'
-  | 'F_9_8_8_28'
-  | 'F_9_9_8_28_8_30'
-  | 'F_9_9_8_35'
-  | 'F_9_9_8_38'
-  | 'F_9_9_8_40'
-  | 'F_9_9_8_41'
-  | 'F_9_9_8_42'
-  | 'F_9_9_8_43'
-  | 'F_9_9_8_47'
-  | 'F_9_9_8_49'
-  | 'F_14_7'
-  | 'F_14_7_8_30'
-  | 'F_14_7_8_28_8_30'
-  | 'F_14_7_8_35'
-  | 'F_14_7_8_38'
-  | 'F_14_7_8_40'
-  | 'F_14_7_8_41'
-  | 'F_14_7_8_42'
-  | 'F_14_7_8_43'
-  | 'F_14_7_8_47'
-  | 'F_14_7_8_49'
-  | 'F_22_13_6'
-  | 'COV_1_5'
-  | 'KORONALOVEN_3'
   | '-';
 
 export type folketrygdloven_kalkulus_kodeverk_InntektAktivitetType =
@@ -2778,11 +2752,11 @@ export type folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_AvklarAktiv
 };
 
 export type folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_AvklaringsbehovDto = {
-  begrunnelse?: string;
   definisjon: folketrygdloven_kalkulus_kodeverk_AvklaringsbehovDefinisjon;
-  erTrukket: boolean;
-  kanLoses: boolean;
   status: folketrygdloven_kalkulus_kodeverk_AvklaringsbehovStatus;
+  kanLoses: boolean;
+  erTrukket: boolean;
+  begrunnelse?: string;
   vurdertAv?: string;
   vurdertTidspunkt?: string;
 };
@@ -2815,7 +2789,6 @@ export type folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_Beregningsg
 
 export type folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_BeregningsgrunnlagDto = {
   aktivitetStatus?: Array<folketrygdloven_kalkulus_kodeverk_AktivitetStatus>;
-  andelerMedGraderingUtenBG?: Array<folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_BeregningsgrunnlagPrStatusOgAndelDto>;
   avklaringsbehov: Array<folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_AvklaringsbehovDto>;
   beregningsgrunnlagPeriode: Array<folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_BeregningsgrunnlagPeriodeDto>;
   dekningsgrad?: number;
@@ -2824,14 +2797,10 @@ export type folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_Beregningsg
   faktaOmFordeling?: folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_FordelingDto;
   forlengelseperioder?: Array<folketrygdloven_kalkulus_felles_Periode>;
   grunnbeløp?: number;
-  halvG?: number;
-  hjemmel?: folketrygdloven_kalkulus_kodeverk_Hjemmel;
   inntektsgrunnlag?: folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_inntektsgrunnlag_InntektsgrunnlagDto;
   refusjonTilVurdering?: folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_refusjon_RefusjonTilVurderingDto;
-  refusjonskravSomKommerForSentListe?: Array<folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_RefusjonskravForSentDto>;
   sammenligningsgrunnlagPrStatus?: Array<folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_SammenligningsgrunnlagDto>;
   skjaeringstidspunktBeregning: string;
-  skjæringstidspunkt: string;
   vilkårsperiodeFom?: string;
   ytelsesspesifiktGrunnlag?: folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_YtelsespesifiktGrunnlagDto;
 };
@@ -3206,8 +3175,8 @@ export type folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_Sammenligni
 };
 
 export type folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_StillingsprosentDto = {
-  fomDato: string;
   prosent: number;
+  fomDato: string;
   tomDato: string;
 };
 
@@ -3427,6 +3396,7 @@ export type folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_Refusjonsan
   kilde: folketrygdloven_kalkulus_kodeverk_RefusjonKilde;
   journalpostId?: string;
   refusjonsperioder: Array<folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_RefusjonsperiodeDto>;
+  erTilkommetAndel?: boolean;
 };
 
 export type folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_RefusjonsperiodeDto = {
@@ -3489,37 +3459,37 @@ export type tjenester_behandling_beregningsresultat_dto_FeriepengegrunnlagDto = 
 };
 
 export type tjenester_behandling_fødsel_dto_FødselDto = {
-  gjeldende: tjenester_behandling_fødsel_dto_FødselDto_Gjeldende;
-  register: tjenester_behandling_fødsel_dto_FødselDto_Register;
   søknad: tjenester_behandling_fødsel_dto_FødselDto_Søknad;
+  register: tjenester_behandling_fødsel_dto_FødselDto_Register;
+  gjeldende: tjenester_behandling_fødsel_dto_FødselDto_Gjeldende;
 };
 
 export type tjenester_behandling_fødsel_dto_FødselDto_BarnHendelseData = {
-  barnNummer?: number;
-  dødsdato?: string;
   fødselsdato: string;
+  dødsdato?: string;
+  barnNummer?: number;
 };
 
 export type tjenester_behandling_fødsel_dto_FødselDto_Gjeldende = {
+  termin?: tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_Termin;
+  utstedtdato?: tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_Utstedtdato;
   antallBarn: tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_AntallBarn;
   barn: Array<tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_GjeldendeBarn>;
   fødselDokumetasjonStatus: tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_FødselDokumetasjonStatus;
-  termin?: tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_Termin;
-  utstedtdato?: tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_Utstedtdato;
 };
 
 export type tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_AntallBarn = {
-  antall: number;
   kilde: tjenester_behandling_fødsel_dto_Kilde;
+  antall: number;
 };
 
 export type tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_FødselDokumetasjonStatus =
   'DOKUMENTERT' | 'IKKE_DOKUMENTERT' | 'IKKE_VURDERT';
 
 export type tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_GjeldendeBarn = {
+  kilde: tjenester_behandling_fødsel_dto_Kilde;
   barn: tjenester_behandling_fødsel_dto_FødselDto_BarnHendelseData;
   kanOverstyres: boolean;
-  kilde: tjenester_behandling_fødsel_dto_Kilde;
 };
 
 export type tjenester_behandling_fødsel_dto_FødselDto_Gjeldende_Termin = {
@@ -3537,39 +3507,39 @@ export type tjenester_behandling_fødsel_dto_FødselDto_Register = {
 };
 
 export type tjenester_behandling_fødsel_dto_FødselDto_Søknad = {
-  antallBarn: number;
   barn: Array<tjenester_behandling_fødsel_dto_FødselDto_BarnHendelseData>;
   termindato?: string;
   utstedtdato?: string;
+  antallBarn: number;
 };
 
 export type tjenester_behandling_fødsel_dto_Kilde = 'SAKSBEHANDLER' | 'SØKNAD' | 'FOLKEREGISTER';
 
 export type tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto = {
+  søknad: tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Omsorgsovertakelse;
+  register: tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Register;
+  kildeGjeldende: tjenester_behandling_fødsel_dto_Kilde;
+  gjeldende: tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Omsorgsovertakelse;
+  andreSakerSammeFamiliehendelse: Array<tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Saksnummer>;
+  saksbehandlerVurdering?: tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_SaksbehandlerVurdering;
   aktuelleDelvilkårAvslagsårsaker: {
     [key: string]: Array<foreldrepenger_behandlingslager_behandling_vilkår_Avslagsårsak>;
   };
-  andreSakerSammeFamiliehendelse: Array<tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Saksnummer>;
-  gjeldende: tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Omsorgsovertakelse;
-  kildeGjeldende: tjenester_behandling_fødsel_dto_Kilde;
-  register: tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Register;
-  saksbehandlerVurdering?: tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_SaksbehandlerVurdering;
-  søknad: tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Omsorgsovertakelse;
 };
 
 export type tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_BarnHendelseData = {
-  barnNummer: number;
-  dødsdato?: string;
   fødselsdato: string;
+  dødsdato?: string;
+  barnNummer: number;
 };
 
 export type tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Omsorgsovertakelse = {
-  ankomstNorgeDato?: string;
-  antallBarn: number;
   barn: Array<tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_BarnHendelseData>;
+  omsorgsovertakelseDato?: string;
+  antallBarn: number;
   delvilkår?: foreldrepenger_behandlingslager_behandling_familiehendelse_OmsorgsovertakelseVilkårType;
   erEktefellesBarn?: boolean;
-  omsorgsovertakelseDato?: string;
+  ankomstNorgeDato?: string;
 };
 
 export type tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Register = {
@@ -3577,8 +3547,8 @@ export type tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Register = {
 };
 
 export type tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_SaksbehandlerVurdering = {
-  avslagsårsak?: foreldrepenger_behandlingslager_behandling_vilkår_Avslagsårsak;
   vilkårUtfallType: foreldrepenger_behandlingslager_behandling_vilkår_VilkårUtfallType;
+  avslagsårsak?: foreldrepenger_behandlingslager_behandling_vilkår_Avslagsårsak;
 };
 
 export type tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Saksnummer = {
@@ -3587,8 +3557,8 @@ export type tjenester_behandling_fødsel_dto_OmsorgsovertakelseDto_Saksnummer = 
 
 export type tjenester_behandling_dto_behandling_InnsynVedtaksdokumentasjonDto = {
   behandlingUuid: string;
-  opprettetDato: string;
   tittel: string;
+  opprettetDato: string;
 };
 
 export type tjenester_behandling_innsyn_InnsynDokumentDto = {
@@ -3608,34 +3578,34 @@ export type foreldrepenger_behandlingslager_behandling_klage_KlageAvvistÅrsak =
   'KLAGET_FOR_SENT' | 'KLAGE_UGYLDIG' | 'IKKE_PAKLAGD_VEDTAK' | 'KLAGER_IKKE_PART' | 'IKKE_KONKRET' | 'IKKE_SIGNERT';
 
 export type tjenester_behandling_klage_KlageFormkravResultatDto = {
-  avvistÅrsaker: Array<foreldrepenger_behandlingslager_behandling_klage_KlageAvvistÅrsak>;
+  påKlagdBehandlingUuid: string;
   begrunnelse: string;
+  erKlagerPart: boolean;
   erKlageKonkret: boolean;
   erKlagefirstOverholdt: boolean;
-  erKlagerPart: boolean;
   erSignert: boolean;
-  påKlagdBehandlingUuid: string;
+  avvistÅrsaker: Array<foreldrepenger_behandlingslager_behandling_klage_KlageAvvistÅrsak>;
 };
 
 export type tjenester_behandling_klage_KlageVurderingResultatDto = {
-  begrunnelse?: string;
-  fritekstTilBrev?: string;
-  klageHjemmel?: foreldrepenger_behandlingslager_behandling_klage_KlageHjemmel;
-  klageMedholdÅrsak?: foreldrepenger_behandlingslager_behandling_klage_KlageMedholdÅrsak;
-  klageVurdering?: foreldrepenger_behandlingslager_behandling_klage_KlageVurdering;
-  klageVurderingOmgjør?: foreldrepenger_behandlingslager_behandling_klage_KlageVurderingOmgjør;
   klageVurdertAv: string;
+  klageVurdering?: foreldrepenger_behandlingslager_behandling_klage_KlageVurdering;
+  begrunnelse?: string;
+  klageMedholdÅrsak?: foreldrepenger_behandlingslager_behandling_klage_KlageMedholdÅrsak;
+  klageVurderingOmgjør?: foreldrepenger_behandlingslager_behandling_klage_KlageVurderingOmgjør;
+  klageHjemmel?: foreldrepenger_behandlingslager_behandling_klage_KlageHjemmel;
+  fritekstTilBrev?: string;
 };
 
 export type tjenester_behandling_klage_KlagebehandlingDto = {
-  aktuelleHjemler?: Array<foreldrepenger_behandlingslager_behandling_klage_KlageHjemmel>;
-  behandletAvKabal?: boolean;
-  klageFormkravResultatKA?: tjenester_behandling_klage_KlageFormkravResultatDto;
   klageFormkravResultatNFP?: tjenester_behandling_klage_KlageFormkravResultatDto;
   klageVurderingResultatNFP?: tjenester_behandling_klage_KlageVurderingResultatDto;
+  klageFormkravResultatKA?: tjenester_behandling_klage_KlageFormkravResultatDto;
   klageVurderingResultatNK?: tjenester_behandling_klage_KlageVurderingResultatDto;
-  mottattDato?: string;
+  aktuelleHjemler?: Array<foreldrepenger_behandlingslager_behandling_klage_KlageHjemmel>;
   underBehandlingKabal?: boolean;
+  behandletAvKabal?: boolean;
+  mottattDato?: string;
 };
 
 export type tjenester_behandling_klage_aksjonspunkt_KlageFormKravAksjonspunktMellomlagringDto = {
@@ -3672,26 +3642,26 @@ export type foreldrepenger_behandlingslager_behandling_opptjening_OpptjeningAkti
   'BEKREFTET_GODKJENT' | 'BEKREFTET_AVVIST' | 'ANTATT_GODKJENT' | 'MELLOMLIGGENDE_PERIODE';
 
 export type foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto = {
-  fastsattOpptjeningAktivitetList: Array<foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto_FastsattOpptjeningAktivitetDto>;
   opptjeningFom: string;
   opptjeningTom: string;
   opptjeningperiode: foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto_OpptjeningPeriodeDto;
+  fastsattOpptjeningAktivitetList: Array<foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto_FastsattOpptjeningAktivitetDto>;
 };
 
 export type foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto_FastsattOpptjeningAktivitetDto = {
   fom: string;
-  klasse: foreldrepenger_behandlingslager_behandling_opptjening_OpptjeningAktivitetKlassifisering;
   tom: string;
+  klasse: foreldrepenger_behandlingslager_behandling_opptjening_OpptjeningAktivitetKlassifisering;
 };
 
 export type foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto_OpptjeningPeriodeDto = {
-  dager: number;
   måneder: number;
+  dager: number;
 };
 
 export type foreldrepenger_domene_opptjening_dto_FerdiglignetNæringDto = {
-  beløp: number;
   år: string;
+  beløp: number;
 };
 
 export type foreldrepenger_domene_opptjening_dto_OpptjeningAktivitetDto = {
@@ -3714,6 +3684,7 @@ export type foreldrepenger_domene_opptjening_dto_OpptjeningAktivitetDto = {
 export type foreldrepenger_domene_opptjening_dto_OpptjeningDto = {
   fastsattOpptjening: foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto;
   ferdiglignetNæring?: Array<foreldrepenger_domene_opptjening_dto_FerdiglignetNæringDto>;
+  harAktivitetSomKanGiOpptjening: boolean;
   opptjeningAktivitetList: Array<foreldrepenger_domene_opptjening_dto_OpptjeningAktivitetDto>;
 };
 
@@ -3734,15 +3705,15 @@ export type foreldrepenger_behandlingslager_behandling_personopplysning_Sivilsta
   'ENKE' | 'GIFT' | 'GJPA' | 'GLAD' | 'NULL' | 'REPA' | 'SAMB' | 'SEPA' | 'SEPR' | 'SKIL' | 'SKPA' | 'UGIF';
 
 export type tjenester_behandling_personopplysning_PersonadresseDto = {
+  fom: string;
+  tom: string;
   adresseType?: foreldrepenger_behandlingslager_aktør_AdresseType;
   adresselinje1?: string;
   adresselinje2?: string;
   adresselinje3?: string;
-  fom: string;
-  land?: string;
   postNummer?: string;
   poststed?: string;
-  tom: string;
+  land?: string;
 };
 
 export type tjenester_behandling_personopplysning_PersonopplysningBasisDto = {
@@ -4060,22 +4031,22 @@ export type foreldrepenger_inngangsvilkaar_medlemskap_MedlemskapAvvik =
   | 'MEDL_PERIODER';
 
 export type tjenester_behandling_medlem_MedlemskapDto = {
-  adresser: Array<tjenester_behandling_personopplysning_PersonadresseDto>;
-  annenpart?: tjenester_behandling_medlem_MedlemskapDto_Annenpart;
-  avvik: Array<foreldrepenger_inngangsvilkaar_medlemskap_MedlemskapAvvik>;
-  legacyManuellBehandling?: tjenester_behandling_medlem_MedlemskapDto_LegacyManuellBehandling;
   manuellBehandlingResultat?: tjenester_behandling_medlem_MedlemskapDto_ManuellBehandlingResultat;
-  medlemskapsperioder: Array<tjenester_behandling_medlem_MedlemskapDto_MedlemskapPeriode>;
-  oppgittUtlandsopphold: tjenester_behandling_medlem_MedlemskapDto_OppgittUtlandsopphold;
-  oppholdstillatelser: Array<tjenester_behandling_medlem_MedlemskapDto_Oppholdstillatelse>;
-  personstatuser: Array<tjenester_behandling_medlem_MedlemskapDto_Personstatus>;
+  legacyManuellBehandling?: tjenester_behandling_medlem_MedlemskapDto_LegacyManuellBehandling;
   regioner: Array<tjenester_behandling_medlem_MedlemskapDto_Region>;
+  personstatuser: Array<tjenester_behandling_medlem_MedlemskapDto_Personstatus>;
+  oppgittUtlandsopphold: tjenester_behandling_medlem_MedlemskapDto_OppgittUtlandsopphold;
+  adresser: Array<tjenester_behandling_personopplysning_PersonadresseDto>;
+  oppholdstillatelser: Array<tjenester_behandling_medlem_MedlemskapDto_Oppholdstillatelse>;
+  medlemskapsperioder: Array<tjenester_behandling_medlem_MedlemskapDto_MedlemskapPeriode>;
+  avvik: Array<foreldrepenger_inngangsvilkaar_medlemskap_MedlemskapAvvik>;
+  annenpart?: tjenester_behandling_medlem_MedlemskapDto_Annenpart;
 };
 
 export type tjenester_behandling_medlem_MedlemskapDto_Annenpart = {
   adresser: Array<tjenester_behandling_personopplysning_PersonadresseDto>;
-  personstatuser: Array<tjenester_behandling_medlem_MedlemskapDto_Personstatus>;
   regioner: Array<tjenester_behandling_medlem_MedlemskapDto_Region>;
+  personstatuser: Array<tjenester_behandling_medlem_MedlemskapDto_Personstatus>;
 };
 
 export type tjenester_behandling_medlem_MedlemskapDto_LegacyManuellBehandling = {
@@ -4083,13 +4054,13 @@ export type tjenester_behandling_medlem_MedlemskapDto_LegacyManuellBehandling = 
 };
 
 export type tjenester_behandling_medlem_MedlemskapDto_LegacyManuellBehandling_MedlemPeriode = {
-  begrunnelse?: string;
-  bosattVurdering?: boolean;
+  vurderingsdato: string;
+  oppholdsrettVurdering?: boolean;
   erEosBorger?: boolean;
   lovligOppholdVurdering?: boolean;
+  bosattVurdering?: boolean;
   medlemskapManuellVurderingType?: foreldrepenger_behandlingslager_behandling_medlemskap_MedlemskapManuellVurderingType;
-  oppholdsrettVurdering?: boolean;
-  vurderingsdato: string;
+  begrunnelse?: string;
 };
 
 export type tjenester_behandling_medlem_MedlemskapDto_ManuellBehandlingResultat = {
@@ -4099,21 +4070,21 @@ export type tjenester_behandling_medlem_MedlemskapDto_ManuellBehandlingResultat 
 };
 
 export type tjenester_behandling_medlem_MedlemskapDto_MedlemskapPeriode = {
-  beslutningsdato: string;
-  dekningType: foreldrepenger_behandlingslager_behandling_medlemskap_MedlemskapDekningType;
-  erMedlem: boolean;
   fom: string;
-  lovvalgsland?: string;
-  medlemskapType: foreldrepenger_behandlingslager_behandling_medlemskap_MedlemskapType;
-  studieland?: string;
   tom?: string;
+  erMedlem: boolean;
+  lovvalgsland?: string;
+  studieland?: string;
+  medlemskapType: foreldrepenger_behandlingslager_behandling_medlemskap_MedlemskapType;
+  dekningType: foreldrepenger_behandlingslager_behandling_medlemskap_MedlemskapDekningType;
+  beslutningsdato: string;
 };
 
 export type tjenester_behandling_medlem_MedlemskapDto_OppgittUtlandsopphold = {
-  oppholdNestePeriode: boolean;
   oppholdSistePeriode: boolean;
-  utlandsoppholdEtter: Array<tjenester_behandling_medlem_MedlemskapDto_Utlandsopphold>;
+  oppholdNestePeriode: boolean;
   utlandsoppholdFør: Array<tjenester_behandling_medlem_MedlemskapDto_Utlandsopphold>;
+  utlandsoppholdEtter: Array<tjenester_behandling_medlem_MedlemskapDto_Utlandsopphold>;
 };
 
 export type tjenester_behandling_medlem_MedlemskapDto_Oppholdstillatelse = {
@@ -4136,9 +4107,9 @@ export type tjenester_behandling_medlem_MedlemskapDto_Region = {
 
 export type tjenester_behandling_medlem_MedlemskapDto_Utlandsopphold = {
   fom: string;
-  landNavn: string;
-  landkode: foreldrepenger_behandlingslager_geografisk_Landkoder;
   tom?: string;
+  landkode: foreldrepenger_behandlingslager_geografisk_Landkoder;
+  landNavn: string;
 };
 
 export type tjenester_behandling_svp_SvpArbeidsforholdDto = {
@@ -4239,25 +4210,25 @@ export type foreldrepenger_behandlingslager_behandling_DokumentTypeId =
   | '-';
 
 export type tjenester_behandling_søknad_ManglendeVedleggDto = {
+  dokumentType: foreldrepenger_behandlingslager_behandling_DokumentTypeId;
+  dokumentTittel: string;
   arbeidsgiverReferanse?: string;
   brukerHarSagtAtIkkeKommer: boolean;
-  dokumentTittel: string;
-  dokumentType: foreldrepenger_behandlingslager_behandling_DokumentTypeId;
 };
 
 export type tjenester_behandling_søknad_SøknadDto = {
+  mottattDato: string;
   begrunnelseForSenInnsending?: string;
   manglendeVedlegg: Array<tjenester_behandling_søknad_ManglendeVedleggDto>;
-  mottattDato: string;
   søknadsfrist: tjenester_behandling_søknad_SøknadDto_Søknadsfrist;
 };
 
 export type tjenester_behandling_søknad_SøknadDto_Søknadsfrist = {
-  dagerOversittetFrist: number;
   gjeldendeMottattDato?: string;
-  søknadsperiodeSlutt?: string;
-  søknadsperiodeStart?: string;
   utledetSøknadsfrist?: string;
+  søknadsperiodeStart?: string;
+  søknadsperiodeSlutt?: string;
+  dagerOversittetFrist: number;
 };
 
 export type foreldrepenger_kontrakter_simulering_resultat_kodeverk_Fagområde =
@@ -4296,21 +4267,21 @@ export type foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto = {
 };
 
 export type foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_DetaljertSimuleringResultatDto = {
-  ingenPerioderMedAvvik: boolean;
   periode: foreldrepenger_kontrakter_simulering_resultat_v1_PeriodeDto;
-  perioderPerMottaker: Array<foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringForMottakerDto>;
+  ingenPerioderMedAvvik: boolean;
   sumEtterbetaling: number;
   sumFeilutbetaling: number;
   sumInntrekk: number;
+  perioderPerMottaker: Array<foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringForMottakerDto>;
 };
 
 export type foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringForMottakerDto = {
-  mottakerIdentifikator: string;
-  mottakerNummer: string;
   mottakerType: foreldrepenger_kontrakter_simulering_resultat_kodeverk_MottakerType;
-  nesteUtbPeriode: foreldrepenger_kontrakter_simulering_resultat_v1_PeriodeDto;
-  resultatOgMotregningRader: Array<foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringResultatRadDto>;
+  mottakerNummer: string;
+  mottakerIdentifikator: string;
   resultatPerFagområde: Array<foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringResultatPerFagområdeDto>;
+  resultatOgMotregningRader: Array<foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringResultatRadDto>;
+  nesteUtbPeriode: foreldrepenger_kontrakter_simulering_resultat_v1_PeriodeDto;
 };
 
 export type foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringResultatPerFagområdeDto = {
@@ -4319,8 +4290,8 @@ export type foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_Simul
 };
 
 export type foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringResultatPerMånedDto = {
-  beløp: number;
   periode: foreldrepenger_kontrakter_simulering_resultat_v1_PeriodeDto;
+  beløp: number;
 };
 
 export type foreldrepenger_kontrakter_simulering_resultat_v1_SimuleringDto_SimuleringResultatRadDto = {
@@ -4339,9 +4310,9 @@ export type foreldrepenger_behandlingslager_behandling_tilbakekreving_Varselteks
 };
 
 export type tjenester_behandling_uttak_dto_AktivitetIdentifikatorDto = {
-  arbeidsforholdId?: string;
-  arbeidsgiverReferanse: string;
   uttakArbeidType: foreldrepenger_behandlingslager_uttak_UttakArbeidType;
+  arbeidsgiverReferanse: string;
+  arbeidsforholdId?: string;
 };
 
 export type tjenester_behandling_uttak_dto_AktivitetSaldoDto = {
@@ -4368,13 +4339,13 @@ export type tjenester_behandling_uttak_dto_SaldoerDto_SaldoVisningStønadskontoT
   | 'MINSTERETT';
 
 export type tjenester_behandling_uttak_dto_StønadskontoDto = {
-  aktivitetSaldoDtoList: Array<tjenester_behandling_uttak_dto_AktivitetSaldoDto>;
-  gyldigForbruk: boolean;
-  kontoReduksjoner?: tjenester_behandling_uttak_dto_StønadskontoDto_KontoReduksjoner;
-  kontoUtvidelser?: tjenester_behandling_uttak_dto_StønadskontoDto_KontoUtvidelser;
+  stonadskontotype: tjenester_behandling_uttak_dto_SaldoerDto_SaldoVisningStønadskontoType;
   maxDager: number;
   saldo: number;
-  stonadskontotype: tjenester_behandling_uttak_dto_SaldoerDto_SaldoVisningStønadskontoType;
+  aktivitetSaldoDtoList: Array<tjenester_behandling_uttak_dto_AktivitetSaldoDto>;
+  gyldigForbruk: boolean;
+  kontoUtvidelser?: tjenester_behandling_uttak_dto_StønadskontoDto_KontoUtvidelser;
+  kontoReduksjoner?: tjenester_behandling_uttak_dto_StønadskontoDto_KontoReduksjoner;
 };
 
 export type tjenester_behandling_uttak_dto_StønadskontoDto_KontoReduksjoner = {
@@ -4382,8 +4353,8 @@ export type tjenester_behandling_uttak_dto_StønadskontoDto_KontoReduksjoner = {
 };
 
 export type tjenester_behandling_uttak_dto_StønadskontoDto_KontoUtvidelser = {
-  flerbarnsdager: number;
   prematurdager: number;
+  flerbarnsdager: number;
 };
 
 export type tjenester_behandling_uttak_dto_BehandlingMedUttaksperioderDto = {
@@ -4461,36 +4432,36 @@ export type tjenester_behandling_uttak_dto_UttakResultatPeriodeDto = {
 };
 
 export type tjenester_behandling_uttak_dto_UttakResultatPerioderDto = {
+  perioderSøker: Array<tjenester_behandling_uttak_dto_UttakResultatPeriodeDto>;
+  perioderAnnenpart: Array<tjenester_behandling_uttak_dto_UttakResultatPeriodeDto>;
+  årsakFilter: tjenester_behandling_uttak_dto_UttakResultatPerioderDto_FilterDto;
   endringsdato: string;
   muligeÅrsaker: Array<tjenester_behandling_uttak_dto_UttakResultatPerioderDto_PeriodeResultatÅrsakDto>;
-  perioderAnnenpart: Array<tjenester_behandling_uttak_dto_UttakResultatPeriodeDto>;
-  perioderSøker: Array<tjenester_behandling_uttak_dto_UttakResultatPeriodeDto>;
-  årsakFilter: tjenester_behandling_uttak_dto_UttakResultatPerioderDto_FilterDto;
 };
 
 export type tjenester_behandling_uttak_dto_UttakResultatPerioderDto_FilterDto = {
   kreverSammenhengendeUttakTom: string;
-  søkerErMor: boolean;
   utenMinsterett: boolean;
+  søkerErMor: boolean;
 };
 
 export type tjenester_behandling_uttak_dto_UttakResultatPerioderDto_PeriodeResultatÅrsakDto = {
-  gyldigForLovendringer: Array<foreldrepenger_behandlingslager_uttak_fp_PeriodeResultatÅrsak_LovEndring>;
   kode: string;
   sortering: string;
-  synligForRolle: Array<foreldrepenger_behandlingslager_uttak_fp_PeriodeResultatÅrsak_SynligFor>;
   utfallType: foreldrepenger_behandlingslager_uttak_fp_PeriodeResultatÅrsak_UtfallType;
+  gyldigForLovendringer: Array<foreldrepenger_behandlingslager_uttak_fp_PeriodeResultatÅrsak_LovEndring>;
   uttakTyper: Array<foreldrepenger_behandlingslager_uttak_fp_UttakType>;
   valgbarForKonto: Array<foreldrepenger_behandlingslager_behandling_ytelsefordeling_periode_UttakPeriodeType>;
+  synligForRolle: Array<foreldrepenger_behandlingslager_uttak_fp_PeriodeResultatÅrsak_SynligFor>;
 };
 
 export type foreldrepenger_behandlingslager_behandling_vedtak_OppgaveType = 'VUR_KONSEKVENS' | 'VUR_DOKUMENT';
 
 export type tjenester_behandling_vedtak_dto_OppgaveDto = {
-  beskrivelser: Array<tjenester_behandling_vedtak_dto_OppgaveDto_Beskrivelse>;
-  dokumenter: Array<tjenester_behandling_vedtak_dto_OppgaveDto_Dokument>;
   oppgaveId: string;
   oppgavetype: foreldrepenger_behandlingslager_behandling_vedtak_OppgaveType;
+  beskrivelser: Array<tjenester_behandling_vedtak_dto_OppgaveDto_Beskrivelse>;
+  dokumenter: Array<tjenester_behandling_vedtak_dto_OppgaveDto_Dokument>;
 };
 
 export type tjenester_behandling_vedtak_dto_OppgaveDto_Beskrivelse = {
@@ -4499,72 +4470,72 @@ export type tjenester_behandling_vedtak_dto_OppgaveDto_Beskrivelse = {
 };
 
 export type tjenester_behandling_vedtak_dto_OppgaveDto_Dokument = {
-  dokumentId: string;
   journalpostId: string;
+  dokumentId: string;
   tittel?: string;
 };
 
 export type foreldrepenger_domene_person_verge_dto_VergeDto = {
-  fnr?: string;
+  vergeType: foreldrepenger_behandlingslager_behandling_verge_VergeType;
   gyldigFom: string;
   gyldigTom?: string;
   navn: string;
+  fnr?: string;
   organisasjonsnummer?: string;
-  vergeType: foreldrepenger_behandlingslager_behandling_verge_VergeType;
 };
 
 export type tjenester_behandling_ytelsefordeling_YtelseFordelingDto = {
-  dekningsgrader: tjenester_behandling_ytelsefordeling_YtelseFordelingDto_DekningsgradInfoDto;
-  førsteUttaksdato: string;
   overstyrtOmsorg?: boolean;
+  førsteUttaksdato: string;
   startDatoForPermisjon: string;
+  dekningsgrader: tjenester_behandling_ytelsefordeling_YtelseFordelingDto_DekningsgradInfoDto;
 };
 
 export type tjenester_behandling_ytelsefordeling_YtelseFordelingDto_DekningsgradInfoDto = {
-  annenPart?: tjenester_behandling_ytelsefordeling_YtelseFordelingDto_OppgittDekningsgradDto;
   avklartDekningsgrad?: number;
   søker: tjenester_behandling_ytelsefordeling_YtelseFordelingDto_OppgittDekningsgradDto;
+  annenPart?: tjenester_behandling_ytelsefordeling_YtelseFordelingDto_OppgittDekningsgradDto;
 };
 
 export type tjenester_behandling_ytelsefordeling_YtelseFordelingDto_OppgittDekningsgradDto = {
-  dekningsgrad?: number;
   søknadsdato: string;
+  dekningsgrad?: number;
 };
 
 export type foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType =
   'EKTE' | 'BARN' | 'FARA' | 'MORA' | 'REPA' | 'MMOR' | 'ANPA' | '-';
 
 export type tjenester_behandling_ytelsefordeling_OmsorgOgRettDto = {
-  manuellBehandlingResultat?: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_ManuellBehandlingResultat;
-  registerdata?: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_RegisterData;
-  relasjonsRolleType: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
-  rettighetstype?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_Rettighetstype;
   søknad: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Søknad;
+  registerdata?: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_RegisterData;
+  manuellBehandlingResultat?: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_ManuellBehandlingResultat;
+  rettighetstype?: foreldrepenger_behandlingslager_behandling_ytelsefordeling_Rettighetstype;
+  relasjonsRolleType: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
 };
 
 export type tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_ManuellBehandlingResultat = {
-  annenpartRettighet?: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Rettighet;
   søkerHarAleneomsorg: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
+  annenpartRettighet?: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Rettighet;
 };
 
 export type tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_RegisterData = {
-  harAnnenpartEngangsstønad: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
-  harAnnenpartForeldrepenger: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
   harAnnenpartUføretrygd: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
+  harAnnenpartForeldrepenger: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
+  harAnnenpartEngangsstønad: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
 };
 
 export type tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Rettighet = {
+  harRettNorge: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
   harOppholdEØS: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
   harRettEØS: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
-  harRettNorge: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
   harUføretrygd: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
 };
 
 export type tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Søknad = {
-  annenpartBostedsland?: foreldrepenger_behandlingslager_geografisk_Landkoder;
-  annenpartIdent?: string;
-  annenpartRettighet?: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Rettighet;
   søkerHarAleneomsorg: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi;
+  annenpartIdent?: string;
+  annenpartBostedsland?: foreldrepenger_behandlingslager_geografisk_Landkoder;
+  annenpartRettighet?: tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Rettighet;
 };
 
 export type tjenester_behandling_ytelsefordeling_OmsorgOgRettDto_Verdi = 'JA' | 'NEI' | 'IKKE_RELEVANT';
@@ -4634,11 +4605,11 @@ export type foreldrepenger_dokumentbestiller_dto_BestillDokumentDto = {
 };
 
 export type foreldrepenger_dokumentbestiller_dto_ForhåndsvisDokumentDto = {
-  automatiskVedtaksbrev?: boolean;
   behandlingUuid: string;
   dokumentMal?: foreldrepenger_behandlingslager_behandling_dokument_DokumentMalType;
-  fritekst?: string;
   årsakskode?: foreldrepenger_behandlingslager_behandling_RevurderingVarslingÅrsak;
+  automatiskVedtaksbrev?: boolean;
+  fritekst?: string;
 };
 
 export type tjenester_brev_BrevRestTjeneste_BrevHtmlDto = {
@@ -4653,10 +4624,10 @@ export type foreldrepenger_kontrakter_formidling_kodeverk_Saksnummer = {
 
 export type foreldrepenger_kontrakter_formidling_v3_DokumentKvitteringDto = {
   behandlingUuid: string;
-  dokumentId: string;
+  saksnummer: foreldrepenger_kontrakter_formidling_kodeverk_Saksnummer;
   dokumentbestillingUuid: string;
   journalpostId: string;
-  saksnummer: foreldrepenger_kontrakter_formidling_kodeverk_Saksnummer;
+  dokumentId: string;
 };
 
 export type foreldrepenger_dokumentarkiv_Kommunikasjonsretning = 'INN' | 'UT' | 'NOTAT';
@@ -4685,30 +4656,30 @@ export type foreldrepenger_behandlingslager_fagsak_FagsakStatus = 'OPPR' | 'UBEH
 
 export type tjenester_fagsak_dto_AktørInfoDto = {
   aktørId?: string;
-  fagsaker: Array<tjenester_fagsak_dto_FagsakSøkDto>;
   person: tjenester_fagsak_dto_PersonDto;
+  fagsaker: Array<tjenester_fagsak_dto_FagsakSøkDto>;
 };
 
 export type tjenester_fagsak_dto_FagsakSøkDto = {
-  aktørId: string;
-  barnFødt: string;
-  endret?: string;
-  fagsakYtelseType: foreldrepenger_behandlingslager_fagsak_FagsakYtelseType;
-  opprettet?: string;
-  person: tjenester_fagsak_dto_PersonDto;
-  relasjonsRolleType: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
   saksnummer: string;
+  fagsakYtelseType: foreldrepenger_behandlingslager_fagsak_FagsakYtelseType;
   status: foreldrepenger_behandlingslager_fagsak_FagsakStatus;
+  relasjonsRolleType: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
+  aktørId: string;
+  person: tjenester_fagsak_dto_PersonDto;
+  barnFødt: string;
+  opprettet?: string;
+  endret?: string;
 };
 
 export type tjenester_fagsak_dto_PersonDto = {
   aktørId?: string;
-  diskresjonskode?: string;
-  dødsdato?: string;
-  fødselsdato: string;
+  navn: string;
   fødselsnummer: string;
   kjønn: foreldrepenger_behandlingslager_aktør_NavBrukerKjønn;
-  navn: string;
+  diskresjonskode?: string;
+  fødselsdato: string;
+  dødsdato?: string;
   språkkode: foreldrepenger_behandlingslager_geografisk_Språkkode;
 };
 
@@ -4727,17 +4698,17 @@ export type foreldrepenger_behandlingslager_fagsak_egenskaper_FagsakMarkering =
   | 'HASTER';
 
 export type tjenester_fagsak_dto_EndreUtlandMarkeringDto = {
-  fagsakMarkeringer?: Array<foreldrepenger_behandlingslager_fagsak_egenskaper_FagsakMarkering>;
   saksnummer: string;
+  fagsakMarkeringer?: Array<foreldrepenger_behandlingslager_fagsak_egenskaper_FagsakMarkering>;
 };
 
 export type tjenester_fagsak_dto_FagsakDto = {
+  saksnummer?: string;
+  fagsakYtelseType?: foreldrepenger_behandlingslager_fagsak_FagsakYtelseType;
+  status?: foreldrepenger_behandlingslager_fagsak_FagsakStatus;
+  relasjonsRolleType?: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
   aktørId?: string;
   dekningsgrad?: number;
-  fagsakYtelseType?: foreldrepenger_behandlingslager_fagsak_FagsakYtelseType;
-  relasjonsRolleType?: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
-  saksnummer?: string;
-  status?: foreldrepenger_behandlingslager_fagsak_FagsakStatus;
 };
 
 export type foreldrepenger_behandlingslager_behandling_historikk_HistorikkAktør =
@@ -4766,6 +4737,7 @@ export type foreldrepenger_behandlingslager_behandling_skjermlenke_SkjermlenkeTy
   | 'FAKTA_OM_AKTIVITETSKRAV'
   | 'FAKTA_OMSORG_OG_RETT'
   | 'FAKTA_OM_VERGE'
+  | 'FAKTA_OM_REFUSJON'
   | 'FORMKRAV_KLAGE_KA'
   | 'FORMKRAV_KLAGE_NFP'
   | 'KLAGE_BEH_NFP'
@@ -4809,16 +4781,16 @@ export type foreldrepenger_kontrakter_formidling_v3_BrevmalDto = {
 };
 
 export type tjenester_behandling_dto_BehandlingOperasjonerDto = {
-  behandlingFraBeslutter: boolean;
-  behandlingKanBytteEnhet: boolean;
-  behandlingKanGjenopptas: boolean;
-  behandlingKanHenlegges: boolean;
-  behandlingKanMerkesHaster: boolean;
-  behandlingKanOpnesForEndringer: boolean;
-  behandlingKanSendeMelding: boolean;
-  behandlingKanSettesPaVent: boolean;
-  behandlingTilGodkjenning: boolean;
   uuid?: string;
+  behandlingKanBytteEnhet: boolean;
+  behandlingKanHenlegges: boolean;
+  behandlingKanGjenopptas: boolean;
+  behandlingKanOpnesForEndringer: boolean;
+  behandlingKanMerkesHaster: boolean;
+  behandlingKanSettesPaVent: boolean;
+  behandlingKanSendeMelding: boolean;
+  behandlingFraBeslutter: boolean;
+  behandlingTilGodkjenning: boolean;
   vergeBehandlingsmeny: foreldrepenger_domene_person_verge_dto_VergeBehandlingsmenyEnum;
 };
 
@@ -4828,39 +4800,40 @@ export type tjenester_behandling_dto_BehandlingOpprettingDto = {
 };
 
 export type tjenester_behandling_dto_behandling_AnnenPartBehandlingDto = {
-  behandlingUuid: string;
-  relasjonsRolleType: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
   saksnummer: string;
+  relasjonsRolleType: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
+  behandlingUuid: string;
 };
 
 export type tjenester_behandling_dto_behandling_FagsakBehandlingDto = {
-  aktivPapirsøknad: boolean;
+  uuid: string;
+  behandlingTillatteOperasjoner: tjenester_behandling_dto_BehandlingOperasjonerDto;
+  brevmaler: Array<foreldrepenger_kontrakter_formidling_v3_BrevmalDto>;
+  totrinnskontrollÅrsaker: Array<tjenester_behandling_vedtak_dto_TotrinnskontrollSkjermlenkeContextDto>;
+  risikoAksjonspunkt?: tjenester_behandling_aksjonspunkt_AksjonspunktDto;
+  kontrollResultat?: tjenester_behandling_kontroll_dto_KontrollresultatDto;
+  ugunstAksjonspunkt: boolean;
   ansvarligSaksbehandler?: string;
   avsluttet?: string;
-  behandlendeEnhetId: string;
-  behandlendeEnhetNavn: string;
-  behandlingHenlagt: boolean;
-  behandlingPåVent: boolean;
-  behandlingTillatteOperasjoner: tjenester_behandling_dto_BehandlingOperasjonerDto;
-  behandlingsresultat?: tjenester_behandling_dto_behandling_BehandlingsresultatDto;
-  behandlingÅrsaker: Array<tjenester_behandling_dto_behandling_BehandlingÅrsakDto>;
-  brevmaler: Array<foreldrepenger_kontrakter_formidling_v3_BrevmalDto>;
-  fristBehandlingPåVent?: string;
   førsteÅrsak?: tjenester_behandling_dto_behandling_BehandlingÅrsakDto;
   gjeldendeVedtak: boolean;
-  kontrollResultat?: tjenester_behandling_kontroll_dto_KontrollresultatDto;
-  links: Array<rest_ResourceLink>;
   opprettet: string;
-  risikoAksjonspunkt?: tjenester_behandling_aksjonspunkt_AksjonspunktDto;
-  språkkode: foreldrepenger_behandlingslager_geografisk_Språkkode;
-  status: foreldrepenger_behandlingslager_behandling_BehandlingStatus;
   toTrinnsBehandling: boolean;
-  totrinnskontrollÅrsaker: Array<tjenester_behandling_vedtak_dto_TotrinnskontrollSkjermlenkeContextDto>;
-  type: foreldrepenger_behandlingslager_behandling_BehandlingType;
-  ugunstAksjonspunkt: boolean;
-  uuid: string;
   versjon: number;
+  type: foreldrepenger_behandlingslager_behandling_BehandlingType;
+  klageTilbakekreving: boolean;
+  status: foreldrepenger_behandlingslager_behandling_BehandlingStatus;
+  behandlendeEnhetId: string;
+  aktivPapirsøknad: boolean;
+  behandlendeEnhetNavn: string;
+  behandlingHenlagt: boolean;
+  språkkode: foreldrepenger_behandlingslager_geografisk_Språkkode;
+  behandlingPåVent: boolean;
+  behandlingsresultat?: tjenester_behandling_dto_behandling_BehandlingsresultatDto;
+  behandlingÅrsaker: Array<tjenester_behandling_dto_behandling_BehandlingÅrsakDto>;
   vilkår: Array<tjenester_behandling_vilkår_VilkårDto>;
+  fristBehandlingPåVent?: string;
+  links: Array<rest_ResourceLink>;
 };
 
 export type tjenester_behandling_historikk_HistorikkInnslagDokumentLinkDto = {
@@ -4871,32 +4844,32 @@ export type tjenester_behandling_historikk_HistorikkInnslagDokumentLinkDto = {
 };
 
 export type tjenester_behandling_historikk_HistorikkinnslagDto = {
-  aktør: tjenester_behandling_historikk_HistorikkinnslagDto_HistorikkAktørDto;
   behandlingUuid?: string;
-  dokumenter?: Array<tjenester_behandling_historikk_HistorikkInnslagDokumentLinkDto>;
-  linjer: Array<tjenester_behandling_historikk_HistorikkinnslagDto_Linje>;
-  opprettetTidspunkt: string;
+  aktør: tjenester_behandling_historikk_HistorikkinnslagDto_HistorikkAktørDto;
   skjermlenke?: foreldrepenger_behandlingslager_behandling_skjermlenke_SkjermlenkeType;
+  opprettetTidspunkt: string;
+  dokumenter?: Array<tjenester_behandling_historikk_HistorikkInnslagDokumentLinkDto>;
   tittel?: string;
+  linjer: Array<tjenester_behandling_historikk_HistorikkinnslagDto_Linje>;
 };
 
 export type tjenester_behandling_historikk_HistorikkinnslagDto_HistorikkAktørDto = {
-  ident?: string;
   type: foreldrepenger_behandlingslager_behandling_historikk_HistorikkAktør;
+  ident?: string;
 };
 
 export type tjenester_behandling_historikk_HistorikkinnslagDto_Linje = {
-  tekst?: string;
   type: tjenester_behandling_historikk_HistorikkinnslagDto_Linje_Type;
+  tekst?: string;
 };
 
 export type tjenester_behandling_historikk_HistorikkinnslagDto_Linje_Type = 'TEKST' | 'LINJESKIFT';
 
 export type tjenester_behandling_kontroll_dto_KontrollresultatDto = {
-  faresignalVurdering?: foreldrepenger_behandlingslager_risikoklassifisering_FaresignalVurdering;
-  iayFaresignaler?: tjenester_behandling_kontroll_dto_KontrollresultatDto_FaresignalgruppeDto;
   kontrollresultat: foreldrepenger_behandlingslager_risikoklassifisering_Kontrollresultat;
+  iayFaresignaler?: tjenester_behandling_kontroll_dto_KontrollresultatDto_FaresignalgruppeDto;
   medlFaresignaler?: tjenester_behandling_kontroll_dto_KontrollresultatDto_FaresignalgruppeDto;
+  faresignalVurdering?: foreldrepenger_behandlingslager_risikoklassifisering_FaresignalVurdering;
 };
 
 export type tjenester_behandling_kontroll_dto_KontrollresultatDto_FaresignalgruppeDto = {
@@ -4904,8 +4877,8 @@ export type tjenester_behandling_kontroll_dto_KontrollresultatDto_Faresignalgrup
 };
 
 export type tjenester_behandling_vedtak_dto_TotrinnsBeregningDto = {
-  faktaOmBeregningTilfeller?: Array<foreldrepenger_domene_modell_kodeverk_FaktaOmBeregningTilfelle>;
   fastsattVarigEndringNæring: boolean;
+  faktaOmBeregningTilfeller?: Array<foreldrepenger_domene_modell_kodeverk_FaktaOmBeregningTilfelle>;
 };
 
 export type tjenester_behandling_vedtak_dto_TotrinnskontrollAksjonspunkterDto = {
@@ -4933,25 +4906,25 @@ export type tjenester_behandling_vedtak_dto_TotrinnskontrollSkjermlenkeContextDt
 };
 
 export type tjenester_fagsak_dto_FagsakFullDto = {
+  saksnummer: string;
+  fagsakYtelseType: foreldrepenger_behandlingslager_fagsak_FagsakYtelseType;
+  relasjonsRolleType: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
+  status: foreldrepenger_behandlingslager_fagsak_FagsakStatus;
   aktørId: string;
-  annenPart?: tjenester_fagsak_dto_PersonDto;
-  annenpartBehandling?: tjenester_behandling_dto_behandling_AnnenPartBehandlingDto;
-  behandlingTypeKanOpprettes: Array<tjenester_behandling_dto_BehandlingOpprettingDto>;
-  behandlinger: Array<tjenester_behandling_dto_behandling_FagsakBehandlingDto>;
+  sakSkalTilInfotrygd: boolean;
+  dekningsgrad: number;
   bruker: tjenester_fagsak_dto_PersonDto;
   brukerManglerAdresse: boolean;
-  dekningsgrad: number;
-  fagsakMarkeringer: Array<tjenester_fagsak_dto_FagsakMarkeringDto>;
-  fagsakYtelseType: foreldrepenger_behandlingslager_fagsak_FagsakYtelseType;
+  annenPart?: tjenester_fagsak_dto_PersonDto;
+  annenpartBehandling?: tjenester_behandling_dto_behandling_AnnenPartBehandlingDto;
   familiehendelse?: tjenester_fagsak_dto_SakHendelseDto;
-  harVergeIÅpenBehandling: boolean;
+  fagsakMarkeringer: Array<tjenester_fagsak_dto_FagsakMarkeringDto>;
+  behandlingTypeKanOpprettes: Array<tjenester_behandling_dto_BehandlingOpprettingDto>;
+  behandlinger: Array<tjenester_behandling_dto_behandling_FagsakBehandlingDto>;
   historikkinnslag: Array<tjenester_behandling_historikk_HistorikkinnslagDto>;
-  kontrollResultat: tjenester_behandling_kontroll_dto_KontrollresultatDto;
   notater: Array<tjenester_fagsak_dto_FagsakNotatDto>;
-  relasjonsRolleType: foreldrepenger_behandlingslager_behandling_personopplysning_RelasjonsRolleType;
-  sakSkalTilInfotrygd: boolean;
-  saksnummer: string;
-  status: foreldrepenger_behandlingslager_fagsak_FagsakStatus;
+  kontrollResultat: tjenester_behandling_kontroll_dto_KontrollresultatDto;
+  harVergeIÅpenBehandling: boolean;
 };
 
 export type tjenester_fagsak_dto_FagsakMarkeringDto = {
@@ -4960,21 +4933,21 @@ export type tjenester_fagsak_dto_FagsakMarkeringDto = {
 };
 
 export type tjenester_fagsak_dto_FagsakNotatDto = {
-  notat: string;
   opprettetAv: string;
   opprettetTidspunkt: string;
+  notat: string;
 };
 
 export type tjenester_fagsak_dto_SakHendelseDto = {
+  hendelseType: foreldrepenger_behandlingslager_behandling_familiehendelse_FamilieHendelseType;
+  hendelseDato?: string;
   antallBarn: number;
   dødfødsel: boolean;
-  hendelseDato?: string;
-  hendelseType: foreldrepenger_behandlingslager_behandling_familiehendelse_FamilieHendelseType;
 };
 
 export type tjenester_fagsak_dto_LagreFagsakNotatDto = {
-  notat: string;
   saksnummer: string;
+  notat: string;
 };
 
 export type tjenester_fagsak_dto_SokefeltDto = {
@@ -4983,23 +4956,23 @@ export type tjenester_fagsak_dto_SokefeltDto = {
 
 export type tjenester_familiehendelse_FamiliehendelseRestTjeneste_AdopsjonFamilieHendelseDto = {
   antallBarn: number;
-  ektefellesBarn: boolean;
   fødselsdatoer: {
     [key: string]: string;
   };
-  mannAdoptererAlene: boolean;
   omsorgsovertakelseDato: string;
   omsorgsovertakelseVilkårType: foreldrepenger_behandlingslager_behandling_familiehendelse_OmsorgsovertakelseVilkårType;
+  ektefellesBarn: boolean;
+  mannAdoptererAlene: boolean;
 };
 
 export type tjenester_familiehendelse_FamiliehendelseRestTjeneste_FamilieHendelseDto = {
-  adopsjon?: tjenester_familiehendelse_FamiliehendelseRestTjeneste_AdopsjonFamilieHendelseDto;
   fødselTermin?: tjenester_familiehendelse_FamiliehendelseRestTjeneste_FødselTerminFamilieHendelseDto;
+  adopsjon?: tjenester_familiehendelse_FamiliehendelseRestTjeneste_AdopsjonFamilieHendelseDto;
 };
 
 export type tjenester_familiehendelse_FamiliehendelseRestTjeneste_FødselTerminFamilieHendelseDto = {
-  fødselsdato?: string;
   termindato?: string;
+  fødselsdato?: string;
 };
 
 export type tjenester_infotrygd_InfotrygdVedtakDto = {
@@ -5009,12 +4982,12 @@ export type tjenester_infotrygd_InfotrygdVedtakDto = {
 
 export type tjenester_infotrygd_InfotrygdVedtakDto_Arbeidsforhold = {
   arbeidsgiverOrgnr: string;
-  identdato: string;
   inntekt: number;
   inntektsperiode?: tjenester_infotrygd_InfotrygdVedtakDto_InfotrygdKode;
-  opprinneligIdentdato: string;
   refusjon: boolean;
   refusjonTom?: string;
+  identdato: string;
+  opprinneligIdentdato: string;
 };
 
 export type tjenester_infotrygd_InfotrygdVedtakDto_InfotrygdKode = {
@@ -5028,45 +5001,45 @@ export type tjenester_infotrygd_InfotrygdVedtakDto_Periode = {
 };
 
 export type tjenester_infotrygd_InfotrygdVedtakDto_SakDto = {
-  nivå?: string;
-  registrert: string;
   resultat?: string;
+  registrert: string;
   sakId?: string;
   type?: string;
-  undervalg?: string;
-  valg?: string;
   vedtatt: string;
+  valg?: string;
+  undervalg?: string;
+  nivå?: string;
 };
 
 export type tjenester_infotrygd_InfotrygdVedtakDto_Utbetaling = {
-  arbeidsgiverOrgnr?: string;
-  dagsats: number;
-  erRefusjon: boolean;
-  identdato: string;
-  opprinneligIdentdato: string;
   periode: tjenester_infotrygd_InfotrygdVedtakDto_Periode;
   utbetalingsgrad: number;
+  arbeidsgiverOrgnr?: string;
+  erRefusjon: boolean;
+  dagsats: number;
+  identdato: string;
+  opprinneligIdentdato: string;
 };
 
 export type tjenester_infotrygd_InfotrygdVedtakDto_Vedtak = {
-  arbeidsforhold?: Array<tjenester_infotrygd_InfotrygdVedtakDto_Arbeidsforhold>;
-  arbeidskategori?: tjenester_infotrygd_InfotrygdVedtakDto_InfotrygdKode;
   behandlingstema?: tjenester_infotrygd_InfotrygdVedtakDto_InfotrygdKode;
-  dekningsgrad: number;
-  fødselsdatoBarn?: string;
-  gradering?: number;
   identdato: string;
   opphørFom?: string;
   opprinneligIdentdato: string;
   periode: tjenester_infotrygd_InfotrygdVedtakDto_Periode;
   registrert: string;
   saksbehandlerId: string;
+  arbeidskategori?: tjenester_infotrygd_InfotrygdVedtakDto_InfotrygdKode;
+  arbeidsforhold?: Array<tjenester_infotrygd_InfotrygdVedtakDto_Arbeidsforhold>;
+  dekningsgrad: number;
+  fødselsdatoBarn?: string;
+  gradering?: number;
   utbetalinger?: Array<tjenester_infotrygd_InfotrygdVedtakDto_Utbetaling>;
 };
 
 export type tjenester_infotrygd_InfotrygdVedtakDto_VedtakKjede = {
-  behandlingstema: tjenester_infotrygd_InfotrygdVedtakDto_InfotrygdKode;
   opprinneligIdentdato: string;
+  behandlingstema: tjenester_infotrygd_InfotrygdVedtakDto_InfotrygdKode;
   vedtak: Array<tjenester_infotrygd_InfotrygdVedtakDto_Vedtak>;
 };
 
@@ -5075,15 +5048,15 @@ export type foreldrepenger_behandlingslager_behandling_dokument_MellomlagringTyp
 
 export type tjenester_mellomlagring_MellomlagringRestTjeneste_HentMellomlagringDto = {
   behandlingUuid: string;
-  dokumentMal?: foreldrepenger_behandlingslager_behandling_dokument_DokumentMalType;
   type?: foreldrepenger_behandlingslager_behandling_dokument_MellomlagringType;
+  dokumentMal?: foreldrepenger_behandlingslager_behandling_dokument_DokumentMalType;
 };
 
 export type tjenester_mellomlagring_MellomlagringRestTjeneste_MellomlagringDto = {
   behandlingUuid: string;
+  type?: foreldrepenger_behandlingslager_behandling_dokument_MellomlagringType;
   dokumentMal?: foreldrepenger_behandlingslager_behandling_dokument_DokumentMalType;
   innhold?: string;
-  type?: foreldrepenger_behandlingslager_behandling_dokument_MellomlagringType;
 };
 
 export type foreldrepenger_behandlingslager_aktør_OrganisasjonsEnhet = {
@@ -5093,18 +5066,17 @@ export type foreldrepenger_behandlingslager_aktør_OrganisasjonsEnhet = {
 
 export type foreldrepenger_tilganger_InnloggetNavAnsattDto = {
   brukernavn: string;
-  funksjonellTid?: string;
-  kanBehandleKode6: boolean;
-  kanOppgavestyre: boolean;
-  kanOverstyre: boolean;
+  navn: string;
   kanSaksbehandle: boolean;
   kanVeilede: boolean;
-  navn: string;
+  kanOverstyre: boolean;
+  kanOppgavestyre: boolean;
+  funksjonellTid?: string;
 };
 
 export type tjenester_saksbehandler_dto_InitLinksDto = {
-  behandlendeEnheter?: Array<foreldrepenger_behandlingslager_aktør_OrganisasjonsEnhet>;
   innloggetBruker?: foreldrepenger_tilganger_InnloggetNavAnsattDto;
+  behandlendeEnheter?: Array<foreldrepenger_behandlingslager_aktør_OrganisasjonsEnhet>;
   links?: Array<rest_ResourceLink>;
   sakLinks?: Array<rest_ResourceLink>;
 };

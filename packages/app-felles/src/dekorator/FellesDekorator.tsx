@@ -9,6 +9,7 @@ import {
   DekoratorMedFeilviserSakIndex,
   type Feilmelding,
   type Feilmeldingsdetaljer,
+  type VtpLenker,
 } from '@navikt/fp-sak-dekorator';
 
 import { ErrorType, type FpError } from '../restApiError/errorType';
@@ -37,6 +38,7 @@ interface Props {
   ansattnavn: string;
   gotToAppRoot: () => void;
   visTastatursnarveier?: () => void;
+  vtpLenker?: VtpLenker;
 }
 
 export const FellesDekorator = ({
@@ -51,12 +53,14 @@ export const FellesDekorator = ({
   ansattnavn,
   gotToAppRoot,
   visTastatursnarveier,
+  vtpLenker,
 }: Props) => {
   const errorMessages = useRestApiError();
   const { removeErrorMessages } = useRestApiErrorDispatcher();
 
   const gåTilRot = (e: React.SyntheticEvent) => {
     if (e.type === 'click') {
+      removeErrorMessages();
       gotToAppRoot();
     }
     if (e.type === 'contextmenu') {
@@ -79,6 +83,7 @@ export const FellesDekorator = ({
   return (
     <DekoratorMedFeilviserSakIndex
       tittel={tittel}
+      tittelLenke="/"
       tittelCallback={gåTilRot}
       navAnsattNavn={ansattnavn}
       feilmeldinger={hideErrorMessages ? [] : formaterFeilmeldinger(errorMessages, queryStrings, crashMessage)}
@@ -89,6 +94,7 @@ export const FellesDekorator = ({
       theme={theme}
       setTheme={setTheme}
       visTastatursnarveier={visTastatursnarveier}
+      vtpLenker={vtpLenker}
     />
   );
 };

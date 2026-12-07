@@ -2,7 +2,7 @@ import React, { type ReactElement, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
 import { ArrowLeftIcon, ArrowRightIcon, ScissorsIcon, XMarkIcon } from '@navikt/aksel-icons';
-import { Box, Button, HStack, Label, VStack } from '@navikt/ds-react';
+import { Box, Button, Heading, HStack, VStack } from '@navikt/ds-react';
 import { AksjonspunktHelpTextHTML, EditedIcon } from '@navikt/ft-ui-komponenter';
 import { calcDays } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
@@ -228,10 +228,10 @@ export const UttakPeriodePanel = ({
     <Box borderWidth="1" padding="space-16">
       <VStack gap="space-16">
         <HStack align="center" justify="space-between">
-          <Label size="small">
+          <Heading level="3" size="xsmall">
             <FormattedMessage id="UttakTimeLineData.PeriodeData.Detaljer" />
             {!erValgtPeriodeEøsPeriode && !!valgtPeriode.begrunnelse && !harÅpentAksjonspunkt && <EditedIcon />}
-          </Label>
+          </Heading>
           {!isReadOnly && erHovedsøkersPeriode && !erValgtPeriodeEøsPeriode && !erRevurderingFørEndringsdato && (
             <>
               <Button

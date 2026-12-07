@@ -61,7 +61,6 @@ const AKTØR_INFO = {
 const NAV_ANSATT = {
   navn: 'Espen Saksbehandler',
   brukernavn: 'E232323',
-  kanBehandleKode6: true,
   kanOppgavestyre: true,
   kanOverstyre: true,
   kanSaksbehandle: true,

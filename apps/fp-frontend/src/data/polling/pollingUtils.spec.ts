@@ -110,6 +110,18 @@ describe('pollingUtils', () => {
     expect(setPending.mock.calls).toEqual([[true], [false]]);
   });
 
+  it('skal hente fallback relativt når location er absolutt med intern vertsadresse', async () => {
+    vi.mocked(doGetRequest)
+      .mockRejectedValueOnce(
+        lagHttpFeil({ status: 'HALTED', location: 'http://fpsak:8080/fpsak/api/behandling?uuid=123' }),
+      )
+      .mockResolvedValueOnce(behandling);
+
+    await expect(doPolling(lagRespons(), vi.fn())).resolves.toEqual(behandling);
+
+    expect(doGetRequest).toHaveBeenLastCalledWith('/fpsak/api/behandling?uuid=123');
+  });
+
   it('skal avslutte ventestatus og bevare feil fra fallback', async () => {
     const feil = new TypeError('Failed to fetch');
     vi.mocked(doGetRequest)

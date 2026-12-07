@@ -42,6 +42,7 @@ export const MedAksjonspunkt: Story = {
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING)],
     opptjening: {
+      harAktivitetSomKanGiOpptjening: true,
       fastsattOpptjening: {
         opptjeningFom: '2018-12-25',
         opptjeningTom: '2019-10-24',
@@ -136,6 +137,7 @@ export const UtenAksjonspunkt: Story = {
   args: {
     aksjonspunkterForPanel: [],
     opptjening: {
+      harAktivitetSomKanGiOpptjening: true,
       fastsattOpptjening: {
         opptjeningFom: '2018-11-30',
         opptjeningTom: '2019-09-29',
@@ -177,6 +179,7 @@ export const MedToLikePerioderForSammeAktivitetstype: Story = {
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING)],
     opptjening: {
+      harAktivitetSomKanGiOpptjening: true,
       fastsattOpptjening: {
         opptjeningFom: '2018-12-25',
         opptjeningTom: '2019-10-24',
@@ -231,6 +234,7 @@ export const MedAlleOpptjeningsaktiviteterFiltrertBort: Story = {
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING)],
     opptjening: {
+      harAktivitetSomKanGiOpptjening: true,
       fastsattOpptjening: {
         opptjeningFom: '2018-12-25',
         opptjeningTom: '2019-10-24',

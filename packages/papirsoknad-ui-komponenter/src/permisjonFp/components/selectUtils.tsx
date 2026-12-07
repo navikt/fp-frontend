@@ -12,11 +12,13 @@ export const mapUttakPeriodeTyper = (uttakPeriodeTyper: KodeverkMedNavn<'UttakPe
     ));
 
 export const mapMorsAktiviteter = (aktiviteter: KodeverkMedNavn<'MorsAktivitet'>[]): ReactElement[] =>
-  aktiviteter.map(({ kode, navn }) => (
-    <option value={kode} key={kode}>
-      {navn}
-    </option>
-  ));
+  aktiviteter
+    .filter(({ kode }) => kode !== '-')
+    .map(({ kode, navn }) => (
+      <option value={kode} key={kode}>
+        {navn}
+      </option>
+    ));
 
 const gyldigArbeidskategori = new Set<Arbeidskategori>(['ARBEIDSTAKER', 'SELVSTENDIG_NÆRINGSDRIVENDE', 'FRILANSER']);
 

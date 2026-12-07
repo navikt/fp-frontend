@@ -27,6 +27,8 @@
   "TilretteleggingFormFeil.PeriodeIkkeLagtTil": "Det er minst en periode som er lagt til men ikke ferdigstilt",
   "TilretteleggingFormFeil.ArbeidsforholdUtenTilrettelegging": "Alle arbeidsforhold med svangerskapspenger må ha minst en tilretteleggingsperiode",
   "TilretteleggingFormFeil.ValgtSvpVedGyldig100Permisjon": "Arbeidsforhold med gyldig permisjon på 100% kan ikke ha svangerskapspenger",
+  "TilretteleggingFormFeil.DuplikateTilretteleggingDatoer": "Tilrettelegginger i samme arbeidsforhold kan ikke starte på samme dato",
+  "TilretteleggingFormFeil.DelvisTilretteleggingUtenProsent": "Delvis tilrettelegging må ha arbeidsprosent eller overstyrt utbetalingsgrad",
 
   "ArbeidsforholdPanel.TilretteleggingTidligereEnn": "Tilrettelegging fra og med må være tidligere enn {dato}",
   "ArbeidsforholdPanel.DatoForTilrettelegging": "Dato for tilrettelegging fra lege eller jordmor",

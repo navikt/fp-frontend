@@ -1,6 +1,6 @@
 import type { BehandlingStatus, FagsakStatus, NavAnsatt } from '@navikt/fp-types';
 
-import { kanOverstyreAccess, writeAccess } from './access';
+import { getAccessRights, kanOverstyreAccess, writeAccess } from './access';
 
 const FagsakStatusValues = new Set<FagsakStatus>(['OPPR', 'UBEH', 'LOP', 'AVSLU']);
 
@@ -74,6 +74,7 @@ describe('access', () => {
         expect(access).toHaveProperty('isEnabled', expected);
       });
     });
+
   });
 
   describe('kanOverstyreAccess', () => {
@@ -148,6 +149,34 @@ describe('access', () => {
 
         expect(access).toHaveProperty('isEnabled', expected);
       });
+    });
+
+    it.each(['REBEREGN-FERIEPENGER', 'RE-UTSATT-START'])(
+      'skal ikke kunne overstyre behandling med årsak %s',
+      årsak => {
+        const rettigheter = getAccessRights(
+          saksbehandlerOgOverstyrerAnsatt,
+          validFagsakStatus,
+          validBehandlingStatus,
+          'BT-004',
+          [årsak],
+        );
+
+        expect(rettigheter.kanOverstyreAccess).toEqual({ employeeHasAccess: true, isEnabled: false });
+        expect(rettigheter.writeAccess.isEnabled).toBe(true);
+      },
+    );
+
+    it('skal kunne overstyre revurdering uten årsak som beholder uttak', () => {
+      const rettigheter = getAccessRights(
+        saksbehandlerOgOverstyrerAnsatt,
+        validFagsakStatus,
+        validBehandlingStatus,
+        'BT-004',
+        ['RE-ENDRING-FRA-BRUKER'],
+      );
+
+      expect(rettigheter.kanOverstyreAccess.isEnabled).toBe(true);
     });
   });
 });

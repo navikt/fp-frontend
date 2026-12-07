@@ -127,6 +127,32 @@ export const IngenBehandlinger: Story = {
   },
 };
 
+export const KlageOgKlageTilbakekreving: Story = {
+  args: {
+    skalViseAlleBehandlinger: true,
+    behandlinger: [
+      lagFagsakBehandling({
+        behandlendeEnhetId: '4812',
+        behandlendeEnhetNavn: 'Nav familie- og pensjonsytelser Bergen',
+        uuid: '1',
+        type: 'BT-003',
+        klageTilbakekreving: false,
+        status: 'UTRED',
+        opprettet: '2017-08-02T02:04:25.455',
+      }),
+      lagFagsakBehandling({
+        behandlendeEnhetId: '4812',
+        behandlendeEnhetNavn: 'Nav familie- og pensjonsytelser Bergen',
+        uuid: '2',
+        type: 'BT-003',
+        klageTilbakekreving: true,
+        status: 'UTRED',
+        opprettet: '2017-08-01T02:04:25.455',
+      }),
+    ],
+  },
+};
+
 export const TilbakekrevingUtenFptilbakeKodeverk: Story = {
   args: {
     alleKodeverkTilbakekreving: undefined,
