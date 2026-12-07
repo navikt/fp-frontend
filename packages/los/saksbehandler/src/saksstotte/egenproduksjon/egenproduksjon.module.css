@@ -25,6 +25,11 @@
   padding: var(--ax-space-12) var(--ax-space-24) var(--ax-space-12) var(--ax-space-8);
 }
 
+/* display: flex over overstyrer hidden-attributtet */
+.rad[hidden] {
+  display: none;
+}
+
 .verdi {
   font-variant-numeric: tabular-nums;
   margin: 0;

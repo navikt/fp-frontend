@@ -25,7 +25,8 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
   const [åpen, setÅpen] = useState(startÅpen);
   const [visDetaljer, setVisDetaljer] = useState(false);
   const panelId = useId();
-  const detaljerId = useId();
+  const utenTotrinnId = useId();
+  const medTotrinnId = useId();
 
   return (
     <VStack gap="space-12">
@@ -57,7 +58,7 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
               type="button"
               className={styles['ekspander']}
               aria-expanded={visDetaljer}
-              aria-controls={detaljerId}
+              aria-controls={`${utenTotrinnId} ${medTotrinnId}`}
               onClick={() => setVisDetaljer(!visDetaljer)}
             >
               <BodyShort as="span" textColor="subtle">
@@ -70,16 +71,22 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
               )}
             </button>
           </dt>
-          {visDetaljer ? (
-            <dd className={styles['verdi']} />
-          ) : (
-            <Verdi verdi={tall.ferdigbehandletUtenTotrinn + tall.ferdigbehandletMedTotrinn} />
-          )}
+          <Verdi verdi={tall.ferdigbehandletUtenTotrinn + tall.ferdigbehandletMedTotrinn} />
         </div>
-        <div id={detaljerId} hidden={!visDetaljer}>
-          <Rad id="Egenproduksjon.UtenTotrinn" verdi={tall.ferdigbehandletUtenTotrinn} detalj />
-          <Rad id="Egenproduksjon.MedTotrinn" verdi={tall.ferdigbehandletMedTotrinn} detalj />
-        </div>
+        <Rad
+          radId={utenTotrinnId}
+          id="Egenproduksjon.UtenTotrinn"
+          verdi={tall.ferdigbehandletUtenTotrinn}
+          detalj
+          skjult={!visDetaljer}
+        />
+        <Rad
+          radId={medTotrinnId}
+          id="Egenproduksjon.MedTotrinn"
+          verdi={tall.ferdigbehandletMedTotrinn}
+          detalj
+          skjult={!visDetaljer}
+        />
         {tall.besluttet !== undefined && <Rad id="Egenproduksjon.Besluttet" verdi={tall.besluttet} />}
         {tall.returnert !== undefined && <Rad id="Egenproduksjon.Returnert" verdi={tall.returnert} />}
         <Rad id="Egenproduksjon.PåVent" verdi={tall.påVent} />
@@ -89,8 +96,20 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
   );
 };
 
-const Rad = ({ id, verdi, detalj = false }: { id: string; verdi: number; detalj?: boolean }) => (
-  <div className={`${styles['rad']} ${detalj ? styles['detalj'] : ''}`}>
+const Rad = ({
+  id,
+  verdi,
+  detalj = false,
+  radId,
+  skjult = false,
+}: {
+  id: string;
+  verdi: number;
+  detalj?: boolean;
+  radId?: string;
+  skjult?: boolean;
+}) => (
+  <div id={radId} hidden={skjult} className={`${styles['rad']} ${detalj ? styles['detalj'] : ''}`}>
     <BodyShort as="dt" textColor="subtle">
       <FormattedMessage id={id} />
     </BodyShort>
