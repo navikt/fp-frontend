@@ -1,6 +1,6 @@
 /** Typer for VTP sitt endepunkt `GET /rest/api/testscenarios/v2/scenarioer` (kun lokalt). */
 
-export type VtpMerkelapp = {
+type VtpMerkelapp = {
   tekst: string;
   avvik: boolean;
 };
