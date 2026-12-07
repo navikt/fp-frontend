@@ -46,7 +46,7 @@ export const VtpTestdataModal = ({ lenker }: Props) => {
           <FormattedMessage id="VtpTestdataModal.Knapp" />
         </InternalHeader.Button>
       </Dialog.Trigger>
-      <Dialog.Popup width="fit-content" style={{ width: 'min(94dvw, 1400px)' }}>
+      <Dialog.Popup width="1400px">
         <Dialog.Header>
           <Dialog.Title>
             <FormattedMessage id="VtpTestdataModal.Tittel" />
