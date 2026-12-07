@@ -58,9 +58,10 @@
     "typescript": "6.0.3"
   },
   "resolutions": {
-    "@hey-api/json-schema-ref-parser/js-yaml": "^4.3.0",
+    "@hey-api/json-schema-ref-parser/js-yaml": "^4.3.2",
     "@joshwooding/vite-plugin-react-docgen-typescript/glob": "14.0.6",
-    "cross-spawn": "7.1.2"
+    "cross-spawn": "7.1.2",
+    "node-gyp/tar": "^8.0.2"
   },
   "lint-staged": {
     "{packages,apps}/**/*.{js,jsx,ts,tsx,cjs,mjs}": "eslint --cache --fix  --config packages/config/eslint/eslint.config.mjs",
