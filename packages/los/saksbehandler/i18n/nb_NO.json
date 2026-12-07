@@ -95,5 +95,13 @@
   "NotatModal.SkrivNotat": "Legg til notat på reservasjon",
   "NotatModal.Notat": "Notat",
 
-  "AvsluttedeOppgaverDialog.Tittel": "Avsluttede oppgaver – {sakslisteNavn}"
+  "AvsluttedeOppgaverDialog.Tittel": "Avsluttede oppgaver – {sakslisteNavn}",
+
+  "Egenproduksjon.Besluttet": "Besluttet",
+  "Egenproduksjon.Ferdigbehandlet": "Ferdigbehandlet",
+  "Egenproduksjon.MedTotrinn": "Med totrinn",
+  "Egenproduksjon.PåVent": "Satt på vent",
+  "Egenproduksjon.Tittel": "Dine saker i dag",
+  "Egenproduksjon.UtenTotrinn": "Uten totrinn",
+  "Egenproduksjon.VenterPåBeslutter": "Venter på beslutter"
 }
