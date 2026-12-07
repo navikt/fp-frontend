@@ -4,6 +4,8 @@ import { FormattedMessage } from 'react-intl';
 import { BarChartIcon, ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons';
 import { BodyShort, Heading, HStack, VStack } from '@navikt/ds-react';
 
+import type { LosSaksbehandlerMessageId } from '../../../i18n/messageIds';
+
 import styles from './egenproduksjon.module.css';
 
 export type EgenproduksjonTall = {
@@ -103,7 +105,7 @@ const Rad = ({
   radId,
   skjult = false,
 }: {
-  id: string;
+  id: LosSaksbehandlerMessageId;
   verdi: number;
   detalj?: boolean;
   radId?: string;
