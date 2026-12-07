@@ -1,103 +1,20 @@
-import { useState } from 'react';
-
-import { composeStories, composeStory, type Decorator } from '@storybook/react';
+import { composeStories } from '@storybook/react';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { BEHANDLING_SNARVEG_IDER } from '../snarveger/snarvegDefinisjoner';
-import { SnarvegerProvider, useRegistrerSnarveg } from '../snarveger/SnarvegerContext';
-import { useGlobalSnarveger } from '../snarveger/useGlobalSnarveger';
 import * as stories from './FagsakProfileIndex.stories';
 
 import styles from './fagsakProfileIndex.module.css';
 
-const { BehandlingErValgt, BehandlingErIkkeValgt, FptilbakeKodeverkManglar } = composeStories(stories);
-
-const SnarvegLytter = () => {
-  useGlobalSnarveger();
-  return null;
-};
-
-const UtvidedeDetaljer = ({
-  Story,
-  args,
-}: {
-  Story: Parameters<Decorator>[0];
-  args: Parameters<Decorator>[1]['args'];
-}) => {
-  const [utvidet, setUtvidet] = useState(true);
-  useRegistrerSnarveg(BEHANDLING_SNARVEG_IDER.UTVID_DETALJER, () => setUtvidet(false));
-  return <Story args={{ ...args, visUtvidetBehandlingDetaljer: utvidet }} />;
-};
-
-const BehandlingMedSnarveger = composeStory(
-  {
-    ...stories.BehandlingErValgt,
-    decorators: [
-      Story => (
-        <SnarvegerProvider>
-          <SnarvegLytter />
-          <Story />
-        </SnarvegerProvider>
-      ),
-    ],
-  },
-  stories.default,
-);
-
-const BehandlingMedUtvidedeDetaljer = composeStory(
-  {
-    ...stories.BehandlingErValgt,
-    decorators: [
-      (Story, context) => (
-        <SnarvegerProvider>
-          <SnarvegLytter />
-          <UtvidedeDetaljer Story={Story} args={context.args} />
-        </SnarvegerProvider>
-      ),
-    ],
-  },
-  stories.default,
-);
+const {
+  BehandlingErValgt,
+  BehandlingErIkkeValgt,
+  FptilbakeKodeverkManglar,
+  BehandlingMedSnarveger,
+  BehandlingMedUtvidedeDetaljer,
+} = composeStories(stories);
 
 describe('FagsakProfileIndex', () => {
-  it('skal vise skjult velger og fokusere valgt behandling med B-snarveien', async () => {
-    await BehandlingMedUtvidedeDetaljer.run();
-    const valgtKort = await screen.findByTestId('card-select-selected');
-    const skjultContainer = valgtKort.closest(`.${styles['skjulUtvidetBehandlingDetaljer']}`);
-    expect(skjultContainer).toBeInTheDocument();
-
-    await userEvent.keyboard('b');
-
-    expect(skjultContainer).toHaveClass(styles['visUtvidetBehandlingDetaljer']!);
-    expect(
-      within(await screen.findByTestId('card-select-option-1')).getByRole('button', { name: 'Førstegangsbehandling' }),
-    ).toHaveFocus();
-  });
-
-  it('skal fokusere valgt rad med B-snarveien når valgt behandling ikke er første rad', async () => {
-    await BehandlingMedSnarveger.run();
-    await screen.findByText('Førstegangsbehandling');
-
-    await userEvent.keyboard('b');
-
-    const valgtRad = within(await screen.findByTestId('card-select-option-1')).getByRole('button', {
-      name: 'Førstegangsbehandling',
-    });
-    await waitFor(() => expect(valgtRad).toHaveFocus());
-    expect(screen.getAllByTestId(/^card-select-option-/)[0]).toHaveAttribute('data-testid', 'card-select-option-2');
-
-    await userEvent.keyboard('{ArrowUp}');
-
-    expect(
-      within(screen.getByTestId('card-select-option-2')).getByRole('button', { name: /Revurdering/ }),
-    ).toHaveFocus();
-
-    await userEvent.keyboard('b');
-
-    expect(valgtRad).toHaveFocus();
-  });
-
   it('skal vise en behandling i liste når behandling er valgt', async () => {
     await BehandlingErValgt.run();
 
@@ -198,5 +115,42 @@ describe('FagsakProfileIndex', () => {
     expect(params.get('stotte')).toBe('historikk');
     expect(window.location.hash).toBe('#detaljer');
     expect(screen.queryAllByTestId(/^card-select-option-/)).toHaveLength(0);
+  });
+
+  it('skal vise skjult velger og fokusere valgt behandling med B-snarveien', async () => {
+    await BehandlingMedUtvidedeDetaljer.run();
+    const valgtKort = await screen.findByTestId('card-select-selected');
+    const skjultContainer = valgtKort.closest(`.${styles['skjulUtvidetBehandlingDetaljer']}`);
+    expect(skjultContainer).toBeInTheDocument();
+
+    await userEvent.keyboard('b');
+
+    expect(skjultContainer).toHaveClass(styles['visUtvidetBehandlingDetaljer']!);
+    expect(
+      within(await screen.findByTestId('card-select-option-1')).getByRole('button', { name: 'Førstegangsbehandling' }),
+    ).toHaveFocus();
+  });
+
+  it('skal fokusere valgt rad med B-snarveien når valgt behandling ikke er første rad', async () => {
+    await BehandlingMedSnarveger.run();
+    await screen.findByText('Førstegangsbehandling');
+
+    await userEvent.keyboard('b');
+
+    const valgtRad = within(await screen.findByTestId('card-select-option-1')).getByRole('button', {
+      name: 'Førstegangsbehandling',
+    });
+    await waitFor(() => expect(valgtRad).toHaveFocus());
+    expect(screen.getAllByTestId(/^card-select-option-/)[0]).toHaveAttribute('data-testid', 'card-select-option-2');
+
+    await userEvent.keyboard('{ArrowUp}');
+
+    expect(
+      within(screen.getByTestId('card-select-option-2')).getByRole('button', { name: /Revurdering/ }),
+    ).toHaveFocus();
+
+    await userEvent.keyboard('b');
+
+    expect(valgtRad).toHaveFocus();
   });
 });
