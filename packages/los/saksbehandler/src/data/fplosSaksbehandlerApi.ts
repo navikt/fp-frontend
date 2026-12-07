@@ -17,6 +17,15 @@ import type {
 
 export { losKodeverkOptions, flyttReservasjon } from '@navikt/fp-los-felles';
 
+export type EgenproduksjonDto = {
+  ferdigbehandletUtenTotrinn: number;
+  ferdigbehandletMedTotrinn: number;
+  påVent: number;
+  venterPåBeslutter: number;
+  besluttet: number;
+  returnert: number;
+};
+
 const kyExtended = ky.extend({
   retry: 0,
   timeout: 15_000,
@@ -38,6 +47,7 @@ export const LosUrl = {
   ...LosUrlFelles,
   SØK_FAGSAK: wrapUrl('/fpsak/api/fagsak/sok'),
   SAKSBEHANDLER_KØ_STATISTIKK: wrapUrl('/fplos/api/saksbehandler/nøkkeltall/statistikk-oppgave-filter'),
+  EGENPRODUKSJON: wrapUrl('/fplos/api/saksbehandler/nøkkeltall/egenproduksjon'),
   SAKSLISTE: wrapUrl('/fplos/api/saksbehandler/saksliste'),
   RESERVERTE_OPPGAVER: wrapUrl('/fplos/api/reservasjon/reserverte-oppgaver'),
   TIDLIGERE_RESERVERTE: wrapUrl('/fplos/api/reservasjon/tidligere-reserverte'),
@@ -87,6 +97,12 @@ export const saksbehandlerKøStatistikkOptions = (sakslisteId: number) =>
     queryKey: [LosUrl.SAKSBEHANDLER_KØ_STATISTIKK, sakslisteId],
     queryFn: () =>
       kyExtended.get(LosUrl.SAKSBEHANDLER_KØ_STATISTIKK, { searchParams: { sakslisteId } }).json<KøStatistikkDto[]>(),
+  });
+
+export const egenproduksjonOptions = () =>
+  queryOptions({
+    queryKey: [LosUrl.EGENPRODUKSJON],
+    queryFn: () => kyExtended.get(LosUrl.EGENPRODUKSJON).json<EgenproduksjonDto>(),
   });
 
 export const sakslisteOptions = () =>

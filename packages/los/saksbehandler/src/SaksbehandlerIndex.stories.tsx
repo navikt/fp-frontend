@@ -209,6 +209,16 @@ const meta = preview.meta({
       http.post(LosUrl.OPPHEV_OPPGAVERESERVASJON, () => HttpResponse.json({})),
       http.post(LosUrl.FLYTT_RESERVASJON, () => HttpResponse.json({})),
       http.get(encodeURI(LosUrl.SAKSBEHANDLER_KØ_STATISTIKK), () => HttpResponse.json([])),
+      http.get(encodeURI(LosUrl.EGENPRODUKSJON), () =>
+        HttpResponse.json({
+          ferdigbehandletUtenTotrinn: 3,
+          ferdigbehandletMedTotrinn: 3,
+          påVent: 1,
+          venterPåBeslutter: 2,
+          besluttet: 4,
+          returnert: 1,
+        }),
+      ),
     );
   },
 

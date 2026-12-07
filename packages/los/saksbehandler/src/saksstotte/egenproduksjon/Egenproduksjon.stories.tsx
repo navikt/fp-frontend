@@ -28,7 +28,14 @@ export const Lukket: Story = {
 
 export const SomBeslutter: Story = {
   args: {
-    tall: { ferdigbehandletUtenTotrinn: 3, ferdigbehandletMedTotrinn: 3, venterPåBeslutter: 2, besluttet: 4, påVent: 1 },
+    tall: {
+      ferdigbehandletUtenTotrinn: 3,
+      ferdigbehandletMedTotrinn: 3,
+      venterPåBeslutter: 2,
+      besluttet: 4,
+      returnert: 1,
+      påVent: 1,
+    },
     startÅpen: true,
   },
 };

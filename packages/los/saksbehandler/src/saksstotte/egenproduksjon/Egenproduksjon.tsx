@@ -12,6 +12,7 @@ export type EgenproduksjonTall = {
   venterPåBeslutter: number;
   /** Kun satt når saksbehandler også har beslutterrolle */
   besluttet?: number;
+  returnert?: number;
   påVent: number;
 };
 
@@ -80,6 +81,7 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
           <Rad id="Egenproduksjon.MedTotrinn" verdi={tall.ferdigbehandletMedTotrinn} detalj />
         </div>
         {tall.besluttet !== undefined && <Rad id="Egenproduksjon.Besluttet" verdi={tall.besluttet} />}
+        {tall.returnert !== undefined && <Rad id="Egenproduksjon.Returnert" verdi={tall.returnert} />}
         <Rad id="Egenproduksjon.PåVent" verdi={tall.påVent} />
         <Rad id="Egenproduksjon.VenterPåBeslutter" verdi={tall.venterPåBeslutter} />
       </dl>
