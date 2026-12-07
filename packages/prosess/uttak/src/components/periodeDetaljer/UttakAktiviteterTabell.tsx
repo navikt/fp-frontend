@@ -291,7 +291,7 @@ export const UttakAktiviteterTabell = ({
                   <RhfNumericField
                     name={`aktiviteter.${index}.utbetalingsgrad`}
                     control={control}
-                    label={<FormattedMessage id="RenderUttakTable.PeriodeData.Utbetalingsgrad" />}
+                    label={<FormattedMessage id="RenderUttakTable.PeriodeData.UtbetalingsgradProsent" />}
                     hideLabel
                     className="ml-auto max-w-48 justify-items-end text-left"
                     htmlSize={8}
@@ -320,6 +320,7 @@ export const UttakAktiviteterTabell = ({
                     readOnly={isReadOnly}
                     forceTwoDecimalDigits
                   />
+                  %
                 </HStack>
               </Table.DataCell>
             </Table.Row>

@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useId } from 'react';
 import { FormattedMessage } from 'react-intl';
 
-import { Accordion, Heading, VStack } from '@navikt/ds-react';
+import { ExpansionCard, Table } from '@navikt/ds-react';
 
 import type {
   AlleKodeverk,
@@ -19,7 +19,7 @@ interface Props {
 }
 
 export const FeriepengerPanel = ({ feriepengegrunnlag, alleKodeverk, arbeidsgiverOpplysningerPerId }: Props) => {
-  const [erPanelÅpent, setErPanelÅpent] = useState(false);
+  const tittelId = useId();
 
   const { andeler } = feriepengegrunnlag;
 
@@ -30,32 +30,46 @@ export const FeriepengerPanel = ({ feriepengegrunnlag, alleKodeverk, arbeidsgive
   const opptjeningsår = finnListeMedOpptjeningsår(andeler);
 
   return (
-    <Accordion>
-      <Accordion.Item open={erPanelÅpent}>
-        <Accordion.Header onClick={() => setErPanelÅpent(!erPanelÅpent)}>
-          <Heading size="small" level="2">
-            <FormattedMessage id="TilkjentYtelse.Feriepenger.Tittel" />
-          </Heading>
-        </Accordion.Header>
-        <Accordion.Content>
-          <VStack gap="space-16">
-            {opptjeningsår.map(år => (
-              <FeriepengerPrÅr
-                key={`tabell_${år}`}
-                alleAndeler={andeler}
-                opptjeningsår={år}
-                alleKodeverk={alleKodeverk}
-                arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
-              />
-            ))}
-          </VStack>
-        </Accordion.Content>
-      </Accordion.Item>
-    </Accordion>
+    <ExpansionCard size="small" aria-labelledby={tittelId}>
+      <ExpansionCard.Header>
+        <ExpansionCard.Title id={tittelId} size="small" as="h3">
+          <FormattedMessage id="TilkjentYtelse.Feriepenger.Tittel" />
+        </ExpansionCard.Title>
+      </ExpansionCard.Header>
+      <ExpansionCard.Content>
+        <Table aria-labelledby={tittelId}>
+          <Table.Header>
+            <Table.Row shadeOnHover={false}>
+              <Table.HeaderCell scope="col" textSize="small">
+                <FormattedMessage id="TilkjentYtelse.Feriepenger.Opptjeningsår" />
+              </Table.HeaderCell>
+              <Table.HeaderCell scope="col" textSize="small">
+                <FormattedMessage id="TilkjentYtelse.Feriepenger.AndelNavn" />
+              </Table.HeaderCell>
+              <Table.HeaderCell scope="col" textSize="small" align="right">
+                <FormattedMessage id="TilkjentYtelse.Feriepenger.GrunnlagRefusjon" />
+              </Table.HeaderCell>
+              <Table.HeaderCell scope="col" textSize="small" align="right">
+                <FormattedMessage id="TilkjentYtelse.Feriepenger.GrunnlagSøker" />
+              </Table.HeaderCell>
+            </Table.Row>
+          </Table.Header>
+          {opptjeningsår.map(år => (
+            <FeriepengerPrÅr
+              key={`tabell_${år}`}
+              alleAndeler={andeler}
+              opptjeningsår={år}
+              alleKodeverk={alleKodeverk}
+              arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
+            />
+          ))}
+        </Table>
+      </ExpansionCard.Content>
+    </ExpansionCard>
   );
 };
 
-const finnListeMedOpptjeningsår = (andeler: FeriepengegrunnlagAndel[]): number[] => {
+const finnListeMedOpptjeningsår = (andeler: FeriepengegrunnlagAndel[]) => {
   const årsliste = andeler.map(andel => andel.opptjeningsår).sort((a, b) => a - b);
   return [...new Set(årsliste)];
 };
