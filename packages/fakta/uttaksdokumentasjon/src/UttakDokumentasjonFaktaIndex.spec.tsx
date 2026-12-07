@@ -10,6 +10,7 @@ const {
   AksjonspunktSomErBekreftetOgBehandlingAvsluttet,
   AksjonspunktErBekreftetMenBehandlingErÅpen,
   UavklartePerioderMenIkkeAksjonspunktEnnå,
+  ReadonlyAutomatiskAvklartPeriodeAAReg,
 } = composeStories(stories);
 
 describe('UttakDokumentasjonFaktaIndex', () => {
@@ -19,26 +20,27 @@ describe('UttakDokumentasjonFaktaIndex', () => {
     render(<AksjonspunktMedUavklartePerioder submitCallback={lagre} />);
 
     expect(screen.getByText('Kontroller dokumentasjon')).toBeInTheDocument();
+    expect(screen.getAllByText('Til vurdering').length).toBeGreaterThan(0);
     expect(screen.getByText('Bekreft og fortsett').closest('button')).toBeDisabled();
 
-    expect(screen.getByText('08.01.2022 – 13.02.2022')).toBeInTheDocument();
+    expect(screen.getByText('08.01.2022 - 13.02.2022')).toBeInTheDocument();
     await userEvent.click(screen.getByLabelText('Godkjent'));
     await userEvent.click(screen.getByText('Oppdater'));
 
     await waitFor(() => expect(screen.getByText('Oppdater').closest('button')).toBeDisabled());
 
-    expect(screen.getByText('01.11.2022 – 07.01.2023')).toBeInTheDocument();
+    expect(screen.getByText('01.11.2022 - 07.01.2023')).toBeInTheDocument();
     await userEvent.click(screen.getByLabelText('Ikke godkjent'));
     await userEvent.click(screen.getByText('Oppdater'));
     await waitFor(() => expect(screen.getByText('Oppdater').closest('button')).toBeDisabled());
 
-    expect(screen.getByText('15.11.2022 – 20.11.2022')).toBeInTheDocument();
+    expect(screen.getByText('15.11.2022 - 20.11.2022')).toBeInTheDocument();
     await userEvent.click(screen.getByLabelText('Godkjent'));
     await userEvent.click(screen.getByText('Oppdater'));
 
     await waitFor(() => expect(screen.getByText('Oppdater').closest('button')).toBeDisabled());
 
-    expect(screen.getByText('18.11.2022 – 03.12.2022')).toBeInTheDocument();
+    expect(screen.getByText('18.11.2022 - 03.12.2022')).toBeInTheDocument();
     //Mors aktivitet tabell
     expect(screen.getByText('40% Utdanning')).toBeInTheDocument();
     expect(screen.getByText('Nei')).toBeInTheDocument();
@@ -202,9 +204,23 @@ describe('UttakDokumentasjonFaktaIndex', () => {
     await waitFor(() => expect(lagre).toHaveBeenCalledTimes(2));
   });
 
-  it('skal vise tabellrader som ikke kan ekspanderes når det ikke er aksjonspunkt', () => {
+  it('skal vise tabellrader uten aksjonspunktmarkeringer som ikke kan åpnes når det ikke er aksjonspunkt', async () => {
     render(<UavklartePerioderMenIkkeAksjonspunktEnnå />);
+    expect(screen.getByRole('heading', { name: 'Uttaksdokumentasjon' })).toBeInTheDocument();
     expect(screen.queryByText('Kontroller dokumentasjon')).not.toBeInTheDocument();
-    expect(screen.queryByAltText('Åpne rad')).not.toBeInTheDocument();
+    expect(screen.queryByText('Til vurdering')).not.toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Vurdering' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('08.01.2022 - 13.02.2022'));
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
+  });
+
+  it('skal ikke vise vurderingsalternativer for automatisk godkjent periode i lesemodus', async () => {
+    render(<ReadonlyAutomatiskAvklartPeriodeAAReg />);
+    expect(screen.getByText('Automatisk godkjent (Aa-reg)')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('18.11.2022 - 03.12.2022'));
+    expect(await screen.findByText('Mors arbeid i denne perioden (Aa-reg)')).toBeInTheDocument();
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
   });
 });

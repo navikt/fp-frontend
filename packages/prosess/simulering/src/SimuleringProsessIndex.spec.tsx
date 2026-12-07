@@ -74,6 +74,28 @@ describe('SimuleringProsessIndex', () => {
     ]);
   });
 
+  it('skal ikke forhåndsvise varsel når fritekst inneholder ugyldige tegn', async () => {
+    const forhåndsvis = vi.fn();
+
+    render(<AksjonspunktVurderFeilutbetaling previewFptilbakeCallback={forhåndsvis} />);
+
+    expect(await screen.findByText('Simulering')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('Opprett tilbakekreving, send varsel'));
+    await userEvent.type(screen.getByLabelText('Fritekst i varselet'), 'Ugyldig tegn ✓');
+
+    await userEvent.click(screen.getByText('Forhåndsvis varselbrev'));
+
+    expect(await screen.findByText('Feltet inneholder ugyldige tegn: ✓')).toBeInTheDocument();
+    expect(forhåndsvis).not.toHaveBeenCalled();
+
+    await userEvent.clear(screen.getByLabelText('Fritekst i varselet'));
+    await userEvent.type(screen.getByLabelText('Fritekst i varselet'), 'Gyldig tekst');
+    await userEvent.click(screen.getByText('Forhåndsvis varselbrev'));
+
+    await waitFor(() => expect(forhåndsvis).toHaveBeenCalledWith({ mottaker: '', fritekst: 'Gyldig tekst' }));
+  });
+
   it('skal vise og så skjule verdier i tabell', async () => {
     render(<AksjonspunktVurderFeilutbetaling />);
 

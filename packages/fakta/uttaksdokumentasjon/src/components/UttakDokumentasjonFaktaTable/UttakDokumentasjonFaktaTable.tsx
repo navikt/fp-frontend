@@ -2,16 +2,14 @@ import { useState } from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import { BodyShort, Table } from '@navikt/ds-react';
+import { PeriodLabel } from '@navikt/ft-ui-komponenter';
 import { calcDaysAndWeeks } from '@navikt/ft-utils';
 
 import { type DokumentasjonVurderingBehov, type UttakType } from '@navikt/fp-types';
 
-import { getFormatertPeriode } from '../../utils/periodeUtils';
 import { UttakDokumentasjonFaktaDetailForm } from '../UttakDokumentasjonFaktaDetailForm';
 import { getUttakÅrsakTekst } from './uttakÅrsak';
 import { UttakVurderingStatus } from './UttakVurderingStatus';
-
-import styles from './uttakDokumentasjonFaktaTable.module.css';
 
 const finnType = (type: UttakType) => {
   if (type === 'UTSETTELSE') {
@@ -35,6 +33,7 @@ interface Props {
   dokumentasjonVurderingBehov: DokumentasjonVurderingBehov[];
   oppdaterDokBehov: (dokBehov: DokumentasjonVurderingBehov[]) => void;
   readOnly: boolean;
+  harAksjonspunkt: boolean;
   setDirty: (isDirty: boolean) => void;
 }
 
@@ -42,9 +41,13 @@ export const UttakDokumentasjonFaktaTable = ({
   dokumentasjonVurderingBehov,
   oppdaterDokBehov,
   readOnly,
+  harAksjonspunkt,
   setDirty,
 }: Props) => {
   const [valgtDokBehovFomDatoer, setValgtDokBehovFomDatoer] = useState<string[]>(() => {
+    if (!harAksjonspunkt) {
+      return [];
+    }
     const fom = dokumentasjonVurderingBehov.find(oa => !oa.vurdering)?.fom;
     return fom ? [fom] : [];
   });
@@ -76,11 +79,16 @@ export const UttakDokumentasjonFaktaTable = ({
     setDirty(true);
   };
 
+  // Automatisk avklarte perioder kan ha vurdering selv om aksjonspunktet ikke finnes
+  const visVurdering = harAksjonspunkt || dokumentasjonVurderingBehov.some(behov => !!behov.vurdering);
+
   return (
     <Table>
       <Table.Header>
         <Table.Row>
-          {HEADER_TEXT_CODES.map(headerId => (
+          {HEADER_TEXT_CODES.filter(
+            headerId => visVurdering || headerId !== 'UttakDokumentasjonFaktaTable.Vurdering',
+          ).map(headerId => (
             <Table.HeaderCell key={headerId} scope="col">
               <FormattedMessage id={headerId} />
             </Table.HeaderCell>
@@ -89,52 +97,48 @@ export const UttakDokumentasjonFaktaTable = ({
         </Table.Row>
       </Table.Header>
       <Table.Body>
-        {dokumentasjonVurderingBehov.map(behov => {
-          const kolonner = (
-            <>
+        {dokumentasjonVurderingBehov.map(behov => (
+          <Table.ExpandableRow
+            key={behov.fom + behov.tom}
+            open={valgtDokBehovFomDatoer.includes(behov.fom)}
+            onOpenChange={() => velgDokBehovFomDato(behov.fom)}
+            expansionDisabled={!harAksjonspunkt && !behov.vurdering}
+            expandOnRowClick
+            shadeOnHover
+            togglePlacement="right"
+            content={
+              valgtDokBehovFomDatoer.includes(behov.fom) && (
+                <UttakDokumentasjonFaktaDetailForm
+                  key={behov.fom}
+                  behov={behov}
+                  readOnly={readOnly}
+                  submit={oppdaterPeriode}
+                  cancel={() => velgDokBehovFomDato(behov.fom)}
+                />
+              )
+            }
+          >
+            <Table.DataCell>
+              <PeriodLabel dateStringFom={behov.fom} dateStringTom={behov.tom} />
+            </Table.DataCell>
+            <Table.DataCell>
+              <BodyShort>{calcDaysAndWeeks(behov.fom, behov.tom).formattedString}</BodyShort>
+            </Table.DataCell>
+            <Table.DataCell>{finnType(behov.type)}</Table.DataCell>
+            <Table.DataCell>
+              <FormattedMessage id={getUttakÅrsakTekst(behov.årsak)} />
+            </Table.DataCell>
+            {visVurdering && (
               <Table.DataCell>
-                <BodyShort weight="semibold">{getFormatertPeriode(behov)}</BodyShort>
+                <UttakVurderingStatus
+                  vurdering={behov.vurdering}
+                  morsStillingsprosent={behov.morsStillingsprosent}
+                  harAksjonspunkt={harAksjonspunkt}
+                />
               </Table.DataCell>
-              <Table.DataCell>
-                <BodyShort>{calcDaysAndWeeks(behov.fom, behov.tom).formattedString}</BodyShort>
-              </Table.DataCell>
-              <Table.DataCell>{finnType(behov.type)}</Table.DataCell>
-              <Table.DataCell>
-                <FormattedMessage id={getUttakÅrsakTekst(behov.årsak)} />
-              </Table.DataCell>
-              <Table.DataCell>
-                <UttakVurderingStatus vurdering={behov.vurdering} morsStillingsprosent={behov.morsStillingsprosent} />
-              </Table.DataCell>
-            </>
-          );
-
-          return (
-            <Table.ExpandableRow
-              key={behov.fom + behov.tom}
-              open={valgtDokBehovFomDatoer.includes(behov.fom)}
-              onOpenChange={() => velgDokBehovFomDato(behov.fom)}
-              expandOnRowClick
-              shadeOnHover
-              togglePlacement="right"
-              className={styles['expansionContentOuter']}
-              content={
-                valgtDokBehovFomDatoer.includes(behov.fom) && (
-                  <div className={styles['expansionContentInner']}>
-                    <UttakDokumentasjonFaktaDetailForm
-                      key={behov.fom}
-                      behov={behov}
-                      readOnly={readOnly}
-                      submit={oppdaterPeriode}
-                      cancel={() => velgDokBehovFomDato(behov.fom)}
-                    />
-                  </div>
-                )
-              }
-            >
-              {kolonner}
-            </Table.ExpandableRow>
-          );
-        })}
+            )}
+          </Table.ExpandableRow>
+        ))}
       </Table.Body>
     </Table>
   );

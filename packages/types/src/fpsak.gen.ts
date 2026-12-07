@@ -2583,6 +2583,7 @@ export type folketrygdloven_kalkulus_kodeverk_AvklaringsbehovDefinisjon =
   | 'VURDER_REFUSJONSKRAV'
   | 'OVST_BEREGNINGSAKTIVITETER'
   | 'OVST_INNTEKT'
+  | 'OVST_REFUSJON'
   | 'AUTO_VENT_PAA_INNTKT_RAP_FRST'
   | 'AUTO_VENT_PAA_SISTE_AAP_DP_MELDKRT'
   | 'AUTO_VENT_FRISINN'
@@ -3389,6 +3390,7 @@ export type folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_Refusjonsan
   kilde: folketrygdloven_kalkulus_kodeverk_RefusjonKilde;
   journalpostId?: string;
   refusjonsperioder: Array<folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_RefusjonsperiodeDto>;
+  erTilkommetAndel?: boolean;
 };
 
 export type folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_RefusjonsperiodeDto = {
@@ -3676,6 +3678,7 @@ export type foreldrepenger_domene_opptjening_dto_OpptjeningAktivitetDto = {
 export type foreldrepenger_domene_opptjening_dto_OpptjeningDto = {
   fastsattOpptjening: foreldrepenger_domene_opptjening_dto_FastsattOpptjeningDto;
   ferdiglignetNæring?: Array<foreldrepenger_domene_opptjening_dto_FerdiglignetNæringDto>;
+  harAktivitetSomKanGiOpptjening: boolean;
   opptjeningAktivitetList: Array<foreldrepenger_domene_opptjening_dto_OpptjeningAktivitetDto>;
 };
 
@@ -4812,6 +4815,7 @@ export type tjenester_behandling_dto_behandling_FagsakBehandlingDto = {
   toTrinnsBehandling: boolean;
   versjon: number;
   type: foreldrepenger_behandlingslager_behandling_BehandlingType;
+  klageTilbakekreving: boolean;
   status: foreldrepenger_behandlingslager_behandling_BehandlingStatus;
   behandlendeEnhetId: string;
   aktivPapirsøknad: boolean;

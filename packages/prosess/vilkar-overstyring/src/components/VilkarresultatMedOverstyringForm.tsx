@@ -1,8 +1,8 @@
 import { useForm, useWatch } from 'react-hook-form';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 import { CheckmarkCircleFillIcon, XMarkOctagonFillIcon } from '@navikt/aksel-icons';
-import { BodyShort, Detail, Heading, HStack, Label, VStack } from '@navikt/ds-react';
+import { Alert, BodyShort, Detail, Heading, HStack, Label, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
 import { OverstyringKnapp } from '@navikt/ft-ui-komponenter';
 import { BTag, decodeHtmlEntity } from '@navikt/ft-utils';
@@ -69,6 +69,7 @@ interface Props {
   vilkår: Vilkår | undefined;
   status: VilkårUtfallType;
   panelTekstKode: keyof typeof messages;
+  harAktivitetSomKanGiOpptjening?: boolean;
 }
 
 /**
@@ -82,8 +83,10 @@ export const VilkarresultatMedOverstyringForm = ({
   vilkår,
   medlemskapManuellBehandlingResultat,
   status,
+  harAktivitetSomKanGiOpptjening,
 }: Props) => {
   const { behandling, fagsak, submitCallback, alleMerknaderFraBeslutter } = usePanelDataContext<OverstyringVilkår>();
+  const intl = useIntl();
 
   const { erOverstyrt, toggleOverstyring, overstyringApKode, overrideReadOnly, kanOverstyreAccess } =
     usePanelOverstyring<VilkårOverstyringAksjonspunkter>();
@@ -110,6 +113,18 @@ export const VilkarresultatMedOverstyringForm = ({
 
   const erVilkårOk = useWatch({ control: formMethods.control, name: 'erVilkårOk' });
 
+  const kanIkkeInnvilge = harAktivitetSomKanGiOpptjening === false && erOverstyrt && !overrideReadOnly;
+
+  const lagre = (values: FormValues) => {
+    if (kanIkkeInnvilge && values.erVilkårOk) {
+      formMethods.setError('erVilkårOk', {
+        message: intl.formatMessage({ id: 'VilkarresultatMedOverstyringForm.VelgIkkeOppfylt' }),
+      });
+      return undefined;
+    }
+    return submitCallback(transformValues(values, overstyringApKode));
+  };
+
   const aksjonspunkt = behandling.aksjonspunkt.find(ap => ap.definisjon === overstyringApKode);
   const hasAksjonspunkt = aksjonspunkt !== undefined;
   const isSolvable = aksjonspunkt === undefined ? false : !erAksjonspunktÅpent(aksjonspunkt) || aksjonspunkt.kanLoses;
@@ -117,11 +132,7 @@ export const VilkarresultatMedOverstyringForm = ({
   const originalErVilkårOk = 'IKKE_VURDERT' === status ? undefined : 'OPPFYLT' === status;
 
   return (
-    <RhfForm
-      formMethods={formMethods}
-      onSubmit={values => submitCallback(transformValues(values, overstyringApKode))}
-      setDataOnUnmount={setMellomlagretFormData}
-    >
+    <RhfForm formMethods={formMethods} onSubmit={lagre} setDataOnUnmount={setMellomlagretFormData}>
       <HStack gap="space-16">
         {!erOverstyrt && originalErVilkårOk !== undefined && (
           <>
@@ -182,15 +193,23 @@ export const VilkarresultatMedOverstyringForm = ({
                   erForutgående={overstyringApKode === AksjonspunktKode.OVERSTYRING_AV_FORUTGÅENDE_MEDLEMSKAPSVILKÅR}
                 />
               ) : (
-                <VilkarResultPicker
-                  vilkår={vilkår}
-                  legend={<FormattedMessage id="VilkarresultatMedOverstyringForm.ErVilkåretOppfylt" />}
-                  isReadOnly={overrideReadOnly || !erOverstyrt}
-                  vilkårOppfyltLabel={<FormattedMessage id="VilkarresultatMedOverstyringForm.ErOppfylt" />}
-                  vilkårIkkeOppfyltLabel={
-                    <FormattedMessage id="VilkarresultatMedOverstyringForm.VilkarIkkeOppfylt" values={{ b: BTag }} />
-                  }
-                />
+                <>
+                  <VilkarResultPicker
+                    vilkår={vilkår}
+                    legend={<FormattedMessage id="VilkarresultatMedOverstyringForm.ErVilkåretOppfylt" />}
+                    isReadOnly={overrideReadOnly || !erOverstyrt}
+                    skalKunneInnvilge={harAktivitetSomKanGiOpptjening !== false}
+                    vilkårOppfyltLabel={<FormattedMessage id="VilkarresultatMedOverstyringForm.ErOppfylt" />}
+                    vilkårIkkeOppfyltLabel={
+                      <FormattedMessage id="VilkarresultatMedOverstyringForm.VilkarIkkeOppfylt" values={{ b: BTag }} />
+                    }
+                  />
+                  {kanIkkeInnvilge && (
+                    <Alert inline variant="warning" size="small">
+                      <FormattedMessage id="VilkarresultatMedOverstyringForm.KanIkkeOverstyreOpptjeningTilOppfylt" />
+                    </Alert>
+                  )}
+                </>
               )}
             </OverstyringPanel>
           )}

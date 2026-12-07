@@ -142,68 +142,64 @@ export const DisponibleStonadskontoerPanel = ({
           />
         </BodyShort>
       </HStack>
-      <div className={styles['tabs']}>
-        <ul>
-          {stønadskontoerMedNavn.map(k => (
-            <StonadsdagerTab
-              key={k.stonadskontotype}
-              aktiv={k.stonadskontotype === valgtKonto?.stonadskontotype}
-              stønadskonto={k}
-              visDagerForKonto={visDagerForKonto}
-            />
-          ))}
-        </ul>
-      </div>
+      <ul>
+        {stønadskontoerMedNavn.map(k => (
+          <StonadsdagerTab
+            key={k.stonadskontotype}
+            aktiv={k.stonadskontotype === valgtKonto?.stonadskontotype}
+            stønadskonto={k}
+            visDagerForKonto={visDagerForKonto}
+          />
+        ))}
+      </ul>
       {valgtKonto && sorterteAktiviteter && sorterteAktiviteter.length > 0 && (
-        <div className={styles['visKonto']}>
-          <VStack gap="space-16">
-            {valgtKonto.kontoReduksjoner?.annenForelderEøsUttak && (
-              <FormattedMessage
-                id="TimeLineInfo.KontoReduksjonerEøs"
-                values={{
-                  dager: createWeekAndDay(
-                    Math.floor(valgtKonto.kontoReduksjoner.annenForelderEøsUttak / 5),
-                    valgtKonto.kontoReduksjoner.annenForelderEøsUttak % 5,
-                  ).formattedString,
-                }}
-              />
-            )}
-            <Table>
-              <Table.Header>
-                <Table.Row>
-                  <Table.HeaderCell scope="col">
-                    <FormattedMessage id="TimeLineInfo.Aktivitet" />
-                  </Table.HeaderCell>
-                  <Table.HeaderCell scope="col">
-                    <FormattedMessage id="TimeLineInfo.Disponibelt" />
-                  </Table.HeaderCell>
-                </Table.Row>
-              </Table.Header>
-              <Table.Body>
-                {sorterteAktiviteter.map(arbforhold => {
-                  const ukerOgDager = finnAntallUkerOgDager(arbforhold.saldo);
-                  return (
-                    <Table.Row key={lagTabellRadKey(arbforhold, arbeidsgiverOpplysningerPerId)}>
-                      <Table.DataCell textSize="small">{arbforhold.navn}</Table.DataCell>
-                      <Table.DataCell textSize="small">
-                        {arbforhold.saldo && (
-                          <FormattedMessage
-                            id="TimeLineInfo.Stonadinfo.UkerDager"
-                            values={{
-                              ukerVerdi: ukerOgDager.uker,
-                              dagerVerdi: ukerOgDager.dager,
-                              b: BTag,
-                            }}
-                          />
-                        )}
-                      </Table.DataCell>
-                    </Table.Row>
-                  );
-                })}
-              </Table.Body>
-            </Table>
-          </VStack>
-        </div>
+        <VStack gap="space-16" className={styles['visKonto']}>
+          {valgtKonto.kontoReduksjoner?.annenForelderEøsUttak && (
+            <FormattedMessage
+              id="TimeLineInfo.KontoReduksjonerEøs"
+              values={{
+                dager: createWeekAndDay(
+                  Math.floor(valgtKonto.kontoReduksjoner.annenForelderEøsUttak / 5),
+                  valgtKonto.kontoReduksjoner.annenForelderEøsUttak % 5,
+                ).formattedString,
+              }}
+            />
+          )}
+          <Table size="small">
+            <Table.Header>
+              <Table.Row>
+                <Table.HeaderCell scope="col" textSize="small">
+                  <FormattedMessage id="TimeLineInfo.Aktivitet" />
+                </Table.HeaderCell>
+                <Table.HeaderCell scope="col" textSize="small">
+                  <FormattedMessage id="TimeLineInfo.Disponibelt" />
+                </Table.HeaderCell>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              {sorterteAktiviteter.map(arbforhold => {
+                const ukerOgDager = finnAntallUkerOgDager(arbforhold.saldo);
+                return (
+                  <Table.Row key={lagTabellRadKey(arbforhold, arbeidsgiverOpplysningerPerId)}>
+                    <Table.DataCell textSize="small">{arbforhold.navn}</Table.DataCell>
+                    <Table.DataCell textSize="small">
+                      {arbforhold.saldo && (
+                        <FormattedMessage
+                          id="TimeLineInfo.Stonadinfo.UkerDager"
+                          values={{
+                            ukerVerdi: ukerOgDager.uker,
+                            dagerVerdi: ukerOgDager.dager,
+                            b: BTag,
+                          }}
+                        />
+                      )}
+                    </Table.DataCell>
+                  </Table.Row>
+                );
+              })}
+            </Table.Body>
+          </Table>
+        </VStack>
       )}
     </div>
   );

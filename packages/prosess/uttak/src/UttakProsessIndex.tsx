@@ -7,7 +7,6 @@ import type {
   ArbeidsgiverOpplysningerPerId,
   BehandlingMedUttaksperioderDto,
   FamilieHendelse,
-  Personoversikt,
   Soknad,
   Uttaksresultat,
   UttakStonadskontoer,
@@ -24,7 +23,6 @@ interface Props {
   soknad: Soknad;
   uttaksresultat: Uttaksresultat;
   familiehendelse: FamilieHendelse;
-  personoversikt: Personoversikt;
   oppdaterStønadskontoer: (params: BehandlingMedUttaksperioderDto) => Promise<UttakStonadskontoer>;
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
   annenForelderUttakEøs: AnnenforelderUttakEøsPeriode[] | undefined;
@@ -35,7 +33,6 @@ export const UttakProsessIndex = ({
   uttakStonadskontoer,
   familiehendelse,
   soknad,
-  personoversikt,
   oppdaterStønadskontoer,
   arbeidsgiverOpplysningerPerId,
   annenForelderUttakEøs,
@@ -46,7 +43,6 @@ export const UttakProsessIndex = ({
       uttakStonadskontoer={uttakStonadskontoer}
       familiehendelse={familiehendelse}
       soknad={soknad}
-      personoversikt={personoversikt}
       oppdaterStønadskontoer={oppdaterStønadskontoer}
       arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
       annenForelderUttakEøs={annenForelderUttakEøs}

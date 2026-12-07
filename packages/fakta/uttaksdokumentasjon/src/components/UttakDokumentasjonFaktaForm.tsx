@@ -29,7 +29,8 @@ export const UttakDokumentasjonFaktaForm = ({ dokumentasjonVurderingBehov }: Pro
     isSubmittable: submittable,
   } = usePanelDataContext<VurderDokumentasjonAp>();
 
-  const readOnly = isReadOnly || aksjonspunkterForPanel.length === 0;
+  const harAksjonspunkt = aksjonspunkterForPanel.length > 0;
+  const readOnly = isReadOnly || !harAksjonspunkt;
 
   const { mellomlagretFormData, setMellomlagretFormData } = useMellomlagretFormData<
     {
@@ -78,6 +79,7 @@ export const UttakDokumentasjonFaktaForm = ({ dokumentasjonVurderingBehov }: Pro
         oppdaterDokBehov={setDokBehov}
         setDirty={setIsDirty}
         readOnly={readOnly}
+        harAksjonspunkt={harAksjonspunkt}
       />
       <RhfForm
         formMethods={formMethods}

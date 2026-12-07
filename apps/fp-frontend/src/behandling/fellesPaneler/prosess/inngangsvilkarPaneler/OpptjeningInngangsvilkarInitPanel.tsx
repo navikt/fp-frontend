@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { OpptjeningVilkarProsessIndex } from '@navikt/fp-prosess-vilkar-opptjening';
-import type { VilkårType } from '@navikt/fp-types';
+import type { Opptjening, VilkårType } from '@navikt/fp-types';
 
 import { getBehandlingApi } from '../../../../data/behandlingApi';
 import {
@@ -26,7 +26,17 @@ export const OpptjeningInngangsvilkarInitPanel = () => {
 
   const api = getBehandlingApi(standardPanelProps.behandling);
 
-  const { data: opptjening } = useQuery(api.opptjeningOptions(standardPanelProps.behandling, !harIngenAksjonspunkt));
+  const {
+    data: opptjening,
+    isSuccess: erOpptjeningHentet,
+    isError: kunneIkkeHenteOpptjening,
+    isFetching: henterOpptjening,
+  } = useQuery(
+    api.opptjeningOptions(
+      standardPanelProps.behandling,
+      !harIngenAksjonspunkt || standardPanelProps.vilkårForPanel.length > 0,
+    ),
+  );
 
   return harIngenAksjonspunkt ? (
     <InngangsvilkarOverstyringDefaultInitPanel
@@ -36,7 +46,19 @@ export const OpptjeningInngangsvilkarInitPanel = () => {
       hentInngangsvilkårPanelTekst={intl.formatMessage({ id: 'OpptjeningVilkarView.VurderOmSøkerHarRett' })}
       overstyringApKode={AksjonspunktKode.OVERSTYRING_AV_OPPTJENINGSVILKÅRET}
     >
-      <OverstyringPanelDef vilkårKoder={VILKAR_KODER} panelTekstKode="Inngangsvilkar.Opptjeningsvilkaret" />
+      <>
+        {!henterOpptjening && (
+          <OverstyringPanelDef
+            vilkårKoder={VILKAR_KODER}
+            panelTekstKode="Inngangsvilkar.Opptjeningsvilkaret"
+            harAktivitetSomKanGiOpptjening={finnHarAktivitetSomKanGiOpptjening(
+              erOpptjeningHentet,
+              kunneIkkeHenteOpptjening,
+              opptjening,
+            )}
+          />
+        )}
+      </>
     </InngangsvilkarOverstyringDefaultInitPanel>
   ) : (
     <InngangsvilkarDefaultInitPanel
@@ -49,10 +71,25 @@ export const OpptjeningInngangsvilkarInitPanel = () => {
         {opptjening && (
           <OpptjeningVilkarProsessIndex
             fastsattOpptjening={opptjening.fastsattOpptjening}
+            harAktivitetSomKanGiOpptjening={opptjening.harAktivitetSomKanGiOpptjening}
             status={standardPanelProps.status}
           />
         )}
       </>
     </InngangsvilkarDefaultInitPanel>
   );
+};
+
+const finnHarAktivitetSomKanGiOpptjening = (
+  erHentet: boolean,
+  harFeilet: boolean,
+  opptjening: Opptjening | undefined,
+): boolean | undefined => {
+  if (harFeilet) {
+    return false;
+  }
+  if (!erHentet) {
+    return undefined;
+  }
+  return opptjening ? opptjening.harAktivitetSomKanGiOpptjening : false;
 };

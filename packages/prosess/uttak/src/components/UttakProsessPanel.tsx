@@ -15,7 +15,6 @@ import type {
   BehandlingMedUttaksperioderDto,
   FamilieHendelse,
   PeriodeSoker,
-  Personoversikt,
   Soknad,
   StønadskontoType,
   UttakResultatPeriodeLagreDto,
@@ -171,7 +170,6 @@ interface Props {
   uttakStonadskontoer: UttakStonadskontoer;
   familiehendelse: FamilieHendelse;
   soknad: Soknad;
-  personoversikt: Personoversikt;
   oppdaterStønadskontoer: (params: BehandlingMedUttaksperioderDto) => Promise<UttakStonadskontoer>;
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
   annenForelderUttakEøs: AnnenforelderUttakEøsPeriode[] | undefined;
@@ -199,7 +197,6 @@ export const UttakProsessPanel = ({
   uttakStonadskontoer,
   familiehendelse,
   soknad,
-  personoversikt,
   oppdaterStønadskontoer,
   arbeidsgiverOpplysningerPerId,
   annenForelderUttakEøs,
@@ -395,7 +392,6 @@ export const UttakProsessPanel = ({
         setValgtPeriodeIndex={setValgtPeriodeIndex}
         behandling={behandling}
         søknad={soknad}
-        personoversikt={personoversikt}
         familiehendelse={familiehendelse}
         endringsdato={uttaksresultat.endringsdato}
         tilknyttetStortinget={erTilknyttetStortinget}

@@ -1,5 +1,6 @@
-import { RawIntlProvider } from 'react-intl';
+import { FormattedMessage, RawIntlProvider } from 'react-intl';
 
+import { Heading, VStack } from '@navikt/ds-react';
 import { createIntl } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -20,7 +21,12 @@ export const UttakDokumentasjonFaktaIndex = ({ dokumentasjonVurderingBehov }: Pr
 
   return (
     <RawIntlProvider value={intl}>
-      <UttakDokumentasjonFaktaForm dokumentasjonVurderingBehov={sorterteBehov} />
+      <VStack gap="space-16">
+        <Heading size="small" level="2">
+          <FormattedMessage id="UttakDokumentasjonFaktaIndex.Heading" />
+        </Heading>
+        <UttakDokumentasjonFaktaForm dokumentasjonVurderingBehov={sorterteBehov} />
+      </VStack>
     </RawIntlProvider>
   );
 };
