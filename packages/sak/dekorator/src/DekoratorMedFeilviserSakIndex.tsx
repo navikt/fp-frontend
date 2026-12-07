@@ -1,4 +1,4 @@
-import React, { type ComponentProps, useEffect, useRef, useState } from 'react';
+import React, { type ComponentProps, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { FormattedMessage, RawIntlProvider } from 'react-intl';
 
 import { ExternalLinkIcon, KeyboardIcon, MenuGridIcon, MoonIcon, SunIcon } from '@navikt/aksel-icons';
@@ -11,6 +11,7 @@ import { erJuletid } from './components/jul/adventUtils';
 import { Julekrans } from './components/jul/Julekrans';
 import { NisseNavn } from './components/jul/NisseNavn';
 import { PyntetTittel } from './components/jul/PyntetTittel';
+import type { VtpLenker } from './components/vtp/vtpTyper';
 import type { DekoratorLenke } from './typer/dekoratorLenke';
 import type { Feilmelding } from './typer/feilmeldingTsType';
 
@@ -19,6 +20,11 @@ import julekransStyles from './components/jul/julekrans.module.css';
 import messages from '../i18n/nb_NO.json';
 
 const intl = createIntl(messages);
+
+// Lastes kun lokalt, slik at testkoden ikke havner i prod-bundelen
+const VtpTestdataModal = lazy(() =>
+  import('./components/vtp/VtpTestdataModal').then(m => ({ default: m.VtpTestdataModal })),
+);
 
 interface Props {
   tittel: string;
@@ -35,6 +41,8 @@ interface Props {
   visTastatursnarveier?: () => void;
   /** Overstyrer dagens dato, f.eks. for å vise juledekoren i Storybook */
   dato?: Date;
+  /** Lenker fra testdata-modalen (kun lokalt) til sak/person i appen */
+  vtpLenker?: VtpLenker;
 }
 
 /**
@@ -58,6 +66,7 @@ export const DekoratorMedFeilviserSakIndex = ({
   setTheme,
   visTastatursnarveier,
   dato,
+  vtpLenker,
 }: Props) => {
   const [idag] = useState(() => new Date());
   const dagensDato = dato ?? idag;
@@ -122,9 +131,14 @@ export const DekoratorMedFeilviserSakIndex = ({
           </Dropdown>
           <InternalHeader.User name={visJuledekor ? <NisseNavn navn={navAnsattNavn} /> : navAnsattNavn} />
           {location.hostname.includes('localhost') && (
-            <InternalHeader.Button href={`${location.origin}/oauth2/login?redirect=${location.pathname}`} as={Link}>
-              <FormattedMessage id="DekoratorMedFeilviserSakIndex.ByttBruker" />
-            </InternalHeader.Button>
+            <>
+              <Suspense fallback={null}>
+                <VtpTestdataModal lenker={vtpLenker} />
+              </Suspense>
+              <InternalHeader.Button href={`${location.origin}/oauth2/login?redirect=${location.pathname}`} as={Link}>
+                <FormattedMessage id="DekoratorMedFeilviserSakIndex.ByttBruker" />
+              </InternalHeader.Button>
+            </>
           )}
           {visTastatursnarveier && (
             <InternalHeader.Button

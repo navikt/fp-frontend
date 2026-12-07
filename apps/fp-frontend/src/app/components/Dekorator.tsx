@@ -6,12 +6,16 @@ import type { Theme } from '@navikt/ds-react';
 
 import { FellesDekorator, type QueryStrings } from '@navikt/fp-app-felles';
 import { getAvdelingslederLenke, getJournalføringLenke } from '@navikt/fp-konstanter';
-import { type DekoratorLenke } from '@navikt/fp-sak-dekorator';
+import { type DekoratorLenke, type VtpLenker } from '@navikt/fp-sak-dekorator';
 import type { NavAnsatt } from '@navikt/fp-types';
 
 import { GLOBALE_SNARVEG_IDER } from '../../snarveger/snarvegDefinisjoner';
 import { useRegistrerSnarveg, useSnarvegerContextValgfri } from '../../snarveger/SnarvegerContext';
 import { utbetalingsdataIs15RoutePath } from '../paths';
+
+const VTP_LENKER: VtpLenker = {
+  tilPerson: aktørId => `/aktoer/${aktørId}`,
+};
 
 interface Props {
   queryStrings: QueryStrings;
@@ -80,6 +84,7 @@ export const Dekorator = ({ navAnsatt, ...rest }: Props) => {
       ansattnavn={navn}
       gotToAppRoot={gotToAppRoot}
       visTastatursnarveier={snarvegerContext ? () => snarvegerContext.settSnarveiModalÅpen(true) : undefined}
+      vtpLenker={VTP_LENKER}
       {...rest}
     />
   );
