@@ -17,7 +17,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    tall: { ferdigbehandletUtenTotrinn: 3, ferdigbehandletMedTotrinn: 3, venterPåBeslutter: 2, påVent: 1 },
+    tall: {
+      ferdigbehandletUtenTotrinn: 3,
+      ferdigbehandletMedTotrinn: 3,
+      venterPåBeslutter: 2,
+      returnertFraBeslutter: 1,
+      påVent: 1,
+    },
     startÅpen: true,
   },
 };
@@ -32,8 +38,9 @@ export const SomBeslutter: Story = {
       ferdigbehandletUtenTotrinn: 3,
       ferdigbehandletMedTotrinn: 3,
       venterPåBeslutter: 2,
+      returnertFraBeslutter: 1,
       besluttet: 4,
-      returnert: 1,
+      returnertSomBeslutter: 1,
       påVent: 1,
     },
     startÅpen: true,
@@ -42,7 +49,13 @@ export const SomBeslutter: Story = {
 
 export const IngenAktivitet: Story = {
   args: {
-    tall: { ferdigbehandletUtenTotrinn: 0, ferdigbehandletMedTotrinn: 0, venterPåBeslutter: 0, påVent: 0 },
+    tall: {
+      ferdigbehandletUtenTotrinn: 0,
+      ferdigbehandletMedTotrinn: 0,
+      venterPåBeslutter: 0,
+      returnertFraBeslutter: 0,
+      påVent: 0,
+    },
     startÅpen: true,
   },
 };

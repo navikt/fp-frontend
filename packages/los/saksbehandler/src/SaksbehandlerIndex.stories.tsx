@@ -215,8 +215,9 @@ const meta = preview.meta({
           ferdigbehandletMedTotrinn: 3,
           påVent: 1,
           venterPåBeslutter: 2,
+          returnertFraBeslutter: 1,
           besluttet: 4,
-          returnert: 1,
+          returnertSomBeslutter: 1,
         }),
       ),
     );

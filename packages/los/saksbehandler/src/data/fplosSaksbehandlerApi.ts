@@ -22,8 +22,9 @@ export type EgenproduksjonDto = {
   ferdigbehandletMedTotrinn: number;
   påVent: number;
   venterPåBeslutter: number;
+  returnertFraBeslutter: number;
   besluttet: number;
-  returnert: number;
+  returnertSomBeslutter: number;
 };
 
 const kyExtended = ky.extend({

@@ -10,7 +10,7 @@ export const EgenproduksjonIndex = () => {
     return null;
   }
 
-  const erBeslutter = data.besluttet > 0 || data.returnert > 0;
+  const erBeslutter = data.besluttet > 0 || data.returnertSomBeslutter > 0;
 
   return (
     <Egenproduksjon
@@ -19,8 +19,9 @@ export const EgenproduksjonIndex = () => {
         ferdigbehandletMedTotrinn: data.ferdigbehandletMedTotrinn,
         påVent: data.påVent,
         venterPåBeslutter: data.venterPåBeslutter,
+        returnertFraBeslutter: data.returnertFraBeslutter,
         besluttet: erBeslutter ? data.besluttet : undefined,
-        returnert: erBeslutter ? data.returnert : undefined,
+        returnertSomBeslutter: erBeslutter ? data.returnertSomBeslutter : undefined,
       }}
     />
   );

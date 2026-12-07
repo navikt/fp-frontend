@@ -12,9 +12,10 @@ export type EgenproduksjonTall = {
   ferdigbehandletUtenTotrinn: number;
   ferdigbehandletMedTotrinn: number;
   venterPåBeslutter: number;
+  returnertFraBeslutter: number;
   /** Kun satt når saksbehandler også har beslutterrolle */
   besluttet?: number;
-  returnert?: number;
+  returnertSomBeslutter?: number;
   påVent: number;
 };
 
@@ -90,9 +91,12 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
           skjult={!visDetaljer}
         />
         {tall.besluttet !== undefined && <Rad id="Egenproduksjon.Besluttet" verdi={tall.besluttet} />}
-        {tall.returnert !== undefined && <Rad id="Egenproduksjon.Returnert" verdi={tall.returnert} />}
+        {tall.returnertSomBeslutter !== undefined && (
+          <Rad id="Egenproduksjon.ReturnertSomBeslutter" verdi={tall.returnertSomBeslutter} />
+        )}
         <Rad id="Egenproduksjon.PåVent" verdi={tall.påVent} />
         <Rad id="Egenproduksjon.VenterPåBeslutter" verdi={tall.venterPåBeslutter} />
+        <Rad id="Egenproduksjon.ReturnertFraBeslutter" verdi={tall.returnertFraBeslutter} />
       </dl>
     </VStack>
   );
