@@ -37,9 +37,9 @@ interface Props {
  * Kun ment for lokal kjøring mot docker-oppsettet i fp-autotest.
  */
 export const VtpTestdataModal = ({ lenker }: Props) => {
-  const [åpen, setÅpen] = useState(false);
+  const [visModal, setVisModal] = useState(false);
   return (
-    <Dialog open={åpen} onOpenChange={setÅpen}>
+    <Dialog open={visModal} onOpenChange={setVisModal}>
       <Dialog.Trigger>
         <InternalHeader.Button>
           <PersonGroupIcon fontSize="1.5rem" aria-hidden />
@@ -55,7 +55,7 @@ export const VtpTestdataModal = ({ lenker }: Props) => {
             <FormattedMessage id="VtpTestdataModal.Ingress" />
           </Dialog.Description>
         </Dialog.Header>
-        <Dialog.Body>{åpen && <Innhold lenker={lenker} />}</Dialog.Body>
+        <Dialog.Body>{visModal && <Innhold lenker={lenker} />}</Dialog.Body>
       </Dialog.Popup>
     </Dialog>
   );
