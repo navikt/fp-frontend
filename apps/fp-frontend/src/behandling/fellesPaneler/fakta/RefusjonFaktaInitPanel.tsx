@@ -16,6 +16,7 @@ import { useFagsakApi } from '../../../data/fagsakApi';
 import { useBehandlingDataContext } from '../../felles/context/BehandlingDataContext';
 import { FaktaDefaultInitPanel } from '../../felles/fakta/FaktaDefaultInitPanel';
 import { useStandardFaktaPanelProps } from '../../felles/fakta/useStandardFaktaPanelProps';
+import { tilRefusjonAksjonspunkt } from './tilRefusjonAksjonspunkt';
 
 const AKSJONSPUNKT_KODER = [AksjonspunktKode.OVERSTYRING_AV_REFUSJON];
 
@@ -86,11 +87,7 @@ const Wrapper = (props: Omit<ComponentProps<typeof FaktaRefusjonIndex>, 'formDat
 
 type RefusjonSubmitType = Parameters<FaktaRefusjonIndexProps['submitCallback']>[0];
 
-// TODO(TFP-7267): Fjern castet når refusjonens overstyrings-DTO er med i fp-saks genererte typer.
 const lagModifisertCallback =
   (submitCallback: (aksjonspunkter: FaktaAksjonspunkt | FaktaAksjonspunkt[]) => Promise<void>) =>
   (aksjonspunktData: RefusjonSubmitType): Promise<void> =>
-    submitCallback({
-      ...aksjonspunktData,
-      kode: AksjonspunktKode.OVERSTYRING_AV_REFUSJON,
-    } as unknown as FaktaAksjonspunkt);
+    submitCallback(tilRefusjonAksjonspunkt(aksjonspunktData));

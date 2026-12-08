@@ -12,6 +12,7 @@ export type { BekreftUttaksperioderAp } from './src/fakta/BekreftUttaksperioderA
 export type { VurderArbeidsforholdPermisjonAp } from './src/fakta/VurderArbeidsforholdPermisjonAp';
 export type { OverstyringAvklarStartdatoForPeriodenAp } from './src/fakta/OverstyringAvklarStartdatoForPeriodenAp';
 export type { OverstyringDekningsgradAp } from './src/fakta/OverstyringDekningsgradAp';
+export type { OverstyringRefusjonAp } from './src/fakta/OverstyringRefusjonAp';
 export type { OverstyringRettigheterAp } from './src/fakta/OverstyringRettigheterAp';
 export type { AvklarDekningsgradAp } from './src/fakta/AvklarDekningsgradAp';
 export type { VurderArbeidsforholdInntektsmeldingAp } from './src/fakta/VurderArbeidsforholdInntektsmeldingAp';
