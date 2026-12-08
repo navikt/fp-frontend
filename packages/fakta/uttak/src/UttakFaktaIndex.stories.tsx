@@ -232,24 +232,7 @@ export const VisOverføringsperiodeMedAksjonspunkt: Story = {
 
 export const VisGradertOverføringsperiodeMedAksjonspunkt: Story = {
   args: {
-    aksjonspunkterForPanel: [
-      lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_MANUELT_SATT_STARTDATO_ULIK_SØKNAD_STARTDATO),
-    ],
-    ytelsefordeling: {
-      førsteUttaksdato: '2022-01-31',
-      dekningsgrader: {
-        annenPart: {
-          dekningsgrad: 80,
-          søknadsdato: '2022-01-31',
-        },
-        avklartDekningsgrad: 80,
-        søker: {
-          dekningsgrad: 80,
-          søknadsdato: '2022-01-31',
-        },
-      },
-      startDatoForPermisjon: '',
-    },
+    ...VisOverføringsperiodeMedAksjonspunkt.args,
     uttakKontrollerFaktaPerioder: [
       {
         fom: '2022-11-12',
@@ -264,7 +247,6 @@ export const VisGradertOverføringsperiodeMedAksjonspunkt: Story = {
         periodeKilde: 'SØKNAD',
       },
     ],
-    harSattEndringsdato: false,
   },
 };
 

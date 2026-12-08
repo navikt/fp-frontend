@@ -20,6 +20,25 @@ const {
   VisPanelDerAksjonspunktErLøstOgBehandlingAvsluttet,
 } = composeStories(stories);
 
+const settPeriodeFra = async (dato: string) => {
+  const periodeFra = screen.getByLabelText('Periode fra');
+  await userEvent.clear(periodeFra);
+  await userEvent.type(periodeFra, dato);
+  fireEvent.blur(periodeFra);
+};
+
+const oppdaterOgHentPeriode = async (lagre: ReturnType<typeof vi.fn>) => {
+  await userEvent.click(screen.getByText('Oppdater'));
+
+  await userEvent.type(screen.getByLabelText('Begrunn endringene'), 'Dette er en begrunnelse');
+  await userEvent.click(screen.getByText('Bekreft og fortsett'));
+
+  await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
+
+  const [aksjonspunktSendtInn] = (lagre.mock.calls[0] as unknown as [BekreftUttaksperioderAp[]])[0];
+  return notEmpty(aksjonspunktSendtInn).perioder.find(periode => periode.fom === '2022-01-31');
+};
+
 describe('UttakFaktaIndex', () => {
   it('skal validere mot startdato etter at perioden for tapte dager er slettet', async () => {
     const lagre = vi.fn(() => Promise.resolve());
@@ -511,24 +530,13 @@ describe('UttakFaktaIndex', () => {
     expect(screen.queryByLabelText('Samtidig uttaksprosent')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Flerbarnsdager')).not.toBeInTheDocument();
 
-    const periodeFra = screen.getByLabelText('Periode fra');
-    await userEvent.clear(periodeFra);
-    await userEvent.type(periodeFra, '31.01.2022');
-    fireEvent.blur(periodeFra);
+    await settPeriodeFra('31.01.2022');
 
     const arbeidstidsprosent = screen.getByLabelText('Gradering %');
     await userEvent.clear(arbeidstidsprosent);
     await userEvent.type(arbeidstidsprosent, '25');
 
-    await userEvent.click(screen.getByText('Oppdater'));
-
-    await userEvent.type(screen.getByLabelText('Begrunn endringene'), 'Dette er en begrunnelse');
-    await userEvent.click(screen.getByText('Bekreft og fortsett'));
-
-    await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
-
-    const [aksjonspunktSendtInn] = (lagre.mock.calls[0] as unknown as [BekreftUttaksperioderAp[]])[0];
-    const oppdatertPeriode = notEmpty(aksjonspunktSendtInn).perioder.find(periode => periode.fom === '2022-01-31');
+    const oppdatertPeriode = await oppdaterOgHentPeriode(lagre);
     expect(oppdatertPeriode).toEqual(
       expect.objectContaining({
         uttakPeriodeType: 'MØDREKVOTE',
@@ -553,10 +561,7 @@ describe('UttakFaktaIndex', () => {
 
     await userEvent.click(screen.getByTitle('Vis mer'));
 
-    const periodeFra = screen.getByLabelText('Periode fra');
-    await userEvent.clear(periodeFra);
-    await userEvent.type(periodeFra, '31.01.2022');
-    fireEvent.blur(periodeFra);
+    await settPeriodeFra('31.01.2022');
 
     await userEvent.selectOptions(screen.getByLabelText('Årsak'), 'INSTITUSJONSOPPHOLD_ANNEN_FORELDER');
     expect(screen.getByLabelText('Gradering %')).toBeInTheDocument();
@@ -565,15 +570,7 @@ describe('UttakFaktaIndex', () => {
     expect(screen.getByLabelText('Gradering %')).toBeInTheDocument();
     expect(screen.getByLabelText('Arbeidsgiver')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByText('Oppdater'));
-
-    await userEvent.type(screen.getByLabelText('Begrunn endringene'), 'Dette er en begrunnelse');
-    await userEvent.click(screen.getByText('Bekreft og fortsett'));
-
-    await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
-
-    const [aksjonspunktSendtInn] = (lagre.mock.calls[0] as unknown as [BekreftUttaksperioderAp[]])[0];
-    const oppdatertPeriode = notEmpty(aksjonspunktSendtInn).perioder.find(periode => periode.fom === '2022-01-31');
+    const oppdatertPeriode = await oppdaterOgHentPeriode(lagre);
     expect(oppdatertPeriode).toEqual(
       expect.objectContaining({
         uttakPeriodeType: 'MØDREKVOTE',

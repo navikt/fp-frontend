@@ -6,6 +6,29 @@ import * as stories from './PermisjonIndex.stories';
 
 const { SokerErMor, SokerErFar, ErEndringssøknad } = composeStories(stories);
 
+const velgOverføring = async (årsak: string) => {
+  await userEvent.click(screen.getByText('Søker ønsker å overta kvote'));
+  await userEvent.selectOptions(screen.getByLabelText('Angi årsak'), årsak);
+
+  const fomDatoInput = screen.getByLabelText('F.o.m.');
+  await userEvent.type(fomDatoInput, '20.05.2022');
+  fireEvent.blur(fomDatoInput);
+
+  const tomDatoInput = screen.getByLabelText('T.o.m.');
+  await userEvent.type(tomDatoInput, '20.06.2022');
+  fireEvent.blur(tomDatoInput);
+};
+
+const medOverføringsperiode = (overføringsperiode: Record<string, unknown>) => ({
+  tidsromPermisjon: {
+    overføringsperioder: [{ periodeFom: '2022-05-20', periodeTom: '2022-06-20', ...overføringsperiode }],
+    utsettelsePeriode: undefined,
+    permisjonsPerioder: undefined,
+    oppholdPerioder: undefined,
+    graderingPeriode: undefined,
+  },
+});
+
 describe('PermisjonIndex', () => {
   it('skal velge fullt uttak', async () => {
     const lagre = vi.fn();
@@ -77,36 +100,16 @@ describe('PermisjonIndex', () => {
     });
     expect(await screen.findByText('Tidsrom for permisjon')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByText('Søker ønsker å overta kvote'));
-
-    await userEvent.selectOptions(screen.getByLabelText('Angi årsak'), 'SYKDOM_ANNEN_FORELDER');
-
-    const fomDatoInput = screen.getByLabelText('F.o.m.');
-    await userEvent.type(fomDatoInput, '20.05.2022');
-    fireEvent.blur(fomDatoInput);
-
-    const tomDatoInput = screen.getByLabelText('T.o.m.');
-    await userEvent.type(tomDatoInput, '20.06.2022');
-    fireEvent.blur(tomDatoInput);
+    await velgOverføring('SYKDOM_ANNEN_FORELDER');
 
     await userEvent.click(screen.getByText('Lagreknapp (Kun for test)'));
 
-    expect(lagre).toHaveBeenCalledExactlyOnceWith({
-      tidsromPermisjon: {
-        overføringsperioder: [
-          {
-            overforingArsak: 'SYKDOM_ANNEN_FORELDER',
-            periodeFom: '2022-05-20',
-            periodeTom: '2022-06-20',
-            skalGraderes: false,
-          },
-        ],
-        utsettelsePeriode: undefined,
-        permisjonsPerioder: undefined,
-        oppholdPerioder: undefined,
-        graderingPeriode: undefined,
-      },
-    });
+    expect(lagre).toHaveBeenCalledExactlyOnceWith(
+      medOverføringsperiode({
+        overforingArsak: 'SYKDOM_ANNEN_FORELDER',
+        skalGraderes: false,
+      }),
+    );
   });
 
   it('skal velge gradert overføring av kvote ved innleggelse', async () => {
@@ -119,17 +122,7 @@ describe('PermisjonIndex', () => {
     });
     expect(await screen.findByText('Tidsrom for permisjon')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByText('Søker ønsker å overta kvote'));
-
-    await userEvent.selectOptions(screen.getByLabelText('Angi årsak'), 'INSTITUSJONSOPPHOLD_ANNEN_FORELDER');
-
-    const fomDatoInput = screen.getByLabelText('F.o.m.');
-    await userEvent.type(fomDatoInput, '20.05.2022');
-    fireEvent.blur(fomDatoInput);
-
-    const tomDatoInput = screen.getByLabelText('T.o.m.');
-    await userEvent.type(tomDatoInput, '20.06.2022');
-    fireEvent.blur(tomDatoInput);
+    await velgOverføring('INSTITUSJONSOPPHOLD_ANNEN_FORELDER');
 
     expect(screen.queryByLabelText('Prosentandel arbeid i perioden')).not.toBeInTheDocument();
 
@@ -148,27 +141,17 @@ describe('PermisjonIndex', () => {
 
     await userEvent.click(screen.getByText('Lagreknapp (Kun for test)'));
 
-    expect(lagre).toHaveBeenCalledExactlyOnceWith({
-      tidsromPermisjon: {
-        overføringsperioder: [
-          {
-            overforingArsak: 'INSTITUSJONSOPPHOLD_ANNEN_FORELDER',
-            periodeFom: '2022-05-20',
-            periodeTom: '2022-06-20',
-            skalGraderes: true,
-            prosentandelArbeid: 50,
-            arbeidsgiverIdentifikator: '802323232',
-            erArbeidstaker: true,
-            erFrilanser: false,
-            erSelvstNæringsdrivende: false,
-          },
-        ],
-        utsettelsePeriode: undefined,
-        permisjonsPerioder: undefined,
-        oppholdPerioder: undefined,
-        graderingPeriode: undefined,
-      },
-    });
+    expect(lagre).toHaveBeenCalledExactlyOnceWith(
+      medOverføringsperiode({
+        overforingArsak: 'INSTITUSJONSOPPHOLD_ANNEN_FORELDER',
+        skalGraderes: true,
+        prosentandelArbeid: 50,
+        arbeidsgiverIdentifikator: '802323232',
+        erArbeidstaker: true,
+        erFrilanser: false,
+        erSelvstNæringsdrivende: false,
+      }),
+    );
   });
 
   it('skal velge gradert overføring av kvote ved sykdom for frilanser uten arbeidsgiver', async () => {
@@ -181,16 +164,7 @@ describe('PermisjonIndex', () => {
     });
     expect(await screen.findByText('Tidsrom for permisjon')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByText('Søker ønsker å overta kvote'));
-    await userEvent.selectOptions(screen.getByLabelText('Angi årsak'), 'SYKDOM_ANNEN_FORELDER');
-
-    const fomDatoInput = screen.getByLabelText('F.o.m.');
-    await userEvent.type(fomDatoInput, '20.05.2022');
-    fireEvent.blur(fomDatoInput);
-
-    const tomDatoInput = screen.getByLabelText('T.o.m.');
-    await userEvent.type(tomDatoInput, '20.06.2022');
-    fireEvent.blur(tomDatoInput);
+    await velgOverføring('SYKDOM_ANNEN_FORELDER');
 
     await userEvent.click(screen.getByText('Søker skal kombinere uttaket med arbeid (gradering)'));
 
@@ -201,27 +175,17 @@ describe('PermisjonIndex', () => {
 
     await userEvent.click(screen.getByText('Lagreknapp (Kun for test)'));
 
-    expect(lagre).toHaveBeenCalledExactlyOnceWith({
-      tidsromPermisjon: {
-        overføringsperioder: [
-          {
-            overforingArsak: 'SYKDOM_ANNEN_FORELDER',
-            periodeFom: '2022-05-20',
-            periodeTom: '2022-06-20',
-            skalGraderes: true,
-            prosentandelArbeid: 40,
-            arbeidsgiverIdentifikator: undefined,
-            erArbeidstaker: false,
-            erFrilanser: true,
-            erSelvstNæringsdrivende: false,
-          },
-        ],
-        utsettelsePeriode: undefined,
-        permisjonsPerioder: undefined,
-        oppholdPerioder: undefined,
-        graderingPeriode: undefined,
-      },
-    });
+    expect(lagre).toHaveBeenCalledExactlyOnceWith(
+      medOverføringsperiode({
+        overforingArsak: 'SYKDOM_ANNEN_FORELDER',
+        skalGraderes: true,
+        prosentandelArbeid: 40,
+        arbeidsgiverIdentifikator: undefined,
+        erArbeidstaker: false,
+        erFrilanser: true,
+        erSelvstNæringsdrivende: false,
+      }),
+    );
   });
 
   it('skal kunne gradere overføring ved aleneomsorg', async () => {
@@ -234,16 +198,7 @@ describe('PermisjonIndex', () => {
     });
     expect(await screen.findByText('Tidsrom for permisjon')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByText('Søker ønsker å overta kvote'));
-    await userEvent.selectOptions(screen.getByLabelText('Angi årsak'), 'ALENEOMSORG');
-
-    const fomDatoInput = screen.getByLabelText('F.o.m.');
-    await userEvent.type(fomDatoInput, '20.05.2022');
-    fireEvent.blur(fomDatoInput);
-
-    const tomDatoInput = screen.getByLabelText('T.o.m.');
-    await userEvent.type(tomDatoInput, '20.06.2022');
-    fireEvent.blur(tomDatoInput);
+    await velgOverføring('ALENEOMSORG');
 
     await userEvent.click(screen.getByText('Søker skal kombinere uttaket med arbeid (gradering)'));
     await userEvent.type(screen.getByLabelText('Prosentandel arbeid i perioden'), '50');
@@ -251,27 +206,17 @@ describe('PermisjonIndex', () => {
 
     await userEvent.click(screen.getByText('Lagreknapp (Kun for test)'));
 
-    expect(lagre).toHaveBeenCalledExactlyOnceWith({
-      tidsromPermisjon: {
-        overføringsperioder: [
-          {
-            overforingArsak: 'ALENEOMSORG',
-            periodeFom: '2022-05-20',
-            periodeTom: '2022-06-20',
-            skalGraderes: true,
-            prosentandelArbeid: 50,
-            arbeidsgiverIdentifikator: undefined,
-            erArbeidstaker: false,
-            erFrilanser: true,
-            erSelvstNæringsdrivende: false,
-          },
-        ],
-        utsettelsePeriode: undefined,
-        permisjonsPerioder: undefined,
-        oppholdPerioder: undefined,
-        graderingPeriode: undefined,
-      },
-    });
+    expect(lagre).toHaveBeenCalledExactlyOnceWith(
+      medOverføringsperiode({
+        overforingArsak: 'ALENEOMSORG',
+        skalGraderes: true,
+        prosentandelArbeid: 50,
+        arbeidsgiverIdentifikator: undefined,
+        erArbeidstaker: false,
+        erFrilanser: true,
+        erSelvstNæringsdrivende: false,
+      }),
+    );
   });
 
   it('skal velge utsettelse', async () => {
