@@ -4,7 +4,7 @@ import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import type { OverstyringRefusjonAp } from '@navikt/fp-types-avklar-aksjonspunkter';
 import { notEmpty } from '@navikt/fp-utils';
 
-export const tilRefusjonAksjonspunkt = (
+export const tilRefusjonOverstyringAksjonspunkt = (
   aksjonspunktData: Parameters<FaktaRefusjonIndexProps['submitCallback']>[0],
 ): OverstyringRefusjonAp => ({
   kode: AksjonspunktKode.OVERSTYRING_AV_REFUSJON,

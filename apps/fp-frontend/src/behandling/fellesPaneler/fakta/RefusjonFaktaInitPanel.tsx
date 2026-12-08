@@ -16,7 +16,7 @@ import { useFagsakApi } from '../../../data/fagsakApi';
 import { useBehandlingDataContext } from '../../felles/context/BehandlingDataContext';
 import { FaktaDefaultInitPanel } from '../../felles/fakta/FaktaDefaultInitPanel';
 import { useStandardFaktaPanelProps } from '../../felles/fakta/useStandardFaktaPanelProps';
-import { tilRefusjonAksjonspunkt } from './tilRefusjonAksjonspunkt';
+import { tilRefusjonOverstyringAksjonspunkt } from './tilRefusjonOverstyringAksjonspunkt';
 
 const AKSJONSPUNKT_KODER = [AksjonspunktKode.OVERSTYRING_AV_REFUSJON];
 
@@ -90,4 +90,4 @@ type RefusjonSubmitType = Parameters<FaktaRefusjonIndexProps['submitCallback']>[
 const lagModifisertCallback =
   (submitCallback: (aksjonspunkter: FaktaAksjonspunkt | FaktaAksjonspunkt[]) => Promise<void>) =>
   (aksjonspunktData: RefusjonSubmitType): Promise<void> =>
-    submitCallback(tilRefusjonAksjonspunkt(aksjonspunktData));
+    submitCallback(tilRefusjonOverstyringAksjonspunkt(aksjonspunktData));

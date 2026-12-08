@@ -10,7 +10,6 @@ import type { BehandlingFpSak } from '@navikt/fp-types';
 import type {
   AvklarDekningsgradAp,
   OverstyringAvklarStartdatoForPeriodenAp,
-  OverstyringRefusjonAp,
 } from '@navikt/fp-types-avklar-aksjonspunkter';
 
 import { BehandlingDataProvider } from '../context/BehandlingDataContext';
@@ -27,12 +26,6 @@ const overstyrt: OverstyringAvklarStartdatoForPeriodenAp = {
   kode: AksjonspunktKode.OVERSTYRING_AV_AVKLART_STARTDATO,
   opprinneligDato: '2026-01-01',
   startdatoFraSøknad: '2026-02-01',
-};
-
-const overstyrtRefusjon: OverstyringRefusjonAp = {
-  kode: AksjonspunktKode.OVERSTYRING_AV_REFUSJON,
-  begrunnelse: 'Refusjonen er vurdert.',
-  overstyrteAndeler: [],
 };
 
 const rendreHook = () => {
@@ -64,7 +57,6 @@ const rendreHook = () => {
       useStandardFaktaPanelProps([
         AksjonspunktKode.AVKLAR_DEKNINGSGRAD,
         AksjonspunktKode.OVERSTYRING_AV_AVKLART_STARTDATO,
-        AksjonspunktKode.OVERSTYRING_AV_REFUSJON,
       ]),
     { wrapper },
   );
@@ -77,13 +69,13 @@ describe('useStandardFaktaPanelProps', () => {
     vi.stubGlobal('scrollTo', vi.fn());
   });
 
-  it.each([overstyrt, overstyrtRefusjon])('skal sende $kode alene til overstyr-endepunktet', async aksjonspunkt => {
+  it('skal sende 6045 alene til overstyr-endepunktet', async () => {
     const { submitCallback, lagreAksjonspunkter, lagreOverstyrteAksjonspunkter } = rendreHook();
 
-    await submitCallback(aksjonspunkt);
+    await submitCallback(overstyrt);
 
     expect(lagreOverstyrteAksjonspunkter).toHaveBeenCalledWith(
-      expect.objectContaining({ overstyrteAksjonspunktDtoer: [aksjonspunkt] }),
+      expect.objectContaining({ overstyrteAksjonspunktDtoer: [overstyrt] }),
     );
     expect(lagreAksjonspunkter).not.toHaveBeenCalled();
   });

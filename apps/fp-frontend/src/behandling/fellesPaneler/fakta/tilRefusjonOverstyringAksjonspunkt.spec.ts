@@ -1,6 +1,6 @@
 import type { FaktaRefusjonIndexProps } from '@navikt/ft-fakta-refusjon';
 
-import { tilRefusjonAksjonspunkt } from './tilRefusjonAksjonspunkt';
+import { tilRefusjonOverstyringAksjonspunkt } from './tilRefusjonOverstyringAksjonspunkt';
 
 const lagAksjonspunkt = (): Parameters<FaktaRefusjonIndexProps['submitCallback']>[0] => ({
   '@type': 'OVERSTYR_REFUSJONSKRAV',
@@ -24,11 +24,11 @@ const lagAksjonspunkt = (): Parameters<FaktaRefusjonIndexProps['submitCallback']
   ],
 });
 
-describe('tilRefusjonAksjonspunkt', () => {
+describe('tilRefusjonOverstyringAksjonspunkt', () => {
   it('skal bruke backend-koden og bevare overstyrte andeler uten ft-diskriminatoren', () => {
     const aksjonspunkt = lagAksjonspunkt();
 
-    expect(tilRefusjonAksjonspunkt(aksjonspunkt)).toEqual({
+    expect(tilRefusjonOverstyringAksjonspunkt(aksjonspunkt)).toEqual({
       kode: '6020',
       begrunnelse: aksjonspunkt.begrunnelse,
       overstyrteAndeler: aksjonspunkt.overstyrteAndeler,
@@ -39,6 +39,8 @@ describe('tilRefusjonAksjonspunkt', () => {
     const aksjonspunkt = lagAksjonspunkt();
     aksjonspunkt.overstyrteAndeler[0]!.refusjonsperioder[0]!.refusjonUtfall = undefined;
 
-    expect(() => tilRefusjonAksjonspunkt(aksjonspunkt)).toThrow('Mangler refusjonsutfall ved overstyring av refusjon.');
+    expect(() => tilRefusjonOverstyringAksjonspunkt(aksjonspunkt)).toThrow(
+      'Mangler refusjonsutfall ved overstyring av refusjon.',
+    );
   });
 });
