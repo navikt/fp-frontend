@@ -73,6 +73,7 @@
   "ToTrinnsForm.Faresignaler.Vurder": "Det er vurdert om faresignalene påvirket behandlingen",
   "ToTrinnsForm.Opptjening.VurderOpptjeningsvilkåret": "Opptjeningsvilkåret har blitt manuelt vurdert.",
   "ToTrinnsForm.Beregningsgrunnlag.Refusjonsstart": "Startdato for refusjon har blitt manuelt vurdert",
+  "ToTrinnsForm.Refusjon.OverstyrtRefusjonskrav": "Refusjonskrav er overstyrt.",
   "ToTrinnsForm.ArbeidOgInntekt.ManueltOpprettet": "Det er manuelt opprettet ett eller flere arbeidsforhold",
 
   "ToTrinnsForm.Klage.OmgjortTilGunst": "Omgjort til gunst",
