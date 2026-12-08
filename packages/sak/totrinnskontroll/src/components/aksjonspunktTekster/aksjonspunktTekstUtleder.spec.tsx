@@ -28,6 +28,21 @@ const defaultAksjonspunkt = {
 } satisfies TotrinnskontrollAksjonspunkt;
 
 describe('aksjonspunktTekstUtleder', () => {
+  it.each(['FVED', 'UTRED'] satisfies BehandlingStatus[])(
+    'skal vise korrekt tekst for aksjonspunkt 6020 med behandlingsstatus %s',
+    status => {
+      const aksjonspunkt = {
+        ...defaultAksjonspunkt,
+        aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_REFUSJON,
+      } satisfies TotrinnskontrollAksjonspunkt;
+
+      const message = getAksjonspunkttekst(status, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+
+      expect(message).toHaveLength(1);
+      expect(message[0]!.props.id).toEqual('ToTrinnsForm.Refusjon.OverstyrtRefusjonskrav');
+    },
+  );
+
   it('skal vise korrekt tekst for aksjonspunkt 7002', () => {
     const aksjonspunkt = {
       ...defaultAksjonspunkt,
