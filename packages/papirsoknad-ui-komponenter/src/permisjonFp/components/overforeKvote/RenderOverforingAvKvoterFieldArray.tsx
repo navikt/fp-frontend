@@ -21,7 +21,6 @@ import type { OverføringPeriode, PermisjonFormValues } from '../../types';
 import {
   getOverlappingValidator,
   getValiderFørEllerEtter,
-  kanOverføringGraderes,
   validerAtArbeidsgiverIdErGyldig,
 } from '../permisjonValidering';
 import { mapArbeidskategori } from '../selectUtils';
@@ -91,8 +90,7 @@ export const RenderOverforingAvKvoterFieldArray = ({ søkerErMor, alleKodeverk, 
       remove={remove}
     >
       {(field, index) => {
-        const { overforingArsak, skalGraderes, arbeidskategoriType } = overføringValues[index] ?? {};
-        const kanGraderes = kanOverføringGraderes(overforingArsak);
+        const { skalGraderes, arbeidskategoriType } = overføringValues[index] ?? {};
         return (
           <FieldArrayRow key={field.id} readOnly={readOnly} remove={remove} index={index}>
             <RhfSelect
@@ -132,17 +130,15 @@ export const RenderOverforingAvKvoterFieldArray = ({ søkerErMor, alleKodeverk, 
               onChange={() => (isSubmitted ? trigger() : undefined)}
             />
 
-            {kanGraderes && (
-              <RhfCheckbox
-                name={`${getPrefix(index)}.skalGraderes`}
-                control={control}
-                readOnly={readOnly}
-                label={<FormattedMessage id="Registrering.Permisjon.OverforingAvKvote.SkalGraderes" />}
-                className="mt-7"
-              />
-            )}
+            <RhfCheckbox
+              name={`${getPrefix(index)}.skalGraderes`}
+              control={control}
+              readOnly={readOnly}
+              label={<FormattedMessage id="Registrering.Permisjon.OverforingAvKvote.SkalGraderes" />}
+              className="mt-7"
+            />
 
-            {kanGraderes && skalGraderes && (
+            {skalGraderes && (
               <>
                 <RhfTextField
                   name={`${getPrefix(index)}.prosentandelArbeid`}

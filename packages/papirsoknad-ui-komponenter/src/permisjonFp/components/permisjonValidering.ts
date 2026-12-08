@@ -8,8 +8,6 @@ import {
   maxLengthOrFodselsnr,
 } from '@navikt/ft-form-validators';
 
-import type { OverføringÅrsak } from '@navikt/fp-types';
-
 import type { PermisjonFormValues } from '../types';
 
 type PeriodeMedTidsrom = { periodeFom?: string; periodeTom?: string };
@@ -75,6 +73,3 @@ export const validerAtArbeidsgiverIdErGyldig = (arbeidsgiverIdentifikator: strin
     ? hasValidFodselsnummer(arbeidsgiverIdentifikator)
     : maxLength9OrFodselsnr(arbeidsgiverIdentifikator);
 };
-
-export const kanOverføringGraderes = (årsak?: OverføringÅrsak): boolean =>
-  årsak === 'SYKDOM_ANNEN_FORELDER' || årsak === 'INSTITUSJONSOPPHOLD_ANNEN_FORELDER';

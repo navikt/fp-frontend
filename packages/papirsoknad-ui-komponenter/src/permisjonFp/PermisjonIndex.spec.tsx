@@ -121,8 +121,6 @@ describe('PermisjonIndex', () => {
 
     await userEvent.click(screen.getByText('Søker ønsker å overta kvote'));
 
-    expect(screen.queryByText('Søker skal kombinere uttaket med arbeid (gradering)')).not.toBeInTheDocument();
-
     await userEvent.selectOptions(screen.getByLabelText('Angi årsak'), 'INSTITUSJONSOPPHOLD_ANNEN_FORELDER');
 
     const fomDatoInput = screen.getByLabelText('F.o.m.');
@@ -226,7 +224,7 @@ describe('PermisjonIndex', () => {
     });
   });
 
-  it('skal ikkje vise eller sende gradering når overføringsårsak ikkje kan graderast', async () => {
+  it('skal kunne gradere overføring ved aleneomsorg', async () => {
     const lagre = vi.fn();
 
     await ErEndringssøknad.run({
@@ -237,16 +235,7 @@ describe('PermisjonIndex', () => {
     expect(await screen.findByText('Tidsrom for permisjon')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Søker ønsker å overta kvote'));
-
-    // Vel først sjukdom og kryssar av for gradering, så byter til ei årsak som ikkje kan graderast
-    await userEvent.selectOptions(screen.getByLabelText('Angi årsak'), 'SYKDOM_ANNEN_FORELDER');
-    await userEvent.click(screen.getByText('Søker skal kombinere uttaket med arbeid (gradering)'));
-    await userEvent.type(screen.getByLabelText('Prosentandel arbeid i perioden'), '50');
-
     await userEvent.selectOptions(screen.getByLabelText('Angi årsak'), 'ALENEOMSORG');
-
-    expect(screen.queryByText('Søker skal kombinere uttaket med arbeid (gradering)')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Prosentandel arbeid i perioden')).not.toBeInTheDocument();
 
     const fomDatoInput = screen.getByLabelText('F.o.m.');
     await userEvent.type(fomDatoInput, '20.05.2022');
@@ -255,6 +244,10 @@ describe('PermisjonIndex', () => {
     const tomDatoInput = screen.getByLabelText('T.o.m.');
     await userEvent.type(tomDatoInput, '20.06.2022');
     fireEvent.blur(tomDatoInput);
+
+    await userEvent.click(screen.getByText('Søker skal kombinere uttaket med arbeid (gradering)'));
+    await userEvent.type(screen.getByLabelText('Prosentandel arbeid i perioden'), '50');
+    await userEvent.selectOptions(screen.getByLabelText('Type arbeid'), 'FRILANSER');
 
     await userEvent.click(screen.getByText('Lagreknapp (Kun for test)'));
 
@@ -265,7 +258,12 @@ describe('PermisjonIndex', () => {
             overforingArsak: 'ALENEOMSORG',
             periodeFom: '2022-05-20',
             periodeTom: '2022-06-20',
-            skalGraderes: false,
+            skalGraderes: true,
+            prosentandelArbeid: 50,
+            arbeidsgiverIdentifikator: undefined,
+            erArbeidstaker: false,
+            erFrilanser: true,
+            erSelvstNæringsdrivende: false,
           },
         ],
         utsettelsePeriode: undefined,

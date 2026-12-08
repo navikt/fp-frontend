@@ -6,7 +6,6 @@ import {
   getValiderFørEllerEtter,
   harOverlappMellomPeriodetypar,
   hentUtfylteTidsrom,
-  kanOverføringGraderes,
 } from './permisjonValidering';
 
 describe('permisjonValidering', () => {
@@ -143,19 +142,6 @@ describe('permisjonValidering', () => {
         prefix,
       );
       expect(validator()).toBeNull();
-    });
-  });
-
-  describe('kanOverføringGraderes', () => {
-    it('skal kunne gradere ved sykdom eller innleggelse', () => {
-      expect(kanOverføringGraderes('SYKDOM_ANNEN_FORELDER')).toBe(true);
-      expect(kanOverføringGraderes('INSTITUSJONSOPPHOLD_ANNEN_FORELDER')).toBe(true);
-    });
-
-    it('skal ikkje kunne gradere ved andre årsaker', () => {
-      expect(kanOverføringGraderes('ALENEOMSORG')).toBe(false);
-      expect(kanOverføringGraderes('IKKE_RETT_ANNEN_FORELDER')).toBe(false);
-      expect(kanOverføringGraderes(undefined)).toBe(false);
     });
   });
 });

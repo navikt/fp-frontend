@@ -8,7 +8,6 @@ import type { AlleKodeverk, OverføringsperiodeDto, TidsromPermisjonDto } from '
 
 import { OVERFØRING_PERIODE_FIELD_ARRAY_NAME, TIDSROM_PERMISJON_FORM_NAME_PREFIX } from '../../constants';
 import type { FormValuesOverforing, OverføringPeriode, PermisjonFormValues } from '../../types';
-import { kanOverføringGraderes } from '../permisjonValidering';
 import { RenderOverforingAvKvoterFieldArray } from './RenderOverforingAvKvoterFieldArray';
 
 interface Props {
@@ -65,7 +64,7 @@ const transformOverføringPeriode = ({
   arbeidsgiverIdentifikator,
   arbeidskategoriType,
 }: OverføringPeriode): OverføringsperiodeDto => {
-  if (!skalGraderes || !kanOverføringGraderes(overforingArsak)) {
+  if (!skalGraderes) {
     return { periodeFom, periodeTom, overforingArsak, skalGraderes: false };
   }
   const erArbeidstaker = arbeidskategoriType === 'ARBEIDSTAKER';

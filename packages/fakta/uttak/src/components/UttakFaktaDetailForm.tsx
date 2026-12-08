@@ -56,14 +56,8 @@ export const utledÅrsakstype = (valgtPeriode: KontrollerFaktaPeriodeMedApMarker
   return Årsakstype.UTTAK;
 };
 
-const OVERFØRINGSÅRSAKER_MED_GRADERING = new Set<FaktaUttakPeriode['overføringÅrsak']>([
-  'SYKDOM_ANNEN_FORELDER',
-  'INSTITUSJONSOPPHOLD_ANNEN_FORELDER',
-]);
-
-const kanHaGradering = (årsakstype: Årsakstype, overføringÅrsak?: FaktaUttakPeriode['overføringÅrsak']): boolean =>
-  årsakstype === Årsakstype.UTTAK ||
-  (årsakstype === Årsakstype.OVERFØRING && OVERFØRINGSÅRSAKER_MED_GRADERING.has(overføringÅrsak));
+const kanHaGradering = (årsakstype: Årsakstype): boolean =>
+  årsakstype === Årsakstype.UTTAK || årsakstype === Årsakstype.OVERFØRING;
 
 const skalViseMorsAktivitet = (fagsak: Fagsak, årsakstype: Årsakstype, stønadskonto?: string): boolean =>
   fagsak.relasjonsRolleType !== 'MORA' &&
@@ -124,7 +118,6 @@ export const UttakFaktaDetailForm = ({
   const flerbarnsdager = useWatch({ control: formMethods.control, name: 'flerbarnsdager' });
   const stønadskonto = useWatch({ control: formMethods.control, name: 'uttakPeriodeType' });
   const begrunnelse = useWatch({ control: formMethods.control, name: 'begrunnelse' });
-  const overføringÅrsak = useWatch({ control: formMethods.control, name: 'overføringÅrsak' });
 
   useEffect(() => {
     if (defaultValues?.arsakstype !== årsakstype) {
@@ -279,7 +272,7 @@ export const UttakFaktaDetailForm = ({
               )}
             </HStack>
           )}
-          {kanHaGradering(årsakstype, overføringÅrsak) && (
+          {kanHaGradering(årsakstype) && (
             <GraderingOgSamtidigUttakPanel
               valgtPeriode={valgtPeriode}
               arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
@@ -384,7 +377,7 @@ const transformValues = (values: FormValues, fagsak: Fagsak): FaktaUttakPeriode 
   const { arsakstype } = values;
   const erUttak = arsakstype === Årsakstype.UTTAK;
   const harStønadskonto = erUttak || arsakstype === Årsakstype.OVERFØRING;
-  const harGradering = kanHaGradering(arsakstype, values.overføringÅrsak);
+  const harGradering = kanHaGradering(arsakstype);
 
   return {
     fom: values.fom,
@@ -395,7 +388,9 @@ const transformValues = (values: FormValues, fagsak: Fagsak): FaktaUttakPeriode 
     overføringÅrsak: arsakstype === Årsakstype.OVERFØRING ? values.overføringÅrsak : undefined,
     utsettelseÅrsak: arsakstype === Årsakstype.UTSETTELSE ? values.utsettelseÅrsak : undefined,
     oppholdÅrsak: arsakstype === Årsakstype.OPPHOLD ? values.oppholdÅrsak : undefined,
-    morsAktivitet: skalViseMorsAktivitet(fagsak, arsakstype, values.uttakPeriodeType) ? values.morsAktivitet : undefined,
+    morsAktivitet: skalViseMorsAktivitet(fagsak, arsakstype, values.uttakPeriodeType)
+      ? values.morsAktivitet
+      : undefined,
     flerbarnsdager: erUttak ? values.flerbarnsdager : undefined,
     arbeidsforhold:
       harGradering && values.arbeidsgiverId

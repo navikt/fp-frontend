@@ -361,7 +361,11 @@ describe('UttakFaktaIndex', () => {
     const perioder = notEmpty(aksjonspunktSendtInn).perioder;
     expect(perioder).toHaveLength(1);
     expect(perioder[0]).toEqual(
-      expect.objectContaining({ fom: '2022-01-31', tom: '2022-02-28', oppholdÅrsak: 'UTTAK_FEDREKVOTE_ANNEN_FORELDER' }),
+      expect.objectContaining({
+        fom: '2022-01-31',
+        tom: '2022-02-28',
+        oppholdÅrsak: 'UTTAK_FEDREKVOTE_ANNEN_FORELDER',
+      }),
     );
     expect(perioder[0]).not.toHaveProperty('id');
     expect(perioder[0]).not.toHaveProperty('originalFom');
@@ -540,7 +544,7 @@ describe('UttakFaktaIndex', () => {
     expect(oppdatertPeriode?.flerbarnsdager).toBeUndefined();
   });
 
-  it('skal ikke sende inn gradering når overføringsårsak endres til en årsak uten gradering', async () => {
+  it('skal beholde gradering når overføringsårsak endres til ikke rett', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
     render(<VisGradertOverføringsperiodeMedAksjonspunkt submitCallback={lagre} />);
@@ -558,9 +562,8 @@ describe('UttakFaktaIndex', () => {
     expect(screen.getByLabelText('Gradering %')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Årsak'), 'IKKE_RETT_ANNEN_FORELDER');
-    expect(screen.queryByLabelText('Gradering')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Gradering %')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Arbeidsgiver')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Gradering %')).toBeInTheDocument();
+    expect(screen.getByLabelText('Arbeidsgiver')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Oppdater'));
 
@@ -572,10 +575,16 @@ describe('UttakFaktaIndex', () => {
     const [aksjonspunktSendtInn] = (lagre.mock.calls[0] as unknown as [BekreftUttaksperioderAp[]])[0];
     const oppdatertPeriode = notEmpty(aksjonspunktSendtInn).perioder.find(periode => periode.fom === '2022-01-31');
     expect(oppdatertPeriode).toEqual(
-      expect.objectContaining({ uttakPeriodeType: 'MØDREKVOTE', overføringÅrsak: 'IKKE_RETT_ANNEN_FORELDER' }),
+      expect.objectContaining({
+        uttakPeriodeType: 'MØDREKVOTE',
+        overføringÅrsak: 'IKKE_RETT_ANNEN_FORELDER',
+        arbeidstidsprosent: 40,
+        arbeidsforhold: {
+          arbeidsgiverReferanse: '910909088',
+          arbeidType: 'ORDINÆRT_ARBEID',
+        },
+      }),
     );
-    expect(oppdatertPeriode?.arbeidstidsprosent).toBeUndefined();
-    expect(oppdatertPeriode?.arbeidsforhold).toBeUndefined();
   });
 
   it('skal vise ulike felter for ulike periodetyper', async () => {
