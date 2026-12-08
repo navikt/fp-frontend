@@ -1,6 +1,6 @@
-import { type Fordelingsgrunnlag } from '@navikt/fp-types';
+import type { FordelingGrunnlagDto } from '@navikt/ft-fakta-refusjon';
 
-export const fordelingsgrunnlag: Fordelingsgrunnlag = {
+export const fordelingsgrunnlag: FordelingGrunnlagDto = {
   refusjonsandeler: [
     {
       arbeidsgiverIdent: '992257822',
@@ -12,7 +12,6 @@ export const fordelingsgrunnlag: Fordelingsgrunnlag = {
           tom: '2017-10-31',
           refusjonPrMnd: 20_000,
           refusjonUtfall: 'INNVILGET',
-          utfall: 'INNVILGET',
         },
         {
           fom: '2017-11-01',
@@ -20,8 +19,6 @@ export const fordelingsgrunnlag: Fordelingsgrunnlag = {
           refusjonPrMnd: 15_000,
           refusjonUtfall: 'REDUSERT',
           overstyringÅrsak: 'IKKE_INNENFOR_FRIST',
-          utfall: 'REDUSERT',
-          utfallÅrsak: 'IKKE_INNENFOR_FRIST',
         },
       ],
     },
@@ -35,8 +32,6 @@ export const fordelingsgrunnlag: Fordelingsgrunnlag = {
           refusjonPrMnd: 0,
           refusjonUtfall: 'AVSLÅTT',
           overstyringÅrsak: 'UTMELDT',
-          utfall: 'AVSLÅTT',
-          utfallÅrsak: 'UTMELDT',
         },
       ],
     },
