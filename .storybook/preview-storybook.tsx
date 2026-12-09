@@ -21,7 +21,6 @@ export const globalTypes = {
   theme: {
     name: 'Tema',
     description: 'Aksel tema',
-    defaultValue: 'light',
     toolbar: {
       title: 'Tema',
       icon: 'circlehollow',
@@ -56,6 +55,9 @@ const preview: Preview = {
   ],
   decorators,
   globalTypes,
+  initialGlobals: {
+    theme: 'light',
+  },
 };
 
 export default preview;
