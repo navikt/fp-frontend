@@ -4,10 +4,10 @@ import { FormattedMessage } from 'react-intl';
 import { Label, VStack } from '@navikt/ds-react';
 import { RhfCheckbox } from '@navikt/ft-form-hooks';
 
-import type { AlleKodeverk, TidsromPermisjonDto } from '@navikt/fp-types';
+import type { AlleKodeverk, OverføringsperiodeDto, TidsromPermisjonDto } from '@navikt/fp-types';
 
 import { OVERFØRING_PERIODE_FIELD_ARRAY_NAME, TIDSROM_PERMISJON_FORM_NAME_PREFIX } from '../../constants';
-import type { FormValuesOverforing, PermisjonFormValues } from '../../types';
+import type { FormValuesOverforing, OverføringPeriode, PermisjonFormValues } from '../../types';
 import { RenderOverforingAvKvoterFieldArray } from './RenderOverforingAvKvoterFieldArray';
 
 interface Props {
@@ -55,8 +55,36 @@ PermisjonOverforingAvKvoterPanel.initialValues = (): FormValuesOverforing => ({
   overføringsperioder: [],
 });
 
+const transformOverføringPeriode = ({
+  periodeFom,
+  periodeTom,
+  overforingArsak,
+  skalGraderes,
+  prosentandelArbeid,
+  arbeidsgiverIdentifikator,
+  arbeidskategoriType,
+}: OverføringPeriode): OverføringsperiodeDto => {
+  if (!skalGraderes) {
+    return { periodeFom, periodeTom, overforingArsak, skalGraderes: false };
+  }
+  const erArbeidstaker = arbeidskategoriType === 'ARBEIDSTAKER';
+  return {
+    periodeFom,
+    periodeTom,
+    overforingArsak,
+    skalGraderes: true,
+    prosentandelArbeid,
+    arbeidsgiverIdentifikator: erArbeidstaker ? arbeidsgiverIdentifikator : undefined,
+    erArbeidstaker,
+    erFrilanser: arbeidskategoriType === 'FRILANSER',
+    erSelvstNæringsdrivende: arbeidskategoriType === 'SELVSTENDIG_NÆRINGSDRIVENDE',
+  };
+};
+
 PermisjonOverforingAvKvoterPanel.transformValues = (
   values: FormValuesOverforing,
 ): Pick<TidsromPermisjonDto, 'overføringsperioder'> => ({
-  [OVERFØRING_PERIODE_FIELD_ARRAY_NAME]: values.skalOvertaKvote ? values.overføringsperioder : undefined,
+  [OVERFØRING_PERIODE_FIELD_ARRAY_NAME]: values.skalOvertaKvote
+    ? values.overføringsperioder?.map(transformOverføringPeriode)
+    : undefined,
 });

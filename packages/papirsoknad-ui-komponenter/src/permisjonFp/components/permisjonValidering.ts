@@ -1,6 +1,12 @@
 import type { UseFormGetValues } from 'react-hook-form';
 
-import { dateAfterOrEqual, dateBeforeOrEqual, dateRangesNotOverlapping } from '@navikt/ft-form-validators';
+import {
+  dateAfterOrEqual,
+  dateBeforeOrEqual,
+  dateRangesNotOverlapping,
+  hasValidFodselsnummer,
+  maxLengthOrFodselsnr,
+} from '@navikt/ft-form-validators';
 
 import type { PermisjonFormValues } from '../types';
 
@@ -55,4 +61,15 @@ export const getOverlappingValidator = (getValues: UseFormGetValues<PermisjonFor
     .filter(({ periodeFom, periodeTom }) => periodeFom !== '' && periodeTom !== '')
     .map(({ periodeFom, periodeTom }) => [periodeFom, periodeTom]);
   return periodeMap.length > 0 ? dateRangesNotOverlapping(periodeMap) : undefined;
+};
+
+const maxLength9OrFodselsnr = maxLengthOrFodselsnr(9);
+
+export const validerAtArbeidsgiverIdErGyldig = (arbeidsgiverIdentifikator: string) => {
+  if (!arbeidsgiverIdentifikator) {
+    return;
+  }
+  return arbeidsgiverIdentifikator.length === 11
+    ? hasValidFodselsnummer(arbeidsgiverIdentifikator)
+    : maxLength9OrFodselsnr(arbeidsgiverIdentifikator);
 };
