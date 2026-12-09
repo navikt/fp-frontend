@@ -2562,7 +2562,7 @@ __metadata:
     "@navikt/ft-types": "npm:8.0.6"
     "@navikt/ft-ui-komponenter": "npm:11.0.1"
     "@navikt/ft-utils": "npm:8.0.6"
-    "@storybook/addon-a11y": "npm:10.6.9"
+    "@storybook/addon-a11y": "npm:11.0.2"
     "@storybook/react": "npm:10.6.9"
     "@storybook/react-vite": "npm:10.6.9"
     "@tanstack/react-query": "npm:5.108.5"
@@ -5889,15 +5889,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/addon-a11y@npm:10.6.9":
-  version: 10.6.9
-  resolution: "@storybook/addon-a11y@npm:10.6.9"
+"@storybook/addon-a11y@npm:11.0.2":
+  version: 11.0.2
+  resolution: "@storybook/addon-a11y@npm:11.0.2"
   dependencies:
-    "@storybook/global": "npm:^5.0.0"
     axe-core: "npm:^4.2.0"
   peerDependencies:
-    storybook: ^10.6.9
-  checksum: 10/3e2029df3bfc089e47aaab47925a41f525f2c391eacc28927044613c0f207caddbb8d9a86b7559e77411928b6ddf4ea0801769cf03740f5acc4d1b2b3028f18f
+    storybook: ^11.0.2
+  checksum: 10/5aaae46a2cf351d42bde0e0cc7e4fa61f1050d92fd923a530415100e118350fa661c6b1d71bb6ebda6157fa81c63d9cd8ec0b6f1dabe3b928c648a8368bff9f4
   languageName: node
   linkType: hard
 
@@ -8550,7 +8549,7 @@ __metadata:
   resolution: "fp-frontend@workspace:."
   dependencies:
     "@navikt/aksel-stylelint": "npm:8.24.0"
-    "@storybook/addon-a11y": "npm:10.6.9"
+    "@storybook/addon-a11y": "npm:11.0.2"
     "@storybook/addon-links": "npm:10.6.9"
     "@storybook/react": "npm:10.6.9"
     "@testing-library/jest-dom": "npm:8.0.0"
