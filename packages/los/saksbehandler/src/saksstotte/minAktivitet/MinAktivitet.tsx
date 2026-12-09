@@ -6,9 +6,9 @@ import { BodyShort, Heading, HStack, VStack } from '@navikt/ds-react';
 
 import type { LosSaksbehandlerMessageId } from '../../../i18n/messageIds';
 
-import styles from './egenproduksjon.module.css';
+import styles from './minAktivitet.module.css';
 
-export type EgenproduksjonTall = {
+export type MinAktivitetTall = {
   ferdigbehandletUtenTotrinn: number;
   ferdigbehandletMedTotrinn: number;
   venterPåBeslutter: number;
@@ -20,11 +20,11 @@ export type EgenproduksjonTall = {
 };
 
 interface Props {
-  tall: EgenproduksjonTall;
+  tall: MinAktivitetTall;
   startÅpen?: boolean;
 }
 
-export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
+export const MinAktivitet = ({ tall, startÅpen = false }: Props) => {
   const [åpen, setÅpen] = useState(startÅpen);
   const [visDetaljer, setVisDetaljer] = useState(false);
   const panelId = useId();
@@ -45,7 +45,7 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
             <div className={styles['iconBackground']}>
               <BarChartIcon aria-hidden className={styles['headerIcon']} />
             </div>
-            <FormattedMessage id="Egenproduksjon.Tittel" />
+            <FormattedMessage id="MinAktivitet.Tittel" />
             {åpen ? (
               <ChevronUpIcon aria-hidden className={styles['chevron']} />
             ) : (
@@ -65,7 +65,7 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
               onClick={() => setVisDetaljer(!visDetaljer)}
             >
               <BodyShort as="span" textColor="subtle">
-                <FormattedMessage id="Egenproduksjon.Ferdigbehandlet" />
+                <FormattedMessage id="MinAktivitet.Ferdigbehandlet" />
               </BodyShort>
               {visDetaljer ? (
                 <ChevronUpIcon aria-hidden className={styles['chevron']} />
@@ -78,25 +78,25 @@ export const Egenproduksjon = ({ tall, startÅpen = false }: Props) => {
         </div>
         <Rad
           radId={utenTotrinnId}
-          id="Egenproduksjon.UtenTotrinn"
+          id="MinAktivitet.UtenTotrinn"
           verdi={tall.ferdigbehandletUtenTotrinn}
           detalj
           skjult={!visDetaljer}
         />
         <Rad
           radId={medTotrinnId}
-          id="Egenproduksjon.MedTotrinn"
+          id="MinAktivitet.MedTotrinn"
           verdi={tall.ferdigbehandletMedTotrinn}
           detalj
           skjult={!visDetaljer}
         />
-        {tall.besluttet !== undefined && <Rad id="Egenproduksjon.Besluttet" verdi={tall.besluttet} />}
+        {tall.besluttet !== undefined && <Rad id="MinAktivitet.Besluttet" verdi={tall.besluttet} />}
         {tall.returnertSomBeslutter !== undefined && (
-          <Rad id="Egenproduksjon.ReturnertSomBeslutter" verdi={tall.returnertSomBeslutter} />
+          <Rad id="MinAktivitet.ReturnertSomBeslutter" verdi={tall.returnertSomBeslutter} />
         )}
-        <Rad id="Egenproduksjon.PåVent" verdi={tall.påVent} />
-        <Rad id="Egenproduksjon.VenterPåBeslutter" verdi={tall.venterPåBeslutter} />
-        <Rad id="Egenproduksjon.ReturnertFraBeslutter" verdi={tall.returnertFraBeslutter} />
+        <Rad id="MinAktivitet.PåVent" verdi={tall.påVent} />
+        <Rad id="MinAktivitet.VenterPåBeslutter" verdi={tall.venterPåBeslutter} />
+        <Rad id="MinAktivitet.ReturnertFraBeslutter" verdi={tall.returnertFraBeslutter} />
       </dl>
     </VStack>
   );

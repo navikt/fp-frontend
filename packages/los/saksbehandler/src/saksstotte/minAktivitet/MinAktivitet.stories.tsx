@@ -2,15 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
-import { Egenproduksjon } from './Egenproduksjon';
+import { MinAktivitet } from './MinAktivitet';
 
 import messages from '../../../i18n/nb_NO.json';
 
 const meta = {
-  title: 'saksstotte/Egenproduksjon',
-  component: Egenproduksjon,
+  title: 'saksstotte/MinAktivitet',
+  component: MinAktivitet,
   decorators: [getIntlDecorator(messages)],
-} satisfies Meta<typeof Egenproduksjon>;
+} satisfies Meta<typeof MinAktivitet>;
 export default meta;
 
 type Story = StoryObj<typeof meta>;

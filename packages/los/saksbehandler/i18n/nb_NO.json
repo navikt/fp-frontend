@@ -97,13 +97,13 @@
 
   "AvsluttedeOppgaverDialog.Tittel": "Avsluttede oppgaver – {sakslisteNavn}",
 
-  "Egenproduksjon.Besluttet": "Besluttet",
-  "Egenproduksjon.Ferdigbehandlet": "Ferdigbehandlet",
-  "Egenproduksjon.MedTotrinn": "Med totrinn",
-  "Egenproduksjon.PåVent": "Satt på vent",
-  "Egenproduksjon.ReturnertFraBeslutter": "Retur fra beslutter",
-  "Egenproduksjon.ReturnertSomBeslutter": "Retur som beslutter",
-  "Egenproduksjon.Tittel": "Dine saker i dag",
-  "Egenproduksjon.UtenTotrinn": "Uten totrinn",
-  "Egenproduksjon.VenterPåBeslutter": "Venter på beslutter"
+  "MinAktivitet.Besluttet": "Besluttet",
+  "MinAktivitet.Ferdigbehandlet": "Ferdigbehandlet",
+  "MinAktivitet.MedTotrinn": "Med totrinn",
+  "MinAktivitet.PåVent": "Satt på vent",
+  "MinAktivitet.ReturnertFraBeslutter": "Retur fra beslutter",
+  "MinAktivitet.ReturnertSomBeslutter": "Retur som beslutter",
+  "MinAktivitet.Tittel": "Dine saker i dag",
+  "MinAktivitet.UtenTotrinn": "Uten totrinn",
+  "MinAktivitet.VenterPåBeslutter": "Venter på beslutter"
 }

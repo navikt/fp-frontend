@@ -209,7 +209,7 @@ const meta = preview.meta({
       http.post(LosUrl.OPPHEV_OPPGAVERESERVASJON, () => HttpResponse.json({})),
       http.post(LosUrl.FLYTT_RESERVASJON, () => HttpResponse.json({})),
       http.get(encodeURI(LosUrl.SAKSBEHANDLER_KØ_STATISTIKK), () => HttpResponse.json([])),
-      http.get(encodeURI(LosUrl.EGENPRODUKSJON), () =>
+      http.get(encodeURI(LosUrl.MIN_AKTIVITET), () =>
         HttpResponse.json({
           ferdigbehandletUtenTotrinn: 3,
           ferdigbehandletMedTotrinn: 3,

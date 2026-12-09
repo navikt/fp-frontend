@@ -1,6 +1,6 @@
 import { VStack } from '@navikt/ds-react';
 
-import { EgenproduksjonIndex } from './egenproduksjon/EgenproduksjonIndex';
+import { MinAktivitetIndex } from './minAktivitet/MinAktivitetIndex';
 import { SistBehandledeSaker } from './sistBehandlede/SistBehandledeSaker';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 
 export const SaksstøttePaneler = ({ åpneFagsak }: Props) => (
   <VStack gap="space-40">
-    <EgenproduksjonIndex />
+    <MinAktivitetIndex />
     <SistBehandledeSaker åpneFagsak={åpneFagsak} />
   </VStack>
 );

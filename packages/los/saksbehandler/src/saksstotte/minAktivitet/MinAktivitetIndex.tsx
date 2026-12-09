@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { egenproduksjonOptions } from '../../data/fplosSaksbehandlerApi';
-import { Egenproduksjon } from './Egenproduksjon';
+import { minAktivitetOptions } from '../../data/fplosSaksbehandlerApi';
+import { MinAktivitet } from './MinAktivitet';
 
-export const EgenproduksjonIndex = () => {
-  const { data, isError, isLoading } = useQuery(egenproduksjonOptions());
+export const MinAktivitetIndex = () => {
+  const { data, isError, isLoading } = useQuery(minAktivitetOptions());
 
   if (isLoading || isError || !data) {
     return null;
@@ -13,7 +13,7 @@ export const EgenproduksjonIndex = () => {
   const erBeslutter = data.besluttet > 0 || data.returnertSomBeslutter > 0;
 
   return (
-    <Egenproduksjon
+    <MinAktivitet
       tall={{
         ferdigbehandletUtenTotrinn: data.ferdigbehandletUtenTotrinn,
         ferdigbehandletMedTotrinn: data.ferdigbehandletMedTotrinn,
