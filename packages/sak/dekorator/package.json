@@ -18,8 +18,8 @@
     "storybook": "storybook dev --quiet -p 7042"
   },
   "dependencies": {
-    "@navikt/aksel-icons": "8.23.2",
-    "@navikt/ds-react": "8.23.2",
+    "@navikt/aksel-icons": "8.24.0",
+    "@navikt/ds-react": "8.24.0",
     "@navikt/ft-plattform-komponenter": "15.0.1",
     "@navikt/ft-ui-komponenter": "11.0.1",
     "@navikt/ft-utils": "8.0.6",
