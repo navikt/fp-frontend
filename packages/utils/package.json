@@ -23,7 +23,7 @@
     "@navikt/ft-utils": "8.0.6",
     "dayjs": "1.11.23",
     "react": "19.3.1",
-    "react-intl": "12.2.2"
+    "react-intl": "12.2.3"
   },
   "devDependencies": {
     "@navikt/fp-config-eslint": "workspace:*",

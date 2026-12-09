@@ -2109,6 +2109,13 @@ export type tjenester_registrering_svp_SvpTilretteleggingVirksomhetDto = {
   tilrettelegginger?: Array<tjenester_registrering_svp_SvpTilretteleggingDto>;
 };
 
+export type folketrygdloven_kalkulus_kodeverk_RefusjonKilde = 'INNTEKTSMELDING' | 'SAKSBEHANDLER';
+
+export type folketrygdloven_kalkulus_kodeverk_RefusjonUtfall = 'INNVILGET' | 'AVSLÅTT' | 'REDUSERT';
+
+export type folketrygdloven_kalkulus_kodeverk_RefusjonUtfallÅrsak =
+  'IKKE_INNENFOR_FRIST' | 'UTMELDT' | 'ALLEREDE_DIREKTE_UTBETALT';
+
 export type foreldrepenger_behandling_aksjonspunkt_OverstyringAksjonspunktDto = (
   | ({
       '@type': '6014';
@@ -2116,6 +2123,9 @@ export type foreldrepenger_behandling_aksjonspunkt_OverstyringAksjonspunktDto = 
   | ({
       '@type': '6015';
     } & foreldrepenger_domene_rest_dto_OverstyrBeregningsgrunnlagDto)
+  | ({
+      '@type': '6020';
+    } & foreldrepenger_domene_rest_dto_OverstyrRefusjonDto)
   | ({
       '@type': '6019';
     } & foreldrepenger_familiehendelse_aksjonspunkt_fødsel_dto_OverstyringFaktaOmFødselDto)
@@ -2195,11 +2205,32 @@ export type foreldrepenger_domene_rest_dto_OverstyrBeregningsgrunnlagDto = {
   overstyrteAndeler: Array<foreldrepenger_domene_rest_dto_FastsettBeregningsgrunnlagAndelDto>;
 };
 
+export type foreldrepenger_domene_rest_dto_OverstyrRefusjonDto = {
+  begrunnelse?: string;
+  overstyrteAndeler: Array<foreldrepenger_kalkulus_kontrakt_request_håndtering_refusjon_RefusjonOverstyringAndel>;
+};
+
 export type foreldrepenger_familiehendelse_aksjonspunkt_fødsel_dto_OverstyringFaktaOmFødselDto = {
   barn?: Array<foreldrepenger_familiehendelse_aksjonspunkt_fødsel_dto_DokumentertBarnDto>;
   begrunnelse?: string;
   termindato: string;
 };
+
+export type foreldrepenger_kalkulus_kontrakt_request_håndtering_refusjon_RefusjonOverstyringAndel = {
+  arbeidsgiverIdent: string;
+  arbeidsforholdId?: string;
+  kilde: folketrygdloven_kalkulus_kodeverk_RefusjonKilde;
+  refusjonsperioder: Array<foreldrepenger_kalkulus_kontrakt_request_håndtering_refusjon_RefusjonOverstyringAndel_RefusjonOverstyringPeriode>;
+};
+
+export type foreldrepenger_kalkulus_kontrakt_request_håndtering_refusjon_RefusjonOverstyringAndel_RefusjonOverstyringPeriode =
+  {
+    fom: string;
+    tom: string;
+    refusjonPrMnd: number;
+    refusjonUtfall: folketrygdloven_kalkulus_kodeverk_RefusjonUtfall;
+    overstyringÅrsak?: folketrygdloven_kalkulus_kodeverk_RefusjonUtfallÅrsak;
+  };
 
 export type tjenester_behandling_aksjonspunkt_OverstyrteAksjonspunkterDto = {
   behandlingUuid: string;
@@ -3373,13 +3404,6 @@ export type folketrygdloven_kalkulus_response_beregningsgrunnlag_gui_refusjon_Ti
   tom?: string;
 };
 
-export type folketrygdloven_kalkulus_kodeverk_RefusjonKilde = 'INNTEKTSMELDING' | 'SAKSBEHANDLER';
-
-export type folketrygdloven_kalkulus_kodeverk_RefusjonUtfall = 'INNVILGET' | 'AVSLÅTT' | 'REDUSERT';
-
-export type folketrygdloven_kalkulus_kodeverk_RefusjonUtfallÅrsak =
-  'IKKE_INNENFOR_FRIST' | 'UTMELDT' | 'ALLEREDE_DIREKTE_UTBETALT';
-
 export type folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_FordelingGrunnlagDto = {
   refusjonsandeler: Array<folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_RefusjonsandelDto>;
 };
@@ -3397,6 +3421,8 @@ export type folketrygdloven_kalkulus_response_fordelingsgrunnlag_gui_Refusjonspe
   fom: string;
   tom: string;
   refusjonPrMnd: number;
+  refusjonUtfall: folketrygdloven_kalkulus_kodeverk_RefusjonUtfall;
+  overstyringÅrsak?: folketrygdloven_kalkulus_kodeverk_RefusjonUtfallÅrsak;
   utfall: folketrygdloven_kalkulus_kodeverk_RefusjonUtfall;
   utfallÅrsak?: folketrygdloven_kalkulus_kodeverk_RefusjonUtfallÅrsak;
 };
