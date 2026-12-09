@@ -23,6 +23,8 @@ export type CardSelectOption = {
   /** Lenker og knapper i label må ha tabIndex={-1}. De nås med venstre/høyre piltast. */
   label: ReactNode;
   ariaLabel?: string;
+  /** Gjør kortet til en lenke, slik at Cmd/Ctrl-klikk og midtklikk åpner valget i ny fane. */
+  href?: string;
 };
 
 export type CardSelectHandle = {

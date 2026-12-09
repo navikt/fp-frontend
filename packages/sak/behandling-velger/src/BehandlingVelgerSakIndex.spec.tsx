@@ -18,16 +18,16 @@ describe('BehandlingVelgerSakIndex', () => {
   it('skal vise klage tilbakekreving som egen behandlingstittel', () => {
     render(<KlageOgKlageTilbakekreving />);
     const liste = within(screen.getByRole('list'));
-    expect(liste.getByRole('button', { name: 'Klage' })).toBeInTheDocument();
-    expect(liste.getByRole('button', { name: 'Klage tilbakekreving' })).toBeInTheDocument();
+    expect(liste.getByRole('link', { name: 'Klage' })).toBeInTheDocument();
+    expect(liste.getByRole('link', { name: 'Klage tilbakekreving' })).toBeInTheDocument();
   });
 
   it('skal beskrive dato og resultat på kort og utløser når behandlinger har samme navn', () => {
     render(<AlleBehandlinger behandlingUuid="1" skalViseAlleBehandlinger />);
-    const første = within(screen.getByTestId('card-select-option-1')).getByRole('button', {
+    const første = within(screen.getByTestId('card-select-option-1')).getByRole('link', {
       name: 'Førstegangsbehandling',
     });
-    const siste = within(screen.getByTestId('card-select-option-4')).getByRole('button', {
+    const siste = within(screen.getByTestId('card-select-option-4')).getByRole('link', {
       name: 'Førstegangsbehandling',
     });
     const utløser = within(screen.getByTestId('card-select-selected')).getByRole('button', {
@@ -195,7 +195,7 @@ describe('BehandlingVelgerSakIndex', () => {
     await userEvent.keyboard(tast);
 
     const førsteRad = screen.getAllByTestId(/^card-select-option-/)[0]!;
-    expect(within(førsteRad).getByRole('button', { name: /Revurdering/ })).toHaveFocus();
+    expect(within(førsteRad).getByRole('link', { name: /^Revurdering/ })).toHaveFocus();
 
     await userEvent.keyboard('{Escape}');
 
@@ -210,10 +210,10 @@ describe('BehandlingVelgerSakIndex', () => {
     await userEvent.keyboard('{ArrowDown}');
 
     const rader = screen.getAllByTestId(/^card-select-option-/);
-    const første = within(rader[0]!).getByRole('button', { name: /Revurdering/ });
-    const andre = within(rader[1]!).getByRole('button', { name: /Førstegangsbehandling/ });
-    const tredje = within(rader[2]!).getByRole('button', { name: /Dokumentinnsyn/ });
-    const siste = within(rader[3]!).getByRole('button', { name: /Førstegangsbehandling/ });
+    const første = within(rader[0]!).getByRole('link', { name: /^Revurdering/ });
+    const andre = within(rader[1]!).getByRole('link', { name: /^Førstegangsbehandling/ });
+    const tredje = within(rader[2]!).getByRole('link', { name: /^Dokumentinnsyn/ });
+    const siste = within(rader[3]!).getByRole('link', { name: /^Førstegangsbehandling/ });
     expect(første).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');
@@ -264,7 +264,7 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(screen.getByRole('list')).toBeVisible();
     const rad = screen.getByTestId('card-select-option-1');
     expect(rad).toBeVisible();
-    const velgKnapp = within(rad).getByRole('button', { name: 'Førstegangsbehandling' });
+    const velgKnapp = within(rad).getByRole('link', { name: 'Førstegangsbehandling' });
 
     await userEvent.click(velgKnapp);
 
@@ -272,10 +272,35 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 
+  it('skal velge behandling ved vanlig klikk på kortet uten å følge lenken', async () => {
+    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    const kort = within(screen.getByTestId('card-select-option-2')).getByRole('link', { name: /^Dokumentinnsyn/ });
+    expect(kort).toHaveAttribute('href', '/fagsak/123/behandling/2/?punkt=default&fakta=default');
+    const klikk = new MouseEvent('click', { bubbles: true, cancelable: true });
+
+    kort.dispatchEvent(klikk);
+
+    expect(klikk.defaultPrevented).toBe(true);
+    expect(await screen.findByTestId('card-select-selected')).toHaveTextContent('Dokumentinnsyn');
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  });
+
+  it.each(['metaKey', 'ctrlKey'] as const)('skal la nettleseren åpne behandlingen i ny fane ved klikk med %s', tast => {
+    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    const kort = within(screen.getByTestId('card-select-option-2')).getByRole('link', { name: /^Dokumentinnsyn/ });
+    const klikk = new MouseEvent('click', { bubbles: true, cancelable: true, [tast]: true });
+
+    kort.dispatchEvent(klikk);
+
+    expect(klikk.defaultPrevented).toBe(false);
+    expect(screen.getByTestId('card-select-selected')).toHaveTextContent('Revurdering');
+    expect(screen.getByRole('list')).toBeInTheDocument();
+  });
+
   it('skal kunne velge en annen behandling med tastaturet', async () => {
     render(<AlleBehandlinger skalViseAlleBehandlinger />);
 
-    screen.getByRole('button', { name: /Dokumentinnsyn/ }).focus();
+    screen.getByRole('link', { name: /^Dokumentinnsyn/ }).focus();
 
     await userEvent.keyboard('{Enter}');
 
@@ -333,7 +358,7 @@ describe('BehandlingVelgerSakIndex', () => {
 
     const utløser = within(screen.getByTestId('card-select-selected')).getByRole('button', { name: /Revurdering/ });
     const valgtRad = within(screen.getByTestId('card-select-option-3'));
-    const velgKnapp = valgtRad.getByRole('button', { name: /Revurdering/ });
+    const velgKnapp = valgtRad.getByRole('link', { name: /^Revurdering/ });
     expect(velgKnapp).toHaveAttribute('aria-current', 'true');
     expect(velgKnapp).not.toHaveAttribute('aria-expanded');
     velgKnapp.focus();
@@ -349,7 +374,7 @@ describe('BehandlingVelgerSakIndex', () => {
   it('skal lukke menyen med Escape og flytte fokus tilbake til feltet', async () => {
     render(<AlleBehandlinger skalViseAlleBehandlinger />);
 
-    screen.getByRole('button', { name: /Dokumentinnsyn/ }).focus();
+    screen.getByRole('link', { name: /^Dokumentinnsyn/ }).focus();
 
     await userEvent.keyboard('{Escape}');
 
@@ -367,7 +392,7 @@ describe('BehandlingVelgerSakIndex', () => {
       </>,
     );
     await userEvent.click(hentUtløser());
-    screen.getByRole('button', { name: /Dokumentinnsyn/ }).focus();
+    screen.getByRole('link', { name: /^Dokumentinnsyn/ }).focus();
 
     await userEvent.click(screen.getByRole('button', { name: 'Utenfor' }));
 
@@ -383,7 +408,7 @@ describe('BehandlingVelgerSakIndex', () => {
       </>,
     );
     within(screen.getByTestId('card-select-option-3'))
-      .getByRole('button', { name: /Revurdering/ })
+      .getByRole('link', { name: /^Revurdering/ })
       .focus();
 
     await userEvent.tab();
@@ -408,11 +433,11 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
     await userEvent.keyboard('{ArrowDown}');
     expect(
-      within(screen.getByTestId('card-select-option-3')).getByRole('button', { name: /Revurdering/ }),
+      within(screen.getByTestId('card-select-option-3')).getByRole('link', { name: /^Revurdering/ }),
     ).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
     expect(
-      within(screen.getByTestId('card-select-option-1')).getByRole('button', { name: /Førstegangsbehandling/ }),
+      within(screen.getByTestId('card-select-option-1')).getByRole('link', { name: /^Førstegangsbehandling/ }),
     ).toHaveFocus();
     await userEvent.tab();
     expect(screen.getByRole('button', { name: 'Etter listen' })).toHaveFocus();

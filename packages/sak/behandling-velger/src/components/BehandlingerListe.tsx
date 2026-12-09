@@ -48,6 +48,7 @@ export const BehandlingerListe = ({
     return {
       value: behandling.uuid,
       ariaLabel,
+      href: behandlingHref(behandling.uuid),
       label: (
         <BehandlingInformasjon
           behandling={behandling}
