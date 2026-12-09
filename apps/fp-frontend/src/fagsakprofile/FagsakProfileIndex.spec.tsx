@@ -48,7 +48,7 @@ describe('FagsakProfileIndex', () => {
     expect(screen.getByText('Revurdering')).toBeInTheDocument();
 
     const rad = within(screen.getByTestId('card-select-option-2'));
-    expect(rad.getByRole('button', { name: /Revurdering/ })).toBeVisible();
+    expect(rad.getByRole('link', { name: /^Revurdering/ })).toBeVisible();
     const eksternLenke = rad.getByRole('link', { name: 'Åpne Revurdering i ny fane' });
     const url = new URL(eksternLenke.getAttribute('href') ?? '', window.location.origin);
     expect(url.pathname).toBe('/fagsak/123/behandling/2/');
@@ -105,7 +105,7 @@ describe('FagsakProfileIndex', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Velg behandling' }));
 
     await userEvent.click(
-      within(screen.getByTestId('card-select-option-2')).getByRole('button', { name: /Revurdering/ }),
+      within(screen.getByTestId('card-select-option-2')).getByRole('link', { name: /^Revurdering/ }),
     );
 
     expect(window.location.pathname).toBe('/fagsak/123/behandling/2/');
@@ -127,7 +127,7 @@ describe('FagsakProfileIndex', () => {
 
     expect(skjultContainer).toHaveClass(styles['visUtvidetBehandlingDetaljer']!);
     expect(
-      within(await screen.findByTestId('card-select-option-1')).getByRole('button', { name: 'Førstegangsbehandling' }),
+      within(await screen.findByTestId('card-select-option-1')).getByRole('link', { name: 'Førstegangsbehandling' }),
     ).toHaveFocus();
   });
 
@@ -137,7 +137,7 @@ describe('FagsakProfileIndex', () => {
 
     await userEvent.keyboard('b');
 
-    const valgtRad = within(await screen.findByTestId('card-select-option-1')).getByRole('button', {
+    const valgtRad = within(await screen.findByTestId('card-select-option-1')).getByRole('link', {
       name: 'Førstegangsbehandling',
     });
     await waitFor(() => expect(valgtRad).toHaveFocus());
@@ -146,7 +146,7 @@ describe('FagsakProfileIndex', () => {
     await userEvent.keyboard('{ArrowUp}');
 
     expect(
-      within(screen.getByTestId('card-select-option-2')).getByRole('button', { name: /Revurdering/ }),
+      within(screen.getByTestId('card-select-option-2')).getByRole('link', { name: /^Revurdering/ }),
     ).toHaveFocus();
 
     await userEvent.keyboard('b');

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { type MouseEventHandler, useId } from 'react';
 
 import { CheckmarkIcon } from '@navikt/aksel-icons';
 import { Box } from '@navikt/ds-react';
@@ -15,6 +15,27 @@ interface Props {
 
 export const CardSelectItem = ({ option, selected, onSelect }: Props) => {
   const labelId = useId();
+
+  const håndterKlikk: MouseEventHandler = event => {
+    // Med modifikatortast lar vi nettleseren åpne lenken selv, for eksempel i ny fane.
+    if (option.href && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
+      return;
+    }
+    event.preventDefault();
+    onSelect();
+  };
+
+  const primærHandling = {
+    'data-primary': true,
+    className: styles['primaryAction'],
+    onClick: håndterKlikk,
+    'aria-label': option.ariaLabel,
+    'aria-labelledby': option.ariaLabel ? undefined : labelId,
+    'aria-describedby': option.ariaLabel ? labelId : undefined,
+    'aria-current': selected || undefined,
+    tabIndex: -1,
+  };
+
   return (
     <Box
       data-color={selected ? 'accent' : 'neutral'}
@@ -26,17 +47,7 @@ export const CardSelectItem = ({ option, selected, onSelect }: Props) => {
       data-pressed={selected || undefined}
       className={styles['card']}
     >
-      <button
-        type="button"
-        data-primary
-        className={styles['primaryAction']}
-        onClick={onSelect}
-        aria-label={option.ariaLabel}
-        aria-labelledby={option.ariaLabel ? undefined : labelId}
-        aria-describedby={option.ariaLabel ? labelId : undefined}
-        aria-current={selected || undefined}
-        tabIndex={-1}
-      />
+      {option.href ? <a href={option.href} {...primærHandling} /> : <button type="button" {...primærHandling} />}
       <div id={labelId} className={styles['content']}>
         {option.label}
       </div>
