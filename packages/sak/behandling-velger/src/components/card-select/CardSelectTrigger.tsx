@@ -1,4 +1,13 @@
-import { type MouseEventHandler, type ReactNode, type Ref, useId, useImperativeHandle, useRef } from 'react';
+import {
+  type MouseEventHandler,
+  type ReactNode,
+  type Ref,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons';
 import { Box } from '@navikt/ds-react';
@@ -25,6 +34,11 @@ export const CardSelectTrigger = ({ ref, listeId, label, ariaLabel, isStatic, op
   const toggleId = useId();
   const kortRef = useRef<HTMLDivElement>(null);
   const knappRef = useRef<HTMLButtonElement>(null);
+  const [harHandlinger, setHarHandlinger] = useState(false);
+
+  useLayoutEffect(() => {
+    setHarHandlinger(!!kortRef.current?.querySelector('a[href], button:not(:disabled)'));
+  }, [isStatic, label]);
 
   useImperativeHandle(
     ref,
@@ -45,7 +59,8 @@ export const CardSelectTrigger = ({ ref, listeId, label, ariaLabel, isStatic, op
       data-interactive={!isStatic}
       className={`${styles['card']} ${styles['trigger']}`}
       role={isStatic ? 'group' : undefined}
-      tabIndex={isStatic ? -1 : undefined}
+      // Et statisk kort med lenker eller knapper får en tabulatorstopp, så handlingene nås med piltastene.
+      tabIndex={isStatic ? (harHandlinger ? 0 : -1) : undefined}
       // Statisk kort vises bare når det eneste valget er valgt.
       aria-current={isStatic || undefined}
       aria-label={isStatic ? ariaLabel : undefined}

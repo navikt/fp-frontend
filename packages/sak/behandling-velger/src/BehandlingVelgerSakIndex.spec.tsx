@@ -400,7 +400,7 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(screen.getByRole('button', { name: 'Utenfor' })).toHaveFocus();
   });
 
-  it('skal lukke menyen når fokus flyttes videre med Tab uten å fange fokus', async () => {
+  it('skal gå gjennom behandlingene med Tab uten ikonlenkene og lukke menyen etter siste', async () => {
     render(
       <>
         <AlleBehandlinger skalViseAlleBehandlinger />
@@ -410,6 +410,19 @@ describe('BehandlingVelgerSakIndex', () => {
     within(screen.getByTestId('card-select-option-3'))
       .getByRole('link', { name: /^Revurdering/ })
       .focus();
+
+    await userEvent.tab();
+    expect(
+      within(screen.getByTestId('card-select-option-1')).getByRole('link', { name: /^Førstegangsbehandling/ }),
+    ).toHaveFocus();
+    await userEvent.tab();
+    expect(
+      within(screen.getByTestId('card-select-option-2')).getByRole('link', { name: /^Dokumentinnsyn/ }),
+    ).toHaveFocus();
+    await userEvent.tab();
+    expect(
+      within(screen.getByTestId('card-select-option-4')).getByRole('link', { name: /^Førstegangsbehandling/ }),
+    ).toHaveFocus();
 
     await userEvent.tab();
 
@@ -435,9 +448,9 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(
       within(screen.getByTestId('card-select-option-3')).getByRole('link', { name: /^Revurdering/ }),
     ).toHaveFocus();
-    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{End}');
     expect(
-      within(screen.getByTestId('card-select-option-1')).getByRole('link', { name: /^Førstegangsbehandling/ }),
+      within(screen.getByTestId('card-select-option-4')).getByRole('link', { name: /^Førstegangsbehandling/ }),
     ).toHaveFocus();
     await userEvent.tab();
     expect(screen.getByRole('button', { name: 'Etter listen' })).toHaveFocus();
