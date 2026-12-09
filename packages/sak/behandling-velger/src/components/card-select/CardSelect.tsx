@@ -20,7 +20,7 @@ import styles from './cardSelect.module.css';
 
 export type CardSelectOption = {
   value: string;
-  /** Lenker og knapper i label må ha tabIndex={-1}. De nås med venstre/høyre piltast. */
+  /** Lenker og knapper i label må ha tabIndex={-1}. De nås med venstre/høyre piltast, også på et statisk kort. */
   label: ReactNode;
   ariaLabel?: string;
   /** Gjør kortet til en lenke, slik at Cmd/Ctrl-klikk og midtklikk åpner valget i ny fane. */
@@ -128,9 +128,21 @@ export const CardSelect = ({
       event.altKey ||
       event.ctrlKey ||
       event.metaKey ||
-      !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key) ||
-      erStatisk
+      !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)
     ) {
+      return;
+    }
+
+    if (erStatisk) {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        flyttFokusMellomHandlinger(
+          Array.from(
+            utløserElement?.querySelectorAll<HTMLElement>('[role="group"], a[href], button:not(:disabled)') ?? [],
+          ),
+          event.key,
+        );
+      }
       return;
     }
 
@@ -160,12 +172,10 @@ export const CardSelect = ({
     }
     const aktivIndex = rader.findIndex(rad => rad.contains(document.activeElement));
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      const handlinger = Array.from(
-        rader[aktivIndex]?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)') ?? [],
+      flyttFokusMellomHandlinger(
+        Array.from(rader[aktivIndex]?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)') ?? []),
+        event.key,
       );
-      const handlingIndex = handlinger.indexOf(document.activeElement as HTMLElement);
-      const nesteIndex = event.key === 'ArrowRight' ? handlingIndex + 1 : handlingIndex - 1;
-      handlinger[nesteIndex]?.focus();
       return;
     }
 
@@ -249,4 +259,9 @@ export const CardSelect = ({
       )}
     </Box>
   );
+};
+
+const flyttFokusMellomHandlinger = (handlinger: HTMLElement[], tast: 'ArrowLeft' | 'ArrowRight') => {
+  const index = handlinger.indexOf(document.activeElement as HTMLElement);
+  handlinger[tast === 'ArrowRight' ? index + 1 : index - 1]?.focus();
 };

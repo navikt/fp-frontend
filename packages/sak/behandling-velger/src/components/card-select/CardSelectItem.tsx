@@ -33,7 +33,6 @@ export const CardSelectItem = ({ option, selected, onSelect }: Props) => {
     'aria-labelledby': option.ariaLabel ? undefined : labelId,
     'aria-describedby': option.ariaLabel ? labelId : undefined,
     'aria-current': selected || undefined,
-    tabIndex: -1,
   };
 
   return (

@@ -51,6 +51,40 @@ describe('CardSelect', () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 
+  it('skal nå handlinger i et statisk kort med Tab og venstre/høyre piltast', async () => {
+    const epost = {
+      value: 'epost',
+      ariaLabel: 'E-post',
+      label: (
+        <div>
+          <strong>E-post</strong>
+          <button type="button" tabIndex={-1}>
+            Vis detaljer
+          </button>
+        </div>
+      ),
+    };
+    render(<SingleOption options={[epost]} value="epost" />);
+
+    await userEvent.tab();
+    const kort = screen.getByRole('group', { name: 'E-post' });
+    expect(kort).toHaveFocus();
+
+    await userEvent.keyboard('{ArrowRight}');
+    expect(screen.getByRole('button', { name: 'Vis detaljer' })).toHaveFocus();
+
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(kort).toHaveFocus();
+  });
+
+  it('skal ikke gi et statisk kort uten handlinger en tabulatorstopp', async () => {
+    render(<SingleOption value="sms" />);
+
+    await userEvent.tab();
+
+    expect(screen.getByRole('group', { name: 'SMS' })).not.toHaveFocus();
+  });
+
   it('skal begrense menyen til tilgjengelig plass og oppdatere grensen når vinduet endres', async () => {
     render(<Default />);
     const felt = screen.getByTestId('card-select-selected');
@@ -152,7 +186,7 @@ describe('CardSelect', () => {
     expect(liste.getByRole('button', { name: 'Valg 1' })).toHaveFocus();
   });
 
-  it('skal la Tab forlate menyen', async () => {
+  it('skal gå gjennom valgene med Tab og lukke menyen når fokus forlater den', async () => {
     render(
       <>
         <Default />
@@ -164,7 +198,9 @@ describe('CardSelect', () => {
     liste.getByRole('button', { name: 'E-post' }).focus();
 
     await userEvent.tab();
+    expect(liste.getByRole('button', { name: 'SMS Til mobil' })).toHaveFocus();
 
+    await userEvent.tab();
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Etter velgeren' })).toHaveFocus();
   });
