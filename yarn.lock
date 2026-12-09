@@ -5901,21 +5901,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/addon-links@npm:10.6.9":
-  version: 10.6.9
-  resolution: "@storybook/addon-links@npm:10.6.9"
-  dependencies:
-    "@storybook/global": "npm:^5.0.0"
+"@storybook/addon-links@npm:11.0.2":
+  version: 11.0.2
+  resolution: "@storybook/addon-links@npm:11.0.2"
   peerDependencies:
-    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    storybook: ^10.6.9
+    "@types/react": ^18.0.0 || ^19.0.0
+    react: ^18.0.0 || ^19.0.0
+    storybook: ^11.0.2
   peerDependenciesMeta:
     "@types/react":
       optional: true
     react:
       optional: true
-  checksum: 10/2d8b84597efe59738c30cc53fe0dccb3cd3498459514cfdcfbd0c266463f86e358a4edcb6b94a8f46b58232d861639cf9799fd5e0029de4a63f322e69376b724
+  checksum: 10/45b5995917ed68dd6ca84aa36f091ac11c742d55cee6b58808edad3cac731f2816e380713a2c39e5d8749bfbed253f3a9c620c1fb310c1412a674246e9cfcb7c
   languageName: node
   linkType: hard
 
@@ -8551,7 +8549,7 @@ __metadata:
   dependencies:
     "@navikt/aksel-stylelint": "npm:8.24.0"
     "@storybook/addon-a11y": "npm:10.6.9"
-    "@storybook/addon-links": "npm:10.6.9"
+    "@storybook/addon-links": "npm:11.0.2"
     "@storybook/react": "npm:10.6.9"
     "@testing-library/jest-dom": "npm:8.0.0"
     "@types/react": "npm:19.3.0"
