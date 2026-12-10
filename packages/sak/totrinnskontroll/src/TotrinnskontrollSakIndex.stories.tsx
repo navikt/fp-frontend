@@ -78,6 +78,7 @@ const lagTotrinnskontrollContext = (
             'Det er feil i beregning og det er ikke korrekt oppfølgning av loven.'
           : undefined,
       opptjeningAktiviteter: [],
+      beregningDto: { fastsattVarigEndringNæring: false },
       uttakPerioder: [],
     };
 
