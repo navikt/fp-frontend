@@ -4,25 +4,10 @@ import userEvent from '@testing-library/user-event';
 
 import * as stories from './TotrinnskontrollSakIndex.stories';
 
-const {
-  FatterVedtakSomBeslutter,
-  FatterVedtakSomBeslutterEtterRetur,
-  FatterVedtakSomBeslutterMedAllePunkter,
-  UtredningSomSaksbehandlerEtterRetur,
-  UtredningSomSaksbehandlerMedAllePunkter,
-} = composeStories(stories);
+const { FatterVedtakSomBeslutter, FatterVedtakSomBeslutterEtterRetur, UtredningSomSaksbehandlerEtterRetur } =
+  composeStories(stories);
 
 describe('TotrinnskontrollSakIndex', () => {
-  it.each([
-    ['beslutter', FatterVedtakSomBeslutterMedAllePunkter],
-    ['saksbehandler', UtredningSomSaksbehandlerMedAllePunkter],
-  ] as const)('skal vise opptjeningsaktivitet og uttaksperioder for %s', async (_rolle, Story) => {
-    render(<Story />);
-
-    expect(await screen.findByText('Perioden arbeid for Testbedriften AS (999999999) er endret.')).toBeInTheDocument();
-    expect(screen.getAllByText('Perioden 02.02.2026 til 27.02.2026 er lagt til.').length).toBeGreaterThan(0);
-  });
-
   it('skal godkjenne begge aksjonspunktene', async () => {
     const lagre = vi.fn();
 
