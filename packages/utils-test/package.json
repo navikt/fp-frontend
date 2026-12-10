@@ -22,7 +22,7 @@
     "@navikt/fp-config-eslint": "workspace:*",
     "@navikt/fp-config-typescript": "workspace:*",
     "@types/node": "24.19.2",
-    "@types/react": "19.3.0",
-    "eslint": "10.15.0"
+    "@types/react": "19.3.3",
+    "eslint": "10.16.0"
   }
 }

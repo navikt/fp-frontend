@@ -19,8 +19,8 @@
     "@navikt/fp-konstanter": "workspace:*",
     "@navikt/fp-types": "workspace:*",
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*",
-    "@navikt/ft-form-validators": "8.0.6",
-    "@navikt/ft-utils": "8.0.6",
+    "@navikt/ft-form-validators": "8.0.7",
+    "@navikt/ft-utils": "9.0.0",
     "dayjs": "1.11.23",
     "react": "19.3.1",
     "react-intl": "12.2.3"
@@ -30,8 +30,8 @@
     "@navikt/fp-config-typescript": "workspace:*",
     "@navikt/fp-config-vite": "workspace:*",
     "@navikt/fp-utils-test": "workspace:*",
-    "@types/react": "19.3.0",
-    "eslint": "10.15.0",
+    "@types/react": "19.3.3",
+    "eslint": "10.16.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   }
