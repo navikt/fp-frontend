@@ -43,7 +43,7 @@ export const ReservasjonsstatusPanel = ({ saksnummer, behandlingUuid, kanVeilede
 
   return (
     <RawIntlProvider value={intl}>
-      <HStack gap="space-8" align="center">
+      <HStack gap="space-8" align="center" justify="end">
         {!kanVeilede && !erReservert && !!oppgaveForBehandling && (
           <Button size="small" onClick={() => reserverOppgave(oppgaveForBehandling.id)}>
             <FormattedMessage id="ReservasjonsstatusPanel.Reserver" />
@@ -63,7 +63,14 @@ export const ReservasjonsstatusPanel = ({ saksnummer, behandlingUuid, kanVeilede
           </Tooltip>
         )}
         {erReservert && !oppgaveForBehandling.reservasjonStatus.erReservertAvInnloggetBruker && (
-          <Button data-color="neutral" size="small" variant="primary" disabled icon={<PadlockLockedIcon aria-hidden />}>
+          <Button
+            data-color="neutral"
+            size="small"
+            variant="primary"
+            disabled
+            className="max-w-full wrap-anywhere [&>span:last-child]:min-w-0"
+            icon={<PadlockLockedIcon aria-hidden />}
+          >
             <FormattedMessage
               id="ReservasjonsstatusPanel.Reservert"
               values={{ navn: oppgaveForBehandling.reservasjonStatus.reservertAvNavn }}
