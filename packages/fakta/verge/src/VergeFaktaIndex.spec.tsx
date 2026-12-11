@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -7,13 +6,13 @@ import { alleKodeverk, alleKodeverkTilbakekreving } from '@navikt/fp-storybook-u
 
 import * as stories from './VergeFaktaIndex.stories';
 
-const { ÅpentAksjonpunkt } = composeStories(stories);
+const { ÅpentAksjonpunkt } = stories;
 
 describe('VergeFaktaIndex', () => {
   it('skal trimme trailing whitespace fra organisasjonsnummer ved innsending', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonpunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonpunkt.Component submitCallback={lagre} />);
 
     await userEvent.selectOptions(screen.getByLabelText('Type verge'), 'ADVOKAT');
 
@@ -40,7 +39,7 @@ describe('VergeFaktaIndex', () => {
   it('skal vise valideringsfeil når til og med er før fra og med', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonpunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonpunkt.Component submitCallback={lagre} />);
 
     await userEvent.selectOptions(screen.getByLabelText('Type verge'), 'ADVOKAT');
     await userEvent.type(screen.getByLabelText('Navn'), 'Espen Utvikler');
@@ -66,7 +65,9 @@ describe('VergeFaktaIndex', () => {
     const originalRekkefølge = vergetyper.map(vergetype => vergetype.kode);
 
     render(
-      <ÅpentAksjonpunkt alleKodeverk={{ ...alleKodeverk, ...alleKodeverkTilbakekreving, VergeType: vergetyper }} />,
+      <ÅpentAksjonpunkt.Component
+        alleKodeverk={{ ...alleKodeverk, ...alleKodeverkTilbakekreving, VergeType: vergetyper }}
+      />,
     );
 
     expect(await screen.findByText('Fyll ut og kontroller vergeopplysninger')).toBeInTheDocument();
@@ -76,7 +77,7 @@ describe('VergeFaktaIndex', () => {
   it('skal velge vergetype og bekrefte aksjonspunkt', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonpunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonpunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fyll ut og kontroller vergeopplysninger')).toBeInTheDocument();
     expect(screen.getByText('Bekreft og fortsett').closest('button')).toBeDisabled();

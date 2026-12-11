@@ -1,25 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../../.storybook/preview';
 import { ÅpenRevurderingModal } from './ÅpenRevurderingModal';
 
 import messages from '../../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'behandling/tilbakekreving/ÅpenRevurderingModal',
   component: ÅpenRevurderingModal,
   decorators: [withIntl],
-} satisfies Meta<typeof ÅpenRevurderingModal>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     harÅpenRevurdering: true,
   },
-};
+});

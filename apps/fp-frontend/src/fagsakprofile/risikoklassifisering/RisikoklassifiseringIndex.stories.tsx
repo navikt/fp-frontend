@@ -1,5 +1,5 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, ReactRenderer, StoryObj } from '@storybook/react';
+import type { ReactRenderer } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -19,8 +19,16 @@ import {
 import type { BehandlingFpSak } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake } from '../../../.storybook/testdata';
-import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../../data/fagsakApi';
+import {
+  FagsakRel,
+  FagsakUrl,
+  initFetchFpTilbakeOptions,
+  initFetchOptions,
+  useFagsakApi,
+  wrapUrl,
+} from '../../data/fagsakApi';
 import { RequestPendingProvider } from '../../data/polling/RequestPendingContext';
 import { FagsakData } from '../../fagsak/FagsakData';
 import { RisikoklassifiseringIndex } from './RisikoklassifiseringIndex';
@@ -118,7 +126,7 @@ const FAGSAK = lagFagsak({
   },
 });
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/RisikoklassifiseringIndex',
   decorators: [withIntl, withRouter, withQueryClient, withRequestPendingProvider],
   component: RisikoklassifiseringIndex,
@@ -141,18 +149,16 @@ const meta = {
   render: function Render(props) {
     //Må hente data til cache før testa komponent blir kalla
     const { status } = useQuery(initFetchOptions());
+    const { status: fpTilbakeStatus } = useQuery(initFetchFpTilbakeOptions());
     const { kodeverkOptions, fptilbake } = useFagsakApi();
     const { data: kodeverk } = useQuery(kodeverkOptions(status === 'success'));
-    const { data: kodeverkFpTilbake } = useQuery(fptilbake.kodeverkOptions(status === 'success'));
+    const { data: kodeverkFpTilbake } = useQuery(fptilbake.kodeverkOptions(fpTilbakeStatus === 'success'));
 
     return kodeverk && kodeverkFpTilbake ? <RisikoklassifiseringIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof RisikoklassifiseringIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const FaresignalerOppdaget: Story = {
+export const FaresignalerOppdaget = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
     behandling: {
@@ -176,10 +182,10 @@ export const FaresignalerOppdaget: Story = {
       vilkår: [],
     } satisfies BehandlingFpSak,
   },
-};
+});
 
-export const VenterPåFaresignalerNårBehandlingIkkeErValgt: Story = {
+export const VenterPåFaresignalerNårBehandlingIkkeErValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
   },
-};
+});

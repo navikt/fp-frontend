@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './VedtakProsessStegInitPanel.stories';
 
-const { EngangsstønadRevurderingUtenEndring, ForeldrepengerRevurderingAvslagEtterInnvilget } = composeStories(stories);
+const { EngangsstønadRevurderingUtenEndring, ForeldrepengerRevurderingAvslagEtterInnvilget } = stories;
 
 describe('VedtakProsessStegInitPanel', () => {
   it('skal vise ingen endring når engangsstønad er lik original behandling', async () => {

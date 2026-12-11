@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect } from 'vitest';
 
 import * as stories from './ÅpenRevurderingModal.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('ÅpenRevurderingModal', () => {
   beforeEach(() => {

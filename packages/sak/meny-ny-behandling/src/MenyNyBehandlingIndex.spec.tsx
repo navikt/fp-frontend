@@ -1,16 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './MenyNyBehandlingIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('MenyNyBehandlingIndex', () => {
   it('skal opprette ny klagebehandling', async () => {
     const lagNyBehandling = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
+    render(<Default.Component lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
     expect(await screen.findByText('Opprett ny behandling')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Behandlingstype'), 'BT-003');
@@ -35,7 +34,7 @@ describe('MenyNyBehandlingIndex', () => {
   it('skal opprette ny førstegangssøknad og krysse av for at den er et resultat av klagebehandling', async () => {
     const lagNyBehandling = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
+    render(<Default.Component lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
     expect(await screen.findByText('Opprett ny behandling')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Behandlingstype'), 'BT-002');
@@ -59,18 +58,20 @@ describe('MenyNyBehandlingIndex', () => {
   });
 
   it('skal ikke vise valg for klagebehandling når fagsaken ikke har klagebehandling', async () => {
-    render(<Default harKlagebehandling={false} />);
+    render(<Default.Component harKlagebehandling={false} />);
     expect(await screen.findByText('Opprett ny behandling')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Behandlingstype'), 'BT-002');
 
-    expect(screen.queryByLabelText('Behandlingen opprettes som et resultat av klagebehandling')).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Behandlingen opprettes som et resultat av klagebehandling'),
+    ).not.toBeInTheDocument();
   });
 
   it('skal opprette ny førstegangssøknad og ikke krysse av for at den er et resultat av klagebehandling', async () => {
     const lagNyBehandling = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
+    render(<Default.Component lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
     expect(await screen.findByText('Opprett ny behandling')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Behandlingstype'), 'BT-002');
@@ -94,7 +95,7 @@ describe('MenyNyBehandlingIndex', () => {
   it('skal velge årsak når en har valgt revurderingsbehandling', async () => {
     const lagNyBehandling = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
+    render(<Default.Component lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
     expect(await screen.findByText('Opprett ny behandling')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Behandlingstype'), 'BT-004');
@@ -120,7 +121,7 @@ describe('MenyNyBehandlingIndex', () => {
   it('skal gi feilmelding når obligatoriske felter ikke er fylt ut', async () => {
     const lagNyBehandling = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
+    render(<Default.Component lagNyBehandling={lagNyBehandling} lukkModal={lukkModal} />);
     expect(await screen.findByText('Opprett ny behandling')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('OK'));

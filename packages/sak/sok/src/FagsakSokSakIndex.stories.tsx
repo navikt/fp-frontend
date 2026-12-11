@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 import type { FagsakEnkel } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { FagsakSokSakIndex } from './FagsakSokSakIndex';
 
 const defaultSak = {
@@ -28,7 +28,7 @@ const defaultSak = {
   opprettet: '',
 } satisfies FagsakEnkel;
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-sok',
   component: FagsakSokSakIndex,
   args: {
@@ -49,12 +49,9 @@ const meta = {
 
     return <FagsakSokSakIndex {...args} searchFagsakCallback={searchFagsakCallback} />;
   },
-} satisfies Meta<typeof FagsakSokSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     fagsaker: [
       {
@@ -69,19 +66,19 @@ export const Default: Story = {
       },
     ],
   },
-};
+});
 
-export const IkkeAdgang: Story = {
+export const IkkeAdgang = meta.story({
   args: {
     fagsaker: [],
     searchResultAccessDenied: {
       feilmelding: 'FagsakSokSakIndex.HarIkkeAdgang',
     },
   },
-};
+});
 
-export const IngenTreff: Story = {
+export const IngenTreff = meta.story({
   args: {
     fagsaker: [],
   },
-};
+});

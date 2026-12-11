@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 
 import * as stories from './SnarvegerOversikt.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
-const renderSnarvegerOversikt = () => render(<Default />);
+const renderSnarvegerOversikt = () => render(<Default.Component />);
 
 describe('SnarvegerOversikt', () => {
   it('skal vise gruppene med snarveier', () => {

@@ -2,14 +2,14 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { InntektsgivendeArbeidPapirsoknadIndex } from './InntektsgivendeArbeidPapirsoknadIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/inntektsgivende-arbeid',
   component: InntektsgivendeArbeidPapirsoknadIndex,
   args: {
@@ -38,10 +38,6 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof InntektsgivendeArbeidPapirsoknadIndex>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

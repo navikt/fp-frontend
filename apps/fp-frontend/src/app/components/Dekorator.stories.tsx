@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator, withRouter } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { initFetchFpsak } from '../../../.storybook/testdata';
 import { SnarvegerProvider } from '../../snarveger/SnarvegerContext';
 import { SnarvegerHjelpModal } from '../../snarveger/SnarvegerHjelpModal';
@@ -12,7 +12,7 @@ import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'app/Dekorator',
   decorators: [withIntl, withRouter],
   component: Dekorator,
@@ -37,31 +37,28 @@ const meta = {
     setTheme: action('setTheme'),
     navAnsatt: initFetchFpsak.innloggetBruker,
   },
-} satisfies Meta<typeof Dekorator>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const VisFeilmeldingSomLiggIUrl: Story = {
+export const VisFeilmeldingSomLiggIUrl = meta.story({
   args: {
     queryStrings: {
       errorcode: 'Rest.ErrorMessage.General',
       errormessage: 'Dette er en feilmelding',
     },
   },
-};
+});
 
-export const VisTekniskFeilmelding: Story = {
+export const VisTekniskFeilmelding = meta.story({
   args: {
     crashMessage: 'test is undefined',
   },
-};
+});
 
-export const SkjulFeilmelding: Story = {
+export const SkjulFeilmelding = meta.story({
   args: {
     crashMessage: 'test is undefined',
     hideErrorMessages: true,
   },
-};
+});

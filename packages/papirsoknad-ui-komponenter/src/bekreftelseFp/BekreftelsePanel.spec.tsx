@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './BekreftelsePanel.stories';
 
-const { Default, MedObligatoriskFeltFordiAnnenForelderErInformert } = composeStories(stories);
+const { Default, MedObligatoriskFeltFordiAnnenForelderErInformert } = stories;
 
 describe('BekreftelsePanel', () => {
   it('skal ikke ha behov for å velge når annen forelder ikke er informert', async () => {

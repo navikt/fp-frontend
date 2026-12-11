@@ -1,6 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
@@ -13,6 +12,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { ArbeidsgiverOpplysningerPerId, SimuleringResultat, TilbakekrevingValg } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { SimuleringProsessIndex } from './SimuleringProsessIndex';
 
 const arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId = {
@@ -113,7 +113,7 @@ const simuleringResultat = {
   slåttAvInntrekk: false,
 } satisfies SimuleringResultat;
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof SimuleringProsessIndex> }>().meta({
   title: 'prosess/prosess-simulering',
   component: SimuleringProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -123,33 +123,30 @@ const meta = {
     previewFptilbakeCallback: action('button-click') as (data: { mottaker: string; fritekst: string }) => Promise<void>,
   },
   render: args => <SimuleringProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof SimuleringProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const AksjonspunktVurderFeilutbetaling: Story = {
+export const AksjonspunktVurderFeilutbetaling = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_FEILUTBETALING)],
   },
-};
+});
 
-export const AksjonspunktKontrollerEtterbetaling: Story = {
+export const AksjonspunktKontrollerEtterbetaling = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.KONTROLLER_STOR_ETTERBETALING_SØKER)],
   },
-};
+});
 
-export const AksjonspunktVurderFeilutbetalingOgEtterbetaling: Story = {
+export const AksjonspunktVurderFeilutbetalingOgEtterbetaling = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.VURDER_FEILUTBETALING),
       lagAksjonspunkt(AksjonspunktKode.KONTROLLER_STOR_ETTERBETALING_SØKER),
     ],
   },
-};
+});
 
-export const SimuleringspanelUtenAksjonspunkt: Story = {
+export const SimuleringspanelUtenAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     tilbakekrevingvalg: {
@@ -157,4 +154,4 @@ export const SimuleringspanelUtenAksjonspunkt: Story = {
       varseltekst: 'varsel-eksempel',
     } satisfies TilbakekrevingValg,
   },
-};
+});

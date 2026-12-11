@@ -1,16 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './OmsorgFaktaIndex.stories';
 
-const { ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg } = composeStories(stories);
+const { ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg } = stories;
 
 describe('OmsorgFaktaIndex', () => {
   it('skal velge at søker har omsorg for barnet', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg submitCallback={lagreVurdering} />);
+    render(<ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg.Component submitCallback={lagreVurdering} />);
 
     expect(await screen.findByText('Vurder om søker har omsorg for barnet i søknadsperioden')).toBeInTheDocument();
 
@@ -39,7 +38,7 @@ describe('OmsorgFaktaIndex', () => {
   it('skal velge at søker ikke har omsorg for barnet', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg submitCallback={lagreVurdering} />);
+    render(<ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg.Component submitCallback={lagreVurdering} />);
 
     expect(await screen.findByText('Vurder om søker har omsorg for barnet i søknadsperioden')).toBeInTheDocument();
 

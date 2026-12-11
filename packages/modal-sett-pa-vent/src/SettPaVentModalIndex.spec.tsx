@@ -1,5 +1,4 @@
 import { DDMMYYYY_DATE_FORMAT, ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import dayjs from 'dayjs';
@@ -8,12 +7,12 @@ import { expect } from 'vitest';
 import * as stories from './SettPaVentModalIndex.stories';
 
 const { BehandlingMedFrist, BehandlingSomErAutomatiskPåVentUtenFrist, VenterPåTilbakekrevinggrunnlagMedUtløptFrist } =
-  composeStories(stories);
+  stories;
 
 describe('SettPaVentModalIndex', () => {
   it('skal kunne lagre når frist er en gyldig fremtidig dato', async () => {
     const submitCallback = vi.fn();
-    render(<BehandlingMedFrist submitCallback={submitCallback} />);
+    render(<BehandlingMedFrist.Component submitCallback={submitCallback} />);
 
     expect(await screen.findByText('Behandlingen settes på vent')).toBeInTheDocument();
 
@@ -34,7 +33,7 @@ describe('SettPaVentModalIndex', () => {
 
   it('skal ikke kunne lagre med historisk frist og uten årsak', async () => {
     const submitCallback = vi.fn();
-    render(<BehandlingMedFrist submitCallback={submitCallback} />);
+    render(<BehandlingMedFrist.Component submitCallback={submitCallback} />);
 
     expect(await screen.findByText('Behandlingen settes på vent')).toBeInTheDocument();
     await userEvent.clear(screen.getByLabelText('Frist'));
@@ -53,7 +52,7 @@ describe('SettPaVentModalIndex', () => {
   });
 
   it('skal ikke vise frist eller årsak-input når behandling automatisk er satt på vent uten frist', async () => {
-    render(<BehandlingSomErAutomatiskPåVentUtenFrist />);
+    render(<BehandlingSomErAutomatiskPåVentUtenFrist.Component />);
 
     expect(await screen.findByText('Behandlingen er satt på vent')).toBeInTheDocument();
     expect(screen.queryByLabelText('Frist')).not.toBeInTheDocument();
@@ -61,7 +60,7 @@ describe('SettPaVentModalIndex', () => {
   });
 
   it('skal vise tekst for tilbakekreving behandling venter på kravgrunnlag og fristen er utløpt', async () => {
-    render(<VenterPåTilbakekrevinggrunnlagMedUtløptFrist />);
+    render(<VenterPåTilbakekrevinggrunnlagMedUtløptFrist.Component />);
     expect(await screen.findByText('Behandlingen er satt på vent')).toBeInTheDocument();
     expect(screen.getByText('Venter på tilbakekrevingsgrunnlag fra økonomi')).toBeInTheDocument();
     expect(screen.getByText(/OBS! Fristen på denne behandlingen er utløpt!/)).toBeInTheDocument();

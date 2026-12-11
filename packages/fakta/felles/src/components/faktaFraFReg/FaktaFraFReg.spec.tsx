@@ -1,23 +1,21 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 import { describe, expect } from 'vitest';
 
 import { erBarnUlike } from './FaktaFraFReg';
 import * as stories from './FaktaFraFReg.stories';
 
-const { IngenBarn, EttBarn, EttBarnMedDødsdato, ToBarnMedEnDødsdato, ToBarnMedLikFødselsdato } =
-  composeStories(stories);
+const { IngenBarn, EttBarn, EttBarnMedDødsdato, ToBarnMedEnDødsdato, ToBarnMedLikFødselsdato } = stories;
 
 describe('FaktaFraFReg', () => {
   it('skal vise folkeregister med null registrerte barn', () => {
-    render(<IngenBarn />);
+    render(<IngenBarn.Component />);
 
     expect(screen.getByText('Opplysninger fra Folkeregisteret')).toBeInTheDocument();
     expect(screen.getByText('Det er ikke registrert noen fødselshendelse i Folkeregisteret')).toBeInTheDocument();
   });
 
   it('skal vise folkeregister med 1 registrert barn', () => {
-    render(<EttBarn />);
+    render(<EttBarn.Component />);
 
     expect(screen.getByText('Opplysninger fra Folkeregisteret')).toBeInTheDocument();
     expect(screen.getByText('Fødselsdato')).toBeInTheDocument();
@@ -28,7 +26,7 @@ describe('FaktaFraFReg', () => {
   });
 
   it('skal vise folkeregister med 1 dødt barn', () => {
-    render(<EttBarnMedDødsdato />);
+    render(<EttBarnMedDødsdato.Component />);
 
     expect(screen.getByText('Opplysninger fra Folkeregisteret')).toBeInTheDocument();
     expect(screen.getByText('Fødselsdato')).toBeInTheDocument();
@@ -40,7 +38,7 @@ describe('FaktaFraFReg', () => {
   });
 
   it('skal vise folkeregister med 2 barn hvor ett barn er dødt', () => {
-    render(<ToBarnMedEnDødsdato />);
+    render(<ToBarnMedEnDødsdato.Component />);
 
     expect(screen.getByText('Opplysninger fra Folkeregisteret')).toBeInTheDocument();
     expect(screen.getByText('Barn')).toBeInTheDocument();
@@ -56,7 +54,7 @@ describe('FaktaFraFReg', () => {
   });
 
   it('skal vise begge barn når de har lik fødselsdato', () => {
-    render(<ToBarnMedLikFødselsdato />);
+    render(<ToBarnMedLikFødselsdato.Component />);
 
     expect(screen.getByText('Opplysninger fra Folkeregisteret')).toBeInTheDocument();
     expect(screen.getAllByText('03.05.2025')).toHaveLength(2);

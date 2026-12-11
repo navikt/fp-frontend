@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './SaksbehandlerIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('SaksbehandlerIndex', () => {
   it('skal saksbehandler-los', async () => {

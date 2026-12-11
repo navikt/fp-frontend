@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,6 +10,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { BehandlingFpSak, FamilieHendelse, Soknad } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { SoknadsfristVilkarProsessIndex } from './SoknadsfristVilkarProsessIndex';
 
 const soknad = {
@@ -30,7 +29,7 @@ const familiehendelse = {
   },
 } satisfies FamilieHendelse;
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof SoknadsfristVilkarProsessIndex> }>().meta({
   title: 'prosess/prosess-vilkar-soknadsfrist',
   component: SoknadsfristVilkarProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -39,21 +38,18 @@ const meta = {
     familiehendelse,
   },
   render: args => <SoknadsfristVilkarProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof SoknadsfristVilkarProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ÅpentAksjonspunkt: Story = {
+export const ÅpentAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_SØKNADSFRISTVILKÅRET)],
     vilkårForPanel: [lagVilkår('FP_VK_3', { vilkarStatus: 'IKKE_VURDERT' })],
     isReadOnly: false,
     status: 'IKKE_VURDERT',
   },
-};
+});
 
-export const OppfyltVilkår: Story = {
+export const OppfyltVilkår = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_SØKNADSFRISTVILKÅRET, {
@@ -66,9 +62,9 @@ export const OppfyltVilkår: Story = {
     isSubmittable: false,
     status: 'OPPFYLT',
   },
-};
+});
 
-export const AvslåttVilkår: Story = {
+export const AvslåttVilkår = meta.story({
   args: {
     behandling: {
       aksjonspunkt: [],
@@ -107,4 +103,4 @@ export const AvslåttVilkår: Story = {
     isSubmittable: false,
     status: 'IKKE_OPPFYLT',
   },
-};
+});

@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -10,13 +9,13 @@ const {
   ÅpentAksjonspunktMenUtenAktiviteter,
   ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold,
   TidligereOppfyltMenKunUtenlandskArbeidsforhold,
-} = composeStories(stories);
+} = stories;
 
 describe('OpptjeningVilkarProsessIndex', () => {
   it('skal løse aksjonspunkt', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonspunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Opptjening')).toBeInTheDocument();
     expect(screen.getByText('Opptjent rett til foreldrepenger')).toBeInTheDocument();
@@ -42,7 +41,7 @@ describe('OpptjeningVilkarProsessIndex', () => {
   it('skal validere at en ikke kan oppfylle vilkår når det ikke finnes aktiviteter', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonspunktMenUtenAktiviteter submitCallback={lagre} />);
+    render(<ÅpentAksjonspunktMenUtenAktiviteter.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Opptjening')).toBeInTheDocument();
 
@@ -75,7 +74,7 @@ describe('OpptjeningVilkarProsessIndex', () => {
   });
 
   it('skal ikke kunne velge oppfylt når opptjeningen kun har utenlandske arbeidsforhold', async () => {
-    render(<ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold />);
+    render(<ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold.Component />);
 
     expect(await screen.findByText('01.01.2018 - 01.10.2018')).toBeInTheDocument();
     expect(
@@ -87,7 +86,7 @@ describe('OpptjeningVilkarProsessIndex', () => {
   it('skal ikke sende inn oppfylt når verdien er forhåndsutfylt og opptjeningen kun har utenlandske arbeidsforhold', async () => {
     const lagre = vi.fn();
 
-    render(<TidligereOppfyltMenKunUtenlandskArbeidsforhold submitCallback={lagre} />);
+    render(<TidligereOppfyltMenKunUtenlandskArbeidsforhold.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('01.01.2018 - 01.10.2018')).toBeInTheDocument();
     await userEvent.type(screen.getByLabelText('Vurdering'), ' endret');
@@ -98,7 +97,7 @@ describe('OpptjeningVilkarProsessIndex', () => {
   });
 
   it('skal ikke ha aksjonspunkt men vise aktiviteter i opptjeningsperioden', async () => {
-    render(<HarIkkeAksjonspunkt />);
+    render(<HarIkkeAksjonspunkt.Component />);
 
     expect(await screen.findByText('2 måneder og 3 dager')).toBeInTheDocument();
     expect(screen.getByText('01.01.2018 - 01.10.2018')).toBeInTheDocument();

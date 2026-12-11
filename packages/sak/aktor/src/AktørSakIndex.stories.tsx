@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 import type { FagsakEnkel } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { AktørSakIndex } from './AktørSakIndex';
 
 import '@navikt/ft-plattform-komponenter/dist/style.css';
@@ -26,7 +25,7 @@ const FAGSAK = {
   relasjonsRolleType: 'MORA',
 } satisfies FagsakEnkel;
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-aktor',
   component: AktørSakIndex,
   args: {
@@ -39,12 +38,9 @@ const meta = {
       </button>
     ),
   },
-} satisfies Meta<typeof AktørSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     aktorInfo: {
       fagsaker: [
@@ -64,6 +60,6 @@ export const Default: Story = {
       },
     },
   },
-};
+});
 
-export const UgyldigAktørId: Story = {};
+export const UgyldigAktørId = meta.story();

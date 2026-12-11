@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { SletteSaksbehandlerModal } from './SletteSaksbehandlerModal';
 
 import messages from '../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/saksbehandlere/SletteSaksbehandlerModal',
   component: SletteSaksbehandlerModal,
   decorators: [withIntl],
@@ -21,9 +21,6 @@ const meta = {
       navn: 'Espen Utvikler',
     },
   },
-} satisfies Meta<typeof SletteSaksbehandlerModal>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -13,6 +11,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { ArbeidsgiverOpplysningerPerId } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { OverføringÅrsak } from './kodeverk/overføringÅrsak';
 import { UttakFaktaIndex } from './UttakFaktaIndex';
 
@@ -20,7 +19,7 @@ const arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId = {
   910_909_088: lagArbeidsgiver('910909088', 'BEDRIFT AS'),
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof UttakFaktaIndex> }>().meta({
   title: 'fakta/fakta-uttak',
   component: UttakFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -39,12 +38,9 @@ const meta = {
     ],
   },
   render: args => <UttakFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof UttakFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const VisUttaksperiodeUtenAksjonspunkt: Story = {
+export const VisUttaksperiodeUtenAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     ytelsefordeling: {
@@ -73,9 +69,9 @@ export const VisUttaksperiodeUtenAksjonspunkt: Story = {
     ],
     harSattEndringsdato: false,
   },
-};
+});
 
-export const VisUttaksperiodeUtenAksjonspunktKanOverstyre: Story = {
+export const VisUttaksperiodeUtenAksjonspunktKanOverstyre = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     ytelsefordeling: {
@@ -104,9 +100,9 @@ export const VisUttaksperiodeUtenAksjonspunktKanOverstyre: Story = {
     ],
     harSattEndringsdato: true,
   },
-};
+});
 
-export const VisUttaksperiodeMedAksjonspunkt: Story = {
+export const VisUttaksperiodeMedAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_MANUELT_SATT_STARTDATO_ULIK_SØKNAD_STARTDATO),
@@ -167,9 +163,9 @@ export const VisUttaksperiodeMedAksjonspunkt: Story = {
     ],
     harSattEndringsdato: false,
   },
-};
+});
 
-export const VisUtsettelseperiodeMedAksjonspunkt: Story = {
+export const VisUtsettelseperiodeMedAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_MANUELT_SATT_STARTDATO_ULIK_SØKNAD_STARTDATO),
@@ -195,9 +191,9 @@ export const VisUtsettelseperiodeMedAksjonspunkt: Story = {
     ],
     harSattEndringsdato: false,
   },
-};
+});
 
-export const VisOverføringsperiodeMedAksjonspunkt: Story = {
+export const VisOverføringsperiodeMedAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_MANUELT_SATT_STARTDATO_ULIK_SØKNAD_STARTDATO),
@@ -228,9 +224,9 @@ export const VisOverføringsperiodeMedAksjonspunkt: Story = {
     ],
     harSattEndringsdato: false,
   },
-};
+});
 
-export const VisAksjonspunktDerIngenPerioderFinnes: Story = {
+export const VisAksjonspunktDerIngenPerioderFinnes = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_INGEN_PERIODER)],
     ytelsefordeling: {
@@ -247,9 +243,9 @@ export const VisAksjonspunktDerIngenPerioderFinnes: Story = {
     uttakKontrollerFaktaPerioder: [],
     harSattEndringsdato: false,
   },
-};
+});
 
-export const VisAksjonspunktDerArbeidsfoholdErUkjentVedGradering: Story = {
+export const VisAksjonspunktDerArbeidsfoholdErUkjentVedGradering = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_GRADERING_UKJENT_AKTIVITET)],
     ytelsefordeling: {
@@ -283,9 +279,9 @@ export const VisAksjonspunktDerArbeidsfoholdErUkjentVedGradering: Story = {
     ],
     harSattEndringsdato: false,
   },
-};
+});
 
-export const VisAksjonspunktDerEnIkkeHarBeregningsgrunnlagVedGradering: Story = {
+export const VisAksjonspunktDerEnIkkeHarBeregningsgrunnlagVedGradering = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_GRADERING_AKTIVITET_UTEN_BEREGNINGSGRUNNLAG)],
     ytelsefordeling: {
@@ -319,9 +315,9 @@ export const VisAksjonspunktDerEnIkkeHarBeregningsgrunnlagVedGradering: Story = 
     ],
     harSattEndringsdato: false,
   },
-};
+});
 
-export const VisPanelDerAksjonspunktErLøstOgBehandlingAvsluttet: Story = {
+export const VisPanelDerAksjonspunktErLøstOgBehandlingAvsluttet = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_GRADERING_AKTIVITET_UTEN_BEREGNINGSGRUNNLAG, {
@@ -362,9 +358,9 @@ export const VisPanelDerAksjonspunktErLøstOgBehandlingAvsluttet: Story = {
     harSattEndringsdato: false,
     isReadOnly: true,
   },
-};
+});
 
-export const VisBegrunnelseFraTidligereUtgaveAvPanel: Story = {
+export const VisBegrunnelseFraTidligereUtgaveAvPanel = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_GRADERING_AKTIVITET_UTEN_BEREGNINGSGRUNNLAG, { status: 'UTFO' }),
@@ -404,9 +400,9 @@ export const VisBegrunnelseFraTidligereUtgaveAvPanel: Story = {
     harSattEndringsdato: false,
     isReadOnly: true,
   },
-};
+});
 
-export const VisUttaksperiodeMedAksjonspunktForFar: Story = {
+export const VisUttaksperiodeMedAksjonspunktForFar = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_MANUELT_SATT_STARTDATO_ULIK_SØKNAD_STARTDATO),
@@ -468,4 +464,4 @@ export const VisUttaksperiodeMedAksjonspunktForFar: Story = {
     harSattEndringsdato: false,
     fagsak: lagFagsak({ relasjonsRolleType: 'FARA' }),
   },
-};
+});

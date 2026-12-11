@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
+import preview from '../../.storybook/preview';
 import { BekreftelsePanel } from './BekreftelsePanel';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/bekreftelse',
   component: BekreftelsePanel,
   parameters: {
@@ -30,20 +30,16 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof BekreftelsePanel>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     annenForelderInformertRequired: false,
   },
-};
+});
 
-export const MedObligatoriskFeltFordiAnnenForelderErInformert: Story = {
+export const MedObligatoriskFeltFordiAnnenForelderErInformert = meta.story({
   args: {
     annenForelderInformertRequired: true,
   },
-};
+});

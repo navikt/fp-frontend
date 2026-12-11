@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -20,8 +19,16 @@ import {
 import type { BehandlingTillatteOperasjoner } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake, oppgaverForFagsaker } from '../../.storybook/testdata';
-import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../data/fagsakApi';
+import {
+  FagsakRel,
+  FagsakUrl,
+  initFetchFpTilbakeOptions,
+  initFetchOptions,
+  useFagsakApi,
+  wrapUrl,
+} from '../data/fagsakApi';
 import { FagsakData } from '../fagsak/FagsakData';
 import { FagsakProfileIndex } from './FagsakProfileIndex';
 
@@ -98,7 +105,7 @@ const FAGSAK = lagFagsak({
   },
 });
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/FagsakProfileIndex',
   decorators: [withIntl, withRouter, withQueryClient],
   component: FagsakProfileIndex,
@@ -126,31 +133,29 @@ const meta = {
   render: function Render(props) {
     //Må hente data til cache før testa komponent blir kalla
     const { status } = useQuery(initFetchOptions());
+    const { status: fpTilbakeStatus } = useQuery(initFetchFpTilbakeOptions());
     const { kodeverkOptions, fptilbake } = useFagsakApi();
     const { data: kodeverk } = useQuery(kodeverkOptions(status === 'success'));
-    const { status: kodeverkFpTilbakeStatus } = useQuery(fptilbake.kodeverkOptions(status === 'success'));
+    const { status: kodeverkFpTilbakeStatus } = useQuery(fptilbake.kodeverkOptions(fpTilbakeStatus === 'success'));
 
     return kodeverk && kodeverkFpTilbakeStatus !== 'pending' ? <FagsakProfileIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof FagsakProfileIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const BehandlingErValgt: Story = {
+export const BehandlingErValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
     behandlingUuid: '1',
   },
-};
+});
 
-export const BehandlingErIkkeValgt: Story = {
+export const BehandlingErIkkeValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
   },
-};
+});
 
-export const FptilbakeKodeverkManglar: Story = {
+export const FptilbakeKodeverkManglar = meta.story({
   beforeEach({ msw }) {
     msw.use(http.get(getHref(FagsakRel.KODEVERK_FPTILBAKE), () => new HttpResponse(null, { status: 500 })));
   },
@@ -171,4 +176,4 @@ export const FptilbakeKodeverkManglar: Story = {
       ],
     }),
   },
-};
+});

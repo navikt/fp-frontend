@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { RhfForm } from '@navikt/ft-form-hooks';
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../../../data/fplosAvdelingslederApi';
 import { FagsakYtelseTypeVelger } from './FagsakYtelseTypeVelger';
 
@@ -15,7 +15,7 @@ import messages from '../../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/behandlingskoer/FagsakYtelseTypeVelger',
   component: FagsakYtelseTypeVelger,
   decorators: [withIntl, withQueryClient],
@@ -45,9 +45,6 @@ const meta = {
       <LoadingPanel />
     );
   },
-} satisfies Meta<typeof FagsakYtelseTypeVelger>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

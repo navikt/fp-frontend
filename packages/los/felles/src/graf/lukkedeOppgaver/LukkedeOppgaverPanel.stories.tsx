@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import dayjs from 'dayjs';
 
 import type { KøStatistikkDto } from '@navikt/fp-types';
 
+import preview from '../../../.storybook/preview';
 import { LukkedeOppgaverPanel } from './LukkedeOppgaverPanel';
 
 const daysToMonday = (dayjs().day() + 6) % 7;
@@ -27,30 +27,26 @@ const VERDIER = [
   145, 24, 50, 41, 34, 1, 0,
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'los/LukkedeOppgaverPanel',
   component: LukkedeOppgaverPanel,
   args: {
     height: 400,
   },
-} satisfies Meta<typeof LukkedeOppgaverPanel>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     køStatistikk: VERDIER.map((avsluttet, i) => lagStatistikk(avsluttet, i)).filter(statistikk =>
       dayjs(statistikk.tidspunkt).isBefore(dayjs().add(1, 'second')),
     ),
     isPending: false,
   },
-};
+});
 
-export const Laster: Story = {
+export const Laster = meta.story({
   args: {
     køStatistikk: undefined,
     isPending: true,
   },
-};
+});

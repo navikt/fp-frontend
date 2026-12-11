@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -10,25 +8,23 @@ import {
   withPanelData,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { AapFaktaIndex } from './AapFaktaIndex';
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof AapFaktaIndex> }>().meta({
   title: 'fakta/fakta-aap',
   component: AapFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
   render: args => <AapFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof AapFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ÅpentAksjonspunkt: Story = {
+export const ÅpentAksjonspunkt = meta.story({
   args: {
     aksjonspunkt: lagAksjonspunkt(AksjonspunktKode.MANUELL_KONTROLL_AAP_KOMBINERT_ATFL),
   },
-};
+});
 
-export const LøstAksjonspunkt: Story = {
+export const LøstAksjonspunkt = meta.story({
   args: {
     aksjonspunkt: lagAksjonspunkt(AksjonspunktKode.MANUELL_KONTROLL_AAP_KOMBINERT_ATFL, {
       status: 'UTFO',
@@ -36,4 +32,4 @@ export const LøstAksjonspunkt: Story = {
     }),
     isReadOnly: true,
   },
-};
+});

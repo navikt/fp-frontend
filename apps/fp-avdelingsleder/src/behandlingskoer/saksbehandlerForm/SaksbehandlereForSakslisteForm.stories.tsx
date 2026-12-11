@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { lagNySaksliste } from '../../../testdata/lagNySaksliste';
 import { LosUrl } from '../../data/fplosAvdelingslederApi';
 import { SaksbehandlereForSakslisteForm } from './SaksbehandlereForSakslisteForm';
@@ -11,17 +11,14 @@ import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/behandlingskoer/SaksbehandlereForSakslisteForm',
   component: SaksbehandlereForSakslisteForm,
   decorators: [withIntl, withQueryClient],
   args: {
     valgtAvdelingEnhet: 'Nav Vikafossen',
   },
-} satisfies Meta<typeof SaksbehandlereForSakslisteForm>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const SbhSteffen = {
   brukerIdent: 'S34354',
@@ -47,7 +44,7 @@ const SbhKari = {
   ansattAvdeling: 'Avdeling Å',
 };
 
-export const IngenSaksbehandlere: Story = {
+export const IngenSaksbehandlere = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.HENT_GRUPPER, () => HttpResponse.json()),
@@ -74,9 +71,9 @@ export const IngenSaksbehandlere: Story = {
     },
     avdelingensSaksbehandlere: [],
   },
-};
+});
 
-export const ToSaksbehandlere: Story = {
+export const ToSaksbehandlere = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.HENT_GRUPPER, () => HttpResponse.json()),
@@ -90,9 +87,9 @@ export const ToSaksbehandlere: Story = {
     }),
     avdelingensSaksbehandlere: [SbhEspen, SbhSteffen],
   },
-};
+});
 
-export const TreSaksbehandlere: Story = {
+export const TreSaksbehandlere = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.HENT_GRUPPER, () => HttpResponse.json()),
@@ -106,9 +103,9 @@ export const TreSaksbehandlere: Story = {
     }),
     avdelingensSaksbehandlere: [SbhEspen, SbhSteffen, SbhEirik],
   },
-};
+});
 
-export const SaksbehandlereSomErGruppert: Story = {
+export const SaksbehandlereSomErGruppert = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.HENT_GRUPPER, () =>
@@ -183,4 +180,4 @@ export const SaksbehandlereSomErGruppert: Story = {
     }),
     avdelingensSaksbehandlere: [SbhEspen, SbhSteffen, SbhEirik],
   },
-};
+});

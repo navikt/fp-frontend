@@ -1,7 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { DiskresjonskodeType } from '../../kodeverk/diskresjonskodeType';
 import { PersonInfo } from './PersonInfo';
 
@@ -9,16 +8,13 @@ import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'søk/PersonInfo',
   component: PersonInfo,
   decorators: [withIntl],
-} satisfies Meta<typeof PersonInfo>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const PersonkortMedDiskresjonskodeForMann: Story = {
+export const PersonkortMedDiskresjonskodeForMann = meta.story({
   args: {
     person: {
       navn: 'Espen Utvikler',
@@ -30,9 +26,9 @@ export const PersonkortMedDiskresjonskodeForMann: Story = {
       språkkode: '-',
     },
   },
-};
+});
 
-export const PersonkortForDødKvinne: Story = {
+export const PersonkortForDødKvinne = meta.story({
   args: {
     person: {
       navn: 'Olga Pettersen',
@@ -44,4 +40,4 @@ export const PersonkortForDødKvinne: Story = {
       språkkode: '-',
     },
   },
-};
+});

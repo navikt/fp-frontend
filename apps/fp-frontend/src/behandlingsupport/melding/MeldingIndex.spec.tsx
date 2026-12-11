@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -14,7 +13,7 @@ vi.mock('editorjs-undo', () => ({ default: vi.fn() }));
 
 import * as stories from './MeldingIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('MeldingIndex', () => {
   it('skal vise meldinger når mottakere og brevmaler har blitt hentet fra server', async () => {

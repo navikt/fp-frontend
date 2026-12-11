@@ -1,14 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './OpptjeningFaktaIndex.stories';
 
-const { MedAksjonspunkt, UtenAksjonspunkt } = composeStories(stories);
+const { MedAksjonspunkt, UtenAksjonspunkt } = stories;
 
 describe('OpptjeningFaktaIndex', () => {
   it('skal rendre uten å krasje når skjæringstidspunkt mangler', async () => {
-    render(<MedAksjonspunkt opptjening={undefined} />);
+    render(<MedAksjonspunkt.Component opptjening={undefined} />);
 
     expect(await screen.findByText('Skjæringstidspunkt for opptjening')).toBeInTheDocument();
     expect(screen.getByText('-')).toBeInTheDocument();
@@ -17,7 +16,7 @@ describe('OpptjeningFaktaIndex', () => {
 
   it('skal åpne aktivitet automatisk når det har åpent aksjonspunkt og så godkjenne det', async () => {
     const lagre = vi.fn(() => Promise.resolve());
-    render(<MedAksjonspunkt submitCallback={lagre} />);
+    render(<MedAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Vurder om aktivitetene kan godkjennes')).toBeInTheDocument();
     expect(screen.getByText('Skjæringstidspunkt for opptjening')).toBeInTheDocument();
@@ -92,7 +91,7 @@ describe('OpptjeningFaktaIndex', () => {
       .mockImplementationOnce(() => førsteFeil)
       .mockImplementationOnce(() => Promise.resolve());
 
-    render(<MedAksjonspunkt submitCallback={lagre} />);
+    render(<MedAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Vurder om aktivitetene kan godkjennes')).toBeInTheDocument();
 
@@ -120,7 +119,7 @@ describe('OpptjeningFaktaIndex', () => {
   });
 
   it('skal bytte og så lukke aktiviteter ved hjelp av pil-ikoner', async () => {
-    render(<MedAksjonspunkt />);
+    render(<MedAksjonspunkt.Component />);
 
     expect(await screen.findByText('Vurder om aktivitetene kan godkjennes')).toBeInTheDocument();
 
@@ -141,7 +140,7 @@ describe('OpptjeningFaktaIndex', () => {
   });
 
   it('skal ikke vise aksjonspunkt-tekst og knapper når det ikke finnes aksjonspunkt', async () => {
-    render(<UtenAksjonspunkt />);
+    render(<UtenAksjonspunkt.Component />);
 
     expect(await screen.findByText('Skjæringstidspunkt for opptjening')).toBeInTheDocument();
     expect(screen.getByText('Arbeid')).toBeInTheDocument();

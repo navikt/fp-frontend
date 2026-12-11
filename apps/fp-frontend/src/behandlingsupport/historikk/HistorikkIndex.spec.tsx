@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './HistorikkIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('HistorikkIndex', () => {
   it('skal vise historikk-panel', async () => {

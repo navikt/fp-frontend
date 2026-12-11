@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './LeggTilSaksbehandlerForm.stories';
 
-const { Default, SaksbehandlerFinnesIkke } = composeStories(stories);
+const { Default, SaksbehandlerFinnesIkke } = stories;
 
 describe('LeggTilSaksbehandlerForm', () => {
   it('skal vise at oppgitt brukerident ikke finnes', async () => {

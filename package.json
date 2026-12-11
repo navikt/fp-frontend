@@ -37,6 +37,7 @@
   ],
   "devDependencies": {
     "@navikt/aksel-stylelint": "8.24.0",
+    "@navikt/ds-react": "8.24.0",
     "@storybook/addon-a11y": "11.0.3",
     "@storybook/addon-links": "11.0.3",
     "@storybook/react": "11.0.3",

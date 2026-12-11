@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { alleKodeverk, getIntlDecorator, lagBehandling, withRouter } from '@navikt/fp-storybook-utils';
 import type { Fagsak } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { RegistrerPapirsoknadPanel } from './RegistrerPapirsoknadPanel';
 
 import messages from '../i18n/nb_NO.json';
@@ -35,7 +35,7 @@ const DEFAULT_FAGSAK = {
   status: 'UBEH',
 } satisfies Omit<Fagsak, 'fagsakYtelseType'>;
 
-const meta = {
+const meta = preview.meta({
   component: RegistrerPapirsoknadPanel,
   decorators: [withRouter, getIntlDecorator(messages)],
   args: {
@@ -51,36 +51,32 @@ const meta = {
       return Promise.resolve(DEFAULT_BEHANDLING_FPSAK);
     },
   },
-} satisfies Meta<typeof RegistrerPapirsoknadPanel>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const ForeldrepengerFørstegangssøknad: Story = {
+export const ForeldrepengerFørstegangssøknad = meta.story({
   args: {
     fagsak: { ...DEFAULT_FAGSAK, fagsakYtelseType: 'FP' } satisfies Fagsak,
     aksjonspunktKode: AksjonspunktKode.REGISTRER_PAPIRSØKNAD_FORELDREPENGER,
   },
-};
+});
 
-export const ForeldrepengerEndringssøknad: Story = {
+export const ForeldrepengerEndringssøknad = meta.story({
   args: {
     fagsak: { ...DEFAULT_FAGSAK, fagsakYtelseType: 'FP' } satisfies Fagsak,
     aksjonspunktKode: AksjonspunktKode.REGISTRER_PAPIR_ENDRINGSØKNAD_FORELDREPENGER,
   },
-};
+});
 
-export const SvangerskapspengerFørstegangssøknad: Story = {
+export const SvangerskapspengerFørstegangssøknad = meta.story({
   args: {
     fagsak: { ...DEFAULT_FAGSAK, fagsakYtelseType: 'SVP' } satisfies Fagsak,
     aksjonspunktKode: AksjonspunktKode.REGISTRER_PAPIRSØKNAD_SVANGERSKAPSPENGER,
   },
-};
+});
 
-export const EngangsstonadFørstegangssøknad: Story = {
+export const EngangsstonadFørstegangssøknad = meta.story({
   args: {
     fagsak: { ...DEFAULT_FAGSAK, fagsakYtelseType: 'ES' } satisfies Fagsak,
     aksjonspunktKode: AksjonspunktKode.REGISTRER_PAPIRSØKNAD_ENGANGSSTØNAD,
   },
-};
+});

@@ -1,22 +1,23 @@
-import { type ComponentProps, useState } from 'react';
-
-import { composeStories, composeStory } from '@storybook/react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { UttakStonadskontoer } from '@navikt/fp-types';
 
-import { UttakProsessIndex } from './UttakProsessIndex';
 import * as stories from './UttakProsessIndex.stories';
 
 const {
   AksjonspunktDerValgtStønadskontoIkkeFinnes,
+  GjenåpnetUttak,
   PeriodeMedGraderingUtenAksjonspunkt,
   StønadskontoMedUgyldigForbruk,
+  UttakMedTomSaldoForEttArbeidsforhold,
   VisAdvarselNårProsentIArbeidTotaltErMindreEnn100Prosent,
   VisAdvarselNårUtbetalingsgradOgProsentArbeidOverstiger100Prosent,
   VisOppholdsperiode,
-} = composeStories(stories);
+} = stories;
+
+const standardSaldo = AksjonspunktDerValgtStønadskontoIkkeFinnes.composed.args.uttakStonadskontoer;
+const standardMødrekvote = standardSaldo.stønadskonti['MØDREKVOTE']!;
 
 const settUtbetalingsgrader = async (verdier: string[]) => {
   const inputFelter = screen.getAllByRole('textbox', { name: 'Utbetalingsgrad i prosent' });
@@ -25,49 +26,6 @@ const settUtbetalingsgrader = async (verdier: string[]) => {
     await userEvent.type(inputFelter[index]!, verdi);
   }
 };
-
-const UttakMedPanelbytte = (props: ComponentProps<typeof UttakProsessIndex>) => {
-  const [visUttak, setVisUttak] = useState(true);
-  return (
-    <>
-      <button onClick={() => setVisUttak(!visUttak)}>{visUttak ? 'Lukk uttak' : 'Åpne uttak'}</button>
-      {visUttak && <UttakProsessIndex {...props} />}
-    </>
-  );
-};
-
-const GjenåpnetUttak = composeStory(
-  {
-    ...stories.AksjonspunktDerValgtStønadskontoIkkeFinnes,
-    render: args => <UttakMedPanelbytte {...args} />,
-  },
-  stories.default,
-);
-
-const UttakMedTomSaldoForEttArbeidsforhold = composeStory(
-  {
-    ...stories.AksjonspunktDerValgtStønadskontoIkkeFinnes,
-    render: args => (
-      <UttakProsessIndex
-        {...args}
-        uttaksresultat={{
-          ...args.uttaksresultat,
-          perioderSøker: args.uttaksresultat.perioderSøker.map((periode, index) =>
-            index === 1
-              ? {
-                  ...periode,
-                  manuellBehandlingÅrsak: '5001',
-                  periodeType: 'MØDREKVOTE',
-                  periodeResultatType: 'MANUELL_BEHANDLING',
-                }
-              : periode,
-          ),
-        }}
-      />
-    ),
-  },
-  stories.default,
-);
 
 const forventetInnsendingEtterNyVurdering = [
   expect.objectContaining({
@@ -98,7 +56,7 @@ const endrePeriodePåNytt = async () => {
 
 describe('UttakProsessIndex', () => {
   it('skal bruke felles tidslinjekontroller uten å endre valgt uttaksperiode', async () => {
-    render(<PeriodeMedGraderingUtenAksjonspunkt />);
+    render(<PeriodeMedGraderingUtenAksjonspunkt.Component />);
 
     await userEvent.click(screen.getByRole('button', { name: /fra 13\.12\.2019 til 23\.01\.2020/ }));
 
@@ -127,7 +85,7 @@ describe('UttakProsessIndex', () => {
   });
 
   it('skal aktivere overstyring én gang med knapp for å redigere uttaksperioder', async () => {
-    render(<PeriodeMedGraderingUtenAksjonspunkt />);
+    render(<PeriodeMedGraderingUtenAksjonspunkt.Component />);
 
     const redigeringsknapp = screen.getByRole('button', { name: 'Rediger uttaksperioder' });
     expect(redigeringsknapp).toBeEnabled();
@@ -140,31 +98,31 @@ describe('UttakProsessIndex', () => {
   });
 
   it('skal skjule redigeringsknappen når det finnes et åpent aksjonspunkt som ikke gjelder overstyring', () => {
-    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes />);
+    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes.Component />);
 
     expect(screen.queryByRole('button', { name: 'Rediger uttaksperioder' })).not.toBeInTheDocument();
   });
 
   it('skal skjule redigeringsknappen og bekreft-knappen når skrivebeskyttet etter at redigering er aktivert', async () => {
-    const { rerender } = render(<PeriodeMedGraderingUtenAksjonspunkt />);
+    const { rerender } = render(<PeriodeMedGraderingUtenAksjonspunkt.Component />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Rediger uttaksperioder' }));
 
-    rerender(<PeriodeMedGraderingUtenAksjonspunkt isReadOnly />);
+    rerender(<PeriodeMedGraderingUtenAksjonspunkt.Component isReadOnly />);
 
     expect(screen.queryByRole('button', { name: 'Rediger uttaksperioder' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Bekreft og fortsett' })).not.toBeInTheDocument();
   });
 
   it('skal skjule redigeringsknappen i skrivebeskyttet modus', () => {
-    render(<PeriodeMedGraderingUtenAksjonspunkt isReadOnly />);
+    render(<PeriodeMedGraderingUtenAksjonspunkt.Component isReadOnly />);
 
     expect(screen.queryByRole('button', { name: 'Rediger uttaksperioder' })).not.toBeInTheDocument();
   });
 
   it('skal ikke beregne saldo på nytt ved gjenåpning uten periodeendringer', async () => {
     const oppdaterStønadskontoer = vi.fn();
-    render(<GjenåpnetUttak oppdaterStønadskontoer={oppdaterStønadskontoer} />);
+    render(<GjenåpnetUttak.Component oppdaterStønadskontoer={oppdaterStønadskontoer} />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Lukk uttak' }));
     await userEvent.click(screen.getByRole('button', { name: 'Åpne uttak' }));
@@ -175,7 +133,7 @@ describe('UttakProsessIndex', () => {
 
   it('skal beholde valgt konto og vise nye kontodetaljer etter saldooppdatering', async () => {
     const saldo = Promise.withResolvers<UttakStonadskontoer>();
-    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes oppdaterStønadskontoer={() => saldo.promise} />);
+    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes.Component oppdaterStønadskontoer={() => saldo.promise} />);
 
     await userEvent.click(screen.getByText('Mødrekvote'));
     expect(screen.getByRole('cell', { name: '7/0' })).toBeInTheDocument();
@@ -183,16 +141,18 @@ describe('UttakProsessIndex', () => {
     await oppdaterManuellPeriode();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
 
-    const konto = stories.default.args.uttakStonadskontoer.stønadskonti.MØDREKVOTE;
     await fullførForespørsel(() =>
       saldo.resolve({
-        ...stories.default.args.uttakStonadskontoer,
+        ...standardSaldo,
         stønadskonti: {
-          ...stories.default.args.uttakStonadskontoer.stønadskonti,
+          ...standardSaldo.stønadskonti,
           MØDREKVOTE: {
-            ...konto,
+            ...standardMødrekvote,
             saldo: 30,
-            aktivitetSaldoDtoList: konto.aktivitetSaldoDtoList.map(aktivitet => ({ ...aktivitet, saldo: 30 })),
+            aktivitetSaldoDtoList: standardMødrekvote.aktivitetSaldoDtoList.map(aktivitet => ({
+              ...aktivitet,
+              saldo: 30,
+            })),
           },
         },
       }),
@@ -208,11 +168,11 @@ describe('UttakProsessIndex', () => {
     const nyttForsøk = Promise.withResolvers<UttakStonadskontoer>();
     const oppdaterStønadskontoer = vi.fn().mockReturnValueOnce(første.promise).mockReturnValueOnce(nyttForsøk.promise);
     const lagSaldo = (arbeidsgiverMedTomSaldo: string): UttakStonadskontoer => ({
-      ...stories.default.args.uttakStonadskontoer,
+      ...standardSaldo,
       stønadskonti: {
-        ...stories.default.args.uttakStonadskontoer.stønadskonti,
+        ...standardSaldo.stønadskonti,
         MØDREKVOTE: {
-          ...stories.default.args.uttakStonadskontoer.stønadskonti.MØDREKVOTE,
+          ...standardMødrekvote,
           aktivitetSaldoDtoList: ['910909088', '994884174'].map(arbeidsgiverReferanse => ({
             aktivitetIdentifikator: { uttakArbeidType: 'ORDINÆRT_ARBEID', arbeidsgiverReferanse },
             saldo: arbeidsgiverReferanse === arbeidsgiverMedTomSaldo ? 0 : 35,
@@ -224,7 +184,7 @@ describe('UttakProsessIndex', () => {
       'Ikke gyldig grunn for uttak av denne stønadskontoen. Vurder bruk av annen stønadskonto eller avslå perioden.';
 
     render(
-      <UttakMedTomSaldoForEttArbeidsforhold
+      <UttakMedTomSaldoForEttArbeidsforhold.Component
         uttakStonadskontoer={lagSaldo('910909088')}
         oppdaterStønadskontoer={oppdaterStønadskontoer}
       />,
@@ -273,11 +233,11 @@ describe('UttakProsessIndex', () => {
     const nyttForsøk = Promise.withResolvers<UttakStonadskontoer>();
     const oppdaterStønadskontoer = vi
       .fn()
-      .mockResolvedValueOnce(stories.default.args.uttakStonadskontoer)
+      .mockResolvedValueOnce(standardSaldo)
       .mockReturnValueOnce(gjenåpning.promise)
       .mockReturnValueOnce(nyttForsøk.promise);
     const lagre = vi.fn().mockResolvedValue(undefined);
-    render(<GjenåpnetUttak oppdaterStønadskontoer={oppdaterStønadskontoer} submitCallback={lagre} />);
+    render(<GjenåpnetUttak.Component oppdaterStønadskontoer={oppdaterStønadskontoer} submitCallback={lagre} />);
 
     await oppdaterManuellPeriode();
     await userEvent.click(screen.getByRole('button', { name: 'Lukk uttak' }));
@@ -294,7 +254,7 @@ describe('UttakProsessIndex', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Prøv å oppdatere saldo på nytt' }));
     expect(oppdaterStønadskontoer.mock.calls[2]).toEqual(oppdaterStønadskontoer.mock.calls[0]);
-    await fullførForespørsel(() => nyttForsøk.resolve(stories.default.args.uttakStonadskontoer));
+    await fullførForespørsel(() => nyttForsøk.resolve(standardSaldo));
 
     expect(screen.getByRole('button', { name: 'Bekreft og fortsett' })).toBeEnabled();
     await userEvent.click(screen.getByRole('button', { name: 'Bekreft og fortsett' }));
@@ -312,7 +272,7 @@ describe('UttakProsessIndex', () => {
     const lagre = vi.fn().mockResolvedValue(undefined);
 
     render(
-      <AksjonspunktDerValgtStønadskontoIkkeFinnes
+      <AksjonspunktDerValgtStønadskontoIkkeFinnes.Component
         oppdaterStønadskontoer={oppdaterStønadskontoer}
         submitCallback={lagre}
       />,
@@ -323,7 +283,7 @@ describe('UttakProsessIndex', () => {
     expect(oppdaterStønadskontoer).toHaveBeenCalledTimes(2);
     expect(screen.getByRole('button', { name: 'Bekreft og fortsett' })).toBeDisabled();
 
-    await fullførForespørsel(() => andre.resolve(stories.default.args.uttakStonadskontoer));
+    await fullførForespørsel(() => andre.resolve(standardSaldo));
     expect(screen.getByRole('button', { name: 'Bekreft og fortsett' })).toBeEnabled();
 
     await fullførForespørsel(() => {
@@ -331,11 +291,11 @@ describe('UttakProsessIndex', () => {
         første.reject(new Error('Saldokallet feilet'));
       } else {
         første.resolve({
-          ...stories.default.args.uttakStonadskontoer,
+          ...standardSaldo,
           stønadskonti: {
-            ...stories.default.args.uttakStonadskontoer.stønadskonti,
+            ...standardSaldo.stønadskonti,
             MØDREKVOTE: {
-              ...stories.default.args.uttakStonadskontoer.stønadskonti.MØDREKVOTE,
+              ...standardMødrekvote,
               saldo: 30,
               gyldigForbruk: false,
             },
@@ -358,7 +318,7 @@ describe('UttakProsessIndex', () => {
     const lagre = vi.fn();
 
     render(
-      <AksjonspunktDerValgtStønadskontoIkkeFinnes
+      <AksjonspunktDerValgtStønadskontoIkkeFinnes.Component
         oppdaterStønadskontoer={oppdaterStønadskontoer}
         submitCallback={lagre}
       />,
@@ -366,7 +326,7 @@ describe('UttakProsessIndex', () => {
 
     await oppdaterManuellPeriode();
     await endrePeriodePåNytt();
-    await fullførForespørsel(() => første.resolve(stories.default.args.uttakStonadskontoer));
+    await fullførForespørsel(() => første.resolve(standardSaldo));
 
     expect(screen.getByRole('button', { name: 'Bekreft og fortsett' })).toBeDisabled();
     expect(screen.getByText('Oppdaterer saldo. Vent før du bekrefter uttaket.')).toBeInTheDocument();
@@ -374,7 +334,7 @@ describe('UttakProsessIndex', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Bekreft og fortsett' }));
     expect(lagre).not.toHaveBeenCalled();
 
-    await fullførForespørsel(() => andre.resolve(stories.default.args.uttakStonadskontoer));
+    await fullførForespørsel(() => andre.resolve(standardSaldo));
     expect(screen.getByRole('button', { name: 'Bekreft og fortsett' })).toBeEnabled();
   });
 
@@ -390,7 +350,7 @@ describe('UttakProsessIndex', () => {
     const lagre = vi.fn().mockResolvedValue(undefined);
 
     render(
-      <AksjonspunktDerValgtStønadskontoIkkeFinnes
+      <AksjonspunktDerValgtStønadskontoIkkeFinnes.Component
         oppdaterStønadskontoer={oppdaterStønadskontoer}
         submitCallback={lagre}
       />,
@@ -399,7 +359,7 @@ describe('UttakProsessIndex', () => {
     await oppdaterManuellPeriode();
     await endrePeriodePåNytt();
     await fullførForespørsel(() => andre.reject(new Error('Saldokallet feilet')));
-    await fullførForespørsel(() => første.resolve(stories.default.args.uttakStonadskontoer));
+    await fullførForespørsel(() => første.resolve(standardSaldo));
 
     expect(screen.getByText(/Kunne ikke oppdatere saldo/)).toBeInTheDocument();
     expect(screen.queryByText('Disponible stønadsdager (u/d)')).not.toBeInTheDocument();
@@ -411,7 +371,7 @@ describe('UttakProsessIndex', () => {
     expect(oppdaterStønadskontoer).toHaveBeenCalledTimes(3);
     expect(oppdaterStønadskontoer.mock.calls[2]).toEqual(oppdaterStønadskontoer.mock.calls[1]);
     expect(screen.getByRole('button', { name: 'Bekreft og fortsett' })).toBeDisabled();
-    await fullførForespørsel(() => nyttForsøk.resolve(stories.default.args.uttakStonadskontoer));
+    await fullførForespørsel(() => nyttForsøk.resolve(standardSaldo));
 
     expect(screen.queryByText(/Kunne ikke oppdatere saldo/)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Bekreft og fortsett' })).toBeEnabled();
@@ -424,7 +384,7 @@ describe('UttakProsessIndex', () => {
     const nyInnsending = Promise.withResolvers<void>();
     const lagre = vi.fn().mockReturnValueOnce(førsteInnsending.promise).mockReturnValueOnce(nyInnsending.promise);
 
-    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes submitCallback={lagre} />);
+    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes.Component submitCallback={lagre} />);
 
     await oppdaterManuellPeriode();
     await userEvent.click(screen.getByRole('button', { name: 'Bekreft og fortsett' }));
@@ -444,7 +404,7 @@ describe('UttakProsessIndex', () => {
   it('skal vise periode med gradering', async () => {
     const lagre = vi.fn();
 
-    render(<PeriodeMedGraderingUtenAksjonspunkt submitCallback={lagre} />);
+    render(<PeriodeMedGraderingUtenAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Uttak')).toBeInTheDocument();
     expect(screen.getByText('Disponible stønadsdager (u/d)')).toBeInTheDocument();
@@ -497,7 +457,7 @@ describe('UttakProsessIndex', () => {
   it('skal kunne velge perioder med neste-ikon', async () => {
     const lagre = vi.fn();
 
-    render(<PeriodeMedGraderingUtenAksjonspunkt submitCallback={lagre} />);
+    render(<PeriodeMedGraderingUtenAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Uttak')).toBeInTheDocument();
 
@@ -532,7 +492,7 @@ describe('UttakProsessIndex', () => {
   it('skal validere at stønadskonto ikke er gyldig, endre og så bekrefte', async () => {
     const lagre = vi.fn();
 
-    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes submitCallback={lagre} />);
+    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText('Alle aksjonspunkter skal vurderes manuelt. Kontakt søker ved behov.'),
@@ -671,7 +631,7 @@ describe('UttakProsessIndex', () => {
   it('skal ha aksjonspunkt og dele opp periode i to og så bekrefte', async () => {
     const lagre = vi.fn();
 
-    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes submitCallback={lagre} />);
+    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText('Alle aksjonspunkter skal vurderes manuelt. Kontakt søker ved behov.'),
@@ -853,7 +813,7 @@ describe('UttakProsessIndex', () => {
   });
 
   it('skal vise feilmelding når det ikke er valgt et gyldig antall dager for mødrekvoten', async () => {
-    render(<StønadskontoMedUgyldigForbruk />);
+    render(<StønadskontoMedUgyldigForbruk.Component />);
 
     expect(
       await screen.findByText('Alle aksjonspunkter skal vurderes manuelt. Kontakt søker ved behov.'),
@@ -879,7 +839,7 @@ describe('UttakProsessIndex', () => {
   });
 
   it('skal vise varsel når samlet utbetalingsgrad og andel i arbeid overskrider 100%', async () => {
-    render(<VisAdvarselNårProsentIArbeidTotaltErMindreEnn100Prosent />);
+    render(<VisAdvarselNårProsentIArbeidTotaltErMindreEnn100Prosent.Component />);
 
     expect(
       await screen.findByText('Alle aksjonspunkter skal vurderes manuelt. Kontakt søker ved behov.'),
@@ -908,7 +868,7 @@ describe('UttakProsessIndex', () => {
   });
 
   it('skal vise varsel når utbetalingsgrad og andel i arbeid overskrider 100%', async () => {
-    render(<VisAdvarselNårUtbetalingsgradOgProsentArbeidOverstiger100Prosent />);
+    render(<VisAdvarselNårUtbetalingsgradOgProsentArbeidOverstiger100Prosent.Component />);
 
     expect(
       await screen.findByText('Alle aksjonspunkter skal vurderes manuelt. Kontakt søker ved behov.'),
@@ -933,7 +893,7 @@ describe('UttakProsessIndex', () => {
   ])(
     'skal sammenligne utbetalingsgrad $utbetalingsgrad med samtidig uttaksprosent $samtidigUttaksprosent som tall',
     async ({ samtidigUttaksprosent, utbetalingsgrad, forventFeil }) => {
-      render(<AksjonspunktDerValgtStønadskontoIkkeFinnes />);
+      render(<AksjonspunktDerValgtStønadskontoIkkeFinnes.Component />);
 
       await userEvent.click(screen.getByText('Oppfylt'));
       await userEvent.click(screen.getByLabelText('Samtidig uttak'));
@@ -948,7 +908,7 @@ describe('UttakProsessIndex', () => {
   );
 
   it('skal ta med desimaler fra andre aktiviteter når utbetalingsgrad må være høyere enn 0', async () => {
-    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes />);
+    render(<AksjonspunktDerValgtStønadskontoIkkeFinnes.Component />);
 
     await userEvent.click(screen.getByText('Oppfylt'));
     await settUtbetalingsgrader(['0', '0,5']);
@@ -959,7 +919,7 @@ describe('UttakProsessIndex', () => {
   });
 
   it('skal ikke vise valg av oppfylt eller ikke oppfylt for oppholdsperioder', async () => {
-    render(<VisOppholdsperiode />);
+    render(<VisOppholdsperiode.Component />);
 
     await userEvent.click(await screen.findByRole('button', { name: /fra 15.02.2021 til 05.05.2021/ }));
 

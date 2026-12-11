@@ -2,14 +2,14 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { AnnenForelderPapirsoknadIndex } from './AnnenForelderPapirsoknadIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/annen-forelder',
   component: AnnenForelderPapirsoknadIndex,
   args: {
@@ -39,18 +39,16 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof AnnenForelderPapirsoknadIndex>;
+});
 
-export default meta;
-
-export const SokerErMor: StoryObj<typeof meta> = {
+export const SokerErMor = meta.story({
   args: {
     søkerErMor: true,
   },
-};
+});
 
-export const SokerErFar: StoryObj<typeof meta> = {
+export const SokerErFar = meta.story({
   args: {
     søkerErMor: false,
   },
-};
+});

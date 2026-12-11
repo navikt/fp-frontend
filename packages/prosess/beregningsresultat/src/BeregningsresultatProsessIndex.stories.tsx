@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
+import preview from '../.storybook/preview';
 import { BeregningsresultatProsessIndex } from './BeregningsresultatProsessIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'prosess/prosess-beregningsresultat',
   component: BeregningsresultatProsessIndex,
   args: {
@@ -13,9 +12,6 @@ const meta = {
     },
   },
   render: args => <BeregningsresultatProsessIndex {...args} />,
-} satisfies Meta<typeof BeregningsresultatProsessIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

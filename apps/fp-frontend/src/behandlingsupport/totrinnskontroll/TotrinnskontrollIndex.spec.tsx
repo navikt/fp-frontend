@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './TotrinnskontrollIndex.stories';
 
-const { Default, LagringFeiler, LagringTarTid } = composeStories(stories);
+const { Default, LagringFeiler, LagringTarTid } = stories;
 
 const erLagreKall = (request: unknown) =>
   request instanceof Request && request.method === 'POST' && request.url.endsWith('/totrinnskontroll/bekreft');

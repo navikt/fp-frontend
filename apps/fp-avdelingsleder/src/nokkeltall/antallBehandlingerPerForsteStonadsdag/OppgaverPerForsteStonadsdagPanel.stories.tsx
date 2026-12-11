@@ -1,10 +1,10 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { oppgaverFørsteStønadsdagPerMnd } from '../../../testdata/oppgaverFørsteStønadsdagPerMnd';
 import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
 import { OppgaverPerForsteStonadsdagPanel } from './OppgaverPerForsteStonadsdagPanel';
@@ -13,7 +13,7 @@ import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/nokkeltall/OppgaverPerForsteStonadsdagPanel',
   component: OppgaverPerForsteStonadsdagPanel,
   decorators: [withIntl, withQueryClient],
@@ -37,9 +37,6 @@ const meta = {
     const alleKodeverk = useQuery(losKodeverkOptions()).data;
     return alleKodeverk ? <OppgaverPerForsteStonadsdagPanel {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof OppgaverPerForsteStonadsdagPanel>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

@@ -1,5 +1,4 @@
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import dayjs from 'dayjs';
@@ -28,7 +27,7 @@ const {
   InaktivtArbeidsforholdIkkebestiltInntektsmelding,
   InaktivtArbeidsforholdMedMottattInntektsmelding,
   PermisjonArbeidsforholdIkkebestiltInntektsmelding,
-} = composeStories(stories);
+} = stories;
 
 const frist = dayjs().add(28, 'days').format(ISO_DATE_FORMAT);
 
@@ -40,7 +39,9 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const settPåVent = vi.fn(() => Promise.resolve());
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<InnhentInntektsmelding settBehandlingPåVentCallback={settPåVent} lagreVurdering={lagreVurdering} />);
+    render(
+      <InnhentInntektsmelding.Component settBehandlingPåVentCallback={settPåVent} lagreVurdering={lagreVurdering} />,
+    );
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(screen.getByText('Skjæringstidspunkt for opptjening: 10.11.2021')).toBeInTheDocument();
@@ -89,7 +90,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const bekrefteAksjonspunkt = vi.fn(() => Promise.resolve());
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<InnhentInntektsmelding submitCallback={bekrefteAksjonspunkt} lagreVurdering={lagreVurdering} />);
+    render(<InnhentInntektsmelding.Component submitCallback={bekrefteAksjonspunkt} lagreVurdering={lagreVurdering} />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -118,7 +119,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal vise at ingen inntektet er registrert på bruker i A-ordningen', async () => {
-    render(<InnhentInntektsmeldingDerEnIkkeHarInntekterFraAAregisteret />);
+    render(<InnhentInntektsmeldingDerEnIkkeHarInntekterFraAAregisteret.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(screen.getByText('Ingen inntekt registrert på bruker i A-ordningen siste seks mnd.')).toBeInTheDocument();
@@ -126,7 +127,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal vise at inntektsmelding er innhentet og behandling er avsluttet', async () => {
-    render(<InnhentInntektsmeldingDerBehandlingErAvsluttet />);
+    render(<InnhentInntektsmeldingDerBehandlingErAvsluttet.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -144,7 +145,12 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const settPåVent = vi.fn(() => Promise.resolve());
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<AvklarManglendeArbeidsforhold settBehandlingPåVentCallback={settPåVent} lagreVurdering={lagreVurdering} />);
+    render(
+      <AvklarManglendeArbeidsforhold.Component
+        settBehandlingPåVentCallback={settPåVent}
+        lagreVurdering={lagreVurdering}
+      />,
+    );
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(screen.getByText('Skjæringstidspunkt for opptjening: 10.11.2021')).toBeInTheDocument();
@@ -197,7 +203,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const settPåVent = vi.fn(() => Promise.resolve());
 
     render(
-      <InnhentInntektsmelding
+      <InnhentInntektsmelding.Component
         submitCallback={bekrefteAksjonspunkt}
         lagreVurdering={lagreVurdering}
         settBehandlingPåVentCallback={settPåVent}
@@ -230,7 +236,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
       return promise;
     });
 
-    render(<AvklarManglendeArbeidsforhold lagreVurdering={lagreVurdering} />);
+    render(<AvklarManglendeArbeidsforhold.Component lagreVurdering={lagreVurdering} />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -254,7 +260,9 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const bekrefteAksjonspunkt = vi.fn(() => Promise.resolve());
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<AvklarManglendeArbeidsforhold submitCallback={bekrefteAksjonspunkt} lagreVurdering={lagreVurdering} />);
+    render(
+      <AvklarManglendeArbeidsforhold.Component submitCallback={bekrefteAksjonspunkt} lagreVurdering={lagreVurdering} />,
+    );
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -287,7 +295,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const registrerArbeidsforhold = vi.fn(() => Promise.resolve());
 
     render(
-      <AvklarManglendeArbeidsforhold
+      <AvklarManglendeArbeidsforhold.Component
         submitCallback={bekrefteAksjonspunkt}
         registrerArbeidsforhold={registrerArbeidsforhold}
       />,
@@ -333,7 +341,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal vise at arbeidsforhold er manuelt opprettet og at behandling er avsluttet', async () => {
-    render(<AvklarManglendeArbeidsforholdDerBehandlingErAvsluttet />);
+    render(<AvklarManglendeArbeidsforholdDerBehandlingErAvsluttet.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -349,7 +357,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const åpneForNyVurdering = vi.fn(() => Promise.resolve());
 
     render(
-      <AvklarManglendeOpplysningerDerAksjonspunktErBekreftetOgTilbakehoppMulig
+      <AvklarManglendeOpplysningerDerAksjonspunktErBekreftetOgTilbakehoppMulig.Component
         åpneForNyVurdering={åpneForNyVurdering}
       />,
     );
@@ -370,7 +378,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   it('skal kunne åpne for ny revurdering når en ikke har hatt aksjonspunkter men er overstyrer', async () => {
     const åpneForNyVurdering = vi.fn(() => Promise.resolve());
 
-    render(<IngenAksjonspunktMenTilbakehoppMuligForOverstyrer åpneForNyVurdering={åpneForNyVurdering} />);
+    render(<IngenAksjonspunktMenTilbakehoppMuligForOverstyrer.Component åpneForNyVurdering={åpneForNyVurdering} />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(
@@ -395,7 +403,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const registrerArbeidsforhold = vi.fn(() => Promise.resolve());
 
     render(
-      <SkalKunneLeggeTilNyttArbeidsforholdNårIngenArbeidsforholdEllerInntektsmeldingerFinnesOgEnHarReåpnetOgEnErOverstyrer
+      <SkalKunneLeggeTilNyttArbeidsforholdNårIngenArbeidsforholdEllerInntektsmeldingerFinnesOgEnHarReåpnetOgEnErOverstyrer.Component
         submitCallback={bekrefteAksjonspunkt}
         registrerArbeidsforhold={registrerArbeidsforhold}
       />,
@@ -453,7 +461,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
 
   it('skal ikke kunne legge til nytt arbeidsforhold når en ikke har overstyringsrettighet', async () => {
     render(
-      <SkalIkkeKunneLeggeTilNyttArbeidsforholdNårIngenArbeidsforholdEllerInntektsmeldingerFinnesOgEnIkkeErOverstyrer />,
+      <SkalIkkeKunneLeggeTilNyttArbeidsforholdNårIngenArbeidsforholdEllerInntektsmeldingerFinnesOgEnIkkeErOverstyrer.Component />,
     );
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
@@ -474,7 +482,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const registrerArbeidsforhold = vi.fn(() => Promise.resolve());
 
     render(
-      <ArbeidsforholdErManueltLagtTilOgLagretOgReåpnet
+      <ArbeidsforholdErManueltLagtTilOgLagretOgReåpnet.Component
         submitCallback={bekrefteAksjonspunkt}
         registrerArbeidsforhold={registrerArbeidsforhold}
       />,
@@ -525,7 +533,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal vise arbeidsforhold som er komplett', async () => {
-    render(<ArbeidsforholdErOK />);
+    render(<ArbeidsforholdErOK.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(screen.getByTitle('Arbeidsforhold er OK')).toBeInTheDocument();
@@ -552,7 +560,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal vise to arbeidsforhold fra samme virksomhet som er komplette', async () => {
-    render(<ArbeidsforholdErOKDerDetErToArbeidsforholdFraSammeVirksomhet />);
+    render(<ArbeidsforholdErOKDerDetErToArbeidsforholdFraSammeVirksomhet.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(screen.getByTitle('Arbeidsforhold er OK')).toBeInTheDocument();
@@ -596,7 +604,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
     render(
-      <FlereArbeidsforholdOgInntekstemeldinger
+      <FlereArbeidsforholdOgInntekstemeldinger.Component
         settBehandlingPåVentCallback={settPåVent}
         lagreVurdering={lagreVurdering}
       />,
@@ -651,7 +659,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   it('skal skjule sett på vent så lenge en rad har ulagrede endringer selv om en annen rad avbrytes', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<FlereArbeidsforholdOgInntekstemeldinger lagreVurdering={lagreVurdering} />);
+    render(<FlereArbeidsforholdOgInntekstemeldinger.Component lagreVurdering={lagreVurdering} />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -684,7 +692,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   it('skal bare oppdatere raden som matcher internArbeidsforholdId ved lagring av manglende arbeidsforhold', async () => {
     const registrerArbeidsforhold = vi.fn(() => Promise.resolve());
 
-    render(<ArbeidsforholdMedSammeOrgNr registrerArbeidsforhold={registrerArbeidsforhold} />);
+    render(<ArbeidsforholdMedSammeOrgNr.Component registrerArbeidsforhold={registrerArbeidsforhold} />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -728,7 +736,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
     render(
-      <ArbeidsforholdMedSammeOrgNrDerEnManglerInntektsmeldingMenIkkeDetAndre
+      <ArbeidsforholdMedSammeOrgNrDerEnManglerInntektsmeldingMenIkkeDetAndre.Component
         settBehandlingPåVentCallback={settPåVent}
         lagreVurdering={lagreVurdering}
       />,
@@ -784,7 +792,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal inntektsmelding før registerinnhenting', async () => {
-    render(<FoerRegisterinnhenting />);
+    render(<FoerRegisterinnhenting.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -795,7 +803,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal automatisk ignorere at inntektsmelding mangler', async () => {
-    render(<AutomatiskIgnorertInntektsmelding />);
+    render(<AutomatiskIgnorertInntektsmelding.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -810,7 +818,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal ha mottatt etterspurt innnteksmelding og kan da gå videre', async () => {
-    render(<EtterAtEtterspurtInntektsmeldingErKommet />);
+    render(<EtterAtEtterspurtInntektsmeldingErKommet.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
 
@@ -821,7 +829,7 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal vise forklaring for inaktivt arbeidsforhold der inntektsmelding ikke er bestilt', async () => {
-    render(<InaktivtArbeidsforholdIkkebestiltInntektsmelding />);
+    render(<InaktivtArbeidsforholdIkkebestiltInntektsmelding.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(screen.queryByAltText('Åpent aksjonspunkt')).not.toBeInTheDocument();
@@ -837,14 +845,14 @@ describe('ArbeidOgInntektFaktaIndex', () => {
   });
 
   it('skal vise Ikke bestilt i parentes når mottattdato vises', async () => {
-    render(<InaktivtArbeidsforholdMedMottattInntektsmelding />);
+    render(<InaktivtArbeidsforholdMedMottattInntektsmelding.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(screen.getByRole('cell', { name: '22.10.2026 (Ikke bestilt)' })).toBeInTheDocument();
   });
 
   it('skal vise forklaring for permisjonsarbeidsforhold der inntektsmelding ikke er bestilt', async () => {
-    render(<PermisjonArbeidsforholdIkkebestiltInntektsmelding />);
+    render(<PermisjonArbeidsforholdIkkebestiltInntektsmelding.Component />);
 
     expect(await screen.findByText('Fakta om arbeid og inntekt')).toBeInTheDocument();
     expect(screen.queryByAltText('Åpent aksjonspunkt')).not.toBeInTheDocument();

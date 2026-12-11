@@ -1,7 +1,6 @@
 import { MemoryRouter } from 'react-router';
 
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -10,6 +9,7 @@ import { alleKodeverk, alleKodeverkLos, getIntlDecorator, withQueryClient } from
 import type { Aktor, NavAnsatt, Person } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake } from '../../../.storybook/testdata';
 import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../../data/fagsakApi';
 import { Home } from './Home';
@@ -68,7 +68,7 @@ const NAV_ANSATT = {
   funksjonellTid: '',
 } satisfies NavAnsatt;
 
-const meta = {
+const meta = preview.meta({
   title: 'app/Home',
   decorators: [withIntl, withQueryClient],
   component: Home,
@@ -109,31 +109,28 @@ const meta = {
       <LoadingPanel />
     );
   },
-} satisfies Meta<typeof Home>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const VisLoadingFagsak: Story = {
+export const VisLoadingFagsak = meta.story({
   parameters: {
     url: '/fagsak/352011079',
   },
-};
+});
 
-export const VisAktør: Story = {
+export const VisAktør = meta.story({
   parameters: {
     url: '/aktoer/23243234234',
   },
-};
+});
 
-export const VisSøk: Story = {
+export const VisSøk = meta.story({
   parameters: {
     url: '/',
   },
-};
+});
 
-export const VisSideIkkeFunnet: Story = {
+export const VisSideIkkeFunnet = meta.story({
   parameters: {
     url: '/tadgadfsf',
   },
-};
+});

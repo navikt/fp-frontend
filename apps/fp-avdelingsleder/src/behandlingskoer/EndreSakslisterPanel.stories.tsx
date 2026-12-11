@@ -1,11 +1,11 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import type { SakslisteDto } from '@navikt/fp-types';
 
+import preview from '../../.storybook/preview';
 import { kriterieFilter } from '../../testdata/kriterieFilter';
 import { lagNySaksliste } from '../../testdata/lagNySaksliste';
 import { statistikkOppgaveFilter } from '../../testdata/statistikkOppgaveFilter';
@@ -36,7 +36,7 @@ const lagHandlersMedSakslister = (initialSakslister: SakslisteDto[]) => {
   ];
 };
 
-const meta = {
+const meta = preview.meta({
   component: EndreSakslisterPanel,
   decorators: [withIntl, withQueryClient],
   args: {
@@ -53,12 +53,9 @@ const meta = {
     const { data: kodeverkLos } = useQuery(losKodeverkOptions());
     return kodeverkLos ? <EndreSakslisterPanel {...args} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof EndreSakslisterPanel>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ToSakslister: Story = {
+export const ToSakslister = meta.story({
   beforeEach({ msw }) {
     msw.use(
       ...lagHandlersMedSakslister([
@@ -96,10 +93,10 @@ export const ToSakslister: Story = {
       ]),
     );
   },
-};
+});
 
-export const IngenSakslister: Story = {
+export const IngenSakslister = meta.story({
   beforeEach({ msw }) {
     msw.use(...lagHandlersMedSakslister([]));
   },
-};
+});

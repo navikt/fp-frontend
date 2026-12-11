@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './FagsakYtelseTypeVelger.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('FagsakYtelseTypeVelger', () => {
   it('skal vise checkboxer for stønadstyper og så velge engangsstønad', async () => {

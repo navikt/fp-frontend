@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -17,14 +16,14 @@ const {
   VisAksjonspunktDerIngenPerioderFinnes,
   VisAksjonspunktDerArbeidsfoholdErUkjentVedGradering,
   VisPanelDerAksjonspunktErLøstOgBehandlingAvsluttet,
-} = composeStories(stories);
+} = stories;
 
 describe('UttakFaktaIndex', () => {
   it('skal validere mot startdato etter at perioden for tapte dager er slettet', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
     render(
-      <VisUttaksperiodeMedAksjonspunkt
+      <VisUttaksperiodeMedAksjonspunkt.Component
         submitCallback={lagre}
         ytelsefordeling={{
           førsteUttaksdato: '2024-10-28',
@@ -69,7 +68,7 @@ describe('UttakFaktaIndex', () => {
     const lagre = vi.fn(() => Promise.resolve());
 
     render(
-      <VisAksjonspunktDerIngenPerioderFinnes
+      <VisAksjonspunktDerIngenPerioderFinnes.Component
         submitCallback={lagre}
         fagsak={lagFagsak({ relasjonsRolleType: 'FARA' })}
         uttakKontrollerFaktaPerioder={[
@@ -101,7 +100,7 @@ describe('UttakFaktaIndex', () => {
 
   it('skal vise feilmelding om fødselsdato når mor har periode før fødsel', async () => {
     render(
-      <VisAksjonspunktDerIngenPerioderFinnes
+      <VisAksjonspunktDerIngenPerioderFinnes.Component
         fagsak={lagFagsak({
           familiehendelse: { hendelseType: 'FODSL', hendelseDato: '2022-01-17', antallBarn: 1, dødfødsel: false },
         })}
@@ -130,7 +129,7 @@ describe('UttakFaktaIndex', () => {
   });
 
   it('skal vise tabellrader som ikke kan ekspanderes når det ikke er aksjonspunkt', async () => {
-    render(<VisUttaksperiodeUtenAksjonspunkt />);
+    render(<VisUttaksperiodeUtenAksjonspunkt.Component />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -141,7 +140,7 @@ describe('UttakFaktaIndex', () => {
   it('skal kunne redigere når det ikke er aksjonspunkter og endringsdato er satt', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisUttaksperiodeUtenAksjonspunktKanOverstyre submitCallback={lagre} />);
+    render(<VisUttaksperiodeUtenAksjonspunktKanOverstyre.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -194,7 +193,7 @@ describe('UttakFaktaIndex', () => {
   it('skal få aksjonspunkt der en må justere fom dato til avklart startdato', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisUttaksperiodeMedAksjonspunkt submitCallback={lagre} />);
+    render(<VisUttaksperiodeMedAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -268,7 +267,7 @@ describe('UttakFaktaIndex', () => {
   it('skal vise aksjonspunkt når det ikke finnes perioder og så legge til en periode', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisAksjonspunktDerIngenPerioderFinnes submitCallback={lagre} />);
+    render(<VisAksjonspunktDerIngenPerioderFinnes.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -323,7 +322,7 @@ describe('UttakFaktaIndex', () => {
   it('skal kun slette valgt periode når flere nye perioder er lagt til', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisAksjonspunktDerIngenPerioderFinnes submitCallback={lagre} />);
+    render(<VisAksjonspunktDerIngenPerioderFinnes.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -360,7 +359,11 @@ describe('UttakFaktaIndex', () => {
     const perioder = notEmpty(aksjonspunktSendtInn).perioder;
     expect(perioder).toHaveLength(1);
     expect(perioder[0]).toEqual(
-      expect.objectContaining({ fom: '2022-01-31', tom: '2022-02-28', oppholdÅrsak: 'UTTAK_FEDREKVOTE_ANNEN_FORELDER' }),
+      expect.objectContaining({
+        fom: '2022-01-31',
+        tom: '2022-02-28',
+        oppholdÅrsak: 'UTTAK_FEDREKVOTE_ANNEN_FORELDER',
+      }),
     );
     expect(perioder[0]).not.toHaveProperty('id');
     expect(perioder[0]).not.toHaveProperty('originalFom');
@@ -370,7 +373,7 @@ describe('UttakFaktaIndex', () => {
   it('skal ikke sende med utsettelsesårsak når periodetype endres fra utsettelse tilbake til uttak', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisUttaksperiodeUtenAksjonspunktKanOverstyre submitCallback={lagre} />);
+    render(<VisUttaksperiodeUtenAksjonspunktKanOverstyre.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -406,7 +409,7 @@ describe('UttakFaktaIndex', () => {
   it('skal få aksjonspunkt der arbeidsforholdet i periode er ukjent', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisAksjonspunktDerArbeidsfoholdErUkjentVedGradering submitCallback={lagre} />);
+    render(<VisAksjonspunktDerArbeidsfoholdErUkjentVedGradering.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -458,7 +461,7 @@ describe('UttakFaktaIndex', () => {
   it('skal sende arbeidstidsprosent og samtidig uttaksprosent som tall ved innsending', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisUttaksperiodeMedAksjonspunkt submitCallback={lagre} />);
+    render(<VisUttaksperiodeMedAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -491,7 +494,7 @@ describe('UttakFaktaIndex', () => {
   });
 
   it('skal vise ulike felter for ulike periodetyper', async () => {
-    render(<VisUtsettelseperiodeMedAksjonspunkt />);
+    render(<VisUtsettelseperiodeMedAksjonspunkt.Component />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 
@@ -547,7 +550,7 @@ describe('UttakFaktaIndex', () => {
   });
 
   it('skal vise periode der aksjonspunkt er løst og behandlingen er avsluttet', async () => {
-    render(<VisPanelDerAksjonspunktErLøstOgBehandlingAvsluttet />);
+    render(<VisPanelDerAksjonspunktErLøstOgBehandlingAvsluttet.Component />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 

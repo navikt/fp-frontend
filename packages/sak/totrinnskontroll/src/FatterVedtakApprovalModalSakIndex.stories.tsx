@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { lagFagsakBehandling } from '@navikt/fp-storybook-utils';
 import type { FagsakBehandlingDtoFpSak } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { FatterVedtakTotrinnskontrollModalSakIndex } from './FatterVedtakTotrinnskontrollModalSakIndex';
 
 const DEFAULT_BEHANDLING = lagFagsakBehandling({ status: 'FVED' });
@@ -14,41 +14,38 @@ const BEHANDLINGSRESULTAT_OPPHØR = {
   vedtaksbrevStatus: 'INGEN_VEDTAKSBREV',
 } satisfies FagsakBehandlingDtoFpSak['behandlingsresultat'];
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-totrinnskontroll-fatter-vedtak-modal',
   component: FatterVedtakTotrinnskontrollModalSakIndex,
   args: {
     closeEvent: action('button-click'),
   },
-} satisfies Meta<typeof FatterVedtakTotrinnskontrollModalSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const EtterFatterVedtakOgGodkjent: Story = {
+export const EtterFatterVedtakOgGodkjent = meta.story({
   args: {
     behandling: DEFAULT_BEHANDLING,
     allAksjonspunktApproved: true,
   },
-};
+});
 
-export const EtterGodkjenning: Story = {
+export const EtterGodkjenning = meta.story({
   args: {
     behandling: { ...DEFAULT_BEHANDLING, behandlingsresultat: BEHANDLINGSRESULTAT_OPPHØR },
     allAksjonspunktApproved: true,
   },
-};
+});
 
-export const EtterGodkjenningAvKlage: Story = {
+export const EtterGodkjenningAvKlage = meta.story({
   args: {
     behandling: { ...DEFAULT_BEHANDLING, type: 'BT-003', behandlingsresultat: BEHANDLINGSRESULTAT_OPPHØR },
     allAksjonspunktApproved: true,
   },
-};
+});
 
-export const EtterTilbakesendingTilSaksbehandler: Story = {
+export const EtterTilbakesendingTilSaksbehandler = meta.story({
   args: {
     behandling: { ...DEFAULT_BEHANDLING, behandlingsresultat: BEHANDLINGSRESULTAT_OPPHØR },
     allAksjonspunktApproved: false,
   },
-};
+});

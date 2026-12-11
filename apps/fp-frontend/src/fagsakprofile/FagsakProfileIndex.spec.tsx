@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './FagsakProfileIndex.stories';
 
-const { BehandlingErValgt, BehandlingErIkkeValgt, FptilbakeKodeverkManglar } = composeStories(stories);
+const { BehandlingErValgt, BehandlingErIkkeValgt, FptilbakeKodeverkManglar } = stories;
 
 describe('FagsakProfileIndex', () => {
   it('skal vise en behandling i liste når behandling er valgt', async () => {

@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -16,8 +15,16 @@ import {
 } from '@navikt/fp-storybook-utils';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake } from '../../.storybook/testdata';
-import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../data/fagsakApi';
+import {
+  FagsakRel,
+  FagsakUrl,
+  initFetchFpTilbakeOptions,
+  initFetchOptions,
+  useFagsakApi,
+  wrapUrl,
+} from '../data/fagsakApi';
 import { FagsakData } from '../fagsak/FagsakData';
 import { BehandlingSupportIndex } from './BehandlingSupportIndex';
 
@@ -85,7 +92,7 @@ const FAGSAK = lagFagsak({
   },
 });
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/BehandlingSupportIndex',
   decorators: [withIntl, withRouter, withQueryClient],
   component: BehandlingSupportIndex,
@@ -110,26 +117,24 @@ const meta = {
   render: function Render(props) {
     //Må hente data til cache før testa komponent blir kalla
     const { status } = useQuery(initFetchOptions());
+    const { status: fpTilbakeStatus } = useQuery(initFetchFpTilbakeOptions());
     const { kodeverkOptions, fptilbake } = useFagsakApi();
     const { data: kodeverk } = useQuery(kodeverkOptions(status === 'success'));
-    const { data: kodeverkFpTilbake } = useQuery(fptilbake.kodeverkOptions(status === 'success'));
+    const { data: kodeverkFpTilbake } = useQuery(fptilbake.kodeverkOptions(fpTilbakeStatus === 'success'));
 
     return kodeverk && kodeverkFpTilbake ? <BehandlingSupportIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof BehandlingSupportIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const NårBehandlingErValgt: Story = {
+export const NårBehandlingErValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
     behandlingUuid: '1',
     behandlingVersjon: 1,
   },
-};
+});
 
-export const SkalViseFraBeslutter: Story = {
+export const SkalViseFraBeslutter = meta.story({
   args: {
     fagsakData: new FagsakData({
       ...FAGSAK,
@@ -147,9 +152,9 @@ export const SkalViseFraBeslutter: Story = {
     behandlingUuid: '1',
     behandlingVersjon: 1,
   },
-};
+});
 
-export const SkalViseFraGodkjenning: Story = {
+export const SkalViseFraGodkjenning = meta.story({
   args: {
     fagsakData: new FagsakData({
       ...FAGSAK,
@@ -167,10 +172,10 @@ export const SkalViseFraGodkjenning: Story = {
     behandlingUuid: '1',
     behandlingVersjon: 1,
   },
-};
+});
 
-export const NårBehandlingIkkeErValgt: Story = {
+export const NårBehandlingIkkeErValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
   },
-};
+});

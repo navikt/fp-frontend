@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './FrilansPapirsoknadIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('FrilansPapirsoknadIndex', () => {
   it('skal velge at søker ikke har periode med frilansvirksomhet', async () => {

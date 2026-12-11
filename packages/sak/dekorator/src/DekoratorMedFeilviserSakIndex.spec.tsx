@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -10,18 +9,18 @@ const {
   MedFeilmeldingDetaljer,
   MedNøstaFeilmeldingDetaljer,
   MedFeilmeldingDetaljerSomErTekst,
-} = composeStories(stories);
+} = stories;
 
 describe('DekoratorMedFeilviserSakIndex', () => {
   it('skal vise dekoratør uten feilmeldinger', async () => {
-    render(<UtenFeilmeldinger />);
+    render(<UtenFeilmeldinger.Component />);
     expect(await screen.findByText('Nav')).toBeInTheDocument();
     expect(screen.getByText('Svangerskap, fødsel og adopsjon')).toBeInTheDocument();
     expect(screen.getByText('Espen Utvikler')).toBeInTheDocument();
   });
 
   it('skal to feilmeldinger i dekoratør og så fjerne disse', async () => {
-    render(<MedFeilmeldinger />);
+    render(<MedFeilmeldinger.Component />);
     expect(await screen.findByText('Feilmelding 1')).toBeInTheDocument();
     expect(screen.getByText('Spesialtegn-test: Høna & egget og "test1" og \'test2\'')).toBeInTheDocument();
 
@@ -31,7 +30,7 @@ describe('DekoratorMedFeilviserSakIndex', () => {
   });
 
   it('skal vise feilmelding med lenke som åpner feilmeldingsdetaljer', async () => {
-    render(<MedFeilmeldingDetaljer />);
+    render(<MedFeilmeldingDetaljer.Component />);
     expect(
       await screen.findByText(
         'Noe feilet. Feilen kan være forbigående. Prøv og behandle saken litt senere. Om feilen oppstår igjen meld den inn via porten.',
@@ -48,7 +47,7 @@ describe('DekoratorMedFeilviserSakIndex', () => {
   });
 
   it('skal vise nøsta feilmeldingsdetaljer med objekt og lister', async () => {
-    render(<MedNøstaFeilmeldingDetaljer />);
+    render(<MedNøstaFeilmeldingDetaljer.Component />);
 
     await userEvent.click(await screen.findByText('Vis detaljert informasjon'));
 
@@ -64,7 +63,7 @@ describe('DekoratorMedFeilviserSakIndex', () => {
   });
 
   it('skal vise feilmeldingsdetaljer som ikkje er eit objekt utan å splitte teksten opp i teikn', async () => {
-    render(<MedFeilmeldingDetaljerSomErTekst />);
+    render(<MedFeilmeldingDetaljerSomErTekst.Component />);
 
     await userEvent.click(await screen.findByText('Vis detaljert informasjon'));
 

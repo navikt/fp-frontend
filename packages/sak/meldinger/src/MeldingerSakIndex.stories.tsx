@@ -1,10 +1,11 @@
-import type { Meta, ReactRenderer, StoryObj } from '@storybook/react';
+import type { ReactRenderer } from '@storybook/react';
 import { action } from 'storybook/actions';
 import type { DecoratorFunction } from 'storybook/internal/types';
 
 import { alleKodeverk, lagFagsakBehandling } from '@navikt/fp-storybook-utils';
 import type { DokumentMalType } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { MeldingerSakIndex } from './MeldingerSakIndex';
 
 const withStyleProvider: DecoratorFunction<ReactRenderer> = Story => (
@@ -45,7 +46,7 @@ const hentBrevHtml = (): Promise<{ opprinneligHtml: string; redigertHtml: null }
 
 const mellomlagreBrev = async () => {};
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-meldinger',
   component: MeldingerSakIndex,
   decorators: [withStyleProvider],
@@ -59,28 +60,25 @@ const meta = {
     hentBrevHtml,
     mellomlagreBrev,
   },
-} satisfies Meta<typeof MeldingerSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     fagsakYtelseType: 'FP',
     brukerManglerAdresse: false,
   },
-};
+});
 
-export const ForSvangerskapspenger: Story = {
+export const ForSvangerskapspenger = meta.story({
   args: {
     fagsakYtelseType: 'SVP',
     brukerManglerAdresse: false,
   },
-};
+});
 
-export const BrukerManglerAdresse: Story = {
+export const BrukerManglerAdresse = meta.story({
   args: {
     fagsakYtelseType: 'FP',
     brukerManglerAdresse: true,
   },
-};
+});

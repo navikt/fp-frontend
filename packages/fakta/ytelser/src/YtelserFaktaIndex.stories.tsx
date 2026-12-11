@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
+import preview from '../.storybook/preview';
 import { YtelserFaktaIndex } from './YtelserFaktaIndex';
 
 const defaultInntektArbeidYtelse = {
@@ -42,21 +41,18 @@ const defaultInntektArbeidYtelse = {
   skalKunneLeggeTilNyeArbeidsforhold: true,
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'fakta/fakta-ytelser',
   component: YtelserFaktaIndex,
-} satisfies Meta<typeof YtelserFaktaIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const YtelserForHovedsøker: Story = {
+export const YtelserForHovedsøker = meta.story({
   args: {
     inntektArbeidYtelse: defaultInntektArbeidYtelse,
   },
-};
+});
 
-export const YtelserForHovedsøkerOgAnnenPart: Story = {
+export const YtelserForHovedsøkerOgAnnenPart = meta.story({
   args: {
     inntektArbeidYtelse: {
       ...defaultInntektArbeidYtelse,
@@ -75,9 +71,9 @@ export const YtelserForHovedsøkerOgAnnenPart: Story = {
       ],
     },
   },
-};
+});
 
-export const UtenTilgrensedeYtelser: Story = {
+export const UtenTilgrensedeYtelser = meta.story({
   args: {
     inntektArbeidYtelse: {
       relatertTilgrensendeYtelserForSøker: [
@@ -90,4 +86,4 @@ export const UtenTilgrensedeYtelser: Story = {
       innvilgetRelatertTilgrensendeYtelserForAnnenForelder: [],
     },
   },
-};
+});

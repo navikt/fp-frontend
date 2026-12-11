@@ -1,14 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './FagsakSokSakIndex.stories';
 
-const { Default, IkkeAdgang, IngenTreff } = composeStories(stories);
+const { Default, IkkeAdgang, IngenTreff } = stories;
 
 describe('FagsakSokSakIndex', () => {
   it('skal skrive inn ikke gyldig saksnummer og få feilmelding', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Søk på sak eller person')).toBeInTheDocument();
     expect(screen.getByText('Søk').closest('button')).toBeDisabled();
 
@@ -23,7 +22,7 @@ describe('FagsakSokSakIndex', () => {
   });
 
   it('skal skrive inn gyldig saksnummer og få opp to treff', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Søk på sak eller person')).toBeInTheDocument();
     expect(screen.getByText('Søk').closest('button')).toBeDisabled();
 
@@ -44,12 +43,12 @@ describe('FagsakSokSakIndex', () => {
   });
 
   it('skal ikke kunne søke når en ikke har adgang', async () => {
-    render(<IkkeAdgang />);
+    render(<IkkeAdgang.Component />);
     expect(await screen.findByText('Har ikke adgang')).toBeInTheDocument();
   });
 
   it('skal ikke få noen treff på søk', async () => {
-    render(<IngenTreff />);
+    render(<IngenTreff.Component />);
 
     expect(await screen.findByText('Søk på sak eller person')).toBeInTheDocument();
     expect(screen.getByText('Søk').closest('button')).toBeDisabled();

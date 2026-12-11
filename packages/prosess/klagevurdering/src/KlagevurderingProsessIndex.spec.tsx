@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './KlagevurderingProsessIndex.stories';
 
 const { KlagevurderingMedAksjonspunktNfp, MedholdIKlageNk, StadfestKlageNk, HjemsendtIKlageNk, OpphevIKlageNk } =
-  composeStories(stories);
+  stories;
 
 describe('KlagevurderingProsessIndex', () => {
   it('skal fylle ut, mellomlagre, forhåndsvise og så bekrefte aksjonspunkt for NFP', async () => {
@@ -14,7 +13,7 @@ describe('KlagevurderingProsessIndex', () => {
     const forhåndsvise = vi.fn();
 
     render(
-      <KlagevurderingMedAksjonspunktNfp
+      <KlagevurderingMedAksjonspunktNfp.Component
         submitCallback={lagre}
         saveKlage={mellomlagre}
         previewCallback={forhåndsvise}
@@ -79,7 +78,7 @@ describe('KlagevurderingProsessIndex', () => {
     const forhåndsvise = vi.fn();
 
     render(
-      <KlagevurderingMedAksjonspunktNfp
+      <KlagevurderingMedAksjonspunktNfp.Component
         submitCallback={lagre}
         saveKlage={mellomlagre}
         previewCallback={forhåndsvise}
@@ -117,13 +116,13 @@ describe('KlagevurderingProsessIndex', () => {
   });
 
   it('skal ikke vise forhåndsvis-lenke når fritekst ikke er fylt ut', async () => {
-    render(<KlagevurderingMedAksjonspunktNfp />);
+    render(<KlagevurderingMedAksjonspunktNfp.Component />);
     expect(await screen.findByText('Behandle klage')).toBeInTheDocument();
     expect(screen.queryByText('Forhåndsvis brev')).not.toBeInTheDocument();
   });
 
   it('skal vise medhold av klage for NK', async () => {
-    render(<MedholdIKlageNk />);
+    render(<MedholdIKlageNk.Component />);
 
     expect(await screen.findByText('Behandle klage')).toBeInTheDocument();
 
@@ -142,7 +141,7 @@ describe('KlagevurderingProsessIndex', () => {
   });
 
   it('skal vise stadfesting av klage for NK', async () => {
-    render(<StadfestKlageNk />);
+    render(<StadfestKlageNk.Component />);
 
     expect(await screen.findByText('Behandle klage')).toBeInTheDocument();
 
@@ -161,7 +160,7 @@ describe('KlagevurderingProsessIndex', () => {
   });
 
   it('skal vise hjemsending av klage for NK', async () => {
-    render(<HjemsendtIKlageNk />);
+    render(<HjemsendtIKlageNk.Component />);
 
     expect(await screen.findByText('Behandle klage')).toBeInTheDocument();
 
@@ -180,7 +179,7 @@ describe('KlagevurderingProsessIndex', () => {
   });
 
   it('skal vise oppheving av klage for NK', async () => {
-    render(<OpphevIKlageNk />);
+    render(<OpphevIKlageNk.Component />);
 
     expect(await screen.findByText('Behandle klage')).toBeInTheDocument();
 

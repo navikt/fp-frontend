@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { alleKodeverk, lagAksjonspunkt, lagBehandling, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../../../.storybook/preview';
 import { BehandlingPaVent } from './BehandlingPaVent';
 
 const link = {
@@ -13,7 +13,7 @@ const link = {
   type: 'POST',
 } as const;
 
-const meta = {
+const meta = preview.meta({
   title: 'app/BehandlingPaVent',
   component: BehandlingPaVent,
   decorators: [withQueryClient],
@@ -26,12 +26,9 @@ const meta = {
     kodeverk: alleKodeverk,
     opneSokeside: action('button-click'),
   },
-} satisfies Meta<typeof BehandlingPaVent>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const BehandlingSattPåVent: Story = {
+export const BehandlingSattPåVent = meta.story({
   args: {
     behandling: lagBehandling({
       uuid: '121212',
@@ -42,9 +39,9 @@ export const BehandlingSattPåVent: Story = {
       aksjonspunkt: [lagAksjonspunkt(AksjonspunktKode.UTGÅTT_5069)],
     }),
   },
-};
+});
 
-export const BehandlingSattManueltPåVent: Story = {
+export const BehandlingSattManueltPåVent = meta.story({
   args: {
     behandling: lagBehandling({
       uuid: '121212',
@@ -55,4 +52,4 @@ export const BehandlingSattManueltPåVent: Story = {
       aksjonspunkt: [lagAksjonspunkt(AksjonspunktKode.AUTO_MANUELT_SATT_PÅ_VENT)],
     }),
   },
-};
+});

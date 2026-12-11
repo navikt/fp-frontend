@@ -1,17 +1,16 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './VedtakKlageProsessIndex.stories';
 
-const { VedtakspanelDerKlageErVurdertAvNfp, VedtakspanelDerKlageErVurdertAvNk } = composeStories(stories);
+const { VedtakspanelDerKlageErVurdertAvNfp, VedtakspanelDerKlageErVurdertAvNk } = stories;
 
 describe('VedtakKlageProsessIndex', () => {
   it('skal fylle ut, forhåndsvise og så bekrefte vedtak for NFP', async () => {
     const lagre = vi.fn(() => Promise.resolve());
     const forhåndsvis = vi.fn();
 
-    render(<VedtakspanelDerKlageErVurdertAvNfp submitCallback={lagre} previewVedtakCallback={forhåndsvis} />);
+    render(<VedtakspanelDerKlageErVurdertAvNfp.Component submitCallback={lagre} previewVedtakCallback={forhåndsvis} />);
 
     expect(await screen.findByText('Resultat')).toBeInTheDocument();
 
@@ -38,7 +37,7 @@ describe('VedtakKlageProsessIndex', () => {
   });
 
   it('skal vise readonly-informasjon for NK', async () => {
-    render(<VedtakspanelDerKlageErVurdertAvNk />);
+    render(<VedtakspanelDerKlageErVurdertAvNk.Component />);
 
     expect(await screen.findByText('Resultat')).toBeInTheDocument();
 

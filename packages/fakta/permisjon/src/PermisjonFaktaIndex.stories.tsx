@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,6 +10,7 @@ import {
   withPanelData,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { PermisjonFaktaIndex } from './PermisjonFaktaIndex';
 
 const fellesInntektsmeldingFelter = {
@@ -25,7 +24,7 @@ const fellesInntektsmeldingFelter = {
   aktiveNaturalytelser: [],
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof PermisjonFaktaIndex> }>().meta({
   title: 'fakta/fakta-permisjon',
   component: PermisjonFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -33,12 +32,9 @@ const meta = {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_PERMISJON_UTEN_SLUTTDATO)],
   },
   render: args => <PermisjonFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof PermisjonFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const EttArbeidsforholdUtenSluttdatoForPermisjon: Story = {
+export const EttArbeidsforholdUtenSluttdatoForPermisjon = meta.story({
   args: {
     arbeidsgiverOpplysningerPerId: {
       910_909_088: lagArbeidsgiver('910909088', 'BEDRIFT AS'),
@@ -121,9 +117,9 @@ export const EttArbeidsforholdUtenSluttdatoForPermisjon: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const FlereArbeidsforhold: Story = {
+export const FlereArbeidsforhold = meta.story({
   args: {
     arbeidsgiverOpplysningerPerId: {
       910_909_088: lagArbeidsgiver('910909088', 'BEDRIFT AS'),
@@ -256,9 +252,9 @@ export const FlereArbeidsforhold: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const ArbeidsforholdManglerArbeidsgiveropplysninger: Story = {
+export const ArbeidsforholdManglerArbeidsgiveropplysninger = meta.story({
   args: {
     arbeidsgiverOpplysningerPerId: {
       910_909_088: lagArbeidsgiver('910909088', 'BEDRIFT AS'),
@@ -303,9 +299,9 @@ export const ArbeidsforholdManglerArbeidsgiveropplysninger: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const FlereArbeidsforholdFraSammeArbeidsgiver: Story = {
+export const FlereArbeidsforholdFraSammeArbeidsgiver = meta.story({
   args: {
     arbeidsgiverOpplysningerPerId: {
       910_909_088: lagArbeidsgiver('910909088', 'BEDRIFT AS'),
@@ -400,9 +396,9 @@ export const FlereArbeidsforholdFraSammeArbeidsgiver: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const VisFødselsdatoNårPrivatperson: Story = {
+export const VisFødselsdatoNårPrivatperson = meta.story({
   args: {
     arbeidsgiverOpplysningerPerId: {
       910_909_088: lagPrivatArbeidsgiver('910909088', 'Bettan', '2000-01-01'),
@@ -432,4 +428,4 @@ export const VisFødselsdatoNårPrivatperson: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});

@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './RisikoklassifiseringIndex.stories';
 
-const { FaresignalerOppdaget, VenterPåFaresignalerNårBehandlingIkkeErValgt } = composeStories(stories);
+const { FaresignalerOppdaget, VenterPåFaresignalerNårBehandlingIkkeErValgt } = stories;
 
 describe('RisikoklassifiseringIndex', () => {
   it('skal vise at faresignaler er oppdaget', async () => {

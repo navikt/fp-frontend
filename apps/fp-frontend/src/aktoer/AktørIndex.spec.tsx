@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './AktørIndex.stories';
 
-const { Default, IngenFagsaker, AktørInfoKallFeilet } = composeStories(stories);
+const { Default, IngenFagsaker, AktørInfoKallFeilet } = stories;
 
 describe('AktørIndex', () => {
   it('skal vise lister med fagsaker', async () => {

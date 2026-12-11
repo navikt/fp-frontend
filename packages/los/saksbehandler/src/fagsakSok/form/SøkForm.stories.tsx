@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { SøkForm } from './SøkForm';
 
 import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'søk/SøkForm',
   component: SøkForm,
   decorators: [withIntl],
@@ -17,36 +17,33 @@ const meta = {
     onSubmit: action('button-click'),
     resetSearch: action('button-click'),
   },
-} satisfies Meta<typeof SøkForm>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Søkeskjema: Story = {
+export const Søkeskjema = meta.story({
   args: {
     searchStarted: false,
     kanSaksbehandle: true,
   },
-};
+});
 
-export const SøkeskjemaNårEnIkkeKanVelgeÅReservere: Story = {
+export const SøkeskjemaNårEnIkkeKanVelgeÅReservere = meta.story({
   args: {
     searchStarted: false,
     kanSaksbehandle: false,
   },
-};
+});
 
-export const SøkeskjemaNårSøkPågår: Story = {
+export const SøkeskjemaNårSøkPågår = meta.story({
   args: {
     searchStarted: true,
     kanSaksbehandle: true,
   },
-};
+});
 
-export const SøkeskjemaMedFeilmelding: Story = {
+export const SøkeskjemaMedFeilmelding = meta.story({
   args: {
     kanSaksbehandle: true,
     searchStarted: true,
     searchResultAccessDenied: { feilmelding: 'Dette er en feilmelding' },
   },
-};
+});

@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
 
 import * as stories from './AndreYtelserPapirsoknadIndex.stories';
 
-const { Default, KunMiliterEllerSiviltjeneste } = composeStories(stories);
+const { Default, KunMiliterEllerSiviltjeneste } = stories;
 
 describe('AndreYtelserPapirsoknadIndex', () => {
   it('skal validere at fom-dato er før tom-dato', async () => {

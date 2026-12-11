@@ -2,14 +2,14 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { AndreYtelserPapirsoknadIndex } from './AndreYtelserPapirsoknadIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/andre-ytelser',
   component: AndreYtelserPapirsoknadIndex,
   parameters: {
@@ -38,19 +38,15 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof AndreYtelserPapirsoknadIndex>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-export const Default: Story = {
+});
+export const Default = meta.story({
   args: {
     kunMiliterEllerSiviltjeneste: false,
   },
-};
+});
 
-export const KunMiliterEllerSiviltjeneste: Story = {
+export const KunMiliterEllerSiviltjeneste = meta.story({
   args: {
     kunMiliterEllerSiviltjeneste: true,
   },
-};
+});

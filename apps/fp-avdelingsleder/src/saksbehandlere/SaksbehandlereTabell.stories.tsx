@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { LosUrl } from '../data/fplosAvdelingslederApi';
 import { SaksbehandlereTabell } from './SaksbehandlereTabell';
 
@@ -10,7 +10,7 @@ import messages from '../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/saksbehandlere/SaksbehandlereTabell',
   component: SaksbehandlereTabell,
   decorators: [withIntl, withQueryClient],
@@ -25,12 +25,9 @@ const meta = {
   args: {
     valgtAvdelingEnhet: 'Nav Vikafossen',
   },
-} satisfies Meta<typeof SaksbehandlereTabell>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     saksbehandlere: [
       {
@@ -50,15 +47,15 @@ export const Default: Story = {
       },
     ],
   },
-};
+});
 
-export const TomTabell: Story = {
+export const TomTabell = meta.story({
   args: {
     saksbehandlere: [],
   },
-};
+});
 
-export const MedSaksbehandlerUtenAnsattAvdeling: Story = {
+export const MedSaksbehandlerUtenAnsattAvdeling = meta.story({
   args: {
     saksbehandlere: [
       {
@@ -72,4 +69,4 @@ export const MedSaksbehandlerUtenAnsattAvdeling: Story = {
       },
     ],
   },
-};
+});

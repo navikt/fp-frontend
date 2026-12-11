@@ -1,23 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
+import preview from '../../../.storybook/preview';
 import { FaktaFraFReg } from './FaktaFraFReg';
 
-const meta = {
+const meta = preview.meta({
   component: FaktaFraFReg,
   args: {},
-} satisfies Meta<typeof FaktaFraFReg>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const IngenBarn: Story = {
+export const IngenBarn = meta.story({
   args: {
     barna: [],
   },
-};
+});
 
-export const EttBarn: Story = {
+export const EttBarn = meta.story({
   args: {
     barna: [
       {
@@ -25,9 +20,9 @@ export const EttBarn: Story = {
       },
     ],
   },
-};
+});
 
-export const EttBarnMedDødsdato: Story = {
+export const EttBarnMedDødsdato = meta.story({
   args: {
     barna: [
       {
@@ -36,9 +31,9 @@ export const EttBarnMedDødsdato: Story = {
       },
     ],
   },
-};
+});
 
-export const ToBarnMedEnDødsdato: Story = {
+export const ToBarnMedEnDødsdato = meta.story({
   args: {
     barna: [
       {
@@ -50,9 +45,9 @@ export const ToBarnMedEnDødsdato: Story = {
       },
     ],
   },
-};
+});
 
-export const ToBarnMedLikFødselsdato: Story = {
+export const ToBarnMedLikFødselsdato = meta.story({
   args: {
     barna: [
       {
@@ -64,4 +59,4 @@ export const ToBarnMedLikFødselsdato: Story = {
       },
     ],
   },
-};
+});

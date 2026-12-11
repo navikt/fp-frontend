@@ -1,22 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
 import type { Dokument } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { DokumenterSakIndex } from './DokumenterSakIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-dokumenter',
   component: DokumenterSakIndex,
   args: {
     saksnummer: '2',
     behandlingUuid: '1',
   },
-} satisfies Meta<typeof DokumenterSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     documents: [
       {
@@ -66,10 +62,10 @@ export const Default: Story = {
       },
     ] satisfies Dokument[],
   },
-};
+});
 
-export const IngenDokumenter: Story = {
+export const IngenDokumenter = meta.story({
   args: {
     documents: [],
   },
-};
+});

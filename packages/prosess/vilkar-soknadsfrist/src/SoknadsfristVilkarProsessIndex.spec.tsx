@@ -1,16 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './SoknadsfristVilkarProsessIndex.stories';
 
-const { ÅpentAksjonspunkt, OppfyltVilkår, AvslåttVilkår } = composeStories(stories);
+const { ÅpentAksjonspunkt, OppfyltVilkår, AvslåttVilkår } = stories;
 
 describe('SoknadsfristVilkarProsessIndex', () => {
   it('skal bestemme at vilkåret er oppfylt og så løse aksjonspunkt', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonspunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(screen.getByText(/Søknaden ble mottatt 2 dager etter søknadsfristen/)).toBeInTheDocument();
     expect(screen.getByText(/30.12.2018/)).toBeInTheDocument();
@@ -37,7 +36,7 @@ describe('SoknadsfristVilkarProsessIndex', () => {
   it('skal kreve avslagsårsak når vilkåret ikke er oppfylt', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonspunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonspunkt.Component submitCallback={lagre} />);
 
     await userEvent.click(screen.getByRole('radio', { name: 'Vilkåret er ikke oppfylt' }));
     await userEvent.type(screen.getByLabelText('Vurdering'), 'Dette er en vurdering');
@@ -59,7 +58,7 @@ describe('SoknadsfristVilkarProsessIndex', () => {
   });
 
   it('skal vise at vilkår er oppfylt', () => {
-    render(<OppfyltVilkår />);
+    render(<OppfyltVilkår.Component />);
 
     expect(screen.getByText('Er søknadsfristvilkåret oppfylt?')).toBeInTheDocument();
     expect(screen.getAllByText('Vilkåret er oppfylt')).toHaveLength(2);
@@ -68,7 +67,7 @@ describe('SoknadsfristVilkarProsessIndex', () => {
   });
 
   it('skal vise at vilkår er avslått', () => {
-    render(<AvslåttVilkår />);
+    render(<AvslåttVilkår.Component />);
 
     expect(screen.getByText('Er søknadsfristvilkåret oppfylt?')).toBeInTheDocument();
     expect(screen.getByText(/ikke/)).toBeInTheDocument();

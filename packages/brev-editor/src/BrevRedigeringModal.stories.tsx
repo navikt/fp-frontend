@@ -1,15 +1,15 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { withRouter } from '@navikt/fp-storybook-utils';
 
 import mal from '../.storybook/brevmal/mal.html?raw';
 import redigertInnhold from '../.storybook/brevmal/redigertInnhold.html?raw';
+import preview from '../.storybook/preview';
 import { BrevRedigeringModal } from './BrevRedigeringModal';
 
-const meta = {
+const meta = preview.type<{ args: ComponentProps<typeof BrevRedigeringModal> }>().meta({
   title: 'brev-editor/BrevRedigeringModal',
   component: BrevRedigeringModal,
   decorators: [withRouter],
@@ -21,21 +21,18 @@ const meta = {
     redigertHtml: null,
     isReadOnly: false,
   },
-} satisfies Meta<ComponentProps<typeof BrevRedigeringModal>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
+export const MedOpprinneligHtml = meta.story();
 
-export const MedOpprinneligHtml: Story = {};
-
-export const MedRedigertHtml: Story = {
+export const MedRedigertHtml = meta.story({
   args: {
     redigertHtml: redigertInnhold,
   },
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   args: {
     isReadOnly: true,
   },
-};
+});

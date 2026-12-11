@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -15,14 +14,14 @@ vi.mock('editorjs-undo', () => ({ default: vi.fn() }));
 
 import * as stories from './MeldingerSakIndex.stories';
 
-const { Default, ForSvangerskapspenger, BrukerManglerAdresse } = composeStories(stories);
+const { Default, ForSvangerskapspenger, BrukerManglerAdresse } = stories;
 
 const brukerenHarIkkeAdresseText =
   'Brukeren har ikke en registrert adresse. Utsendelse av brev kan feile om brukeren ikke er digital.';
 
 describe('MeldingerSakIndex', () => {
   it('skal vise "Rediger brev"-knapp for INNOPP og ha deaktivert send-knapp før brev er redigert', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Mal')).toBeInTheDocument();
 
     expect(screen.getByText('Rediger brev')).toBeInTheDocument();
@@ -30,7 +29,7 @@ describe('MeldingerSakIndex', () => {
   });
 
   it('skal vise "Rediger brev"-knapp for VARREV med årsak BARNIKKEREG og kunne sende uten redigering', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Mal')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Mal'), 'VARREV' satisfies DokumentMalType);
@@ -41,7 +40,7 @@ describe('MeldingerSakIndex', () => {
   });
 
   it('skal vise "Rediger brev"-knapp for VARREV med årsak ANNET og ha deaktivert send-knapp', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Mal')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Mal'), 'VARREV' satisfies DokumentMalType);
@@ -67,7 +66,7 @@ describe('MeldingerSakIndex', () => {
         },
       ],
     });
-    render(<Default behandling={behandling} submitCallback={lagre} />);
+    render(<Default.Component behandling={behandling} submitCallback={lagre} />);
 
     await userEvent.selectOptions(screen.getByLabelText('Mal'), 'INNHEN' satisfies DokumentMalTypeFpTilbake);
     await userEvent.type(
@@ -82,7 +81,7 @@ describe('MeldingerSakIndex', () => {
 
   it('skal ikke vise årsaksverdi Barn ikke registrert for Svangerskapspenger', async () => {
     const lagre = vi.fn();
-    render(<ForSvangerskapspenger submitCallback={lagre} />);
+    render(<ForSvangerskapspenger.Component submitCallback={lagre} />);
     expect(await screen.findByText('Mal')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Mal'), 'VARREV' satisfies DokumentMalType);
@@ -94,7 +93,7 @@ describe('MeldingerSakIndex', () => {
 
   it('skal vise melding til saksbehandler at bruker ikke har en adresse registrert', async () => {
     const lagre = vi.fn();
-    render(<BrukerManglerAdresse submitCallback={lagre} />);
+    render(<BrukerManglerAdresse.Component submitCallback={lagre} />);
     expect(await screen.findByText('Mal')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Mal'), 'VARREV' satisfies DokumentMalType);

@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,9 +10,10 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { Innsyn } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { InnsynProsessIndex } from './InnsynProsessIndex';
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof InnsynProsessIndex> }>().meta({
   title: 'prosess/innsyn/prosess-innsyn',
   component: InnsynProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -44,12 +43,9 @@ const meta = {
     ],
   },
   render: args => <InnsynProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof InnsynProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const PanelForVurderingAvInnsyn: Story = {
+export const PanelForVurderingAvInnsyn = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_INNSYN)],
     innsyn: {
@@ -70,9 +66,9 @@ export const PanelForVurderingAvInnsyn: Story = {
       ],
     } satisfies Innsyn,
   },
-};
+});
 
-export const InnsynSattPaVent: Story = {
+export const InnsynSattPaVent = meta.story({
   args: {
     behandling: lagBehandling({ fristBehandlingPåVent: '2021-12-25' }),
     aksjonspunkterForPanel: [
@@ -94,4 +90,4 @@ export const InnsynSattPaVent: Story = {
       ],
     } satisfies Innsyn,
   },
-};
+});

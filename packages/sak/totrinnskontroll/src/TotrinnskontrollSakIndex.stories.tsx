@@ -1,4 +1,4 @@
-import type { Meta, ReactRenderer, StoryObj } from '@storybook/react';
+import type { ReactRenderer } from '@storybook/react';
 import { action } from 'storybook/actions';
 import type { DecoratorFunction } from 'storybook/internal/types';
 
@@ -6,6 +6,7 @@ import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { alleKodeverk, lagFagsakBehandling, withRouter } from '@navikt/fp-storybook-utils';
 import type { TotrinnskontrollAksjonspunkt, TotrinnskontrollSkjermlenkeContext } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { TotrinnskontrollSakIndex } from './TotrinnskontrollSakIndex';
 
 const LOCATION = {
@@ -40,7 +41,7 @@ const withDiv: DecoratorFunction<ReactRenderer> = Story => (
   </div>
 );
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-totrinnskontroll',
   component: TotrinnskontrollSakIndex,
   args: {
@@ -56,10 +57,7 @@ const meta = {
     alleKodeverk: alleKodeverk,
   },
   decorators: [withRouter, withDiv],
-} satisfies Meta<typeof TotrinnskontrollSakIndex>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const lagTotrinnskontrollContext = (
   skjermlenkeType: TotrinnskontrollSkjermlenkeContext['skjermlenkeType'],
@@ -133,7 +131,7 @@ const lagTotrinnskontrollContext = (
 
 // Første gangs review: backend returnerer totrinnskontrollGodkjent=false som default.
 // Radioknappene skal vises uten forhåndsvalg (ingen "Vurder på nytt" forhåndsmarkert).
-export const FatterVedtakSomBeslutter: Story = {
+export const FatterVedtakSomBeslutter = meta.story({
   name: 'Fatter vedtak som beslutter',
   args: {
     behandling: {
@@ -145,20 +143,20 @@ export const FatterVedtakSomBeslutter: Story = {
     },
     readOnly: false,
   },
-};
+});
 
-export const FatterVedtakSomSaksbehandler: Story = {
+export const FatterVedtakSomSaksbehandler = meta.story({
   name: 'Fatter vedtak som ansvarlig saksbehandler',
   args: {
-    ...FatterVedtakSomBeslutter.args,
+    ...FatterVedtakSomBeslutter.input.args,
     readOnly: true,
   },
-};
+});
 
 // Andre gangs review: beslutter har tidligere sendt tilbake med årsaker.
 // Backend returnerer totrinnskontrollGodkjent=false med vurderPaNyttArsaker utfylt.
 // "Vurder på nytt" skal vises forhåndsvalgt med tilhørende årsaker.
-export const FatterVedtakSomBeslutterEtterRetur: Story = {
+export const FatterVedtakSomBeslutterEtterRetur = meta.story({
   name: 'Fatter vedtak som beslutter etter tidligere retur',
   args: {
     behandling: {
@@ -174,9 +172,9 @@ export const FatterVedtakSomBeslutterEtterRetur: Story = {
     },
     readOnly: false,
   },
-};
+});
 
-export const FatterVedtakSomBeslutterMedAllePunkter = {
+export const FatterVedtakSomBeslutterMedAllePunkter = meta.story({
   name: 'Fatter vedtak som beslutter med alle punkter',
   args: {
     behandling: {
@@ -274,9 +272,9 @@ export const FatterVedtakSomBeslutterMedAllePunkter = {
     },
     readOnly: false,
   },
-} satisfies Story;
+});
 
-export const UtredningSomSaksbehandlerEtterRetur: Story = {
+export const UtredningSomSaksbehandlerEtterRetur = meta.story({
   name: 'Utredning som saksbehandler etter retur',
   args: {
     behandling: {
@@ -293,13 +291,13 @@ export const UtredningSomSaksbehandlerEtterRetur: Story = {
     },
     readOnly: true,
   },
-};
+});
 
-export const UtredningSomSaksbehandlerMedAllePunkter: Story = {
+export const UtredningSomSaksbehandlerMedAllePunkter = meta.story({
   name: 'Utredning som saksbehandler med alle punkter',
   args: {
     behandling: {
-      ...FatterVedtakSomBeslutterMedAllePunkter.args.behandling,
+      ...FatterVedtakSomBeslutterMedAllePunkter.input.args.behandling,
       status: 'UTRED',
       totrinnskontrollÅrsaker: [
         lagTotrinnskontrollContext(
@@ -445,4 +443,4 @@ export const UtredningSomSaksbehandlerMedAllePunkter: Story = {
     },
     readOnly: true,
   },
-};
+});

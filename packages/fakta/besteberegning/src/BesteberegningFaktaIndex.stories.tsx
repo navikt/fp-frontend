@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -13,6 +11,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { ArbeidsgiverOpplysningerPerId } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { BesteberegningFaktaIndex } from './BesteberegningFaktaIndex';
 import { beregningsgrunnlag as scenarioBG } from './scenario/BesteberegningScenario';
 
@@ -21,7 +20,7 @@ const arbeidsgiverOpplysninger: ArbeidsgiverOpplysningerPerId = {
   6_823_424_234_232: lagPrivatArbeidsgiver('6823424234232', 'Testy Test', '1943-03-03'),
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof BesteberegningFaktaIndex> }>().meta({
   title: 'fakta/fakta-besteberegning',
   component: BesteberegningFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -29,19 +28,16 @@ const meta = {
     arbeidsgiverOpplysninger,
   },
   render: args => <BesteberegningFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof BesteberegningFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const BesteberegningMedDagpengerOgArbeid: Story = {
+export const BesteberegningMedDagpengerOgArbeid = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     beregningsgrunnlag: scenarioBG,
   },
-};
+});
 
-export const BesteberegningMedTomBeregningsgrunnlagPeriode: Story = {
+export const BesteberegningMedTomBeregningsgrunnlagPeriode = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     beregningsgrunnlag: {
@@ -49,16 +45,16 @@ export const BesteberegningMedTomBeregningsgrunnlagPeriode: Story = {
       beregningsgrunnlagPeriode: [],
     },
   },
-};
+});
 
-export const BesteberegningMedDagpengerOgArbeidÅpentAksjonspunkt: Story = {
+export const BesteberegningMedDagpengerOgArbeidÅpentAksjonspunkt = meta.story({
   args: {
     beregningsgrunnlag: scenarioBG,
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.UTGÅTT_5048)],
   },
-};
+});
 
-export const BesteberegningMedDagpengerOgArbeidLukketAksjonspunktPåVent: Story = {
+export const BesteberegningMedDagpengerOgArbeidLukketAksjonspunktPåVent = meta.story({
   args: {
     beregningsgrunnlag: scenarioBG,
     aksjonspunkterForPanel: [
@@ -68,11 +64,11 @@ export const BesteberegningMedDagpengerOgArbeidLukketAksjonspunktPåVent: Story 
       }),
     ],
   },
-};
+});
 
-export const BesteberegningMedAvvik: Story = {
+export const BesteberegningMedAvvik = meta.story({
   args: {
     beregningsgrunnlag: scenarioBG,
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.UTGÅTT_5048)],
   },
-};
+});

@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
@@ -6,7 +5,7 @@ import { expect } from 'vitest';
 import * as api from '../api/fplosFellesApi';
 import * as stories from './FlyttReservasjonModal.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('FlyttReservasjonModal', () => {
   it('skal vise feilmelding når flytting blir forsøkt utført uten at skjemaet er fylt ut', async () => {

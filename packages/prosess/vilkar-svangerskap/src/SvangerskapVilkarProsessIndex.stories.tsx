@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,9 +10,10 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { BehandlingFpSak, SvpArbeidsforholdDto, SvpTilrettelegging } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { SvangerskapVilkarProsessIndex } from './SvangerskapVilkarProsessIndex';
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof SvangerskapVilkarProsessIndex> }>().meta({
   title: 'prosess/prosess-vilkar-svangerskap',
   component: SvangerskapVilkarProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -25,12 +24,9 @@ const meta = {
     } satisfies SvpTilrettelegging,
   },
   render: args => <SvangerskapVilkarProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof SvangerskapVilkarProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ÅpentAksjonspunktSkalIkkeKunneInnvilge: Story = {
+export const ÅpentAksjonspunktSkalIkkeKunneInnvilge = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_SVANGERSKAPSPENGERVILKÅRET, {
@@ -41,9 +37,9 @@ export const ÅpentAksjonspunktSkalIkkeKunneInnvilge: Story = {
     vilkårForPanel: [lagVilkår('SVP_VK_1', { vilkarStatus: 'IKKE_VURDERT' })],
     status: 'IKKE_VURDERT',
   },
-};
+});
 
-export const ÅpentAksjonspunktSkalKunneInnvilge: Story = {
+export const ÅpentAksjonspunktSkalKunneInnvilge = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_SVANGERSKAPSPENGERVILKÅRET)],
     status: 'IKKE_VURDERT',
@@ -70,9 +66,9 @@ export const ÅpentAksjonspunktSkalKunneInnvilge: Story = {
       saksbehandlet: false,
     } satisfies SvpTilrettelegging,
   },
-};
+});
 
-export const OppfyltVilkår: Story = {
+export const OppfyltVilkår = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_SVANGERSKAPSPENGERVILKÅRET, {
@@ -85,9 +81,9 @@ export const OppfyltVilkår: Story = {
     isSubmittable: false,
     status: 'OPPFYLT',
   },
-};
+});
 
-export const AvslåttVilkår: Story = {
+export const AvslåttVilkår = meta.story({
   args: {
     behandling: {
       uuid: '1',
@@ -126,4 +122,4 @@ export const AvslåttVilkår: Story = {
     isSubmittable: false,
     status: 'IKKE_OPPFYLT',
   },
-};
+});

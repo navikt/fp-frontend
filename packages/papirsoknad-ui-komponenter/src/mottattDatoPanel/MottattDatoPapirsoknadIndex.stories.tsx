@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
+import preview from '../../.storybook/preview';
 import { MottattDatoPapirsoknadIndex } from './MottattDatoPapirsoknadIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/mottatt-dato',
   component: MottattDatoPapirsoknadIndex,
   parameters: {
@@ -33,8 +33,6 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof MottattDatoPapirsoknadIndex>;
+});
 
-export default meta;
-
-export const Default: StoryObj<typeof meta> = {};
+export const Default = meta.story();

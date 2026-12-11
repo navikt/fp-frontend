@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import {
   lagArbeidsgiver,
   type PanelDataArgs,
@@ -10,6 +8,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import { type Arbeidsforhold, type ArbeidsgiverOpplysningerPerId } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { ArbeidsforholdFaktaIndex } from './ArbeidsforholdFaktaIndex';
 import { BekreftetPermisjonStatus } from './kodeverk/bekreftetPermisjonStatus';
 
@@ -41,7 +40,7 @@ const arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId = {
   999_999_998: lagArbeidsgiver('999999998', 'REMA 1000'),
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof ArbeidsforholdFaktaIndex> }>().meta({
   title: 'fakta/fakta-arbeidsforhold',
   component: ArbeidsforholdFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -49,12 +48,9 @@ const meta = {
     arbeidsgiverOpplysningerPerId,
     isReadOnly: true,
   },
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof ArbeidsforholdFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ArbeidsforholdetSkalBenyttesUtenInntektsmelding: Story = {
+export const ArbeidsforholdetSkalBenyttesUtenInntektsmelding = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -74,9 +70,9 @@ export const ArbeidsforholdetSkalBenyttesUtenInntektsmelding: Story = {
       skjæringstidspunkt: '2022-01-31',
     },
   },
-};
+});
 
-export const ArbeidsforholdUtenStillingsprosent: Story = {
+export const ArbeidsforholdUtenStillingsprosent = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -95,9 +91,9 @@ export const ArbeidsforholdUtenStillingsprosent: Story = {
       skjæringstidspunkt: '2022-01-31',
     },
   },
-};
+});
 
-export const ManueltOpprettetArbeidsforhold: Story = {
+export const ManueltOpprettetArbeidsforhold = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -127,9 +123,9 @@ export const ManueltOpprettetArbeidsforhold: Story = {
       skjæringstidspunkt: '2021-03-26',
     },
   },
-};
+});
 
-export const ArbeidsforholdetErIkkeAktivt: Story = {
+export const ArbeidsforholdetErIkkeAktivt = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -150,9 +146,9 @@ export const ArbeidsforholdetErIkkeAktivt: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const SokerErIPermisjon: Story = {
+export const SokerErIPermisjon = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -179,9 +175,9 @@ export const SokerErIPermisjon: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const SokerErIkkeIPermisjon: Story = {
+export const SokerErIkkeIPermisjon = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -208,9 +204,9 @@ export const SokerErIkkeIPermisjon: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const OppdaterArbeidsforholdOgAvslaGrunnetManglendeOpplysninger: Story = {
+export const OppdaterArbeidsforholdOgAvslaGrunnetManglendeOpplysninger = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -231,9 +227,9 @@ export const OppdaterArbeidsforholdOgAvslaGrunnetManglendeOpplysninger: Story = 
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const FjernArbeidsforholdet: Story = {
+export const FjernArbeidsforholdet = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -254,9 +250,9 @@ export const FjernArbeidsforholdet: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const ArbeidsforholdetErOpprettetBasertPåIM: Story = {
+export const ArbeidsforholdetErOpprettetBasertPåIM = meta.story({
   args: {
     arbeidOgInntekt: {
       inntektsmeldinger: [
@@ -291,9 +287,9 @@ export const ArbeidsforholdetErOpprettetBasertPåIM: Story = {
       skjæringstidspunkt: '2022-02-08',
     },
   },
-};
+});
 
-export const IngenArbeidsforholdRegistrert: Story = {
+export const IngenArbeidsforholdRegistrert = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [],
@@ -302,9 +298,9 @@ export const IngenArbeidsforholdRegistrert: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});
 
-export const FlereArbeidsforholdITabell: Story = {
+export const FlereArbeidsforholdITabell = meta.story({
   args: {
     arbeidOgInntekt: {
       arbeidsforhold: [
@@ -370,4 +366,4 @@ export const FlereArbeidsforholdITabell: Story = {
       skjæringstidspunkt: '2021-11-10',
     },
   },
-};
+});

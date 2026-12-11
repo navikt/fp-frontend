@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -15,46 +13,46 @@ import {
   withPanelOverstyring,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { VilkarresultatMedOverstyringProsessIndex } from './VilkarresultatMedOverstyringProsessIndex';
 
-const meta = {
-  title: 'prosess/prosess-vilkar-overstyring',
-  component: VilkarresultatMedOverstyringProsessIndex,
-  decorators: [withMellomlagretFormData, withPanelData, withPanelOverstyring],
-  args: {
-    behandling: lagBehandling(),
-    kanOverstyreAccess: { isEnabled: true, employeeHasAccess: true },
-    status: 'OPPFYLT',
-    medlemskapManuellBehandlingResultat: undefined,
-  },
-  render: props => {
-    return <VilkarresultatMedOverstyringProsessIndex {...props} />;
-  },
-} satisfies Meta<
-  PanelDataArgs & PanelOverstyringContextArgs & ComponentProps<typeof VilkarresultatMedOverstyringProsessIndex>
->;
-export default meta;
+const meta = preview
+  .type<{
+    args: PanelDataArgs & PanelOverstyringContextArgs & ComponentProps<typeof VilkarresultatMedOverstyringProsessIndex>;
+  }>()
+  .meta({
+    title: 'prosess/prosess-vilkar-overstyring',
+    component: VilkarresultatMedOverstyringProsessIndex,
+    decorators: [withMellomlagretFormData, withPanelData, withPanelOverstyring],
+    args: {
+      behandling: lagBehandling(),
+      kanOverstyreAccess: { isEnabled: true, employeeHasAccess: true },
+      status: 'OPPFYLT',
+      medlemskapManuellBehandlingResultat: undefined,
+    },
+    render: props => {
+      return <VilkarresultatMedOverstyringProsessIndex {...props} />;
+    },
+  });
 
-type Story = StoryObj<typeof meta>;
-
-export const OverstyringspanelForFødsel: Story = {
+export const OverstyringspanelForFødsel = meta.story({
   args: {
     panelTekstKode: 'Inngangsvilkar.Fodselsvilkaret',
     overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_FØDSELSVILKÅRET,
     vilkår: lagVilkår('FP_VK_1'),
   },
-};
+});
 
-export const OverstyringspanelForMedlemskap: Story = {
+export const OverstyringspanelForMedlemskap = meta.story({
   args: {
     panelTekstKode: 'Inngangsvilkar.Medlemskapsvilkaret',
     overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_MEDLEMSKAPSVILKÅRET,
     vilkår: lagVilkår('FP_VK_2'),
     behandling: lagBehandling({ type: 'BT-004' }),
   },
-};
+});
 
-export const OverstyringErUtførtForMedlemskap: Story = {
+export const OverstyringErUtførtForMedlemskap = meta.story({
   args: {
     panelTekstKode: 'Inngangsvilkar.Medlemskapsvilkaret',
     overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_MEDLEMSKAPSVILKÅRET,
@@ -68,18 +66,18 @@ export const OverstyringErUtførtForMedlemskap: Story = {
       opphørFom: '2022-02-19',
     },
   },
-};
+});
 
-export const OverstyringForForutgåendeMedlemskap: Story = {
+export const OverstyringForForutgåendeMedlemskap = meta.story({
   args: {
     fagsak: lagFagsak({ fagsakYtelseType: 'ES' }),
     panelTekstKode: 'Inngangsvilkar.Medlemskapsvilkaret',
     vilkår: lagVilkår('FP_VK_2_F'),
     overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_FORUTGÅENDE_MEDLEMSKAPSVILKÅR,
   },
-};
+});
 
-export const OverstyringErUtførtForForutgåendeMedlemskap: Story = {
+export const OverstyringErUtførtForForutgåendeMedlemskap = meta.story({
   args: {
     fagsak: lagFagsak({ fagsakYtelseType: 'ES' }),
     panelTekstKode: 'Inngangsvilkar.Medlemskapsvilkaret',
@@ -96,17 +94,17 @@ export const OverstyringErUtførtForForutgåendeMedlemskap: Story = {
       medlemFom: '2022-02-19',
     },
   },
-};
+});
 
-export const OverstyringspanelForOpptjening: Story = {
+export const OverstyringspanelForOpptjening = meta.story({
   args: {
     panelTekstKode: 'Inngangsvilkar.Opptjeningsvilkaret',
     overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_OPPTJENINGSVILKÅRET,
     vilkår: lagVilkår('FP_VK_23'),
   },
-};
+});
 
-export const OverstyrtAksjonspunktSomErBekreftet: Story = {
+export const OverstyrtAksjonspunktSomErBekreftet = meta.story({
   args: {
     behandling: lagBehandling({
       behandlingsresultat: {
@@ -122,9 +120,9 @@ export const OverstyrtAksjonspunktSomErBekreftet: Story = {
     overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_FØDSELSVILKÅRET,
     vilkår: lagVilkår('FP_VK_1'),
   },
-};
+});
 
-export const OverstyringAvOpptjeningsvilkåretSomIkkeErVurdert: Story = {
+export const OverstyringAvOpptjeningsvilkåretSomIkkeErVurdert = meta.story({
   args: {
     behandling: lagBehandling({
       behandlingsresultat: {
@@ -139,18 +137,18 @@ export const OverstyringAvOpptjeningsvilkåretSomIkkeErVurdert: Story = {
     overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_OPPTJENINGSVILKÅRET,
     vilkår: lagVilkår('FP_VK_23'),
   },
-};
+});
 
-export const OverstyringAvOpptjeningUtenAktivitetSomKanGiOpptjening: Story = {
+export const OverstyringAvOpptjeningUtenAktivitetSomKanGiOpptjening = meta.story({
   args: {
     panelTekstKode: 'Inngangsvilkar.Opptjeningsvilkaret',
     overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_OPPTJENINGSVILKÅRET,
     vilkår: lagVilkår('FP_VK_23'),
     harAktivitetSomKanGiOpptjening: false,
   },
-};
+});
 
-export const LøpendeMedlemskapSomErOverstyrtVisesBareIReadOnlyMode: Story = {
+export const LøpendeMedlemskapSomErOverstyrtVisesBareIReadOnlyMode = meta.story({
   args: {
     panelTekstKode: 'Behandlingspunkt.FortsattMedlemskap',
     overstyringApKode: AksjonspunktKode.UTGÅTT_6012,
@@ -162,9 +160,9 @@ export const LøpendeMedlemskapSomErOverstyrtVisesBareIReadOnlyMode: Story = {
     kanOverstyreAccess: { isEnabled: false, employeeHasAccess: false },
     isReadOnly: true,
   },
-};
+});
 
-export const LøpendeMedlemskapVisningSomIkkeErOverstyrt: Story = {
+export const LøpendeMedlemskapVisningSomIkkeErOverstyrt = meta.story({
   args: {
     panelTekstKode: 'Behandlingspunkt.FortsattMedlemskap',
     overstyringApKode: AksjonspunktKode.UTGÅTT_6012,
@@ -173,4 +171,4 @@ export const LøpendeMedlemskapVisningSomIkkeErOverstyrt: Story = {
     kanOverstyreAccess: { isEnabled: false, employeeHasAccess: false },
     isReadOnly: true,
   },
-};
+});

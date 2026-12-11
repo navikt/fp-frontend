@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { LosUrl } from '../data/fplosAvdelingslederApi';
 import { LeggTilSaksbehandlerForm } from './LeggTilSaksbehandlerForm';
 
@@ -16,19 +16,16 @@ const saksbehandler = {
   ansattAvdeling: 'Avdeling Å',
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/saksbehandlere/LeggTilSaksbehandlerForm',
   component: LeggTilSaksbehandlerForm,
   decorators: [withIntl, withQueryClient],
   args: {
     valgtAvdelingEnhet: '1',
   },
-} satisfies Meta<typeof LeggTilSaksbehandlerForm>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.post(encodeURI(LosUrl.SAKSBEHANDLER_SOK), () => HttpResponse.json(saksbehandler)),
@@ -39,9 +36,9 @@ export const Default: Story = {
   args: {
     avdelingensSaksbehandlere: [],
   },
-};
+});
 
-export const AlleredeLagtTil: Story = {
+export const AlleredeLagtTil = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.post(encodeURI(LosUrl.SAKSBEHANDLER_SOK), () => HttpResponse.json(saksbehandler)),
@@ -52,9 +49,9 @@ export const AlleredeLagtTil: Story = {
   args: {
     avdelingensSaksbehandlere: [saksbehandler],
   },
-};
+});
 
-export const SaksbehandlerFinnesIkke: Story = {
+export const SaksbehandlerFinnesIkke = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.post(encodeURI(LosUrl.SAKSBEHANDLER_SOK), () => new HttpResponse(null, { status: 204 })),
@@ -65,4 +62,4 @@ export const SaksbehandlerFinnesIkke: Story = {
   args: {
     avdelingensSaksbehandlere: [saksbehandler],
   },
-};
+});

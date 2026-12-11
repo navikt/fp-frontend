@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { NotatSakIndex } from './NotatSakIndex';
 import * as stories from './NotatSakIndex.stories';
 
-const { Default, ErVeileder } = composeStories(stories);
+const { Default, ErVeileder } = stories;
 
 describe('NotatSakIndex', () => {
   it('skal beholde notatteksten når forelderen rendres på nytt', async () => {
@@ -25,13 +24,13 @@ describe('NotatSakIndex', () => {
   });
 
   it('skal vise inputfeltet med en gang', () => {
-    render(<Default />);
+    render(<Default.Component />);
 
     expect(screen.getByLabelText('Notat')).toBeVisible();
   });
 
   it('skal vise infoboksen med en gang for veileder', () => {
-    render(<ErVeileder />);
+    render(<ErVeileder.Component />);
 
     expect(screen.getByText('Kun saksbehandler kan skrive notater')).toBeVisible();
   });
@@ -39,7 +38,7 @@ describe('NotatSakIndex', () => {
   it('skal legge til notat', async () => {
     const lagre = vi.fn();
 
-    render(<Default lagreNotat={lagre} />);
+    render(<Default.Component lagreNotat={lagre} />);
 
     expect(await screen.findByText('Dette er et notat skrevet av Espen som nå er innlogget')).toBeInTheDocument();
     expect(screen.getByText('Du')).toBeInTheDocument();

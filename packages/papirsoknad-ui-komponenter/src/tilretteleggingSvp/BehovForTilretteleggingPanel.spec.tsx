@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { BehovForTilretteleggingPanel } from './BehovForTilretteleggingPanel';
 import * as stories from './BehovForTilretteleggingPanel.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('BehovForTilretteleggingPanel', () => {
   it('skal velge nei på alle de obligatoriske spørsmålene og da få feilmelding', async () => {
