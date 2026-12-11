@@ -1,4 +1,5 @@
 import {
+  type KeyboardEvent,
   type KeyboardEventHandler,
   type MouseEventHandler,
   type ReactNode,
@@ -134,15 +135,7 @@ export const CardSelect = ({
     }
 
     if (erStatisk) {
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault();
-        flyttFokusMellomHandlinger(
-          Array.from(
-            utløserElement?.querySelectorAll<HTMLElement>('[role="group"], a[href], button:not(:disabled)') ?? [],
-          ),
-          event.key,
-        );
-      }
+      håndterPiltastIStatiskKort(event, utløserElement);
       return;
     }
 
@@ -258,6 +251,17 @@ export const CardSelect = ({
         </Popover>
       )}
     </Box>
+  );
+};
+
+const håndterPiltastIStatiskKort = (event: KeyboardEvent<HTMLDivElement>, kort: HTMLElement | null) => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+    return;
+  }
+  event.preventDefault();
+  flyttFokusMellomHandlinger(
+    Array.from(kort?.querySelectorAll<HTMLElement>('[role="group"], a[href], button:not(:disabled)') ?? []),
+    event.key,
   );
 };
 

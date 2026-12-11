@@ -48,6 +48,9 @@ export const CardSelectTrigger = ({ ref, listeId, label, ariaLabel, isStatic, op
     [isStatic],
   );
 
+  // Et statisk kort med lenker eller knapper får en tabulatorstopp, så handlingene nås med piltastene.
+  const statiskTabIndex = harHandlinger ? 0 : -1;
+
   return (
     <Box
       ref={kortRef}
@@ -59,8 +62,7 @@ export const CardSelectTrigger = ({ ref, listeId, label, ariaLabel, isStatic, op
       data-interactive={!isStatic}
       className={`${styles['card']} ${styles['trigger']}`}
       role={isStatic ? 'group' : undefined}
-      // Et statisk kort med lenker eller knapper får en tabulatorstopp, så handlingene nås med piltastene.
-      tabIndex={isStatic ? (harHandlinger ? 0 : -1) : undefined}
+      tabIndex={isStatic ? statiskTabIndex : undefined}
       // Statisk kort vises bare når det eneste valget er valgt.
       aria-current={isStatic || undefined}
       aria-label={isStatic ? ariaLabel : undefined}
