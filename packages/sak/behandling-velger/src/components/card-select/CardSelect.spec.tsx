@@ -149,40 +149,40 @@ describe('CardSelect', () => {
   });
 
   it.each([
-    { tast: '{ArrowDown}', valg: 'Valg 1' },
+    { tast: '{ArrowDown}', valg: 'Valg 3' },
+    { tast: '{ArrowUp}', valg: 'Valg 3' },
+    { tast: '{Home}', valg: 'Valg 1' },
     { tast: '{End}', valg: 'Valg 10' },
-    { tast: '{PageDown}', valg: 'Valg 6' },
   ])('skal åpne listen med $tast og fokusere $valg', async ({ tast, valg }) => {
-    render(<Unselected options={mangeValg} />);
-    screen.getByRole('button', { name: /Velg kontaktmåte/ }).focus();
+    render(<Default options={mangeValg} value="3" />);
+    screen.getByRole('button', { name: 'Valg 3' }).focus();
 
     await userEvent.keyboard(tast);
 
     expect(within(screen.getByRole('list')).getByRole('button', { name: valg })).toHaveFocus();
   });
 
-  it('skal ikke åpne en lukket liste med pil opp, Home eller PageUp', async () => {
-    render(<Unselected />);
-    const utløser = screen.getByRole('button', { name: /Velg kontaktmåte/ });
+  it('skal ikke åpne en lukket liste med PageUp eller PageDown', async () => {
+    render(<Default options={mangeValg} value="3" />);
+    const utløser = screen.getByRole('button', { name: 'Valg 3' });
     utløser.focus();
 
-    await userEvent.keyboard('{ArrowUp}{Home}{PageUp}');
+    await userEvent.keyboard('{PageUp}{PageDown}');
 
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
     expect(utløser).toHaveFocus();
   });
 
-  it('skal lukke listen fra første valg med pil opp og returnere fokus til feltet', async () => {
+  it('skal bli stående på første valg med pil opp', async () => {
     render(<Default />);
-    const utløser = screen.getByRole('button', { name: 'SMS Til mobil' });
-    utløser.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    expect(within(screen.getByRole('list')).getByRole('button', { name: 'E-post' })).toHaveFocus();
-
+    screen.getByRole('button', { name: 'SMS Til mobil' }).focus();
     await userEvent.keyboard('{ArrowUp}');
+    const liste = within(screen.getByRole('list'));
+    expect(liste.getByRole('button', { name: 'SMS Til mobil' })).toHaveFocus();
 
-    expect(screen.queryByRole('list')).not.toBeInTheDocument();
-    expect(utløser).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+
+    expect(liste.getByRole('button', { name: 'E-post' })).toHaveFocus();
   });
 
   it('skal flytte seks valg med PageUp og PageDown uten å gå utenfor listen', async () => {

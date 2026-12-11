@@ -87,6 +87,9 @@ describe('FagsakProfileIndex', () => {
     const rader = screen.getAllByTestId(/^card-select-option-/);
     const første = rader[0]!.querySelector('a, button');
     const andre = rader[1]!.querySelector('a, button');
+    expect(document.activeElement).toHaveAttribute('aria-current', 'true');
+
+    await userEvent.keyboard('{Home}');
     expect(første).toHaveFocus();
 
     await userEvent.keyboard('{ArrowDown}');
