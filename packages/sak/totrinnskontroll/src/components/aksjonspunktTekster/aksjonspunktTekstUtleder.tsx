@@ -1,4 +1,4 @@
-import { type ReactElement } from 'react';
+import { type ComponentProps, type ReactElement } from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import { dateFormat } from '@navikt/ft-utils';
@@ -21,53 +21,49 @@ import { OpptjeningTotrinnText } from './OpptjeningTotrinnText';
 
 import type messages from '../../../i18n/nb_NO.json';
 
+type FormattedMessageElement = ReactElement<ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>;
+
 const buildVarigEndringBeregningText = (
   beregningDto?: TotrinnskontrollAksjonspunkt['beregningDto'],
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage> =>
+): FormattedMessageElement =>
   beregningDto?.fastsattVarigEndringNæring ? (
     <FormattedMessage id="ToTrinnsForm.Beregning.VarigEndring" />
   ) : (
     <FormattedMessage id="ToTrinnsForm.Beregning.IkkeVarigEndring" />
   );
 
-const buildUttakText = (
-  aksjonspunkt: TotrinnskontrollAksjonspunkt,
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] =>
-  aksjonspunkt.uttakPerioder.map(
-    (uttakperiode, index): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage> => {
-      const fom = dateFormat(uttakperiode.fom);
-      const tom = dateFormat(uttakperiode.tom);
-      let id: keyof typeof messages;
+const buildUttakText = (aksjonspunkt: TotrinnskontrollAksjonspunkt): FormattedMessageElement[] =>
+  aksjonspunkt.uttakPerioder.map((uttakperiode): FormattedMessageElement => {
+    const fom = dateFormat(uttakperiode.fom);
+    const tom = dateFormat(uttakperiode.tom);
+    let id: keyof typeof messages;
 
-      if (uttakperiode.typeEndring === 'SLETTET') {
-        id = 'ToTrinnsForm.AvklarUttak.PeriodeSlettet';
-      } else if (uttakperiode.typeEndring === 'LAGT_TIL') {
-        id = 'ToTrinnsForm.AvklarUttak.PeriodeLagtTil';
-      } else if (
-        aksjonspunkt.aksjonspunktKode === AksjonspunktKode.FASTSETT_UTTAKPERIODER ||
-        aksjonspunkt.aksjonspunktKode === AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT
-      ) {
-        id = 'ToTrinnsForm.ManueltFastsattUttak.PeriodeEndret';
-      } else if (aksjonspunkt.aksjonspunktKode === AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER) {
-        id = 'ToTrinnsForm.EndreUttak.PeriodeEndret';
-      } else {
-        id = 'ToTrinnsForm.AvklarUttak.PeriodeEndret';
-      }
+    if (uttakperiode.typeEndring === 'SLETTET') {
+      id = 'ToTrinnsForm.AvklarUttak.PeriodeSlettet';
+    } else if (uttakperiode.typeEndring === 'LAGT_TIL') {
+      id = 'ToTrinnsForm.AvklarUttak.PeriodeLagtTil';
+    } else if (
+      aksjonspunkt.aksjonspunktKode === AksjonspunktKode.FASTSETT_UTTAKPERIODER ||
+      aksjonspunkt.aksjonspunktKode === AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT
+    ) {
+      id = 'ToTrinnsForm.ManueltFastsattUttak.PeriodeEndret';
+    } else if (aksjonspunkt.aksjonspunktKode === AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER) {
+      id = 'ToTrinnsForm.EndreUttak.PeriodeEndret';
+    } else {
+      id = 'ToTrinnsForm.AvklarUttak.PeriodeEndret';
+    }
 
-      return <FormattedMessage key={`${id}-${fom}-${tom}-${index}`} id={id} values={{ a: fom, b: tom }} />;
-    },
-  );
+    return <FormattedMessage key={`${id}-${fom}-${tom}`} id={id} values={{ a: fom, b: tom }} />;
+  });
 
-const buildOpptjeningText = (
-  aksjonspunkt: TotrinnskontrollAksjonspunkt,
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] =>
+const buildOpptjeningText = (aksjonspunkt: TotrinnskontrollAksjonspunkt): FormattedMessageElement[] =>
   aksjonspunkt.opptjeningAktiviteter.map(aktivitet => (
     <OpptjeningTotrinnText key={aktivitet.aktivitetType} aktivitet={aktivitet} />
   ));
 
 const getTextFromAksjonspunktkode = (
   aksjonspunkt: TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake,
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] => {
+): FormattedMessageElement[] => {
   const aksjonspunktTextId = totrinnskontrollaksjonspunktTextCodes[aksjonspunkt.aksjonspunktKode];
   return aksjonspunktTextId && typeof aksjonspunktTextId === 'string'
     ? [<FormattedMessage key={aksjonspunktTextId} id={aksjonspunktTextId} />]
@@ -76,7 +72,7 @@ const getTextFromAksjonspunktkode = (
 
 const getTextFromTilbakekrevingAksjonspunktkode = (
   aksjonspunkt: TotrinnskontrollAksjonspunkterDtoFpTilbake,
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] => {
+): FormattedMessageElement[] => {
   const aksjonspunktTextId = totrinnsTilbakekrevingkontrollaksjonspunktTextCodes[aksjonspunkt.aksjonspunktKode];
   return aksjonspunktTextId && typeof aksjonspunktTextId === 'string'
     ? [<FormattedMessage key={aksjonspunktTextId} id={aksjonspunktTextId} />]
@@ -86,20 +82,15 @@ const getTextFromTilbakekrevingAksjonspunktkode = (
 const getFaktaOmBeregningText = (
   faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[],
   beregningDto?: TotrinnskontrollAksjonspunkt['beregningDto'],
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] => {
-  if (!beregningDto?.faktaOmBeregningTilfeller) {
-    return [];
-  }
-
-  return beregningDto.faktaOmBeregningTilfeller.flatMap(kode => {
-    const t = faktaOmBeregningTilfeller.find(tilfelle => tilfelle.kode === kode);
-    return t ? [<div key={t.navn}>{t.navn}</div>] : [];
+): FormattedMessageElement[] =>
+  (beregningDto?.faktaOmBeregningTilfeller ?? []).flatMap(kode => {
+    const tilfelle = faktaOmBeregningTilfeller.find(t => t.kode === kode);
+    return tilfelle ? [<span key={tilfelle.navn}>{tilfelle.navn}</span>] : [];
   });
-};
 
 const getTextForKlageHelper = (
   behandlingsresultat?: Behandlingsresultat | BehandlingsresultatDtoFpTilbake,
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage> => {
+): FormattedMessageElement => {
   let aksjonspunktTextId: keyof typeof messages | undefined;
   switch (behandlingsresultat?.type) {
     case 'KLAGE_YTELSESVEDTAK_STADFESTET': {
@@ -140,27 +131,24 @@ const getTextForKlageHelper = (
 const getTextForKlage = (
   behandlingStaus: BehandlingStatus,
   behandlingsresultat?: Behandlingsresultat | BehandlingsresultatDtoFpTilbake,
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] => {
+): FormattedMessageElement[] => {
   if (behandlingStaus === 'FVED') {
     return [getTextForKlageHelper(behandlingsresultat)];
   }
   return [];
 };
 
-const buildAvklarAnnenForelderText = (): ReactElement<
-  React.ComponentProps<typeof FormattedMessage>,
-  typeof FormattedMessage
-> => <FormattedMessage id="ToTrinnsForm.AvklarUttak.AnnenForelderHarRett" />;
+const buildAvklarAnnenForelderText = (): FormattedMessageElement => (
+  <FormattedMessage id="ToTrinnsForm.AvklarUttak.AnnenForelderHarRett" />
+);
 
-const buildEndretRettOgOmsorgText = (): ReactElement<
-  React.ComponentProps<typeof FormattedMessage>,
-  typeof FormattedMessage
-> => <FormattedMessage id="ToTrinnsForm.AvklarUttak.EndretRettOgOmsorg" />;
+const buildEndretRettOgOmsorgText = (): FormattedMessageElement => (
+  <FormattedMessage id="ToTrinnsForm.AvklarUttak.EndretRettOgOmsorg" />
+);
 
-const buildEndretAvSaksbehandlerText = (): ReactElement<
-  React.ComponentProps<typeof FormattedMessage>,
-  typeof FormattedMessage
-> => <FormattedMessage id="ToTrinnsForm.AvklarUttak.EndretAvSaksbehandler" />;
+const buildEndretAvSaksbehandlerText = (): FormattedMessageElement => (
+  <FormattedMessage id="ToTrinnsForm.AvklarUttak.EndretAvSaksbehandler" />
+);
 
 const erKlageAksjonspunkt = (
   aksjonspunkt: TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake,
@@ -171,7 +159,7 @@ const erKlageAksjonspunkt = (
 const getFpSakAksjonspunkttekst = (
   faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[],
   aksjonspunkt: TotrinnskontrollAksjonspunkt,
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] | undefined => {
+): FormattedMessageElement[] | undefined => {
   if (aksjonspunkt.aksjonspunktKode === AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING) {
     return buildOpptjeningText(aksjonspunkt);
   }
@@ -202,34 +190,37 @@ const getFpSakAksjonspunkttekst = (
   return undefined;
 };
 
-export const getAksjonspunkttekst = (
-  behandlingStatus: BehandlingStatus,
-  faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[],
-  erTilbakekreving: boolean,
-  aksjonspunkt: TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake,
-  behandlingsresultat?: Behandlingsresultat | BehandlingsresultatDtoFpTilbake,
-): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] => {
-  if ('beregningDto' in aksjonspunkt) {
-    const fpSakTekster = getFpSakAksjonspunkttekst(faktaOmBeregningTilfeller, aksjonspunkt);
-    if (fpSakTekster) {
-      return fpSakTekster;
+export const getAksjonspunkttekst =
+  (
+    behandlingStatus: BehandlingStatus,
+    faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[],
+    erTilbakekreving: boolean,
+    behandlingsresultat?: Behandlingsresultat | BehandlingsresultatDtoFpTilbake,
+  ) =>
+  (
+    aksjonspunkt: TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake,
+  ): FormattedMessageElement[] => {
+    if ('opptjeningAktiviteter' in aksjonspunkt) {
+      const fpSakTekster = getFpSakAksjonspunkttekst(faktaOmBeregningTilfeller, aksjonspunkt);
+      if (fpSakTekster) {
+        return fpSakTekster;
+      }
     }
-  }
 
-  if (aksjonspunkt.aksjonspunktKode === AksjonspunktKode.AVKLAR_FAKTA_ANNEN_FORELDER_HAR_RETT) {
-    return [buildAvklarAnnenForelderText()];
-  }
-  if (aksjonspunkt.aksjonspunktKode === AksjonspunktKode.OVERSTYRING_AV_RETT_OG_OMSORG) {
-    return [buildEndretRettOgOmsorgText()];
-  }
-  if (erKlageAksjonspunkt(aksjonspunkt)) {
-    return getTextForKlage(behandlingStatus, behandlingsresultat);
-  }
-  if (erTilbakekreving) {
-    return getTextFromTilbakekrevingAksjonspunktkode(aksjonspunkt);
-  }
-  return getTextFromAksjonspunktkode(aksjonspunkt);
-};
+    if (aksjonspunkt.aksjonspunktKode === AksjonspunktKode.AVKLAR_FAKTA_ANNEN_FORELDER_HAR_RETT) {
+      return [buildAvklarAnnenForelderText()];
+    }
+    if (aksjonspunkt.aksjonspunktKode === AksjonspunktKode.OVERSTYRING_AV_RETT_OG_OMSORG) {
+      return [buildEndretRettOgOmsorgText()];
+    }
+    if (erKlageAksjonspunkt(aksjonspunkt)) {
+      return getTextForKlage(behandlingStatus, behandlingsresultat);
+    }
+    if (erTilbakekreving) {
+      return getTextFromTilbakekrevingAksjonspunktkode(aksjonspunkt);
+    }
+    return getTextFromAksjonspunktkode(aksjonspunkt);
+  };
 
 const faktaUttakAksjonspunkter = [
   AksjonspunktKode.OVERSTYRING_FAKTA_UTTAK,

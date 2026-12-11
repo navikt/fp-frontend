@@ -1,120 +1,34 @@
 import { useFieldArray, useFormContext } from 'react-hook-form';
-import { type Location, NavLink } from 'react-router';
 
-import { BodyShort, Link, VStack } from '@navikt/ds-react';
-
-import type {
-  FagsakBehandlingDto,
-  KodeverkMedNavn,
-  KodeverkMedNavnTilbakekreving,
-  SkjermlenkeType,
-  TotrinnskontrollSkjermlenkeContext,
-  TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
-} from '@navikt/fp-types';
-
-import { getAksjonspunkttekst } from './aksjonspunktTekster/aksjonspunktTekstUtleder';
+import type { FatterVedtakFormValues } from '../types/formValues';
 import { GodkjenningPanel } from './GodkjenningPanel';
+import { TotrinnskontrollPanel, type TotrinnskontrollPanelProps } from './TotrinnskontrollPanel';
 
-import styles from './aksjonspunktGodkjenningFieldArray.module.css';
-
-const FIELD_ARRAY_NAME = 'aksjonspunktGodkjenning';
-
-export type AksjonspunktGodkjenningData = {
-  aksjonspunktKode: string;
-  totrinnskontrollGodkjent?: boolean;
-  besluttersBegrunnelse?: string;
-  feilFakta?: boolean;
-  feilLov?: boolean;
-  feilSkjønn?: boolean;
-  feilUtredning?: boolean;
-  feilSaksflyt?: boolean;
-  feilBegrunnelse?: boolean;
-};
-
-type Props = {
-  behandling: FagsakBehandlingDto;
-  totrinnskontrollSkjermlenkeContext: (
-    | TotrinnskontrollSkjermlenkeContext
-    | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
-  )[];
+interface Props extends TotrinnskontrollPanelProps {
   readOnly: boolean;
-  erTilbakekreving: boolean;
-  skjemalenkeTyper: KodeverkMedNavn<'SkjermlenkeType'>[] | KodeverkMedNavnTilbakekreving<'SkjermlenkeType'>[];
-  faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
-  lagLenke: (skjermlenkeCode: SkjermlenkeType) => Location | undefined;
-};
+}
 
 export const AksjonspunktGodkjenningFieldArray = ({
-  behandling,
   totrinnskontrollSkjermlenkeContext,
   readOnly,
-  erTilbakekreving,
-  skjemalenkeTyper,
-  faktaOmBeregningTilfeller,
-  lagLenke,
+  ...panelProps
 }: Props) => {
-  const { control, watch } = useFormContext<{
-    aksjonspunktGodkjenning: AksjonspunktGodkjenningData[];
-  }>();
+  const { control } = useFormContext<FatterVedtakFormValues>();
   const { fields } = useFieldArray({
     control,
-    name: FIELD_ARRAY_NAME,
+    name: 'aksjonspunktGodkjenning',
   });
 
-  const aksjonspunktGodkjenning = watch('aksjonspunktGodkjenning');
-
   return (
-    <VStack gap="space-24">
-      {fields.map((field, index) => {
-        const { aksjonspunktKode } = aksjonspunktGodkjenning[index]!;
-        const context = totrinnskontrollSkjermlenkeContext.find(c =>
-          c.totrinnskontrollAksjonspunkter.some(ta => ta.aksjonspunktKode === aksjonspunktKode),
-        );
-        const totrinnskontrollAksjonspunkt = context?.totrinnskontrollAksjonspunkter.find(
-          c => c.aksjonspunktKode === aksjonspunktKode,
-        );
+    <TotrinnskontrollPanel
+      {...panelProps}
+      totrinnskontrollSkjermlenkeContext={totrinnskontrollSkjermlenkeContext}
+      renderVurdering={(aksjonspunkt, label) => {
+        const index = fields.findIndex(field => field.aksjonspunktKode === aksjonspunkt.aksjonspunktKode);
+        const field = fields[index];
 
-        if (!context || !totrinnskontrollAksjonspunkt) {
-          return null;
-        }
-
-        const aksjonspunktText = getAksjonspunkttekst(
-          behandling.status,
-          faktaOmBeregningTilfeller,
-          erTilbakekreving,
-          totrinnskontrollAksjonspunkt,
-          behandling.behandlingsresultat,
-        );
-
-        const skjermlenkeTypeKodeverk = skjemalenkeTyper.find(
-          skjemalenkeType => skjemalenkeType.kode === context.skjermlenkeType,
-        );
-
-        const lenke = lagLenke(context.skjermlenkeType);
-
-        return (
-          <div key={field.id}>
-            {lenke && skjermlenkeTypeKodeverk && (
-              <Link as={NavLink} to={lenke} onClick={() => scroll(0, 0)}>
-                {skjermlenkeTypeKodeverk.navn}
-              </Link>
-            )}
-            {aksjonspunktText.map((formattedMessage, i) => (
-              <div
-                key={aksjonspunktKode.concat('_'.concat(i.toString()))}
-                className={styles['aksjonspunktTextContainer']}
-              >
-                <BodyShort size="small">{formattedMessage}</BodyShort>
-              </div>
-            ))}
-            <GodkjenningPanel
-              index={index}
-              totrinnskontrollSkjermlenkeContext={totrinnskontrollSkjermlenkeContext}
-              readOnly={readOnly}
-            />
-          </div>
-        );
-      })}
-    </VStack>
+        return field && <GodkjenningPanel key={field.id} index={index} readOnly={readOnly} label={label} />;
+      }}
+    />
   );
 };

@@ -1,75 +1,47 @@
-import { useFormContext, type UseFormGetValues } from 'react-hook-form';
+import type { ReactNode } from 'react';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { FormattedMessage } from 'react-intl';
 
-import { BodyShort, ErrorMessage, HStack, Label, Radio, VStack } from '@navikt/ds-react';
+import { ErrorMessage, Fieldset, HStack, Radio, VStack } from '@navikt/ds-react';
 import { RhfCheckbox, RhfRadioGroup, RhfTextarea, useCustomValidation } from '@navikt/ft-form-hooks';
 import { hasValidText, isRequiredMessage, maxLength, minLength, required } from '@navikt/ft-form-validators';
 import { ArrowBox } from '@navikt/ft-ui-komponenter';
 
-import type {
-  TotrinnskontrollSkjermlenkeContext,
-  TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
-} from '@navikt/fp-types';
-
-import type { AksjonspunktGodkjenningData } from './AksjonspunktGodkjenningFieldArray';
+import type { FatterVedtakFormValues } from '../types/formValues';
 
 const minLength3 = minLength(3);
 const maxLength2000 = maxLength(2000);
 
 const FIELD_ARRAY_NAME = 'aksjonspunktGodkjenning';
 
-const harIkkeValgtMinstEnFakta = (
-  getValues: UseFormGetValues<{
-    aksjonspunktGodkjenning: AksjonspunktGodkjenningData[];
-  }>,
-  fieldIndex: number,
-) =>
-  !getValues(`${FIELD_ARRAY_NAME}.${fieldIndex}.feilFakta`) &&
-  !getValues(`${FIELD_ARRAY_NAME}.${fieldIndex}.feilLov`) &&
-  !getValues(`${FIELD_ARRAY_NAME}.${fieldIndex}.feilSkjønn`) &&
-  !getValues(`${FIELD_ARRAY_NAME}.${fieldIndex}.feilUtredning`) &&
-  !getValues(`${FIELD_ARRAY_NAME}.${fieldIndex}.feilSaksflyt`) &&
-  !getValues(`${FIELD_ARRAY_NAME}.${fieldIndex}.feilBegrunnelse`);
-
-type Props = {
+interface Props {
   index: number;
-  totrinnskontrollSkjermlenkeContext: (
-    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
-  )[];
   readOnly: boolean;
-};
+  label: ReactNode[];
+}
 
-export const GodkjenningPanel = ({ index, totrinnskontrollSkjermlenkeContext, readOnly }: Props) => {
-  const { watch, getValues, control } = useFormContext<{
-    aksjonspunktGodkjenning: AksjonspunktGodkjenningData[];
-  }>();
+export const GodkjenningPanel = ({ index, readOnly, label }: Props) => {
+  const { control } = useFormContext<FatterVedtakFormValues>();
+  const vurdering = useWatch({ control, name: `${FIELD_ARRAY_NAME}.${index}` });
+  const { totrinnskontrollGodkjent } = vurdering;
+  const harValgtArsak =
+    vurdering.feilFakta ||
+    vurdering.feilLov ||
+    vurdering.feilSkjønn ||
+    vurdering.feilUtredning ||
+    vurdering.feilSaksflyt ||
+    vurdering.feilBegrunnelse;
 
-  const aksjonspunktGodkjenning = watch('aksjonspunktGodkjenning');
-
-  const { aksjonspunktKode, totrinnskontrollGodkjent } = aksjonspunktGodkjenning[index]!;
-  const context = totrinnskontrollSkjermlenkeContext.find(c =>
-    c.totrinnskontrollAksjonspunkter.some(ta => ta.aksjonspunktKode === aksjonspunktKode),
-  );
-  const totrinnskontrollAksjonspunkt = context?.totrinnskontrollAksjonspunkter.find(
-    c => c.aksjonspunktKode === aksjonspunktKode,
-  );
-
-  const feilmelding =
-    !totrinnskontrollGodkjent && harIkkeValgtMinstEnFakta(getValues, index) ? isRequiredMessage() : undefined;
+  const feilmelding = !totrinnskontrollGodkjent && !harValgtArsak ? isRequiredMessage() : undefined;
   const errorMessage = useCustomValidation(`${FIELD_ARRAY_NAME}.${index}.faktagruppe`, feilmelding);
 
-  if (!context || !totrinnskontrollAksjonspunkt) {
-    return null;
-  }
-
   return (
-    <VStack gap="space-12">
+    <VStack gap="space-8">
       <RhfRadioGroup
         name={`${FIELD_ARRAY_NAME}.${index}.totrinnskontrollGodkjent`}
         control={control}
         readOnly={readOnly}
-        legend=""
-        hideLegend
+        legend={label}
       >
         <HStack gap="space-16">
           <Radio value={true} size="small">
@@ -81,16 +53,14 @@ export const GodkjenningPanel = ({ index, totrinnskontrollSkjermlenkeContext, re
         </HStack>
       </RhfRadioGroup>
       {totrinnskontrollGodkjent === false && (
-        <ArrowBox alignOffset={110}>
+        <ArrowBox alignOffset={104}>
           <VStack gap="space-8">
-            <Label size="small">
-              <FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Arsak" />
-            </Label>
-            <BodyShort size="small">
-              <FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Forklaring" />
-            </BodyShort>
             <VStack gap="space-16">
-              <VStack gap="space-4">
+              <Fieldset
+                legend={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Arsak" />}
+                description={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Forklaring" />}
+                size="small"
+              >
                 <HStack justify="space-between" style={{ width: '300px' }}>
                   <VStack gap="space-4">
                     <RhfCheckbox
@@ -133,8 +103,10 @@ export const GodkjenningPanel = ({ index, totrinnskontrollSkjermlenkeContext, re
                     />
                   </VStack>
                 </HStack>
-              </VStack>
+              </Fieldset>
+
               {errorMessage && <ErrorMessage size="small">{errorMessage}</ErrorMessage>}
+
               <RhfTextarea
                 name={`${FIELD_ARRAY_NAME}.${index}.besluttersBegrunnelse`}
                 control={control}
