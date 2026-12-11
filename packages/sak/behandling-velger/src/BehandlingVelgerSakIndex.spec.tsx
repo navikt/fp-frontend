@@ -185,7 +185,7 @@ describe('BehandlingVelgerSakIndex', () => {
     { utløser: 'Førstegangsbehandling', tast: ' ', uuid: '1' },
     { utløser: 'Revurdering', tast: ' ', uuid: '3' },
     { utløser: 'Revurdering', tast: '{Enter}', uuid: '3' },
-  ])('skal fokusere første behandling ved åpning med $tast fra $utløser', async ({ utløser, tast, uuid }) => {
+  ])('skal fokusere valgt behandling ved åpning med $tast fra $utløser', async ({ utløser, tast, uuid }) => {
     render(<AlleBehandlinger behandlingUuid={uuid} />);
     const valgtKnapp = within(screen.getByTestId('card-select-selected')).getByRole('button', {
       name: /Revurdering|Førstegangsbehandling/,
@@ -194,8 +194,8 @@ describe('BehandlingVelgerSakIndex', () => {
 
     await userEvent.keyboard(tast);
 
-    const førsteRad = screen.getAllByTestId(/^card-select-option-/)[0]!;
-    expect(within(førsteRad).getByRole('link', { name: /^Revurdering/ })).toHaveFocus();
+    const valgtRad = screen.getByTestId(`card-select-option-${uuid}`);
+    expect(within(valgtRad).getByRole('link', { name: new RegExp(`^${utløser}`) })).toHaveFocus();
 
     await userEvent.keyboard('{Escape}');
 
@@ -203,7 +203,7 @@ describe('BehandlingVelgerSakIndex', () => {
     expect(valgtKnapp).toHaveFocus();
   });
 
-  it('skal åpne med pil ned og navigere mellom behandlinger med piltaster og Home/End', async () => {
+  it('skal åpne med pil ned på valgt behandling og navigere med piltaster og Home/End', async () => {
     render(<AlleBehandlinger behandlingUuid="1" />);
     screen.getByRole('button', { name: 'Førstegangsbehandling' }).focus();
 
@@ -214,6 +214,12 @@ describe('BehandlingVelgerSakIndex', () => {
     const andre = within(rader[1]!).getByRole('link', { name: /^Førstegangsbehandling/ });
     const tredje = within(rader[2]!).getByRole('link', { name: /^Dokumentinnsyn/ });
     const siste = within(rader[3]!).getByRole('link', { name: /^Førstegangsbehandling/ });
+    const valgt = within(screen.getByTestId('card-select-option-1')).getByRole('link', {
+      name: /^Førstegangsbehandling/,
+    });
+    expect(valgt).toHaveFocus();
+
+    await userEvent.keyboard('{Home}');
     expect(første).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');

@@ -64,6 +64,10 @@ export const CardSelect = ({
   const fokusIndexRef = useRef<number | undefined>(undefined);
   const [fokusForespørsel, setFokusForespørsel] = useState(0);
   const valgt = options.find(option => option.value === value);
+  const valgtIndex = Math.max(
+    0,
+    options.findIndex(option => option.value === value),
+  );
   const erStatisk = options.length === 0 || (options.length === 1 && !!valgt);
   const erMenyÅpen = open && !erStatisk;
 
@@ -73,17 +77,14 @@ export const CardSelect = ({
     ref,
     () => ({
       focusSelected: () => {
-        fokusIndexRef.current = Math.max(
-          0,
-          options.findIndex(option => option.value === value),
-        );
+        fokusIndexRef.current = valgtIndex;
         setFokusForespørsel(forrige => forrige + 1);
         if (!erStatisk) {
           onOpenChange(true);
         }
       },
     }),
-    [erStatisk, options, value, onOpenChange],
+    [erStatisk, valgtIndex, onOpenChange],
   );
 
   useLayoutEffect(() => {
@@ -101,7 +102,7 @@ export const CardSelect = ({
   }, [erMenyÅpen, erStatisk, fokusForespørsel, options]);
 
   const toggleMeny: MouseEventHandler<HTMLButtonElement> = event => {
-    fokusIndexRef.current = !erMenyÅpen && event.detail === 0 ? 0 : undefined;
+    fokusIndexRef.current = !erMenyÅpen && event.detail === 0 ? valgtIndex : undefined;
     onOpenChange(!erMenyÅpen);
   };
 
@@ -148,13 +149,14 @@ export const CardSelect = ({
     if (!erMenyÅpen) {
       switch (event.key) {
         case 'ArrowDown':
+        case 'ArrowUp':
+          fokusIndexRef.current = valgtIndex;
+          break;
+        case 'Home':
           fokusIndexRef.current = 0;
           break;
         case 'End':
           fokusIndexRef.current = options.length - 1;
-          break;
-        case 'PageDown':
-          fokusIndexRef.current = Math.min(5, options.length - 1);
           break;
         default:
           return;
@@ -175,14 +177,7 @@ export const CardSelect = ({
         nesteIndex = Math.min(aktivIndex + 1, rader.length - 1);
         break;
       case 'ArrowUp':
-        if (aktivIndex === 0) {
-          lukkMeny();
-          return;
-        }
-        if (aktivIndex < 0) {
-          return;
-        }
-        nesteIndex = aktivIndex - 1;
+        nesteIndex = Math.max(aktivIndex - 1, 0);
         break;
       case 'Home':
         break;
@@ -190,9 +185,6 @@ export const CardSelect = ({
         nesteIndex = rader.length - 1;
         break;
       case 'PageUp':
-        if (aktivIndex < 0) {
-          return;
-        }
         nesteIndex = Math.max(aktivIndex - 6, 0);
         break;
       case 'PageDown':
