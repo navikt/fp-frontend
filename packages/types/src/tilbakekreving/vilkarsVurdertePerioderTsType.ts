@@ -25,7 +25,7 @@ export type VilkarsVurdertPeriode = {
   vilkarResultat: string;
   begrunnelse: string;
   vilkarResultatInfo: VilkarResultatInfo;
-  feilutbetalingBelop?: number;
+  feilutbetalingBelop: number;
 };
 
 export type VilkårsVurderingDto = {

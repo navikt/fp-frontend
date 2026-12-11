@@ -5,6 +5,7 @@ import { expectTypeOf } from 'vitest';
 import type { PapirsøknadAp } from '@navikt/fp-papirsoknad';
 import type { Behandling } from '@navikt/fp-types';
 import type {
+  BeregningAp,
   FordelBeregningAp,
   OverstyringAvklarStartdatoForPeriodenAp,
   VurderInnsynAp,
@@ -53,6 +54,9 @@ expectTypeOf<OverstyringAvklarStartdatoForPeriodenAp>().not.toExtend<BekreftetIn
 
 expectTypeOf<FordelBeregningAp>().toExtend<BekreftetAksjonspunkt>();
 expectTypeOf<FordelBeregningsgrunnlagAP>().not.toExtend<BekreftetAksjonspunkt>();
+
+expectTypeOf<BeregningAp>().toExtend<BekreftetAksjonspunkt | OverstyrtAksjonspunkt>();
+expectTypeOf<Extract<BeregningAp, { kode: '6014' | '6015' }>>().not.toExtend<BekreftetAksjonspunkt>();
 
 expectTypeOf<UtgåttKode>().toEqualTypeOf<'5056' | '6012'>();
 

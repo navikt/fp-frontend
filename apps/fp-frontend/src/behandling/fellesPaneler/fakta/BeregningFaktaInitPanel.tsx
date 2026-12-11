@@ -79,28 +79,20 @@ const Wrapper = (props: Omit<ComponentProps<typeof BeregningFaktaIndex>, 'formDa
   return <BeregningFaktaIndex {...props} formData={mellomlagretFormData} setFormData={setMellomlagretFormData} />;
 };
 
-const mapBGKodeTilFpsakKode = (
-  bgKode: string,
-):
-  | typeof AksjonspunktKode.AVKLAR_AKTIVITETER
-  | typeof AksjonspunktKode.OVERSTYRING_AV_BEREGNINGSAKTIVITETER
-  | typeof AksjonspunktKode.VURDER_FAKTA_FOR_ATFL_SN
-  | typeof AksjonspunktKode.OVERSTYRING_AV_BEREGNINGSGRUNNLAG => {
-  switch (bgKode) {
+const tilFpsakAksjonspunkt = (ap: SubmitBeregningType): BeregningAp => {
+  const feilmelding = `Mangler grunnlag for avklaringspunkt ${ap.kode}`;
+  switch (ap.kode) {
     case FaktaBeregningAvklaringsbehovCode.AVKLAR_AKTIVITETER: {
-      return AksjonspunktKode.AVKLAR_AKTIVITETER;
+      return { kode: AksjonspunktKode.AVKLAR_AKTIVITETER, ...notEmpty(ap.grunnlag[0], feilmelding) };
     }
     case FaktaBeregningAvklaringsbehovCode.OVERSTYRING_AV_BEREGNINGSAKTIVITETER: {
-      return AksjonspunktKode.OVERSTYRING_AV_BEREGNINGSAKTIVITETER;
+      return { kode: AksjonspunktKode.OVERSTYRING_AV_BEREGNINGSAKTIVITETER, ...notEmpty(ap.grunnlag[0], feilmelding) };
     }
     case FaktaBeregningAvklaringsbehovCode.VURDER_FAKTA_FOR_ATFL_SN: {
-      return AksjonspunktKode.VURDER_FAKTA_FOR_ATFL_SN;
+      return { kode: AksjonspunktKode.VURDER_FAKTA_FOR_ATFL_SN, ...notEmpty(ap.grunnlag[0], feilmelding) };
     }
     case FaktaBeregningAvklaringsbehovCode.OVERSTYRING_AV_BEREGNINGSGRUNNLAG: {
-      return AksjonspunktKode.OVERSTYRING_AV_BEREGNINGSGRUNNLAG;
-    }
-    default: {
-      throw new Error(`Ukjent avklaringspunkt ${bgKode}`);
+      return { kode: AksjonspunktKode.OVERSTYRING_AV_BEREGNINGSGRUNNLAG, ...notEmpty(ap.grunnlag[0], feilmelding) };
     }
   }
 };
@@ -112,11 +104,7 @@ const lagModifisertCallback =
       ? aksjonspunkterSomSkalLagres
       : [aksjonspunkterSomSkalLagres];
 
-    const transformerteData = apListe.map<BeregningAp>(apData => ({
-      kode: mapBGKodeTilFpsakKode(apData.kode),
-      ...notEmpty(apData.grunnlag[0], 'Mangler grunnlag i be'),
-    }));
-    return submitCallback(transformerteData);
+    return submitCallback(apListe.map(tilFpsakAksjonspunkt));
   };
 
 const lagBGVilkår = (vilkår: Vilkår[], beregningsgrunnlag?: Beregningsgrunnlag): FtVilkar | null => {

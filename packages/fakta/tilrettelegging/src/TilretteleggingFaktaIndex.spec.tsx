@@ -306,6 +306,24 @@ describe('TilretteleggingFaktaIndex', () => {
     expect(screen.getByText('15.09.2020 - 15.10.2020')).toBeInTheDocument();
   });
 
+  it('skal regne ut prosent svangerskapspenger når arbeidsprosent endres', async () => {
+    render(<TilretteleggingMedVelferdspermisjon />);
+
+    expect(
+      await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
+    ).toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('Ja'));
+    await userEvent.click(screen.getByText('Oppdater'));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Periode med svangerskapspenger' }));
+    await userEvent.click(screen.getAllByText('Arbeidstakeren kan fortsette med redusert arbeidstid')[2]!);
+
+    await userEvent.type(screen.getByLabelText('Arbeidsprosent'), '25,5');
+
+    expect(screen.getByRole('textbox', { name: 'Prosent svangerskapspenger' })).toHaveValue('49,00');
+  });
+
   it('skal slette tilretteleggingsperiode og da endre sluttdato for den perioden som er igjen', async () => {
     render(<TilretteleggingMedVelferdspermisjon />);
 
