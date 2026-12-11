@@ -169,6 +169,10 @@ export const alleKodeverk: AlleKodeverk = {
       navn: '§ 14-9 sjette ledd: Innvilget første 6 uker etter fødsel',
     },
     {
+      kode: '2040',
+      navn: '§ 14-12 og § 14-15, jf. § 14-16: Gradering av overført kvote ved aleneomsorg',
+    },
+    {
       kode: '4002',
       navn: '§ 14-9: Ikke stønadsdager igjen på stønadskonto',
     },

@@ -317,6 +317,15 @@ export const muligeÅrsaker: PeriodeResultatÅrsakMuligeÅrsaker[] = [
     synligForRolle: ['MOR'],
   },
   {
+    kode: '2040',
+    sortering: '14-16',
+    utfallType: 'INNVILGET',
+    gyldigForLovendringer: ['FRITT_UTTAK', 'MINSTERETT_2022', 'KREVER_SAMMENHENGENDE_UTTAK'],
+    uttakTyper: ['UTTAK'],
+    valgbarForKonto: ['FEDREKVOTE', 'MØDREKVOTE'],
+    synligForRolle: ['IKKE_MOR', 'MOR'],
+  },
+  {
     kode: '4002',
     sortering: '14-09',
     utfallType: 'AVSLÅTT',

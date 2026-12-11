@@ -939,6 +939,7 @@ export type foreldrepenger_behandlingslager_uttak_fp_PeriodeResultatÅrsak =
   | '2037'
   | '2038'
   | '2039'
+  | '2040'
   | '4002'
   | '4003'
   | '4005'
