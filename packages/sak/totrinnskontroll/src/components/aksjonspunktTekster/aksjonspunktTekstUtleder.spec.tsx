@@ -28,6 +28,45 @@ const defaultAksjonspunkt = {
 } satisfies TotrinnskontrollAksjonspunkt;
 
 describe('aksjonspunktTekstUtleder', () => {
+  it.each([
+    [AksjonspunktKode.OVERSTYRING_AV_FAKTA_OM_FØDSEL, 'ToTrinnsForm.Fødsel.OverstyrFaktaFødsel'],
+    [AksjonspunktKode.OVERSTYRING_AV_FØDSELSVILKÅRET_FAR_MEDMOR, 'ToTrinnsForm.Fødsel.VilkarOverstyrt'],
+    [AksjonspunktKode.OVERSTYRING_AV_AVKLART_STARTDATO, 'ToTrinnsForm.Medlemskap.EndretStartdato'],
+    [AksjonspunktKode.AVKLAR_DEKNINGSGRAD, 'ToTrinnsForm.Medlemskap.AvklartDekningsgrad'],
+    [AksjonspunktKode.OVERSTYRING_AV_DEKNINGSGRAD, 'ToTrinnsForm.Medlemskap.EndretDekningsgrad'],
+    [AksjonspunktKode.AVKLAR_LØPENDE_OMSORG, 'ToTrinnsForm.Omsorg.VurderOmsorg'],
+    [AksjonspunktKode.MANUELL_KONTROLL_AV_OM_BRUKER_HAR_ALENEOMSORG, 'ToTrinnsForm.Aleneomsorg.VurderAleneomsorg'],
+    [AksjonspunktKode.AVKLAR_FAKTA_ANNEN_FORELDER_HAR_RETT, 'ToTrinnsForm.AvklarUttak.AnnenForelderHarRett'],
+    [AksjonspunktKode.OVERSTYRING_AV_RETT_OG_OMSORG, 'ToTrinnsForm.AvklarUttak.EndretRettOgOmsorg'],
+    [AksjonspunktKode.VURDER_OPPTJENINGSVILKÅRET, 'ToTrinnsForm.Opptjening.VurderOpptjeningsvilkåret'],
+    [AksjonspunktKode.VURDER_ARBEIDSFORHOLD_INNTEKTSMELDING, 'ToTrinnsForm.ArbeidOgInntekt.ManueltOpprettet'],
+    [AksjonspunktKode.AVKLAR_AKTIVITETER, 'ToTrinnsForm.Beregning.AvklarAktiviteter'],
+    [AksjonspunktKode.OVERSTYRING_AV_BEREGNINGSAKTIVITETER, 'ToTrinnsForm.Beregning.OverstyrtBeregningsaktiviteter'],
+    [AksjonspunktKode.OVERSTYRING_AV_BEREGNINGSGRUNNLAG, 'ToTrinnsForm.Beregning.OverstyrtBeregningsgrunnlag'],
+    [AksjonspunktKode.UTGÅTT_5042, 'ToTrinnsForm.Beregning.InntektFastsatt'],
+    [AksjonspunktKode.FASTSETT_BEREGNINGSGRUNNLAG_FOR_SN_NY_I_ARBEIDSLIVET, 'ToTrinnsForm.Beregning.InntektFastsatt'],
+    [AksjonspunktKode.UTGÅTT_5050, 'ToTrinnsForm.Beregning.GraderingUtenBG'],
+    [AksjonspunktKode.FORDEL_BEREGNINGSGRUNNLAG, 'ToTrinnsForm.Beregning.FastsettFordeltBeregningsgrunnlag'],
+    [AksjonspunktKode.VURDER_REFUSJON_BERGRUNN, 'ToTrinnsForm.Beregningsgrunnlag.Refusjonsstart'],
+    [AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT, 'ToTrinnsForm.Uttak.Stortinget'],
+    [AksjonspunktKode.KONTROLLER_OPPLYSNINGER_OM_DØD, 'ToTrinnsForm.Uttak.Dod'],
+    [AksjonspunktKode.KONTROLLER_OPPLYSNINGER_OM_SØKNADSFRIST, 'ToTrinnsForm.Uttak.Soknadsfrist'],
+    [AksjonspunktKode.KONTROLLER_REALITETSBEHANDLING_ELLER_KLAGE, 'ToTrinnsForm.Uttak.Klage'],
+    [AksjonspunktKode.UTGÅTT_5069, 'ToTrinnsForm.Uttak.AnnenpartEØS'],
+    [AksjonspunktKode.UTGÅTT_5067, 'ToTrinnsForm.Uttak.TetteStønadsperioder'],
+    [AksjonspunktKode.UTGÅTT_5075, 'ToTrinnsForm.Uttak.FordelingStonadsperioder'],
+    [AksjonspunktKode.UTGÅTT_5078, 'ToTrinnsForm.Uttak.TilstotendeYtelser.Innvilget'],
+    [AksjonspunktKode.UTGÅTT_5079, 'ToTrinnsForm.Uttak.TilstotendeYtelser.Opphort'],
+    [AksjonspunktKode.UTGÅTT_5090, 'ToTrinnsForm.TilkjentYtelse.Tilbaketrekk'],
+    [AksjonspunktKode.VURDER_FARESIGNALER, 'ToTrinnsForm.Faresignaler.Vurder'],
+    [AksjonspunktKode.FORESLÅ_VEDTAK, 'ToTrinnsForm.Vedtak.Fritekstbrev'],
+    [AksjonspunktKode.FORESLÅ_VEDTAK_MANUELT, 'ToTrinnsForm.Vedtak.Fritekstbrev'],
+  ] satisfies [AksjonspunktKode, string][])('skal vise korrekt tekst for aksjonspunkt %s', (kode, forventetId) => {
+    const aksjonspunkt = { ...defaultAksjonspunkt, aksjonspunktKode: kode };
+    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+    expect(message[0]?.props.id).toBe(forventetId);
+  });
+
   it.each(['FVED', 'UTRED'] satisfies BehandlingStatus[])(
     'skal vise korrekt tekst for aksjonspunkt 6020 med behandlingsstatus %s',
     status => {

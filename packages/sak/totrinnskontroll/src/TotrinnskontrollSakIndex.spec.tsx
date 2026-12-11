@@ -11,6 +11,7 @@ const {
   FatterVedtakSomBeslutter,
   FatterVedtakSomBeslutterEtterRetur,
   FatterVedtakSomBeslutterMedAllePunkter,
+  FatterVedtakSomSaksbehandler,
   UtredningSomSaksbehandlerEtterRetur,
 } = stories;
 
@@ -42,7 +43,8 @@ describe('TotrinnskontrollSakIndex', () => {
 
     await userEvent.click(within(termin).getByRole('radio', { name: 'Godkjent' }));
     await userEvent.click(within(fødsel).getByRole('radio', { name: 'Vurder på nytt' }));
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Fakta' }));
+    const årsakTilRetur = screen.getByRole('group', { name: /^Årsak til retur/ });
+    await userEvent.click(within(årsakTilRetur).getByRole('checkbox', { name: 'Fakta' }));
     await userEvent.type(screen.getByRole('textbox', { name: 'Begrunnelse' }), 'Fødselsdatoen må kontrolleres.');
     await userEvent.click(screen.getByRole('button', { name: 'Send til saksbehandler' }));
 
@@ -165,6 +167,51 @@ describe('TotrinnskontrollSakIndex', () => {
     });
   });
 
+  it('skal koble en mellomlagret vurdering til riktig aksjonspunkt', async () => {
+    const lagre = vi.fn<typeof FatterVedtakSomBeslutter.composed.args.onSubmit>();
+    render(
+      <FatterVedtakSomBeslutter.Component
+        onSubmit={lagre}
+        beslutterFormData={{
+          aksjonspunktGodkjenning: {
+            '5035': { totrinnskontrollGodkjent: true },
+            '5082': {},
+          },
+        }}
+      />,
+    );
+
+    const godkjent = await screen.findAllByRole('radio', { name: 'Godkjent' });
+    expect(godkjent[0]).not.toBeChecked();
+    expect(godkjent[1]).toBeChecked();
+
+    await userEvent.click(godkjent[0]!);
+    await userEvent.click(screen.getByRole('button', { name: 'Godkjenn vedtaket' }));
+
+    await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
+    expect(lagre.mock.calls[0]?.[0].fatterVedtakAksjonspunktDto.aksjonspunktGodkjenningDtos).toEqual([
+      { aksjonspunktKode: '5035', godkjent: true, begrunnelse: undefined, arsaker: [] },
+      { aksjonspunktKode: '5082', godkjent: true, begrunnelse: undefined, arsaker: [] },
+    ]);
+  });
+
+  it('skal vise godkjenningsskjemaet skrivebeskyttet for ansvarlig saksbehandler i FVED', async () => {
+    const lagre = vi.fn();
+    render(<FatterVedtakSomSaksbehandler.Component onSubmit={lagre} />);
+
+    const godkjent = (await screen.findAllByRole('radio', { name: 'Godkjent' }))[0]!;
+    const vurderPåNytt = screen.getAllByRole('radio', { name: 'Vurder på nytt' })[0]!;
+    await userEvent.click(godkjent);
+    await userEvent.click(vurderPåNytt);
+
+    expect(godkjent).not.toBeChecked();
+    expect(vurderPåNytt).not.toBeChecked();
+    expect(screen.queryByRole('group', { name: /^Årsak til retur/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Godkjenn vedtaket' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Send til saksbehandler' })).toBeDisabled();
+    expect(lagre).not.toHaveBeenCalled();
+  });
+
   it('skal vise feilmeldinger når en ikke har fylt ut årsak og begrunnelse', async () => {
     const lagre = vi.fn();
 
@@ -195,7 +242,9 @@ describe('TotrinnskontrollSakIndex', () => {
     expect(screen.getByText('Formkrav klage NFP')).toBeInTheDocument();
     expect(screen.getByText('Regel-/lovanvendelse')).toBeInTheDocument();
     expect(screen.getByText('Fakta')).toBeInTheDocument();
-    expect(screen.getByText(/Denne er ikke godkjent fordi/)).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Beslutters begrunnelse' })).toHaveTextContent(
+      /Denne er ikke godkjent fordi/,
+    );
 
     expect(screen.getByText('Klageresultat NFP')).toBeInTheDocument();
     expect(screen.getByText('Godkjent')).toBeVisible();

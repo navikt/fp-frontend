@@ -1,21 +1,13 @@
+import { useId } from 'react';
 import { FormattedMessage } from 'react-intl';
-import { type Location, NavLink } from 'react-router';
 
 import { CheckmarkIcon, XMarkOctagonIcon } from '@navikt/aksel-icons';
-import { BodyLong, BodyShort, HStack, Link, VStack } from '@navikt/ds-react';
+import { BodyLong, BodyShort, HStack, VStack } from '@navikt/ds-react';
 import { BTag, decodeHtmlEntity } from '@navikt/ft-utils';
 
-import type {
-  FagsakBehandlingDto,
-  KodeverkMedNavn,
-  KodeverkMedNavnTilbakekreving,
-  SkjermlenkeType,
-  TotrinnskontrollSkjermlenkeContext,
-  TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
-  VurderÅrsak,
-} from '@navikt/fp-types';
+import type { KodeverkMedNavn, KodeverkMedNavnTilbakekreving, VurderÅrsak } from '@navikt/fp-types';
 
-import { getAksjonspunkttekst } from './aksjonspunktTekster/aksjonspunktTekstUtleder';
+import { TotrinnskontrollPanel, type TotrinnskontrollPanelProps } from './TotrinnskontrollPanel';
 
 const VurderPåNyttPunkter = ({
   vurderPaNyttArsaker,
@@ -26,7 +18,7 @@ const VurderPåNyttPunkter = ({
 }) => (
   <div>
     {vurderPaNyttArsaker.map(item => (
-      <HStack gap="space-8" align="center" key={item}>
+      <HStack gap="space-8" align="center" wrap={false} key={item}>
         <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" aria-hidden />
         <BodyShort as="span">{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</BodyShort>
       </HStack>
@@ -34,94 +26,49 @@ const VurderPåNyttPunkter = ({
   </div>
 );
 
-interface Props {
-  behandling: FagsakBehandlingDto;
-  totrinnskontrollSkjermlenkeContext: (
-    | TotrinnskontrollSkjermlenkeContext
-    | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
-  )[];
-  erTilbakekreving: boolean;
-  skjemalenkeTyper: KodeverkMedNavn<'SkjermlenkeType'>[] | KodeverkMedNavnTilbakekreving<'SkjermlenkeType'>[];
+interface Props extends TotrinnskontrollPanelProps {
   vurderArsaker: KodeverkMedNavn<'VurderÅrsak'>[] | KodeverkMedNavnTilbakekreving<'VurderÅrsak'>[];
-  faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
-  lagLenke: (skjermlenkeCode: SkjermlenkeType) => Location | undefined;
 }
 
-export const TotrinnskontrollSaksbehandlerPanel = ({
-  behandling,
-  totrinnskontrollSkjermlenkeContext,
-  erTilbakekreving,
-  skjemalenkeTyper,
-  vurderArsaker,
-  faktaOmBeregningTilfeller,
-  lagLenke,
-}: Props) => {
+export const TotrinnskontrollSaksbehandlerPanel = ({ vurderArsaker, ...panelProps }: Props) => {
   return (
     <VStack gap="space-24">
       <BodyShort>
         <FormattedMessage id="ToTrinnsForm.LøstAksjonspunkt" values={{ b: BTag }} />
       </BodyShort>
 
-      {totrinnskontrollSkjermlenkeContext.map(context => {
-        const aksjonspunkter = context.totrinnskontrollAksjonspunkter;
-        const skjermlenkeTypeKodeverk = skjemalenkeTyper.find(
-          skjemalenkeType => skjemalenkeType.kode === context.skjermlenkeType,
-        );
-
-        if (aksjonspunkter.length === 0) {
-          return null;
-        }
-        const lenke = lagLenke(context.skjermlenkeType);
-        return (
-          <VStack key={context.skjermlenkeType} gap="space-16">
-            {lenke && skjermlenkeTypeKodeverk && (
-              <Link as={NavLink} to={lenke} onClick={() => scroll(0, 0)}>
-                {skjermlenkeTypeKodeverk.navn}
-              </Link>
+      <TotrinnskontrollPanel
+        {...panelProps}
+        renderVurdering={({ totrinnskontrollGodkjent, vurderPaNyttArsaker, besluttersBegrunnelse }, label) => (
+          <>
+            {label}
+            {totrinnskontrollGodkjent ? (
+              <HStack gap="space-8" align="center" wrap={false}>
+                <CheckmarkIcon color="var(--ax-success-600)" fontSize="2rem" aria-hidden />
+                <BodyShort as="span">
+                  <FormattedMessage id="ToTrinnsForm.Godkjent" />
+                </BodyShort>
+              </HStack>
+            ) : (
+              <VurderPåNyttPunkter vurderPaNyttArsaker={vurderPaNyttArsaker} vurderArsaker={vurderArsaker} />
             )}
 
-            {aksjonspunkter.map(aksjonspunkt => {
-              const aksjonspunktTexts = getAksjonspunkttekst(
-                behandling.status,
-                faktaOmBeregningTilfeller,
-                erTilbakekreving,
-                aksjonspunkt,
-                behandling.behandlingsresultat,
-              );
-
-              return (
-                <VStack gap="space-8" key={aksjonspunkt.aksjonspunktKode}>
-                  {aksjonspunktTexts.map((formattedMessage, index) => (
-                    <div key={aksjonspunkt.aksjonspunktKode.concat('_'.concat(index.toString()))}>
-                      <BodyShort size="small">{formattedMessage}</BodyShort>
-                    </div>
-                  ))}
-
-                  {aksjonspunkt.totrinnskontrollGodkjent ? (
-                    <HStack gap="space-8" align="center">
-                      <CheckmarkIcon color="var(--ax-success-600)" fontSize="2rem" aria-hidden />
-                      <BodyShort as="span">
-                        <FormattedMessage id="ToTrinnsForm.Godkjent" />
-                      </BodyShort>
-                    </HStack>
-                  ) : (
-                    <VurderPåNyttPunkter
-                      vurderPaNyttArsaker={aksjonspunkt.vurderPaNyttArsaker}
-                      vurderArsaker={vurderArsaker}
-                    />
-                  )}
-
-                  {aksjonspunkt.besluttersBegrunnelse && (
-                    <BodyLong className="whitespace-pre-wrap">
-                      {decodeHtmlEntity(aksjonspunkt.besluttersBegrunnelse)}
-                    </BodyLong>
-                  )}
-                </VStack>
-              );
-            })}
-          </VStack>
-        );
-      })}
+            {besluttersBegrunnelse && <BesluttersBegrunnelse begrunnelse={besluttersBegrunnelse} />}
+          </>
+        )}
+      />
     </VStack>
+  );
+};
+
+const BesluttersBegrunnelse = ({ begrunnelse }: { begrunnelse: string }) => {
+  const labelId = useId();
+  return (
+    <div role="group" aria-labelledby={labelId} className="mt-2 border-l-4 border-ax-border-neutral-subtle pl-2">
+      <BodyShort size="small" id={labelId}>
+        <FormattedMessage id="ToTrinnsForm.BesluttersBegrunnelse" />
+      </BodyShort>
+      <BodyLong className="whitespace-pre-wrap">{decodeHtmlEntity(begrunnelse)}</BodyLong>
+    </div>
   );
 };

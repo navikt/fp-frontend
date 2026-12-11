@@ -1,5 +1,7 @@
 import { FormattedMessage } from 'react-intl';
 
+import { BTag } from '@navikt/ft-utils';
+
 import type { OpptjeningAktiviteter } from '@navikt/fp-types';
 
 const mapAktivitetTextEndring = (aktivitetType?: string, arbeidsgiverNavn?: string, orgnr?: string) => {
@@ -7,16 +9,14 @@ const mapAktivitetTextEndring = (aktivitetType?: string, arbeidsgiverNavn?: stri
     return (
       <FormattedMessage
         id="ToTrinnsForm.Opptjening.EndringArbeidMedNavn"
-        values={{ a: aktivitetType, b: arbeidsgiverNavn, c: orgnr }}
+        values={{ aktivitetType, arbeidsgiverNavn, orgnr }}
       />
     );
   }
   if (orgnr) {
-    return (
-      <FormattedMessage id="ToTrinnsForm.Opptjening.EndringArbeidUtenNavn" values={{ a: aktivitetType, b: orgnr }} />
-    );
+    return <FormattedMessage id="ToTrinnsForm.Opptjening.EndringArbeidUtenNavn" values={{ aktivitetType, orgnr }} />;
   }
-  return <FormattedMessage id="ToTrinnsForm.Opptjening.EndringAktivitet" values={{ a: aktivitetType }} />;
+  return <FormattedMessage id="ToTrinnsForm.Opptjening.EndringAktivitet" values={{ aktivitetType }} />;
 };
 
 const mapAktivitetTextUnderkjenning = (aktivitetType?: string, arbeidsgiverNavn?: string, orgnr?: string) => {
@@ -25,10 +25,10 @@ const mapAktivitetTextUnderkjenning = (aktivitetType?: string, arbeidsgiverNavn?
       <FormattedMessage
         id="ToTrinnsForm.Opptjening.UnderkjenningArbeidMedNavn"
         values={{
-          a: aktivitetType,
-          bb: arbeidsgiverNavn,
-          c: orgnr,
-          b: chunks => <b>{chunks}</b>,
+          aktivitetType,
+          arbeidsgiverNavn,
+          orgnr,
+          b: BTag,
         }}
       />
     );
@@ -37,16 +37,11 @@ const mapAktivitetTextUnderkjenning = (aktivitetType?: string, arbeidsgiverNavn?
     return (
       <FormattedMessage
         id="ToTrinnsForm.Opptjening.UnderkjenningArbeidUtenNavn"
-        values={{ a: aktivitetType, bb: orgnr, b: chunks => <b>{chunks}</b> }}
+        values={{ aktivitetType, orgnr, b: BTag }}
       />
     );
   }
-  return (
-    <FormattedMessage
-      id="ToTrinnsForm.Opptjening.UnderkjenningAktivitet"
-      values={{ a: aktivitetType, b: chunks => <b>{chunks}</b> }}
-    />
-  );
+  return <FormattedMessage id="ToTrinnsForm.Opptjening.UnderkjenningAktivitet" values={{ aktivitetType, b: BTag }} />;
 };
 
 const mapAktivitetTextGodkjenning = (aktivitetType?: string, arbeidsgiverNavn?: string, orgnr?: string) => {
@@ -54,19 +49,16 @@ const mapAktivitetTextGodkjenning = (aktivitetType?: string, arbeidsgiverNavn?: 
     return (
       <FormattedMessage
         id="ToTrinnsForm.Opptjening.GodkjenningArbeidMedNavn"
-        values={{ a: aktivitetType, b: arbeidsgiverNavn, c: orgnr }}
+        values={{ aktivitetType, arbeidsgiverNavn, orgnr }}
       />
     );
   }
   if (orgnr) {
     return (
-      <FormattedMessage
-        id="ToTrinnsForm.Opptjening.GodkjenningArbeidUtenNavn"
-        values={{ a: aktivitetType, b: orgnr }}
-      />
+      <FormattedMessage id="ToTrinnsForm.Opptjening.GodkjenningArbeidUtenNavn" values={{ aktivitetType, orgnr }} />
     );
   }
-  return <FormattedMessage id="ToTrinnsForm.Opptjening.GodkjenningAktivitet" values={{ a: aktivitetType }} />;
+  return <FormattedMessage id="ToTrinnsForm.Opptjening.GodkjenningAktivitet" values={{ aktivitetType }} />;
 };
 
 interface Props {

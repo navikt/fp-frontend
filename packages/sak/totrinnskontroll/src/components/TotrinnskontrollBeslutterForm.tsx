@@ -21,7 +21,8 @@ import type {
 import { erTilbakekrevingBehandling } from '@navikt/fp-utils';
 
 import type { AksjonspunktGodkjenningData, FormValues } from '../types/formValues';
-import { AksjonspunkterTilBeslutterVurdering } from './AksjonspunkterTilBeslutterVurdering.tsx';
+import { GodkjenningPanel } from './GodkjenningPanel';
+import { TotrinnskontrollPanel } from './TotrinnskontrollPanel';
 
 const erAlleGodkjent = (aksjonspunktGodkjenning: Record<string, AksjonspunktGodkjenningData>) =>
   Object.values(aksjonspunktGodkjenning).every(ap => ap.totrinnskontrollGodkjent);
@@ -127,14 +128,16 @@ export const TotrinnskontrollBeslutterForm = ({
           </AksjonspunktHelpTextHTML>
         )}
 
-        <AksjonspunkterTilBeslutterVurdering
+        <TotrinnskontrollPanel
           behandling={behandling}
           erTilbakekreving={erTilbakekreving}
-          readOnly={readOnly}
           totrinnskontrollSkjermlenkeContext={totrinnskontrollSkjermlenkeContext}
           skjemalenkeTyper={skjemalenkeTyper}
           faktaOmBeregningTilfeller={faktaOmBeregningTilfeller}
           lagLenke={lagLenke}
+          renderVurdering={({ aksjonspunktKode }, label) => (
+            <GodkjenningPanel readOnly={readOnly} aksjonspunktKode={aksjonspunktKode} label={label} />
+          )}
         />
 
         <HStack gap="space-16" className="mb-12">

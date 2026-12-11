@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { useController, useFormContext, type UseFormGetValues } from 'react-hook-form';
 import { FormattedMessage } from 'react-intl';
 
-import { BodyShort, ErrorMessage, HStack, Label, Radio, RadioGroup, VStack } from '@navikt/ds-react';
+import { Fieldset, HStack, Radio, RadioGroup, VStack } from '@navikt/ds-react';
 import { RhfCheckbox, RhfTextarea, useCustomValidation } from '@navikt/ft-form-hooks';
 import { hasValidText, isRequiredMessage, maxLength, minLength, required } from '@navikt/ft-form-validators';
 import { ArrowBox } from '@navikt/ft-ui-komponenter';
@@ -85,67 +85,63 @@ export const GodkjenningPanel = ({ label, readOnly, aksjonspunktKode }: Props) =
 
       {totrinnskontrollGodkjent === false && (
         <ArrowBox alignOffset={110}>
-          <VStack gap="space-8">
-            <Label size="small">
-              <FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Arsak" />
-            </Label>
-            <BodyShort size="small">
-              <FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Forklaring" />
-            </BodyShort>
-            <VStack gap="space-16">
-              <VStack gap="space-4">
-                <HStack justify="space-between" style={{ width: '300px' }}>
-                  <VStack gap="space-4">
-                    <RhfCheckbox
-                      name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilFakta`}
-                      control={control}
-                      label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Fakta" />}
-                      readOnly={readOnly}
-                    />
-                    <RhfCheckbox
-                      name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilSkjønn`}
-                      control={control}
-                      label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Skjønn" />}
-                      readOnly={readOnly}
-                    />
-                    <RhfCheckbox
-                      name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilLov`}
-                      control={control}
-                      label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Lovanvendelse" />}
-                      readOnly={readOnly}
-                    />
-                  </VStack>
-                  <VStack gap="space-4">
-                    <RhfCheckbox
-                      name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilUtredning`}
-                      control={control}
-                      label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Utredning" />}
-                      readOnly={readOnly}
-                    />
-                    <RhfCheckbox
-                      name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilSaksflyt`}
-                      control={control}
-                      label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Saksflyt" />}
-                      readOnly={readOnly}
-                    />
-                    <RhfCheckbox
-                      name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilBegrunnelse`}
-                      control={control}
-                      label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Begrunnelse" />}
-                      readOnly={readOnly}
-                    />
-                  </VStack>
-                </HStack>
-              </VStack>
-              {errorMessage && <ErrorMessage size="small">{errorMessage}</ErrorMessage>}
-              <RhfTextarea
-                name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.besluttersBegrunnelse`}
-                control={control}
-                label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Begrunnelse" />}
-                validate={[required, minLength3, maxLength2000, hasValidText]}
-                readOnly={readOnly}
-              />
-            </VStack>
+          <VStack gap="space-16">
+            <Fieldset
+              size="small"
+              legend={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Arsak" />}
+              description={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Forklaring" />}
+              error={errorMessage}
+            >
+              <HStack justify="space-between" className="w-full max-w-[300px]">
+                <VStack gap="space-4">
+                  <RhfCheckbox
+                    name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilFakta`}
+                    control={control}
+                    label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Fakta" />}
+                    readOnly={readOnly}
+                  />
+                  <RhfCheckbox
+                    name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilSkjønn`}
+                    control={control}
+                    label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Skjønn" />}
+                    readOnly={readOnly}
+                  />
+                  <RhfCheckbox
+                    name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilLov`}
+                    control={control}
+                    label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Lovanvendelse" />}
+                    readOnly={readOnly}
+                  />
+                </VStack>
+                <VStack gap="space-4">
+                  <RhfCheckbox
+                    name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilUtredning`}
+                    control={control}
+                    label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Utredning" />}
+                    readOnly={readOnly}
+                  />
+                  <RhfCheckbox
+                    name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilSaksflyt`}
+                    control={control}
+                    label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Saksflyt" />}
+                    readOnly={readOnly}
+                  />
+                  <RhfCheckbox
+                    name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.feilBegrunnelse`}
+                    control={control}
+                    label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Begrunnelse" />}
+                    readOnly={readOnly}
+                  />
+                </VStack>
+              </HStack>
+            </Fieldset>
+            <RhfTextarea
+              name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.besluttersBegrunnelse`}
+              control={control}
+              label={<FormattedMessage id="AksjonspunktGodkjenningArsakPanel.Begrunnelse" />}
+              validate={[required, minLength3, maxLength2000, hasValidText]}
+              readOnly={readOnly}
+            />
           </VStack>
         </ArrowBox>
       )}
