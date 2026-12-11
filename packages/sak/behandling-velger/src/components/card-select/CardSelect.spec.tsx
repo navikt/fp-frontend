@@ -77,6 +77,21 @@ describe('CardSelect', () => {
     expect(kort).toHaveFocus();
   });
 
+  it('skal nå handlinger i det valgte kortet med venstre/høyre piltast uten å åpne menyen', async () => {
+    render(<Default value="epost" />);
+    const kort = within(screen.getByTestId('card-select-selected'));
+
+    await userEvent.tab();
+    expect(kort.getByRole('button', { name: /^E-post/ })).toHaveFocus();
+
+    await userEvent.keyboard('{ArrowRight}');
+    expect(kort.getByRole('button', { name: 'Vis detaljer' })).toHaveFocus();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(kort.getByRole('button', { name: /^E-post/ })).toHaveFocus();
+  });
+
   it('skal ikke gi et statisk kort uten handlinger en tabulatorstopp', async () => {
     render(<SingleOption value="sms" />);
 

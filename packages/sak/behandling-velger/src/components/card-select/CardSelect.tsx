@@ -1,5 +1,4 @@
 import {
-  type KeyboardEvent,
   type KeyboardEventHandler,
   type MouseEventHandler,
   type ReactNode,
@@ -134,8 +133,13 @@ export const CardSelect = ({
       return;
     }
 
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      flyttFokusMellomHandlinger(finnHandlingerIKortetMedFokus(utløserElement, listeRef.current), event.key);
+      return;
+    }
+
     if (erStatisk) {
-      håndterPiltastIStatiskKort(event, utløserElement);
       return;
     }
 
@@ -164,13 +168,6 @@ export const CardSelect = ({
       return;
     }
     const aktivIndex = rader.findIndex(rad => rad.contains(document.activeElement));
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      flyttFokusMellomHandlinger(
-        Array.from(rader[aktivIndex]?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)') ?? []),
-        event.key,
-      );
-      return;
-    }
 
     let nesteIndex = 0;
     switch (event.key) {
@@ -254,15 +251,13 @@ export const CardSelect = ({
   );
 };
 
-const håndterPiltastIStatiskKort = (event: KeyboardEvent<HTMLDivElement>, kort: HTMLElement | null) => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
-    return;
-  }
-  event.preventDefault();
-  flyttFokusMellomHandlinger(
-    Array.from(kort?.querySelectorAll<HTMLElement>('[role="group"], a[href], button:not(:disabled)') ?? []),
-    event.key,
-  );
+// Kortet med fokus er enten det valgte kortet (også når det er statisk) eller en rad i menyen.
+const finnHandlingerIKortetMedFokus = (valgtKort: HTMLElement | null, liste: HTMLElement | null): HTMLElement[] => {
+  const aktivtElement = document.activeElement;
+  const kort = valgtKort?.contains(aktivtElement)
+    ? valgtKort
+    : Array.from(liste?.children ?? []).find(rad => rad.contains(aktivtElement));
+  return Array.from(kort?.querySelectorAll<HTMLElement>('[role="group"], a[href], button:not(:disabled)') ?? []);
 };
 
 const flyttFokusMellomHandlinger = (handlinger: HTMLElement[], tast: 'ArrowLeft' | 'ArrowRight') => {
