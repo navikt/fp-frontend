@@ -20,76 +20,8 @@ import type {
 } from '@navikt/fp-types';
 import { erTilbakekrevingBehandling } from '@navikt/fp-utils';
 
-import {
-  type AksjonspunktGodkjenningData,
-  AksjonspunktGodkjenningFieldArray,
-} from './AksjonspunktGodkjenningFieldArray';
-
-const erAlleGodkjent = (formState: AksjonspunktGodkjenningData[] = []) =>
-  formState.every(ap => ap.totrinnskontrollGodkjent);
-
-const erAlleGodkjentEllerAvvist = (formState: AksjonspunktGodkjenningData[] = []) =>
-  formState.every(ap => ap.totrinnskontrollGodkjent !== undefined);
-
-const harIkkeKonsekvenserForYtelsen = (
-  konsekvenserForYtelsenKoder: KonsekvensForYtelsen[],
-  behandling: FagsakBehandlingDto,
-) => {
-  if (!behandling.behandlingsresultat || erTilbakekrevingBehandling(behandling)) {
-    return true;
-  }
-  const { konsekvenserForYtelsen } = behandling.behandlingsresultat;
-  if (!Array.isArray(konsekvenserForYtelsen) || konsekvenserForYtelsen.length !== 1) {
-    return true;
-  }
-  return !konsekvenserForYtelsenKoder.includes(konsekvenserForYtelsen[0]!);
-};
-
-const finnArsaker = (vurderPaNyttArsaker: VurderÅrsak[]) =>
-  vurderPaNyttArsaker.reduce((acc, arsak) => {
-    if (arsak === 'FEIL_FAKTA') {
-      return { ...acc, feilFakta: true };
-    }
-    if (arsak === 'FEIL_LOV') {
-      return { ...acc, feilLov: true };
-    }
-    if (arsak === 'FEIL_REGEL') {
-      return { ...acc, feilSkjønn: true };
-    }
-    if (arsak === 'SKJØNN') {
-      return { ...acc, feilSkjønn: true };
-    }
-    if (arsak === 'UTREDNING') {
-      return { ...acc, feilUtredning: true };
-    }
-    if (arsak === 'SAKSFLYT' || arsak === 'ANNET') {
-      return { ...acc, feilSaksflyt: true };
-    }
-    if (arsak === 'BEGRUNNELSE') {
-      return { ...acc, feilBegrunnelse: true };
-    }
-    return {};
-  }, {});
-
-export type FormValues = {
-  aksjonspunktGodkjenning: AksjonspunktGodkjenningData[];
-};
-
-const buildInitialValues = (
-  totrinnskontrollSkjermlenkeContext: (
-    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
-  )[],
-): FormValues => ({
-  aksjonspunktGodkjenning: totrinnskontrollSkjermlenkeContext
-    .flatMap(context => context.totrinnskontrollAksjonspunkter)
-    .map(ap => ({
-      aksjonspunktKode: ap.aksjonspunktKode,
-      totrinnskontrollGodkjent:
-        !ap.totrinnskontrollGodkjent && ap.vurderPaNyttArsaker.length === 0 ? undefined : ap.totrinnskontrollGodkjent,
-      besluttersBegrunnelse: decodeHtmlEntity(ap.besluttersBegrunnelse ?? undefined),
-      ...finnArsaker(ap.vurderPaNyttArsaker),
-    })),
-});
+import type { AksjonspunktBeslutterVurdering, FatterVedtakFormValues } from '../types/formValues.ts';
+import { AksjonspunktGodkjenningFieldArray } from './AksjonspunktGodkjenningFieldArray';
 
 interface Props {
   behandling: FagsakBehandlingDto;
@@ -103,9 +35,9 @@ interface Props {
   erBehandlingEtterKlage: boolean;
   faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
   lagLenke: (skjermlenkeCode: SkjermlenkeType | SkjermlenkeTypeFpTilbake) => Location | undefined;
-  onSubmit: (data: FormValues) => Promise<void>;
-  beslutterFormData?: FormValues;
-  setBeslutterFormData: (data?: FormValues) => void;
+  onSubmit: (data: FatterVedtakFormValues) => Promise<void>;
+  beslutterFormData?: FatterVedtakFormValues;
+  setBeslutterFormData: (data?: FatterVedtakFormValues) => void;
 }
 
 export const TotrinnskontrollBeslutterForm = ({
@@ -148,6 +80,7 @@ export const TotrinnskontrollBeslutterForm = ({
             <FormattedMessage id="HelpText.ToTrinnsKontroll" />
           </AksjonspunktHelpTextHTML>
         )}
+
         <AksjonspunktGodkjenningFieldArray
           behandling={behandling}
           erTilbakekreving={erTilbakekreving}
@@ -157,7 +90,8 @@ export const TotrinnskontrollBeslutterForm = ({
           faktaOmBeregningTilfeller={faktaOmBeregningTilfeller}
           lagLenke={lagLenke}
         />
-        <HStack gap="space-16" style={{ marginBottom: '50px' }}>
+
+        <HStack gap="space-16" className="mb-12">
           <Button
             variant="primary"
             size="small"
@@ -170,6 +104,7 @@ export const TotrinnskontrollBeslutterForm = ({
           >
             <FormattedMessage id="ToTrinnsForm.Godkjenn" />
           </Button>
+
           <Button
             variant="primary"
             size="small"
@@ -182,6 +117,7 @@ export const TotrinnskontrollBeslutterForm = ({
           >
             <FormattedMessage id="ToTrinnsForm.SendTilbake" />
           </Button>
+
           {!erKlage && !erBehandlingEtterKlage && !erAnke && !erTilbakekreving && harIkkeKonsekvensForYtelse && (
             <Link href="#" onClick={forhandsvisVedtaksbrev}>
               <FormattedMessage id="ToTrinnsForm.ForhandvisBrev" />
@@ -192,3 +128,65 @@ export const TotrinnskontrollBeslutterForm = ({
     </RhfForm>
   );
 };
+
+const erAlleGodkjent = (formState: AksjonspunktBeslutterVurdering[] = []) =>
+  formState.every(ap => ap.totrinnskontrollGodkjent);
+
+const erAlleGodkjentEllerAvvist = (formState: AksjonspunktBeslutterVurdering[] = []) =>
+  formState.every(ap => ap.totrinnskontrollGodkjent !== undefined);
+
+const harIkkeKonsekvenserForYtelsen = (
+  konsekvenserForYtelsenKoder: KonsekvensForYtelsen[],
+  behandling: FagsakBehandlingDto,
+) => {
+  if (!behandling.behandlingsresultat || erTilbakekrevingBehandling(behandling)) {
+    return true;
+  }
+  const { konsekvenserForYtelsen } = behandling.behandlingsresultat;
+  if (!Array.isArray(konsekvenserForYtelsen) || konsekvenserForYtelsen.length !== 1) {
+    return true;
+  }
+  return !konsekvenserForYtelsenKoder.includes(konsekvenserForYtelsen[0]!);
+};
+
+const finnArsaker = (vurderPaNyttArsaker: VurderÅrsak[]) =>
+  vurderPaNyttArsaker.reduce((acc, arsak) => {
+    if (arsak === 'FEIL_FAKTA') {
+      return { ...acc, feilFakta: true };
+    }
+    if (arsak === 'FEIL_LOV') {
+      return { ...acc, feilLov: true };
+    }
+    if (arsak === 'FEIL_REGEL') {
+      return { ...acc, feilSkjønn: true };
+    }
+    if (arsak === 'SKJØNN') {
+      return { ...acc, feilSkjønn: true };
+    }
+    if (arsak === 'UTREDNING') {
+      return { ...acc, feilUtredning: true };
+    }
+    if (arsak === 'SAKSFLYT' || arsak === 'ANNET') {
+      return { ...acc, feilSaksflyt: true };
+    }
+    if (arsak === 'BEGRUNNELSE') {
+      return { ...acc, feilBegrunnelse: true };
+    }
+    return {};
+  }, {});
+
+const buildInitialValues = (
+  totrinnskontrollSkjermlenkeContext: (
+    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
+  )[],
+): FatterVedtakFormValues => ({
+  aksjonspunktGodkjenning: totrinnskontrollSkjermlenkeContext
+    .flatMap(context => context.totrinnskontrollAksjonspunkter)
+    .map(ap => ({
+      aksjonspunktKode: ap.aksjonspunktKode,
+      totrinnskontrollGodkjent:
+        !ap.totrinnskontrollGodkjent && ap.vurderPaNyttArsaker.length === 0 ? undefined : ap.totrinnskontrollGodkjent,
+      besluttersBegrunnelse: decodeHtmlEntity(ap.besluttersBegrunnelse ?? undefined),
+      ...finnArsaker(ap.vurderPaNyttArsaker),
+    })),
+});

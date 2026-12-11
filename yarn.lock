@@ -4277,7 +4277,6 @@ __metadata:
     react-intl: "npm:12.2.3"
     react-router: "npm:8.5.3"
     storybook: "npm:11.0.3"
-    stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.1"
     vitest: "npm:5.1.2"

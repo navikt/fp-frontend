@@ -4,8 +4,12 @@ import userEvent from '@testing-library/user-event';
 
 import * as stories from './TotrinnskontrollSakIndex.stories';
 
-const { FatterVedtakSomBeslutter, FatterVedtakSomBeslutterEtterRetur, UtredningSomSaksbehandlerEtterRetur } =
-  composeStories(stories);
+const {
+  FatterVedtakSomBeslutter,
+  FatterVedtakSomSaksbehandler,
+  FatterVedtakSomBeslutterEtterRetur,
+  UtredningSomSaksbehandlerEtterRetur,
+} = composeStories(stories);
 
 describe('TotrinnskontrollSakIndex', () => {
   it('skal godkjenne begge aksjonspunktene', async () => {
@@ -101,6 +105,42 @@ describe('TotrinnskontrollSakIndex', () => {
     });
   });
 
+  it('skal koble vurderingen til riktig aksjonspunkt når mellomlagrede felt har en annen rekkefølge', async () => {
+    const lagre = vi.fn();
+    render(
+      <FatterVedtakSomBeslutter
+        onSubmit={lagre}
+        beslutterFormData={{
+          aksjonspunktGodkjenning: [
+            { aksjonspunktKode: '5035', totrinnskontrollGodkjent: true },
+            { aksjonspunktKode: '5082' },
+          ],
+        }}
+      />,
+    );
+
+    const godkjent = await screen.findAllByRole('radio', { name: 'Godkjent' });
+    expect(godkjent[0]).not.toBeChecked();
+    expect(godkjent[1]).toBeChecked();
+
+    await userEvent.click(godkjent[0]!);
+    await userEvent.click(screen.getByRole('button', { name: 'Godkjenn vedtaket' }));
+
+    await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
+    expect(lagre).toHaveBeenCalledWith({
+      erAlleAksjonspunktGodkjent: true,
+      fatterVedtakAksjonspunktDto: {
+        '@type': '5016',
+        kode: '5016',
+        begrunnelse: undefined,
+        aksjonspunktGodkjenningDtos: [
+          { aksjonspunktKode: '5035', godkjent: true, begrunnelse: undefined, arsaker: [] },
+          { aksjonspunktKode: '5082', godkjent: true, begrunnelse: undefined, arsaker: [] },
+        ],
+      },
+    });
+  });
+
   it('skal vise feilmeldinger når en ikke har fylt ut årsak og begrunnelse', async () => {
     const lagre = vi.fn();
 
@@ -159,5 +199,22 @@ describe('TotrinnskontrollSakIndex', () => {
     expect(screen.getByText('Årsak til retur')).toBeInTheDocument();
     expect(screen.getByLabelText('Fakta')).toBeChecked();
     expect(screen.getByLabelText('Regel-/lovanvendelse')).toBeChecked();
+  });
+
+  it('skal vise godkjenningsskjemaet skrivebeskyttet for ansvarlig saksbehandler i FVED', async () => {
+    const lagre = vi.fn();
+    render(<FatterVedtakSomSaksbehandler onSubmit={lagre} />);
+
+    const godkjent = (await screen.findAllByRole('radio', { name: 'Godkjent' }))[0]!;
+    await userEvent.click(godkjent);
+    expect(godkjent).not.toBeChecked();
+
+    const vurderPåNytt = screen.getAllByRole('radio', { name: 'Vurder på nytt' })[0]!;
+    await userEvent.click(vurderPåNytt);
+    expect(vurderPåNytt).not.toBeChecked();
+    expect(screen.queryByText('Årsak til retur')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Godkjenn vedtaket' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Send til saksbehandler' })).toBeDisabled();
+    expect(lagre).not.toHaveBeenCalled();
   });
 });

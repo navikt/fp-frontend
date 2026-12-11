@@ -14,45 +14,13 @@ import type {
 } from '@navikt/fp-types';
 import type { FatterVedtakAp } from '@navikt/fp-types-avklar-aksjonspunkter';
 
-import { type AksjonspunktGodkjenningData } from './components/AksjonspunktGodkjenningFieldArray';
-import { type FormValues, TotrinnskontrollBeslutterForm } from './components/TotrinnskontrollBeslutterForm';
+import { TotrinnskontrollBeslutterForm } from './components/TotrinnskontrollBeslutterForm';
 import { TotrinnskontrollSaksbehandlerPanel } from './components/TotrinnskontrollSaksbehandlerPanel';
+import type { AksjonspunktBeslutterVurdering,FatterVedtakFormValues } from './types/formValues';
 
 import messages from '../i18n/nb_NO.json';
 
 const intl = createIntl(messages);
-
-const sorterteSkjermlenkeCodesForTilbakekreving: SkjermlenkeTypeFpTilbake[] = [
-  'FAKTA_OM_FEILUTBETALING',
-  'FORELDELSE',
-  'TILBAKEKREVING',
-  'VEDTAK',
-];
-
-const getArsaker = (apData: AksjonspunktGodkjenningData): VurderÅrsakFpSak[] => {
-  const arsaker = new Array<VurderÅrsakFpSak>();
-  if (apData.feilFakta) {
-    arsaker.push('FEIL_FAKTA');
-  }
-  if (apData.feilLov) {
-    arsaker.push('FEIL_LOV');
-  }
-  if (apData.feilSkjønn) {
-    arsaker.push('SKJØNN');
-  }
-  if (apData.feilUtredning) {
-    arsaker.push('UTREDNING');
-  }
-  if (apData.feilSaksflyt) {
-    arsaker.push('SAKSFLYT');
-  }
-  if (apData.feilBegrunnelse) {
-    arsaker.push('BEGRUNNELSE');
-  }
-  return arsaker;
-};
-const finnFaktaOmBeregningTilfeller = (alleKodeverk: AlleKodeverk | AlleKodeverkTilbakekreving) =>
-  'FaktaOmBeregningTilfelle' in alleKodeverk ? alleKodeverk['FaktaOmBeregningTilfelle'] : [];
 
 type ApData = {
   fatterVedtakAksjonspunktDto: {
@@ -72,8 +40,8 @@ interface Props {
     behandlingLocation: Location,
     skjermlenkeCode: SkjermlenkeType | SkjermlenkeTypeFpTilbake,
   ) => Location | undefined;
-  beslutterFormData?: FormValues;
-  setBeslutterFormData: (data?: FormValues) => void;
+  beslutterFormData?: FatterVedtakFormValues;
+  setBeslutterFormData: (data?: FatterVedtakFormValues) => void;
 }
 
 export const TotrinnskontrollSakIndex = ({
@@ -89,7 +57,7 @@ export const TotrinnskontrollSakIndex = ({
 }: Props) => {
   const erTilbakekreving = 'BT-007' === behandling.type || 'BT-009' === behandling.type;
 
-  const submitHandler = (values: FormValues) => {
+  const submitHandler = (values: FatterVedtakFormValues) => {
     const aksjonspunktGodkjenningDtos = values.aksjonspunktGodkjenning.map(apData => ({
       aksjonspunktKode: apData.aksjonspunktKode,
       godkjent: !!apData.totrinnskontrollGodkjent,
@@ -164,3 +132,36 @@ export const TotrinnskontrollSakIndex = ({
     </RawIntlProvider>
   );
 };
+
+const sorterteSkjermlenkeCodesForTilbakekreving: SkjermlenkeTypeFpTilbake[] = [
+  'FAKTA_OM_FEILUTBETALING',
+  'FORELDELSE',
+  'TILBAKEKREVING',
+  'VEDTAK',
+];
+
+const getArsaker = (apData: AksjonspunktBeslutterVurdering): VurderÅrsakFpSak[] => {
+  const arsaker = new Array<VurderÅrsakFpSak>();
+  if (apData.feilFakta) {
+    arsaker.push('FEIL_FAKTA');
+  }
+  if (apData.feilLov) {
+    arsaker.push('FEIL_LOV');
+  }
+  if (apData.feilSkjønn) {
+    arsaker.push('SKJØNN');
+  }
+  if (apData.feilUtredning) {
+    arsaker.push('UTREDNING');
+  }
+  if (apData.feilSaksflyt) {
+    arsaker.push('SAKSFLYT');
+  }
+  if (apData.feilBegrunnelse) {
+    arsaker.push('BEGRUNNELSE');
+  }
+  return arsaker;
+};
+
+const finnFaktaOmBeregningTilfeller = (alleKodeverk: AlleKodeverk | AlleKodeverkTilbakekreving) =>
+  'FaktaOmBeregningTilfelle' in alleKodeverk ? alleKodeverk['FaktaOmBeregningTilfelle'] : [];
