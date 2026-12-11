@@ -144,26 +144,17 @@ export const CardSelect = ({
       return;
     }
 
-    event.preventDefault();
-
+    // Med lukket meny skal Home, End, PageUp og PageDown rulle siden som vanlig.
     if (!erMenyÅpen) {
-      switch (event.key) {
-        case 'ArrowDown':
-        case 'ArrowUp':
-          fokusIndexRef.current = valgtIndex;
-          break;
-        case 'Home':
-          fokusIndexRef.current = 0;
-          break;
-        case 'End':
-          fokusIndexRef.current = options.length - 1;
-          break;
-        default:
-          return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        fokusIndexRef.current = valgtIndex;
+        onOpenChange(true);
       }
-      onOpenChange(true);
       return;
     }
+
+    event.preventDefault();
 
     const rader = Array.from(listeRef.current?.children ?? []);
     if (rader.length === 0) {

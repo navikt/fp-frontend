@@ -151,8 +151,6 @@ describe('CardSelect', () => {
   it.each([
     { tast: '{ArrowDown}', valg: 'Valg 3' },
     { tast: '{ArrowUp}', valg: 'Valg 3' },
-    { tast: '{Home}', valg: 'Valg 1' },
-    { tast: '{End}', valg: 'Valg 10' },
   ])('skal åpne listen med $tast og fokusere $valg', async ({ tast, valg }) => {
     render(<Default options={mangeValg} value="3" />);
     screen.getByRole('button', { name: 'Valg 3' }).focus();
@@ -162,15 +160,14 @@ describe('CardSelect', () => {
     expect(within(screen.getByRole('list')).getByRole('button', { name: valg })).toHaveFocus();
   });
 
-  it('skal ikke åpne en lukket liste med PageUp eller PageDown', async () => {
+  it.each(['Home', 'End', 'PageUp', 'PageDown'])('skal ikke åpne en lukket liste eller hindre rulling med %s', key => {
     render(<Default options={mangeValg} value="3" />);
     const utløser = screen.getByRole('button', { name: 'Valg 3' });
-    utløser.focus();
 
-    await userEvent.keyboard('{PageUp}{PageDown}');
+    const ikkeHindret = fireEvent.keyDown(utløser, { key });
 
+    expect(ikkeHindret).toBe(true);
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
-    expect(utløser).toHaveFocus();
   });
 
   it('skal bli stående på første valg med pil opp', async () => {
