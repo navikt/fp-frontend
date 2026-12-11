@@ -168,7 +168,7 @@ export const FagsakProfileIndex = ({
           <Navigate to={findPathToBehandling(fagsak.saksnummer, location, fagsakData.getAlleBehandlinger())} />
         )}
         {!shouldRedirectToBehandlinger && (
-          <HStack justify="space-between" align="start">
+          <HStack justify="space-between" align="start" wrap={false}>
             <div>
               <FagsakProfilSakIndex
                 saksnummer={fagsak.saksnummer}
@@ -184,7 +184,7 @@ export const FagsakProfileIndex = ({
               errorMessageCallback={addErrorMessage}
               errorMessage={intl.formatMessage({ id: 'ErrorBoundary.Error' }, { name: 'Meny' })}
             >
-              <VStack gap="space-12">
+              <VStack gap="space-12" align="end" className="min-w-0">
                 <BehandlingMenuIndex
                   fagsakData={fagsakData}
                   behandlingUuid={behandlingUuid}
@@ -192,11 +192,13 @@ export const FagsakProfileIndex = ({
                   hentOgSettBehandling={hentOgSettBehandling}
                   behandling={behandling}
                 />
-                <ReservasjonsstatusPanel
-                  saksnummer={fagsak.saksnummer}
-                  behandlingUuid={behandlingUuid}
-                  kanVeilede={innloggetBruker.kanVeilede}
-                />
+                <div className="-ml-16 self-stretch">
+                  <ReservasjonsstatusPanel
+                    saksnummer={fagsak.saksnummer}
+                    behandlingUuid={behandlingUuid}
+                    kanVeilede={innloggetBruker.kanVeilede}
+                  />
+                </div>
               </VStack>
             </ErrorBoundary>
           </HStack>

@@ -149,6 +149,39 @@ export const BehandlingErValgt = meta.story({
   },
 });
 
+export const ReservertAvAnnenSaksbehandler = meta.story({
+  decorators: [
+    Story => (
+      <div className="w-140 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    fagsakData: new FagsakData({ ...FAGSAK, dekningsgrad: 100 }),
+    behandlingUuid: '1',
+  },
+  beforeEach({ msw }) {
+    const oppgave = oppgaverForFagsaker[0]!;
+    msw.use(
+      http.get(LosUrl.OPPGAVER_FOR_FAGSAKER, () =>
+        HttpResponse.json([
+          {
+            ...oppgave,
+            saksnummer: FAGSAK.saksnummer,
+            behandlingId: '1',
+            reservasjonStatus: {
+              ...oppgave.reservasjonStatus,
+              erReservertAvInnloggetBruker: false,
+              reservertAvNavn: 'Anne Marie Johansen Berg Kristiansen',
+            },
+          },
+        ]),
+      ),
+    );
+  },
+});
+
 export const BehandlingErIkkeValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
