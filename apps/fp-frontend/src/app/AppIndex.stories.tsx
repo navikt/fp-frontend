@@ -1,6 +1,5 @@
 import { MemoryRouter } from 'react-router';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse, type JsonBodyType } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
 
@@ -8,6 +7,7 @@ import { RestApiErrorProvider } from '@navikt/fp-app-felles';
 import { LosUrl } from '@navikt/fp-los-saksbehandler';
 import { alleKodeverk, alleKodeverkTilbakekreving } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import {
   alleInntektsmeldinger,
   arbeidInntektsmelding,
@@ -115,7 +115,7 @@ const HANDLERS = [
   ].map(link => http.all(encodeURI(getCleanUrlString(wrapUrl(link.href))), getMockResponse(link.rel))),
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'AppIndex',
   component: AppIndexWrapper,
   parameters: {
@@ -131,14 +131,10 @@ const meta = {
       </MemoryRouter>
     );
   },
-} satisfies Meta<typeof AppIndexWrapper>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(...HANDLERS);
   },
-};
+});

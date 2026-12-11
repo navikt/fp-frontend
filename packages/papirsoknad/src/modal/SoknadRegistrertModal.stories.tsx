@@ -1,20 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { withRouter } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { SoknadRegistrertModal } from './SoknadRegistrertModal';
 
-const meta = {
+const meta = preview.meta({
   component: SoknadRegistrertModal,
   decorators: [withRouter],
-} satisfies Meta<typeof SoknadRegistrertModal>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     isOpen: true,
   },
-};
+});

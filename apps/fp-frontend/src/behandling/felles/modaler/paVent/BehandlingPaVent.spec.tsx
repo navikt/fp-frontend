@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './BehandlingPaVent.stories';
 
-const { BehandlingSattPåVent, BehandlingSattManueltPåVent } = composeStories(stories);
+const { BehandlingSattPåVent, BehandlingSattManueltPåVent } = stories;
 
 describe('BehandlingPaVent', () => {
   it('skal vise at behandling er satt på vent', async () => {
@@ -20,7 +19,7 @@ describe('BehandlingPaVent', () => {
     const åpneSøkeside = vi.fn();
 
     await BehandlingSattManueltPåVent.run({
-      args: { ...BehandlingSattManueltPåVent.args, opneSokeside: åpneSøkeside },
+      args: { ...BehandlingSattManueltPåVent.composed.args, opneSokeside: åpneSøkeside },
     });
 
     expect(await screen.findByText('Behandlingen er satt på vent')).toBeInTheDocument();

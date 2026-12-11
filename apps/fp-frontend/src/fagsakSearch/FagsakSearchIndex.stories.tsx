@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -8,6 +7,7 @@ import { alleKodeverk, withQueryClient, withRouter } from '@navikt/fp-storybook-
 import type { FagsakEnkel } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../.storybook/preview';
 import { initFetchFpsak } from '../../.storybook/testdata';
 import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../data/fagsakApi';
 import { FagsakSearchIndex } from './FagsakSearchIndex';
@@ -41,7 +41,7 @@ const FAGSAK_2 = {
 
 const FAGSAKER = [FAGSAK_1, FAGSAK_2];
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/FagsakSearchIndex',
   decorators: [withRouter, withQueryClient],
   component: FagsakSearchIndex,
@@ -62,9 +62,6 @@ const meta = {
 
     return kodeverk ? <FagsakSearchIndex /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof FagsakSearchIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

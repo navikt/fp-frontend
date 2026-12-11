@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -12,13 +11,13 @@ const {
   OverstyringForForutgåendeMedlemskap,
   OverstyrtAksjonspunktSomErBekreftet,
   OverstyringAvOpptjeningUtenAktivitetSomKanGiOpptjening,
-} = composeStories(stories);
+} = stories;
 
 describe('VilkarresultatMedOverstyringProsessIndex', () => {
   it('skal ikke kunne overstyre opptjeningsvilkåret til oppfylt uten aktivitet som kan gi opptjening', async () => {
     const lagre = vi.fn();
 
-    render(<OverstyringAvOpptjeningUtenAktivitetSomKanGiOpptjening submitCallback={lagre} />);
+    render(<OverstyringAvOpptjeningUtenAktivitetSomKanGiOpptjening.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Opptjening')).toBeInTheDocument();
 
@@ -39,7 +38,7 @@ describe('VilkarresultatMedOverstyringProsessIndex', () => {
   it('skal overstyre og fylle ut fødselsvilkåret ikke er oppfylt og så lagre', async () => {
     const lagre = vi.fn();
 
-    render(<OverstyringspanelForFødsel submitCallback={lagre} />);
+    render(<OverstyringspanelForFødsel.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fødsel')).toBeInTheDocument();
     expect(screen.getByText('Vilkåret er oppfylt')).toBeInTheDocument();
@@ -71,7 +70,7 @@ describe('VilkarresultatMedOverstyringProsessIndex', () => {
   });
 
   it('skal overstyre og så avbryte', async () => {
-    render(<OverstyringspanelForFødsel />);
+    render(<OverstyringspanelForFødsel.Component />);
 
     expect(await screen.findByText('Fødsel')).toBeInTheDocument();
 
@@ -87,7 +86,7 @@ describe('VilkarresultatMedOverstyringProsessIndex', () => {
   it('skal overstyre og fylle ut medlemskapsvilkåret ikke er oppfylt og så lagre', async () => {
     const lagre = vi.fn();
 
-    render(<OverstyringspanelForMedlemskap submitCallback={lagre} />);
+    render(<OverstyringspanelForMedlemskap.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Medlemskap')).toBeInTheDocument();
     expect(screen.getByText('Vilkåret er oppfylt')).toBeInTheDocument();
@@ -127,7 +126,7 @@ describe('VilkarresultatMedOverstyringProsessIndex', () => {
   });
 
   it('skal overstyre et vilkår på nytt etter at det allerede er overstyrt og bekreftet', async () => {
-    render(<OverstyrtAksjonspunktSomErBekreftet />);
+    render(<OverstyrtAksjonspunktSomErBekreftet.Component />);
 
     expect(await screen.findByText('Fødsel')).toBeInTheDocument();
     expect(screen.getByText('Vilkåret er avslått')).toBeInTheDocument();
@@ -139,7 +138,7 @@ describe('VilkarresultatMedOverstyringProsessIndex', () => {
   it('skal sende innflyttingsdato som medlemFom for forutgående medlemskap', async () => {
     const lagre = vi.fn();
 
-    render(<OverstyringForForutgåendeMedlemskap submitCallback={lagre} />);
+    render(<OverstyringForForutgåendeMedlemskap.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Medlemskap')).toBeInTheDocument();
 

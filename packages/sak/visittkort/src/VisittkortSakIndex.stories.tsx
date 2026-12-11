@@ -1,9 +1,9 @@
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import type { Meta, StoryObj } from '@storybook/react';
 import dayjs from 'dayjs';
 
 import type { Person } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { VisittkortSakIndex } from './VisittkortSakIndex';
 
 const fagsakPersonFar: Person = {
@@ -28,31 +28,28 @@ const fagsakPersonMor: Person = {
   språkkode: 'NB',
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-visittkort',
   component: VisittkortSakIndex,
-} satisfies Meta<typeof VisittkortSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const UtenAnnenPart: Story = {
+export const UtenAnnenPart = meta.story({
   args: {
     erMor: false,
     bruker: fagsakPersonFar,
   },
-};
+});
 
-export const PersonopplysningerForBeggeParter: Story = {
+export const PersonopplysningerForBeggeParter = meta.story({
   args: {
     erMor: false,
     bruker: fagsakPersonFar,
     annenPart: fagsakPersonMor,
     lenkeTilAnnenPart: 'testlenke til annen part',
   },
-};
+});
 
-export const PersonopplysningerForBeggeParterMedLangtNavn: Story = {
+export const PersonopplysningerForBeggeParterMedLangtNavn = meta.story({
   args: {
     erMor: false,
     annenPart: { ...fagsakPersonMor, navn: 'Klara Kuuuuuuuuuuu' },
@@ -62,34 +59,34 @@ export const PersonopplysningerForBeggeParterMedLangtNavn: Story = {
     },
     lenkeTilAnnenPart: 'testlenke til annen part',
   },
-};
+});
 
-export const MedDiskresjonskodeOgDødAnnenpart: Story = {
+export const MedDiskresjonskodeOgDødAnnenpart = meta.story({
   args: {
     erMor: false,
     bruker: { ...fagsakPersonFar, diskresjonskode: 'SPSF' },
     annenPart: { ...fagsakPersonMor, dødsdato: '2024-02-01' },
     lenkeTilAnnenPart: 'testlenke til annen part',
   },
-};
+});
 
-export const ForAnnenPartDerAktørIdErUkjent: Story = {
+export const ForAnnenPartDerAktørIdErUkjent = meta.story({
   args: {
     erMor: true,
     bruker: fagsakPersonMor,
     annenPart: { ...fagsakPersonFar, aktørId: undefined },
     lenkeTilAnnenPart: 'testlenke til annen part',
   },
-};
+});
 
-export const MedVergeOgBrukerUnder18: Story = {
+export const MedVergeOgBrukerUnder18 = meta.story({
   args: {
     harVergeIÅpenBehandling: true,
     bruker: { ...fagsakPersonMor, fødselsdato: dayjs().subtract(17, 'years').format(ISO_DATE_FORMAT) },
   },
-};
+});
 
-export const FarSomSøkerMedVergeOgMorSomAnnenPart: Story = {
+export const FarSomSøkerMedVergeOgMorSomAnnenPart = meta.story({
   args: {
     erMor: false,
     harVergeIÅpenBehandling: true,
@@ -97,9 +94,9 @@ export const FarSomSøkerMedVergeOgMorSomAnnenPart: Story = {
     annenPart: fagsakPersonMor,
     lenkeTilAnnenPart: 'testlenke til annen part',
   },
-};
+});
 
-export const FamilieMedFødtBarn: Story = {
+export const FamilieMedFødtBarn = meta.story({
   args: {
     erMor: true,
     bruker: fagsakPersonMor,
@@ -110,9 +107,9 @@ export const FamilieMedFødtBarn: Story = {
       antallBarn: 1,
     },
   },
-};
+});
 
-export const FamilieMedDødfødtBarn: Story = {
+export const FamilieMedDødfødtBarn = meta.story({
   args: {
     erMor: true,
     bruker: fagsakPersonMor,
@@ -123,9 +120,9 @@ export const FamilieMedDødfødtBarn: Story = {
       antallBarn: 1,
     },
   },
-};
+});
 
-export const FamilieMedTermin: Story = {
+export const FamilieMedTermin = meta.story({
   args: {
     erMor: true,
     bruker: fagsakPersonMor,
@@ -136,9 +133,9 @@ export const FamilieMedTermin: Story = {
       antallBarn: 1,
     },
   },
-};
+});
 
-export const FamilieMedOmsorgovertakelse: Story = {
+export const FamilieMedOmsorgovertakelse = meta.story({
   args: {
     erMor: true,
     bruker: fagsakPersonMor,
@@ -149,9 +146,9 @@ export const FamilieMedOmsorgovertakelse: Story = {
       antallBarn: 1,
     },
   },
-};
+});
 
-export const FamilieMedAdopsjon: Story = {
+export const FamilieMedAdopsjon = meta.story({
   args: {
     erMor: true,
     bruker: fagsakPersonMor,
@@ -162,4 +159,4 @@ export const FamilieMedAdopsjon: Story = {
       antallBarn: 2,
     },
   },
-};
+});

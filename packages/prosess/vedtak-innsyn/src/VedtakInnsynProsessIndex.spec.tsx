@@ -1,17 +1,16 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './VedtakInnsynProsessIndex.stories';
 
-const { PanelForInnvilgetVedtak, PanelForAvvistVedtak, PanelForAvvistVedtakReadonly } = composeStories(stories);
+const { PanelForInnvilgetVedtak, PanelForAvvistVedtak, PanelForAvvistVedtakReadonly } = stories;
 
 describe('VedtakInnsynProsessIndex', () => {
   it('skal forhåndsvise og så bekrefte innvilget vedtak', async () => {
     const lagre = vi.fn();
     const forhåndsvise = vi.fn();
 
-    render(<PanelForInnvilgetVedtak submitCallback={lagre} previewCallback={forhåndsvise} />);
+    render(<PanelForInnvilgetVedtak.Component submitCallback={lagre} previewCallback={forhåndsvise} />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Resultat')).toBeInTheDocument();
@@ -46,7 +45,7 @@ describe('VedtakInnsynProsessIndex', () => {
     const lagre = vi.fn();
     const forhåndsvise = vi.fn();
 
-    render(<PanelForAvvistVedtak submitCallback={lagre} previewCallback={forhåndsvise} />);
+    render(<PanelForAvvistVedtak.Component submitCallback={lagre} previewCallback={forhåndsvise} />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Resultat')).toBeInTheDocument();
@@ -79,7 +78,7 @@ describe('VedtakInnsynProsessIndex', () => {
   it('skal vise avslått panel i readonly etter at behandling er avsluttet', async () => {
     const forhåndsvise = vi.fn();
 
-    render(<PanelForAvvistVedtakReadonly previewCallback={forhåndsvise} />);
+    render(<PanelForAvvistVedtakReadonly.Component previewCallback={forhåndsvise} />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Resultat')).toBeInTheDocument();

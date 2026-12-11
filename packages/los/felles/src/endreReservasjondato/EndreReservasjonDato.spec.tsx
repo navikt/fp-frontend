@@ -1,15 +1,14 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as api from '../api/fplosFellesApi';
 import * as stories from './EndreReservasjonDato.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('EndreReservasjonDato', () => {
   it('skal vise ukedag og dato for reservertTilTidspunkt', async () => {
-    await Default.run({ args: { ...Default.args, reservertTilTidspunkt: '2026-01-15' } });
+    await Default.run({ args: { ...Default.composed.args, reservertTilTidspunkt: '2026-01-15' } });
 
     expect(await screen.findByText('Torsdag')).toBeInTheDocument();
     expect(screen.getByText('15.01.2026')).toBeInTheDocument();
@@ -21,7 +20,7 @@ describe('EndreReservasjonDato', () => {
 
     const spy = vi.spyOn(api, 'endreReservasjon');
 
-    await Default.run({ args: { ...Default.args, reservertTilTidspunkt: '2026-01-18' } });
+    await Default.run({ args: { ...Default.composed.args, reservertTilTidspunkt: '2026-01-18' } });
 
     await userEvent.click(screen.getByTitle('Åpne datovelger'));
     const datoKnapp = await screen.findByRole('button', { name: 'mandag 12' });

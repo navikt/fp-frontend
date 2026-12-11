@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -14,6 +13,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../../.storybook/preview';
 import { fagsakFullFpsak, initFetchFpsak, initFetchFptilbake } from '../../../.storybook/testdata';
 import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../../data/fagsakApi';
 import { UtvidEllerMinskKnapp } from '../UtvidEllerMinskKnapp';
@@ -32,7 +32,7 @@ const getHref = (rel: string) =>
     ),
   );
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/HistorikkIndex',
   decorators: [withIntl, withRouter, withQueryClient],
   component: HistorikkIndex,
@@ -64,14 +64,11 @@ const meta = {
 
     return kodeverk ? <HistorikkIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof HistorikkIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     behandlingUuid: 'a47091ce-638c-403a-8ef9-b4419b4d4313',
     historikkinnslagFpSak: fagsakFullFpsak.historikkinnslag,
   },
-};
+});

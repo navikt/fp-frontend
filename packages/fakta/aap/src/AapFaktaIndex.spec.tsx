@@ -1,14 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './AapFaktaIndex.stories';
 
-const { ÅpentAksjonspunkt, LøstAksjonspunkt } = composeStories(stories);
+const { ÅpentAksjonspunkt, LøstAksjonspunkt } = stories;
 
 describe('AapFaktaIndex', () => {
   it('skal vise hjelpetekst og skjema når aksjonspunktet er åpent', async () => {
-    render(<ÅpentAksjonspunkt />);
+    render(<ÅpentAksjonspunkt.Component />);
 
     expect(
       await screen.findByText(
@@ -21,7 +20,7 @@ describe('AapFaktaIndex', () => {
   it('skal gi valideringsfeil og sende korrekte verdier ved submit når checkbox er huket av', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<ÅpentAksjonspunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonspunkt.Component submitCallback={lagre} />);
 
     await screen.findByText('Bekreft og fortsett');
 
@@ -40,7 +39,7 @@ describe('AapFaktaIndex', () => {
   });
 
   it('skal vise utfylt skjema i lesetilstand når aksjonspunktet er løst', async () => {
-    render(<LøstAksjonspunkt />);
+    render(<LøstAksjonspunkt.Component />);
 
     expect(await screen.findByText('Beregningen er korrekt, fortsett behandlingen')).toBeInTheDocument();
     expect(screen.getByRole('checkbox')).toBeChecked();

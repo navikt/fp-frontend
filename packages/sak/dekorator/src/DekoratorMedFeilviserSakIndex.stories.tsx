@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
+import preview from '../.storybook/preview';
 import { DekoratorMedFeilviserSakIndex } from './DekoratorMedFeilviserSakIndex';
 
 import '@navikt/ft-plattform-komponenter/dist/style.css';
 import '@navikt/ft-ui-komponenter/dist/style.css';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-dekoratør',
   component: DekoratorMedFeilviserSakIndex,
   parameters: {
@@ -39,14 +39,12 @@ const meta = {
 
     return <DekoratorMedFeilviserSakIndex {...args} fjernFeilmeldinger={fjernFeilmeldinger} />;
   },
-} satisfies Meta<typeof DekoratorMedFeilviserSakIndex>;
-export default meta;
+});
 
 const melding =
   'Noe feilet. Feilen kan være forbigående. Prøv og behandle saken litt senere. Om feilen oppstår igjen meld den inn via porten.';
-type Story = StoryObj<typeof meta>;
 
-export const UtenFeilmeldinger: Story = {
+export const UtenFeilmeldinger = meta.story({
   args: {
     feilmeldinger: [],
     interneLenker: [
@@ -55,9 +53,9 @@ export const UtenFeilmeldinger: Story = {
       },
     ],
   },
-};
+});
 
-export const MedFeilmeldinger: Story = {
+export const MedFeilmeldinger = meta.story({
   args: {
     feilmeldinger: [
       {
@@ -68,9 +66,9 @@ export const MedFeilmeldinger: Story = {
       },
     ],
   },
-};
+});
 
-export const MedFeilmeldingDetaljer: Story = {
+export const MedFeilmeldingDetaljer = meta.story({
   args: {
     feilmeldinger: [
       {
@@ -82,9 +80,9 @@ export const MedFeilmeldingDetaljer: Story = {
       },
     ],
   },
-};
+});
 
-export const MedNøstaFeilmeldingDetaljer: Story = {
+export const MedNøstaFeilmeldingDetaljer = meta.story({
   args: {
     feilmeldinger: [
       {
@@ -100,9 +98,9 @@ export const MedNøstaFeilmeldingDetaljer: Story = {
       },
     ],
   },
-};
+});
 
-export const MedFeilmeldingDetaljerSomErTekst: Story = {
+export const MedFeilmeldingDetaljerSomErTekst = meta.story({
   args: {
     feilmeldinger: [
       {
@@ -111,9 +109,9 @@ export const MedFeilmeldingDetaljerSomErTekst: Story = {
       },
     ],
   },
-};
+});
 
-export const MedReellFeilmeldingMedStacktrace: Story = {
+export const MedReellFeilmeldingMedStacktrace = meta.story({
   args: {
     feilmeldinger: [
       {
@@ -135,9 +133,9 @@ export const MedReellFeilmeldingMedStacktrace: Story = {
       },
     ],
   },
-};
+});
 
-export const Juledekor: Story = {
+export const Juledekor = meta.story({
   args: {
     feilmeldinger: [],
     dato: new Date(2026, 11, 6),
@@ -149,4 +147,4 @@ export const Juledekor: Story = {
   render: function Render({ dato, ...args }) {
     return <DekoratorMedFeilviserSakIndex {...args} dato={dato ? new Date(dato) : undefined} />;
   },
-};
+});

@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -10,13 +9,13 @@ const {
   AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg,
   OverstyringSkalVæreMuligHvisDetForeliggerEnTidligereVurderingMedRegistrertePerioder,
   OverstyringSkalIkkeVæreTilgjengligHvisDetForeliggerAksjonspunktSomKanLøsesEllerEndres,
-} = composeStories(stories);
+} = stories;
 
 describe('UttakFaktaEøsIndex', () => {
   it('skal få aksjonspunkt uten eksisterende perioder og kan bekrefte AP uten å legge til noen perioder', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg submitCallback={lagre} />);
+    render(<AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak til annen forelder i EØS')).toBeInTheDocument();
     expect(screen.getByText('Perioder')).toBeInTheDocument();
@@ -34,7 +33,7 @@ describe('UttakFaktaEøsIndex', () => {
   it('aksjonspunkt skal initielt ikke ha perioder registrert og saksbehandler kan bekrefte AP uten å legge til noen perioder', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg submitCallback={lagre} />);
+    render(<AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak til annen forelder i EØS')).toBeInTheDocument();
     expect(screen.getByText('Perioder')).toBeInTheDocument();
@@ -73,7 +72,7 @@ describe('UttakFaktaEøsIndex', () => {
 
   it('skal vise eksisterende perioder og kunne slette periode', async () => {
     const lagre = vi.fn(() => Promise.resolve());
-    render(<ÅpentAksjonspunktMedPerioder submitCallback={lagre} />);
+    render(<ÅpentAksjonspunktMedPerioder.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak til annen forelder i EØS')).toBeInTheDocument();
     expect(screen.queryByText('Ingen perioder lagt til.')).not.toBeInTheDocument();
@@ -109,7 +108,7 @@ describe('UttakFaktaEøsIndex', () => {
   it('skal bare slette valgt periode når flere perioder har samme fom', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<ÅpentAksjonspunktMedPerioderSomDelerSammeFom submitCallback={lagre} />);
+    render(<ÅpentAksjonspunktMedPerioderSomDelerSammeFom.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak til annen forelder i EØS')).toBeInTheDocument();
 
@@ -135,12 +134,12 @@ describe('UttakFaktaEøsIndex', () => {
   });
 
   it('skal ikke endre rekkefølgen i input-arrayet når periodene sorteres for visning', async () => {
-    const perioder = (ÅpentAksjonspunktMedPerioder.args.annenForelderUttakEøs ?? []).map(periode => ({
+    const perioder = ÅpentAksjonspunktMedPerioder.composed.args.annenForelderUttakEøs.map(periode => ({
       ...periode,
     }));
     const originalRekkefølge = perioder.map(({ fom, tom }) => `${fom}-${tom}`);
 
-    render(<ÅpentAksjonspunktMedPerioder annenForelderUttakEøs={perioder} />);
+    render(<ÅpentAksjonspunktMedPerioder.Component annenForelderUttakEøs={perioder} />);
 
     expect(await screen.findByText('Fakta om uttak til annen forelder i EØS')).toBeInTheDocument();
     expect(perioder.map(({ fom, tom }) => `${fom}-${tom}`)).toEqual(originalRekkefølge);
@@ -149,7 +148,7 @@ describe('UttakFaktaEøsIndex', () => {
   it('skal få feilmelding hvis en legger til overlappende perioder, rydder opp i overlapper og sender inn', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg submitCallback={lagre} />);
+    render(<AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak til annen forelder i EØS')).toBeInTheDocument();
     expect(screen.getByText('Perioder')).toBeInTheDocument();
@@ -230,7 +229,9 @@ describe('UttakFaktaEøsIndex', () => {
     const lagre = vi.fn(() => Promise.resolve());
 
     render(
-      <OverstyringSkalVæreMuligHvisDetForeliggerEnTidligereVurderingMedRegistrertePerioder submitCallback={lagre} />,
+      <OverstyringSkalVæreMuligHvisDetForeliggerEnTidligereVurderingMedRegistrertePerioder.Component
+        submitCallback={lagre}
+      />,
     );
 
     expect(await screen.findByText('Fakta om uttak til annen forelder i EØS')).toBeInTheDocument();
@@ -260,7 +261,9 @@ describe('UttakFaktaEøsIndex', () => {
   it('overstyring knapp skal ikke være tilgjenglig hvis det foreligger et aktivt aksjonspunkt', async () => {
     const lagre = vi.fn(() => Promise.resolve());
     render(
-      <OverstyringSkalIkkeVæreTilgjengligHvisDetForeliggerAksjonspunktSomKanLøsesEllerEndres submitCallback={lagre} />,
+      <OverstyringSkalIkkeVæreTilgjengligHvisDetForeliggerAksjonspunktSomKanLøsesEllerEndres.Component
+        submitCallback={lagre}
+      />,
     );
 
     expect(await screen.findByText('Fakta om uttak til annen forelder i EØS')).toBeInTheDocument();

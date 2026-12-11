@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './OppgaveHandlingerMenu.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('OppgaveHandlingerMenu', () => {
   it('skal vise tre meny-knapper for reserverte oppgaver', async () => {

@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
@@ -11,6 +10,7 @@ import {
   type SakslisteDto,
 } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { LosUrl } from './data/fplosSaksbehandlerApi';
 import { SaksbehandlerIndex } from './SaksbehandlerIndex';
 
@@ -173,7 +173,7 @@ const BEHANDLEDE_OPPGAVER = [
   } satisfies OppgaveDtoMedStatus,
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'SaksbehandlerIndex',
   decorators: [withQueryClient],
   component: SaksbehandlerIndex,
@@ -215,12 +215,9 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta<typeof SaksbehandlerIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     setLosErIkkeTilgjengelig: action('setLosErIkkeTilgjengelig'),
     åpneFagsak: action('åpneFagsak'),
@@ -233,4 +230,4 @@ export const Default: Story = {
       navn: 'Test Testesen',
     } satisfies NavAnsatt,
   },
-};
+});

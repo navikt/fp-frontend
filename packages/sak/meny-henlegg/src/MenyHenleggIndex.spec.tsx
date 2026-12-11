@@ -1,16 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './MenyHenleggIndex.stories';
 
 const { ForFørstegangssøknad, ForKlage, ForInnsyn, ForTilbakekreving, ForTilbakekrevingRevurdering, ForRevurdering } =
-  composeStories(stories);
+  stories;
 
 describe('MenyHenleggIndex', () => {
   it('skal velge henlegge behandling og så vise modal som viser at behandling er henlagt', async () => {
     const henleggBehandling = vi.fn(() => Promise.resolve());
-    render(<ForFørstegangssøknad henleggBehandling={henleggBehandling} />);
+    render(<ForFørstegangssøknad.Component henleggBehandling={henleggBehandling} />);
     expect(await screen.findAllByText('Henlegg behandling')).toHaveLength(2);
     expect(screen.getAllByText('Henlegg behandling')[1]!.closest('button')).toBeDisabled();
 
@@ -41,7 +40,7 @@ describe('MenyHenleggIndex', () => {
 
   it('skal lukke modal ved trykk på avbryt-knapp', async () => {
     const avbryt = vi.fn(() => Promise.resolve());
-    render(<ForFørstegangssøknad lukkModal={avbryt} />);
+    render(<ForFørstegangssøknad.Component lukkModal={avbryt} />);
     expect(await screen.findByText('Avbryt')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Avbryt'));
@@ -50,7 +49,7 @@ describe('MenyHenleggIndex', () => {
   });
 
   it('skal vise behandlingsresultat-typer for klage', async () => {
-    render(<ForKlage />);
+    render(<ForKlage.Component />);
     expect(await screen.findAllByText('Henlegg behandling')).toHaveLength(2);
 
     expect(screen.queryByText('Henlagt soknad trukket')).not.toBeInTheDocument();
@@ -62,7 +61,7 @@ describe('MenyHenleggIndex', () => {
   });
 
   it('skal vise behandlingsresultat-typer for innsyn', async () => {
-    render(<ForInnsyn />);
+    render(<ForInnsyn.Component />);
     expect(await screen.findAllByText('Henlegg behandling')).toHaveLength(2);
 
     expect(screen.queryByText('Henlagt soknad trukket')).not.toBeInTheDocument();
@@ -74,7 +73,7 @@ describe('MenyHenleggIndex', () => {
   });
 
   it('skal vise behandlingsresultat-typer for tilbakekreving', async () => {
-    render(<ForTilbakekreving />);
+    render(<ForTilbakekreving.Component />);
     expect(await screen.findAllByText('Henlegg behandling')).toHaveLength(2);
 
     expect(screen.queryByText('Henlagt soknad trukket')).not.toBeInTheDocument();
@@ -86,7 +85,7 @@ describe('MenyHenleggIndex', () => {
   });
 
   it('skal vise behandlingsresultat-typer for tilbakekreving revurdering', async () => {
-    render(<ForTilbakekrevingRevurdering />);
+    render(<ForTilbakekrevingRevurdering.Component />);
     expect(await screen.findAllByText('Henlegg behandling')).toHaveLength(2);
 
     expect(screen.queryByText('Henlagt soknad trukket')).not.toBeInTheDocument();
@@ -100,7 +99,7 @@ describe('MenyHenleggIndex', () => {
   });
 
   it('skal vise behandlingsresultat-typer for revurdering', async () => {
-    render(<ForRevurdering />);
+    render(<ForRevurdering.Component />);
     expect(await screen.findAllByText('Henlegg behandling')).toHaveLength(2);
 
     expect(screen.getByText('Søknaden er trukket')).toBeInTheDocument();
@@ -116,7 +115,7 @@ describe('MenyHenleggIndex', () => {
   it('skal vise lenke for forhåndsvisning når en har valgt årsak Søknaden er trukket', async () => {
     const forhandsvisHenleggBehandling = vi.fn(() => Promise.resolve());
 
-    render(<ForFørstegangssøknad forhandsvisHenleggBehandling={forhandsvisHenleggBehandling} />);
+    render(<ForFørstegangssøknad.Component forhandsvisHenleggBehandling={forhandsvisHenleggBehandling} />);
 
     expect(await screen.findAllByText('Henlegg behandling')).toHaveLength(2);
 
@@ -136,7 +135,7 @@ describe('MenyHenleggIndex', () => {
   it('skal ikke vise lenke for forhåndsvisning når en har valgt årsak Søknaden mangler', async () => {
     const forhandsvisHenleggBehandling = vi.fn(() => Promise.resolve());
 
-    render(<ForFørstegangssøknad forhandsvisHenleggBehandling={forhandsvisHenleggBehandling} />);
+    render(<ForFørstegangssøknad.Component forhandsvisHenleggBehandling={forhandsvisHenleggBehandling} />);
 
     expect(await screen.findAllByText('Henlegg behandling')).toHaveLength(2);
 

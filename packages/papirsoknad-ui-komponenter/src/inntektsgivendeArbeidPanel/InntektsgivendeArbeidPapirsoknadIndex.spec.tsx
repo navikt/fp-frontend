@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './InntektsgivendeArbeidPapirsoknadIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('InntektsgivendeArbeidPapirsoknadIndex', () => {
   it('skal fylle ut inntektsgivende arbeid i utland', async () => {

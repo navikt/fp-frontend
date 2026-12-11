@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { RhfForm } from '@navikt/ft-form-hooks';
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../../../data/fplosAvdelingslederApi';
 import { SorteringVelger } from './SorteringVelger';
 
@@ -15,7 +15,7 @@ import messages from '../../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/behandlingskoer/SorteringVelger',
   component: SorteringVelger,
   decorators: [withIntl, withQueryClient],
@@ -52,12 +52,9 @@ const meta = {
       <LoadingPanel />
     );
   },
-} satisfies Meta<typeof SorteringVelger>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const SorteringsvelgerNårMangeBehandlingstyperErValgt: Story = {
+export const SorteringsvelgerNårMangeBehandlingstyperErValgt = meta.story({
   args: {
     muligeSorteringer: [
       { sorteringType: 'BEHFRIST', feltType: 'DATO' },
@@ -65,9 +62,9 @@ export const SorteringsvelgerNårMangeBehandlingstyperErValgt: Story = {
       { sorteringType: 'FORSTONAD', feltType: 'DATO' },
     ],
   },
-};
+});
 
-export const SorteringsvelgerNårDynamiskPeriodeErValgt: Story = {
+export const SorteringsvelgerNårDynamiskPeriodeErValgt = meta.story({
   args: {
     muligeSorteringer: [
       { sorteringType: 'BEHFRIST', feltType: 'DATO' },
@@ -96,9 +93,9 @@ export const SorteringsvelgerNårDynamiskPeriodeErValgt: Story = {
       <LoadingPanel />
     );
   },
-};
+});
 
-export const SorteringsvelgerNårKunTilbakekrevingErValgt: Story = {
+export const SorteringsvelgerNårKunTilbakekrevingErValgt = meta.story({
   args: {
     muligeSorteringer: [
       { sorteringType: 'BEHFRIST', feltType: 'DATO' },
@@ -138,4 +135,4 @@ export const SorteringsvelgerNårKunTilbakekrevingErValgt: Story = {
       <LoadingPanel />
     );
   },
-};
+});

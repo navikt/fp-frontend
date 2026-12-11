@@ -1,7 +1,6 @@
 import { type ComponentProps } from 'react';
 
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
@@ -9,6 +8,7 @@ import { action } from 'storybook/actions';
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import { type OppgaveDto } from '@navikt/fp-types';
 
+import preview from '../../../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../../../data/fplosSaksbehandlerApi';
 import { ReservertOppgaveTabell } from './ReservertOppgaveTabell';
 
@@ -79,7 +79,7 @@ const RESERVERTE_OPPGAVER = [
   },
 ] satisfies OppgaveDto[];
 
-const meta = {
+const meta = preview.type<{ args: ComponentProps<typeof ReservertOppgaveTabell> }>().meta({
   title: 'behandlingskoer/ReservertOppgaveTabell',
   component: ReservertOppgaveTabell,
   decorators: [withIntl, withQueryClient],
@@ -92,12 +92,9 @@ const meta = {
     const alleKodeverk = useQuery(losKodeverkOptions()).data;
     return alleKodeverk ? <ReservertOppgaveTabell {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<ComponentProps<typeof ReservertOppgaveTabell>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
@@ -105,9 +102,9 @@ export const Default: Story = {
       http.get(LosUrl.RESERVERTE_OPPGAVER, () => HttpResponse.json(RESERVERTE_OPPGAVER)),
     );
   },
-};
+});
 
-export const TomOppgaveTabell: Story = {
+export const TomOppgaveTabell = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
@@ -115,7 +112,7 @@ export const TomOppgaveTabell: Story = {
       http.get(LosUrl.RESERVERTE_OPPGAVER, () => HttpResponse.json([])),
     );
   },
-};
+});
 
 const oppdatertId = (oppgaver: OppgaveDto[], idnumber: number): OppgaveDto[] => {
   return oppgaver.map(o => ({
@@ -124,7 +121,7 @@ const oppdatertId = (oppgaver: OppgaveDto[], idnumber: number): OppgaveDto[] => 
   }));
 };
 
-export const VisPagineringNårMerEnn15Oppgaver: Story = {
+export const VisPagineringNårMerEnn15Oppgaver = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
@@ -143,4 +140,4 @@ export const VisPagineringNårMerEnn15Oppgaver: Story = {
       ),
     );
   },
-};
+});

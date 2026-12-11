@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
 
 import * as stories from './BrevRedigeringModal.stories';
 
-const { MedOpprinneligHtml } = composeStories(stories);
+const { MedOpprinneligHtml } = stories;
 
 vi.hoisted(() => {
   Object.defineProperty(globalThis, 'matchMedia', {
@@ -28,7 +27,7 @@ describe('BrevRedigeringModal', () => {
   it('skal vise redigering av opprinnelig brev', async () => {
     const forhåndsvisBrev = vi.fn();
 
-    render(<MedOpprinneligHtml forhåndsvisBrev={forhåndsvisBrev} />);
+    render(<MedOpprinneligHtml.Component forhåndsvisBrev={forhåndsvisBrev} />);
 
     expect(await screen.findByText('Rediger brev')).toBeInTheDocument();
     expect(screen.getByText(/ØISTEIN SALAMANDER/)).toBeInTheDocument();

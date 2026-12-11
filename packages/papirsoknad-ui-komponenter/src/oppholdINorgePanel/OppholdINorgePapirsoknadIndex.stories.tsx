@@ -2,15 +2,15 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import type { OppholdINorgeFormValues } from './components/OppholdINorgePanel';
 import { OppholdINorgePapirsoknadIndex } from './OppholdINorgePapirsoknadIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/opphold-i-norge',
   component: OppholdINorgePapirsoknadIndex,
   parameters: {
@@ -42,20 +42,16 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof OppholdINorgePapirsoknadIndex>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const ForFodsel: Story = {
+export const ForFodsel = meta.story({
   args: {
     erAdopsjon: false,
   },
-};
+});
 
-export const ForAdopsjon: Story = {
+export const ForAdopsjon = meta.story({
   args: {
     erAdopsjon: true,
   },
-};
+});

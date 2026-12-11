@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './Home.stories';
 
-const { VisAktør, VisSøk, VisSideIkkeFunnet } = composeStories(stories);
+const { VisAktør, VisSøk, VisSideIkkeFunnet } = stories;
 
 describe('Home', () => {
   it('skal rendre aktør-panel', async () => {

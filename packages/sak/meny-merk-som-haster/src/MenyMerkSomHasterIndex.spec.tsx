@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './MenyMerkSomHasterIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 const finnKnapp = (tekst: string): HTMLButtonElement => {
   const knapp = screen.getByText(tekst).closest('button');
@@ -18,7 +17,7 @@ describe('MenyMerkSomHasterIndex', () => {
   it('skal vise modal og merke sak som haster', async () => {
     const merkSomHaster = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default merkSomHaster={merkSomHaster} lukkModal={lukkModal} />);
+    render(<Default.Component merkSomHaster={merkSomHaster} lukkModal={lukkModal} />);
 
     expect(await screen.findByText('Merk som haster?')).toBeInTheDocument();
 
@@ -31,7 +30,7 @@ describe('MenyMerkSomHasterIndex', () => {
   it('skal disable OK/Avbryt-knappene og hindre ny innsending når lagring er isPending', async () => {
     const merkSomHaster = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default merkSomHaster={merkSomHaster} lukkModal={lukkModal} isPending />);
+    render(<Default.Component merkSomHaster={merkSomHaster} lukkModal={lukkModal} isPending />);
 
     expect(await screen.findByText('Merk som haster?')).toBeInTheDocument();
 

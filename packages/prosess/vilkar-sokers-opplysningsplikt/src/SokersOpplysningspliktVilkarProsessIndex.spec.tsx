@@ -1,14 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 
 import * as stories from './SokersOpplysningspliktVilkarProsessIndex.stories';
 
-const { UtførtAPMedOppfyltVilkår, UtførtAPMedAvslåttVilkår, KanOverstyreVilkår } = composeStories(stories);
+const { UtførtAPMedOppfyltVilkår, UtførtAPMedAvslåttVilkår, KanOverstyreVilkår } = stories;
 
 describe('SokersOpplysningspliktVilkarProsessIndex', () => {
   it('skal vise at vilkår er oppfylt', async () => {
-    render(<UtførtAPMedOppfyltVilkår />);
+    render(<UtførtAPMedOppfyltVilkår.Component />);
 
     expect(await screen.findByText('Søkers opplysningsplikt')).toBeInTheDocument();
     expect(screen.getAllByText('Vilkåret er oppfylt')).toHaveLength(2);
@@ -18,7 +17,7 @@ describe('SokersOpplysningspliktVilkarProsessIndex', () => {
   });
 
   it('skal vise at vilkår er avslått', async () => {
-    render(<UtførtAPMedAvslåttVilkår />);
+    render(<UtførtAPMedAvslåttVilkår.Component />);
 
     expect(await screen.findByText('Søkers opplysningsplikt')).toBeInTheDocument();
     expect(screen.getByText('Vilkåret er avslått')).toBeInTheDocument();
@@ -29,7 +28,7 @@ describe('SokersOpplysningspliktVilkarProsessIndex', () => {
   it('skal overstyre at vilkåret er oppfylt', async () => {
     const lagre = vi.fn();
 
-    render(<KanOverstyreVilkår submitCallback={lagre} />);
+    render(<KanOverstyreVilkår.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Søkers opplysningsplikt')).toBeInTheDocument();
     expect(screen.getByText('Dokumenter som mangler')).toBeInTheDocument();

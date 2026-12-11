@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { alleKodeverk, lagAksjonspunkt } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { RisikoklassifiseringSakIndex } from './RisikoklassifiseringSakIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-risikoklassifisering',
   component: RisikoklassifiseringSakIndex,
   args: {
@@ -32,22 +32,19 @@ const meta = {
       </div>
     );
   },
-} satisfies Meta<typeof RisikoklassifiseringSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
+export const IngenRisikoklassifisering = meta.story();
 
-export const IngenRisikoklassifisering: Story = {};
-
-export const LavRisikoklassifisering: Story = {
+export const LavRisikoklassifisering = meta.story({
   args: {
     risikoklassifisering: {
       kontrollresultat: 'IKKE_HOY',
     },
   },
-};
+});
 
-export const HøyRisikoklassifisering: Story = {
+export const HøyRisikoklassifisering = meta.story({
   args: {
     aksjonspunkt: lagAksjonspunkt(AksjonspunktKode.VURDER_FARESIGNALER),
     risikoklassifisering: {
@@ -60,4 +57,4 @@ export const HøyRisikoklassifisering: Story = {
       },
     },
   },
-};
+});

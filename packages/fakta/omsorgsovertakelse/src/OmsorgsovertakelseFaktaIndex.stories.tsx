@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -11,6 +9,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { OmsorgsovertakelseDto } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { OmsorgsovertakelseFaktaIndex } from './OmsorgsovertakelseFaktaIndex';
 
 const omsorgsovertakelseDefault: OmsorgsovertakelseDto = {
@@ -61,7 +60,7 @@ const omsorgsovertakelseDefault: OmsorgsovertakelseDto = {
   andreSakerSammeFamiliehendelse: [],
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof OmsorgsovertakelseFaktaIndex> }>().meta({
   component: OmsorgsovertakelseFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
   args: {
@@ -69,22 +68,19 @@ const meta = {
     omsorgsovertakelse: omsorgsovertakelseDefault,
   },
   render: args => <OmsorgsovertakelseFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof OmsorgsovertakelseFaktaIndex>>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const defaultAksjonspunkt = lagAksjonspunkt(AksjonspunktKode.VURDER_OMSORGSOVERTAKELSEVILKÅRET);
 
-export const EngangsstønadUtenAp: Story = {};
+export const EngangsstønadUtenAp = meta.story();
 
-export const EngangsstønadMedAp: Story = {
+export const EngangsstønadMedAp = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
   },
-};
+});
 
-export const EngangsstønadMedApOgSaksnummereForTidligereSaker: Story = {
+export const EngangsstønadMedApOgSaksnummereForTidligereSaker = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     omsorgsovertakelse: {
@@ -92,9 +88,9 @@ export const EngangsstønadMedApOgSaksnummereForTidligereSaker: Story = {
       andreSakerSammeFamiliehendelse: [{ saksnummer: '123456789' }, { saksnummer: '908766253' }],
     },
   },
-};
+});
 
-export const LegacyAP: Story = {
+export const LegacyAP = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.UTGÅTT_5008, { status: 'UTFO' }),
@@ -109,4 +105,4 @@ export const LegacyAP: Story = {
       lagAksjonspunkt(AksjonspunktKode.UTGÅTT_6010, { status: 'UTFO' }),
     ],
   },
-};
+});

@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 import { type OppgaveDto } from '@navikt/fp-types';
 
+import preview from '../../.storybook/preview';
 import { OppgaveErReservertAvAnnenModal } from './OppgaveErReservertAvAnnenModal';
 
 import messages from '../../i18n/nb_NO.json';
@@ -34,16 +34,13 @@ const oppgaveForResevertAvAnnenModal = {
   andreKriterier: [],
 } satisfies OppgaveDto;
 
-const meta = {
+const meta = preview.meta({
   title: 'OppgaveErReservertAvAnnenModal',
   component: OppgaveErReservertAvAnnenModal,
   decorators: [withIntl],
-} satisfies Meta<typeof OppgaveErReservertAvAnnenModal>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     lukkErReservertModalOgOpneOppgave: action('button-click'),
     oppgave: oppgaveForResevertAvAnnenModal,
@@ -54,4 +51,4 @@ export const Default: Story = {
       reservertTilTidspunkt: '2020-01-01T00:00:00',
     },
   },
-};
+});

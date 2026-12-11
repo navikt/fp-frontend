@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
@@ -19,7 +18,7 @@ const {
   KanSplittes,
   TilretteleggingMedOverstyrtUtbetalingsgrad,
   UtenAksjonspunkt,
-} = composeStories(stories);
+} = stories;
 
 const lagNyDato = (nyDato: string) => {
   const backspace = Array.from({ length: 10 }).reduce<string>(prev => `${prev}{backspace}`, '');
@@ -41,7 +40,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal ikke kunne redigere eller bekrefte når behandlingen mangler aksjonspunkt', async () => {
-    render(<UtenAksjonspunkt />);
+    render(<UtenAksjonspunkt.Component />);
 
     expect(await screen.findByText('Arbeidsgiveren AS')).toBeInTheDocument();
     expect(screen.queryByText('Bekreft og fortsett')).not.toBeInTheDocument();
@@ -51,7 +50,7 @@ describe('TilretteleggingFaktaIndex', () => {
   it('skal vurdere velferdspermisjon og så bekrefte aksjonspunkt', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<TilretteleggingMedVelferdspermisjon submitCallback={lagre} />);
+    render(<TilretteleggingMedVelferdspermisjon.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -143,7 +142,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at en må velge minst ett arbeidsforhold og at alle velferdspermisjoner er vurdert', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -160,7 +159,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at en må ferdigstille tilretteleggingsperiode som er lagt til', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -174,7 +173,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at en må ferdigstille oppholdsperiode som er lagt til', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -188,7 +187,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at dato for tilrettelegging fra lege eller jordmor må være før termindato', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -206,7 +205,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at dato for tilrettelegging må være minst tre uker før termindato', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -227,7 +226,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at dato for tilrettelegging må være lik eller etter dato for tilrettelegging fra lege eller jordmor', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -250,7 +249,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere alle tilrettelegginger har unike fra og med datoer', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -271,7 +270,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal legge til ny tilretteleggingsperiode', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -307,7 +306,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal regne ut prosent svangerskapspenger når arbeidsprosent endres', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -325,7 +324,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal slette tilretteleggingsperiode og da endre sluttdato for den perioden som er igjen', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -342,7 +341,7 @@ describe('TilretteleggingFaktaIndex', () => {
   it('skal legge til ny oppholdsperiode', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<TilretteleggingMedVelferdspermisjon submitCallback={lagre} />);
+    render(<TilretteleggingMedVelferdspermisjon.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -452,7 +451,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal slette oppholdsperiode', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -462,7 +461,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at opphold ikke har overlappende fom-dato med andre perioder', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -485,7 +484,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at dato for opphold må være minst tre uker før termindato', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -501,7 +500,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at dato for opphold må være lik eller etter dato for første tilrettelegging', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -517,7 +516,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at opphold ikke overlapper med annet opphold', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -533,7 +532,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at ettdagsopphold ikke overlapper med annet opphold', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -555,7 +554,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal validere at tom-datoen til opphold er etter fom-datoen', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -571,7 +570,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal ikke kunne endre eller slette opphold som kommer fra søknaden', async () => {
-    render(<HarOpphold />);
+    render(<HarOpphold.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
     // Kun for manuelt lagt til opphold kan en velge "sykepenger...". Derfor kun ett innslag i DOM
@@ -583,7 +582,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal vise advarsel når søker ikke var ansatt da behovet for tilrettelegging oppstod', async () => {
-    render(<SokerVarIkkeAnsattDaBehovetForTilretteleggingOppstod />);
+    render(<SokerVarIkkeAnsattDaBehovetForTilretteleggingOppstod.Component />);
 
     expect(await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver')).toBeInTheDocument();
 
@@ -603,7 +602,7 @@ describe('TilretteleggingFaktaIndex', () => {
   it('skal tillate at et ferieopphold starter på samme fom som en tilrettelegging (skjæringstidspunktet)', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<TilretteleggingMedVelferdspermisjon submitCallback={lagre} />);
+    render(<TilretteleggingMedVelferdspermisjon.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -633,7 +632,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal fortsatt blokkere sykepengeopphold på en tilretteleggings fom, men fjerne feilen når en bytter til ferie', async () => {
-    render(<TilretteleggingMedVelferdspermisjon />);
+    render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -668,7 +667,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal tillate å legge til en tilrettelegging på samme fom som et eksisterende ferieopphold', async () => {
-    render(<HarFerieOpphold />);
+    render(<HarFerieOpphold.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -698,7 +697,7 @@ describe('TilretteleggingFaktaIndex', () => {
   it('skal vise infoboks når en velger at en 100% permisjon er gyldig og feilmelding om en bekrefter ved å velge arbeidsforhold på ny', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<TilretteleggingMed100ProsentVelferdspermisjon submitCallback={lagre} />);
+    render(<TilretteleggingMed100ProsentVelferdspermisjon.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -734,7 +733,7 @@ describe('TilretteleggingFaktaIndex', () => {
   it('skal ikke blokkere når en tidligere vurdert gyldig 100%-permisjon faller utenfor tilretteleggingsperioden', async () => {
     const lagre = vi.fn(() => Promise.resolve());
     const svangerskapspengerTilrettelegging =
-      stories.TilretteleggingMed100ProsentVelferdspermisjon.args.svangerskapspengerTilrettelegging;
+      stories.TilretteleggingMed100ProsentVelferdspermisjon.composed.args.svangerskapspengerTilrettelegging;
 
     const førsteArbeidsforhold = svangerskapspengerTilrettelegging.arbeidsforholdListe[0]!;
 
@@ -742,7 +741,7 @@ describe('TilretteleggingFaktaIndex', () => {
     // heilt før tilretteleggingBehovFom (2020-03-17) og blir difor ikkje vist i permisjonstabellen.
     // Saksbehandlaren kan altså ikkje endre vurderinga, og skal heller ikkje blokkerast av henne.
     render(
-      <TilretteleggingMed100ProsentVelferdspermisjon
+      <TilretteleggingMed100ProsentVelferdspermisjon.Component
         submitCallback={lagre}
         svangerskapspengerTilrettelegging={{
           ...svangerskapspengerTilrettelegging,
@@ -781,7 +780,7 @@ describe('TilretteleggingFaktaIndex', () => {
   });
 
   it('skal lukke arbeidsforholdskortet når skalBrukes blir slått av', async () => {
-    const { container } = render(<TilretteleggingMedVelferdspermisjon />);
+    const { container } = render(<TilretteleggingMedVelferdspermisjon.Component />);
 
     expect(
       await screen.findByText('Kontroller opplysninger fra jordmor og arbeidsgiver og om velferdspermisjonene stemmer'),
@@ -803,7 +802,7 @@ describe('TilretteleggingFaktaIndex', () => {
 
   it('skal kunne splitte et arbeidsforhold med flere stillinger i samme underenhet, bekrefte og deretter reversere splitten', async () => {
     const lagre = vi.fn(() => Promise.resolve());
-    render(<KanSplittes submitCallback={lagre} />);
+    render(<KanSplittes.Component submitCallback={lagre} />);
 
     // Før splitt: ett samlet arbeidsforhold med 80% stilling (60% + 20%) som kan splittes
     expect(await screen.findByRole('button', { name: 'Splitt til 2 arbeidsforhold' })).toBeInTheDocument();
@@ -949,7 +948,7 @@ describe('TilretteleggingFaktaIndex', () => {
 
   it('skal beholde ulagrede endringer i arbeidsforholdene når et arbeidsforhold splittes', async () => {
     const lagre = vi.fn(() => Promise.resolve());
-    render(<KanSplittes submitCallback={lagre} />);
+    render(<KanSplittes.Component submitCallback={lagre} />);
 
     expect(await screen.findByRole('button', { name: 'Splitt til 2 arbeidsforhold' })).toBeInTheDocument();
 
@@ -975,7 +974,7 @@ describe('TilretteleggingFaktaIndex', () => {
 
   it('skal beholde overstyrt utbetalingsgrad når bare datoen endres', async () => {
     const lagre = vi.fn(() => Promise.resolve());
-    render(<TilretteleggingMedOverstyrtUtbetalingsgrad submitCallback={lagre} />);
+    render(<TilretteleggingMedOverstyrtUtbetalingsgrad.Component submitCallback={lagre} />);
 
     await userEvent.click(await screen.findByText('17.03.2020 - 31.05.2020'));
     expect(screen.getByRole('textbox', { name: 'Prosent svangerskapspenger' })).toHaveValue('30,00');
@@ -1004,7 +1003,7 @@ describe('TilretteleggingFaktaIndex', () => {
 
   it('skal ikke lagre automatisk utregnet utbetalingsgrad som overstyrt når arbeidsprosenten endres', async () => {
     const lagre = vi.fn(() => Promise.resolve());
-    render(<TilretteleggingMedOverstyrtUtbetalingsgrad submitCallback={lagre} />);
+    render(<TilretteleggingMedOverstyrtUtbetalingsgrad.Component submitCallback={lagre} />);
 
     await userEvent.click(await screen.findByText('01.06.2020 - 14.08.2020'));
 
@@ -1028,7 +1027,7 @@ describe('TilretteleggingFaktaIndex', () => {
 
   it('skal lagre overstyrt utbetalingsgrad når saksbehandler endrer graden', async () => {
     const lagre = vi.fn(() => Promise.resolve());
-    render(<TilretteleggingMedOverstyrtUtbetalingsgrad submitCallback={lagre} />);
+    render(<TilretteleggingMedOverstyrtUtbetalingsgrad.Component submitCallback={lagre} />);
 
     await userEvent.click(await screen.findByText('01.06.2020 - 14.08.2020'));
 
@@ -1048,11 +1047,11 @@ describe('TilretteleggingFaktaIndex', () => {
   it('skal ikke gjenopprette overstyrt utbetalingsgrad når arbeidsprosenten endres og settes tilbake', async () => {
     const lagre = vi.fn(() => Promise.resolve());
     const svangerskapspengerTilrettelegging =
-      stories.TilretteleggingMedOverstyrtUtbetalingsgrad.args.svangerskapspengerTilrettelegging;
+      stories.TilretteleggingMedOverstyrtUtbetalingsgrad.composed.args.svangerskapspengerTilrettelegging;
     const arbeidsforhold = svangerskapspengerTilrettelegging.arbeidsforholdListe[0]!;
 
     render(
-      <TilretteleggingMedOverstyrtUtbetalingsgrad
+      <TilretteleggingMedOverstyrtUtbetalingsgrad.Component
         submitCallback={lagre}
         svangerskapspengerTilrettelegging={{
           ...svangerskapspengerTilrettelegging,
@@ -1093,11 +1092,11 @@ describe('TilretteleggingFaktaIndex', () => {
   it('skal sende overstyrt utbetalingsgrad for splittet arbeidsforhold uten arbeidsprosent, også når graden er 100', async () => {
     const lagre = vi.fn(() => Promise.resolve());
     const svangerskapspengerTilrettelegging =
-      stories.TilretteleggingMedOverstyrtUtbetalingsgrad.args.svangerskapspengerTilrettelegging;
+      stories.TilretteleggingMedOverstyrtUtbetalingsgrad.composed.args.svangerskapspengerTilrettelegging;
     const arbeidsforhold = svangerskapspengerTilrettelegging.arbeidsforholdListe[0]!;
 
     render(
-      <TilretteleggingMedOverstyrtUtbetalingsgrad
+      <TilretteleggingMedOverstyrtUtbetalingsgrad.Component
         submitCallback={lagre}
         svangerskapspengerTilrettelegging={{
           ...svangerskapspengerTilrettelegging,

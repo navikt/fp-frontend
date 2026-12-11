@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -14,7 +13,7 @@ vi.mock('../../data/fplosAvdelingslederApi', async importOriginal => ({
   lagreSakslisteSaksbehandler,
 }));
 
-const { IngenSaksbehandlere, ToSaksbehandlere, SaksbehandlereSomErGruppert } = composeStories(stories);
+const { IngenSaksbehandlere, ToSaksbehandlere, SaksbehandlereSomErGruppert } = stories;
 
 describe('SaksbehandlereForSakslisteForm', () => {
   beforeEach(() => {

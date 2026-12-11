@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './DokumentIndex.stories';
 
-const { DetFinnesDokumenterPåSak, DetFinnesIngenDokumenterPåSak } = composeStories(stories);
+const { DetFinnesDokumenterPåSak, DetFinnesIngenDokumenterPåSak } = stories;
 
 describe('DokumentIndex', () => {
   it('skal vise liste med tre dokumenter', async () => {

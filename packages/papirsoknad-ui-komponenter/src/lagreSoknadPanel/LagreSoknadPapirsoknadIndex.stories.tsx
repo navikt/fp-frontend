@@ -1,14 +1,14 @@
 import { useForm } from 'react-hook-form';
 
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { promiseAction, withRouter } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { LagreSoknadPapirsoknadIndex } from './LagreSoknadPapirsoknadIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/lagre-soknad',
   component: LagreSoknadPapirsoknadIndex,
   decorators: [withRouter],
@@ -26,26 +26,22 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof LagreSoknadPapirsoknadIndex>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     readOnly: false,
     submitting: false,
     onSubmitUfullstendigsoknad: promiseAction('onSubmitUfullstendigsoknad'),
     erEndringssøknad: false,
   },
-};
+});
 
-export const ErEndringssøknad: Story = {
+export const ErEndringssøknad = meta.story({
   args: {
     readOnly: false,
     submitting: false,
     onSubmitUfullstendigsoknad: promiseAction('onSubmitUfullstendigsoknad'),
     erEndringssøknad: true,
   },
-};
+});

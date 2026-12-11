@@ -1,14 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 
 import * as stories from './AnkeResultatProsessIndex.stories';
 
 const { ResultatVedStadfestYtelsesvedtak, ResultatVedOppheveOgHjemsende, ResultatVedOmgjør, ResultatVedAvvis } =
-  composeStories(stories);
+  stories;
 
 describe('AnkeResultatProsessIndex', () => {
   it('skal vise resultat ved stadfestet vedtak', async () => {
-    render(<ResultatVedStadfestYtelsesvedtak />);
+    render(<ResultatVedStadfestYtelsesvedtak.Component />);
 
     expect(await screen.findByText('Resultat')).toBeInTheDocument();
 
@@ -20,7 +19,7 @@ describe('AnkeResultatProsessIndex', () => {
   });
 
   it('skal vise resultat ved opphevet vedtak', async () => {
-    render(<ResultatVedOppheveOgHjemsende />);
+    render(<ResultatVedOppheveOgHjemsende.Component />);
 
     expect(await screen.findByText('Resultat')).toBeInTheDocument();
 
@@ -32,7 +31,7 @@ describe('AnkeResultatProsessIndex', () => {
   });
 
   it('skal vise resultat ved omgjort vedtak', async () => {
-    render(<ResultatVedOmgjør />);
+    render(<ResultatVedOmgjør.Component />);
 
     expect(await screen.findByText('Resultat')).toBeInTheDocument();
 
@@ -44,7 +43,7 @@ describe('AnkeResultatProsessIndex', () => {
   });
 
   it('skal vise resultat ved avvist vedtak', async () => {
-    render(<ResultatVedAvvis />);
+    render(<ResultatVedAvvis.Component />);
 
     expect(await screen.findByText('Resultat')).toBeInTheDocument();
 

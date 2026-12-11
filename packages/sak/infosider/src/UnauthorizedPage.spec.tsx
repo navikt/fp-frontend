@@ -1,13 +1,12 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 
 import * as stories from './InfosiderSakIndex.stories';
 
-const { IkkeInnloggetBruker } = composeStories(stories);
+const { IkkeInnloggetBruker } = stories;
 
 describe('UnauthorizedPage', () => {
   it('skal rendre UnauthorizedPage korrekt', async () => {
-    render(<IkkeInnloggetBruker />);
+    render(<IkkeInnloggetBruker.Component />);
     expect(await screen.findByText('Du må logge inn for å få tilgang til systemet')).toBeInTheDocument();
   });
 });

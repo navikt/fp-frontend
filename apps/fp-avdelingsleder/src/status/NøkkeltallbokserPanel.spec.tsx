@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -6,7 +5,7 @@ import type { BehandlingType } from '@navikt/fp-types';
 
 import * as stories from './NøkkeltallbokserPanel.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('NøkkeltallbokserPanel', () => {
   it('skal vise nøkkeltallbokser', async () => {

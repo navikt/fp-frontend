@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './RettigheterPapirsoknadIndex.stories';
 
-const { MorFødsel, FarAdopterer } = composeStories(stories);
+const { MorFødsel, FarAdopterer } = stories;
 
 describe('RettigheterPapirsoknadIndex', () => {
   it('skal velge at andre forelderen er død', async () => {

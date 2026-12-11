@@ -1,15 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './BehandlingVelgerSakIndex.stories';
 
-const { Default, IngenBehandlinger, KlageOgKlageTilbakekreving, TilbakekrevingUtenFptilbakeKodeverk } =
-  composeStories(stories);
+const { Default, IngenBehandlinger, KlageOgKlageTilbakekreving, TilbakekrevingUtenFptilbakeKodeverk } = stories;
 
 describe('BehandlingVelgerSakIndex', () => {
   it('skal vise kun en behandling når behandlingslisten ikke er ekspandert', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Førstegangsbehandling')).toBeInTheDocument();
     expect(screen.getByText('Behandlingsstatus')).toBeInTheDocument();
     expect(screen.getAllByText('Avsluttet')).toHaveLength(2);
@@ -24,7 +22,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal ekspandere behandlingslisten og da vise alle behandlinger', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Førstegangsbehandling')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Åpne behandlingsliste'));
@@ -35,12 +33,12 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal vise at ingen behandlinger er opprettet', async () => {
-    render(<IngenBehandlinger />);
+    render(<IngenBehandlinger.Component />);
     expect(await screen.findByText('Ingen behandlinger er opprettet')).toBeInTheDocument();
   });
 
   it('skal sortere behandlingene og vise nyeste først', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Førstegangsbehandling')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Åpne behandlingsliste'));
@@ -56,13 +54,13 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal vise klage tilbakekreving som egen behandlingstittel', async () => {
-    render(<KlageOgKlageTilbakekreving />);
+    render(<KlageOgKlageTilbakekreving.Component />);
     expect(await screen.findByText('Klage')).toBeInTheDocument();
     expect(screen.getByText('Klage tilbakekreving')).toBeInTheDocument();
   });
 
   it('skal vise tilbakekrevingsbehandling med fpsak-kodeverk når fptilbake-kodeverk mangler', async () => {
-    render(<TilbakekrevingUtenFptilbakeKodeverk />);
+    render(<TilbakekrevingUtenFptilbakeKodeverk.Component />);
     expect(await screen.findByText('Tilbakekreving')).toBeInTheDocument();
     expect(screen.getByText('Behandling utredes')).toBeInTheDocument();
     expect(screen.getByText('-')).toBeInTheDocument();

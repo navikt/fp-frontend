@@ -1,10 +1,10 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { InntektsmeldingFaktaIndex } from '@navikt/fp-fakta-inntektsmelding';
 import { lagArbeidsgiver, lagFagsakBehandling, type PanelDataArgs, withPanelData } from '@navikt/fp-storybook-utils';
 import type { BehandlingFpSak } from '@navikt/fp-types';
+
+import preview from '../.storybook/preview';
 
 const inntektsmeldingmal = {
   innsendingstidspunkt: '2024-08-08T00:00:00',
@@ -24,17 +24,14 @@ const inntektsmeldingmal = {
   dokumentId: '2',
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof InntektsmeldingFaktaIndex> }>().meta({
   title: 'fakta/fakta-inntektsmelding',
   component: InntektsmeldingFaktaIndex,
   decorators: [withPanelData],
   render: args => <InntektsmeldingFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof InntektsmeldingFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const InntektsmeldingDefault: Story = {
+export const InntektsmeldingDefault = meta.story({
   args: {
     alleBehandlinger: [
       lagFagsakBehandling({ uuid: 'UUID1', opprettet: '2024-07-13', avsluttet: '2024-08-13' }),
@@ -125,11 +122,11 @@ export const InntektsmeldingDefault: Story = {
       },
     ],
   },
-};
+});
 
-export const IngenInntektsmeldinger: Story = {
+export const IngenInntektsmeldinger = meta.story({
   args: {
-    ...InntektsmeldingDefault.args,
+    ...InntektsmeldingDefault.input.args,
     inntektsmeldinger: [],
   },
-};
+});

@@ -1,16 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './VurderSoknadsfristForeldrepengerIndex.stories';
 
-const { PanelForSoknadsfrist } = composeStories(stories);
+const { PanelForSoknadsfrist } = stories;
 
 describe('VurderSoknadsfristForeldrepengerIndex', () => {
   it('skal velge ingen grunn og så løse aksjonspunkt', async () => {
     const lagre = vi.fn();
 
-    render(<PanelForSoknadsfrist submitCallback={lagre} />);
+    render(<PanelForSoknadsfrist.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Søknadsfrist')).toBeInTheDocument();
     expect(screen.getByText('Søknad ble mottatt 2 dager etter søknadsfrist (01.10.2019)')).toBeInTheDocument();
@@ -38,7 +37,7 @@ describe('VurderSoknadsfristForeldrepengerIndex', () => {
   it('skal velge gyldig grunn og så løse aksjonspunkt', async () => {
     const lagre = vi.fn();
 
-    render(<PanelForSoknadsfrist submitCallback={lagre} />);
+    render(<PanelForSoknadsfrist.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Søknadsfrist')).toBeInTheDocument();
     expect(screen.getByText('Søknad ble mottatt 2 dager etter søknadsfrist (01.10.2019)')).toBeInTheDocument();

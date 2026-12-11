@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import { vi } from 'vitest';
 
@@ -12,7 +11,7 @@ vi.mock('@navikt/fp-los-felles', async importOriginal => {
   };
 });
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('OppgaverPerForsteStonadsdagPanel', () => {
   it('skal rendre graf', async () => {

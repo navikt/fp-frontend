@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -17,6 +16,7 @@ import {
 import type { DokumentMalType } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake } from '../../../.storybook/testdata';
 import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../../data/fagsakApi';
 import { FagsakData } from '../../fagsak/FagsakData';
@@ -74,7 +74,7 @@ const ALLE_BEHANDLINGER = [
 
 const FAGSAK = lagFagsak({ saksnummer: '123', behandlinger: ALLE_BEHANDLINGER, brukerManglerAdresse: true });
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/MeldingIndex',
   decorators: [withIntl, withRouter, withQueryClient],
   component: MeldingIndex,
@@ -119,9 +119,6 @@ const meta = {
 
     return kodeverk ? <MeldingIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof MeldingIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

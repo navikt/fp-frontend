@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './MenyEndreUtlandIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 const finnKnapp = (tekst: string): HTMLButtonElement => {
   const knapp = screen.getByText(tekst).closest('button');
@@ -18,7 +17,7 @@ describe('MenyEndreUtlandIndex', () => {
   it('skal endre fra ingenting til eøs', async () => {
     const endreFagsakMarkering = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default endreFagsakMarkering={endreFagsakMarkering} lukkModal={lukkModal} />);
+    render(<Default.Component endreFagsakMarkering={endreFagsakMarkering} lukkModal={lukkModal} />);
     expect(await screen.findByText('Saksmarkering')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('EØS bosatt Norge'));
@@ -36,7 +35,7 @@ describe('MenyEndreUtlandIndex', () => {
   it('skal endre fra eøs til bosatt utland', async () => {
     const endreFagsakMarkering = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default endreFagsakMarkering={endreFagsakMarkering} lukkModal={lukkModal} />);
+    render(<Default.Component endreFagsakMarkering={endreFagsakMarkering} lukkModal={lukkModal} />);
     expect(await screen.findByText('Saksmarkering')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Bosatt utland'));
@@ -54,7 +53,7 @@ describe('MenyEndreUtlandIndex', () => {
   it('skal disable OK/Avbryt-knappene og hindre ny innsending når lagring er isPending', async () => {
     const endreFagsakMarkering = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default endreFagsakMarkering={endreFagsakMarkering} lukkModal={lukkModal} isPending />);
+    render(<Default.Component endreFagsakMarkering={endreFagsakMarkering} lukkModal={lukkModal} isPending />);
     expect(await screen.findByText('Saksmarkering')).toBeInTheDocument();
 
     const okKnapp = finnKnapp('OK');

@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import dayjs from 'dayjs';
 
 import * as stories from './UtvalgskriterierForSakslisteForm.stories';
 
-const { MedGittNavn } = composeStories(stories);
+const { MedGittNavn } = stories;
 
 describe('UtvalgskriterierForSakslisteForm', () => {
   it('skal vise sakslistenavn som saksbehandler har skrive inn', async () => {

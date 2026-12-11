@@ -1,5 +1,4 @@
 import { DDMMYYYY_DATE_FORMAT, ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import { composeStories } from '@storybook/react';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import dayjs from 'dayjs';
@@ -7,7 +6,7 @@ import dayjs from 'dayjs';
 import { maxMottattdato, minMottattdato } from './MottattDatoPapirsoknadIndex';
 import * as stories from './MottattDatoPapirsoknadIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('MottattDatoPapirsoknadIndex', () => {
   it('skal velge gyldig mottatt dato', async () => {

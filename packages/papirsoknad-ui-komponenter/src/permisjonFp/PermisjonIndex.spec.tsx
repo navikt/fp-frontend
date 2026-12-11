@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './PermisjonIndex.stories';
 
-const { SokerErMor, SokerErFar } = composeStories(stories);
+const { SokerErMor, SokerErFar } = stories;
 
 describe('PermisjonIndex', () => {
   it('skal velge fullt uttak', async () => {

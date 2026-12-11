@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { userEvent } from 'storybook/test';
 import { describe, expect } from 'vitest';
@@ -8,11 +7,11 @@ import { notEmpty } from '@navikt/fp-utils';
 
 import * as stories from './OmsorgsovertakelseFaktaIndex.stories';
 
-const { EngangsstønadUtenAp, EngangsstønadMedAp } = composeStories(stories);
+const { EngangsstønadUtenAp, EngangsstønadMedAp } = stories;
 
 describe('OmsorgsovertakelseFaktaIndex', () => {
   it('skal rendre fakta om omsorgovertagelse', () => {
-    render(<EngangsstønadUtenAp />);
+    render(<EngangsstønadUtenAp.Component />);
 
     expect(screen.getByLabelText('Sammenligning av opplysninger')).toBeInTheDocument();
 
@@ -47,7 +46,7 @@ describe('OmsorgsovertakelseFaktaIndex', () => {
 
   it('skal rendre aksjonspunkt skjema', async () => {
     const submit = vi.fn();
-    render(<EngangsstønadMedAp submitCallback={submit} />);
+    render(<EngangsstønadMedAp.Component submitCallback={submit} />);
 
     const apBoks = within(screen.getByLabelText('Vurder opplysningene om omsorgsovertakelse'));
 
@@ -98,9 +97,9 @@ describe('OmsorgsovertakelseFaktaIndex', () => {
   });
 
   it('skal vise raden for ektefelles barn når bare gjeldende opplysninger har verdien', () => {
-    const omsorgsovertakelse = notEmpty(EngangsstønadUtenAp.args.omsorgsovertakelse);
+    const omsorgsovertakelse = notEmpty(EngangsstønadUtenAp.composed.args.omsorgsovertakelse);
     render(
-      <EngangsstønadUtenAp
+      <EngangsstønadUtenAp.Component
         omsorgsovertakelse={{
           ...omsorgsovertakelse,
           kildeGjeldende: 'SAKSBEHANDLER',
@@ -122,9 +121,9 @@ describe('OmsorgsovertakelseFaktaIndex', () => {
   });
 
   it('skal vise barn som bare finnes i gjeldende opplysninger som valgbart alternativ', async () => {
-    const omsorgsovertakelse = notEmpty(EngangsstønadMedAp.args.omsorgsovertakelse);
+    const omsorgsovertakelse = notEmpty(EngangsstønadMedAp.composed.args.omsorgsovertakelse);
     render(
-      <EngangsstønadMedAp
+      <EngangsstønadMedAp.Component
         omsorgsovertakelse={{
           ...omsorgsovertakelse,
           søknad: {

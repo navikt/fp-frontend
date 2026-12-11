@@ -1,17 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './TotrinnskontrollSakIndex.stories';
 
-const { FatterVedtakSomBeslutter, FatterVedtakSomBeslutterEtterRetur, UtredningSomSaksbehandlerEtterRetur } =
-  composeStories(stories);
+const { FatterVedtakSomBeslutter, FatterVedtakSomBeslutterEtterRetur, UtredningSomSaksbehandlerEtterRetur } = stories;
 
 describe('TotrinnskontrollSakIndex', () => {
   it('skal godkjenne begge aksjonspunktene', async () => {
     const lagre = vi.fn();
 
-    render(<FatterVedtakSomBeslutter onSubmit={lagre} />);
+    render(<FatterVedtakSomBeslutter.Component onSubmit={lagre} />);
 
     expect(await screen.findByText('Kontroller endrede opplysninger og faglige vurderinger')).toBeInTheDocument();
     expect(screen.getByText('Formkrav klage NFP')).toBeInTheDocument();
@@ -57,7 +55,7 @@ describe('TotrinnskontrollSakIndex', () => {
   it('skal sende tilbake til saksbehandler fordi det er feil i fakta og feil i lovanvendelse', async () => {
     const lagre = vi.fn();
 
-    render(<FatterVedtakSomBeslutter onSubmit={lagre} />);
+    render(<FatterVedtakSomBeslutter.Component onSubmit={lagre} />);
 
     expect(await screen.findByText('Kontroller endrede opplysninger og faglige vurderinger')).toBeInTheDocument();
     expect(screen.getByText('Formkrav klage NFP')).toBeInTheDocument();
@@ -104,7 +102,7 @@ describe('TotrinnskontrollSakIndex', () => {
   it('skal vise feilmeldinger når en ikke har fylt ut årsak og begrunnelse', async () => {
     const lagre = vi.fn();
 
-    render(<FatterVedtakSomBeslutter onSubmit={lagre} />);
+    render(<FatterVedtakSomBeslutter.Component onSubmit={lagre} />);
 
     expect(await screen.findByText('Kontroller endrede opplysninger og faglige vurderinger')).toBeInTheDocument();
     expect(screen.getByText('Formkrav klage NFP')).toBeInTheDocument();
@@ -123,7 +121,7 @@ describe('TotrinnskontrollSakIndex', () => {
   });
 
   it('skal vise informasjon til saksbehandler om hva som ikke ble godkjent av beslutter', async () => {
-    render(<UtredningSomSaksbehandlerEtterRetur />);
+    render(<UtredningSomSaksbehandlerEtterRetur.Component />);
 
     expect(await screen.findByText('Løst aksjonspunkt:')).toBeInTheDocument();
     expect(screen.getByText('Kontroller endrede opplysninger og faglige vurderinger')).toBeInTheDocument();
@@ -138,7 +136,7 @@ describe('TotrinnskontrollSakIndex', () => {
   });
 
   it('skal ikke forhåndsvise åpne "Vurder på nytt"-bokser når AP aldri har vært sendt tilbake (FAGSYSTEM-424226)', async () => {
-    render(<FatterVedtakSomBeslutter />);
+    render(<FatterVedtakSomBeslutter.Component />);
 
     expect(await screen.findByText('Kontroller endrede opplysninger og faglige vurderinger')).toBeInTheDocument();
 
@@ -151,7 +149,7 @@ describe('TotrinnskontrollSakIndex', () => {
   });
 
   it('skal forhåndsutfylle "Vurder på nytt" med årsaker når AP faktisk har vært sendt tilbake', async () => {
-    render(<FatterVedtakSomBeslutterEtterRetur />);
+    render(<FatterVedtakSomBeslutterEtterRetur.Component />);
 
     expect(await screen.findByText('Kontroller endrede opplysninger og faglige vurderinger')).toBeInTheDocument();
 

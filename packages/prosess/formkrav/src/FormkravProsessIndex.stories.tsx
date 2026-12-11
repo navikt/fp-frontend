@@ -1,6 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
@@ -12,6 +11,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { KlageFormkravMellomlagring, KlageVurdering } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { FormkravProsessIndex } from './FormkravProsessIndex';
 import type { AvsluttetBehandling } from './types/avsluttetBehandlingTsType';
 
@@ -23,7 +23,7 @@ const avsluttedeBehandlinger = [
   } satisfies AvsluttetBehandling,
 ];
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof FormkravProsessIndex> }>().meta({
   title: 'prosess/klage/prosess-formkrav',
   component: FormkravProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -32,12 +32,9 @@ const meta = {
     avsluttedeBehandlinger,
   },
   render: args => <FormkravProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof FormkravProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const FormkravPanelForAksjonspunktNfp: Story = {
+export const FormkravPanelForAksjonspunktNfp = meta.story({
   args: {
     klageVurdering: {
       klageVurderingResultatNK: {
@@ -53,9 +50,9 @@ export const FormkravPanelForAksjonspunktNfp: Story = {
       }),
     ],
   },
-};
+});
 
-export const FormkravPanelForAksjonspunktKaIkkePåklagd: Story = {
+export const FormkravPanelForAksjonspunktKaIkkePåklagd = meta.story({
   args: {
     klageVurdering: {
       klageFormkravResultatKA: {
@@ -71,9 +68,9 @@ export const FormkravPanelForAksjonspunktKaIkkePåklagd: Story = {
     } satisfies KlageVurdering,
     aksjonspunkterForPanel: [],
   },
-};
+});
 
-export const FormkravPanelForAksjonspunktKaValgtBehandling: Story = {
+export const FormkravPanelForAksjonspunktKaValgtBehandling = meta.story({
   args: {
     klageVurdering: {
       klageFormkravResultatKA: {
@@ -89,4 +86,4 @@ export const FormkravPanelForAksjonspunktKaValgtBehandling: Story = {
     } satisfies KlageVurdering,
     aksjonspunkterForPanel: [],
   },
-};
+});

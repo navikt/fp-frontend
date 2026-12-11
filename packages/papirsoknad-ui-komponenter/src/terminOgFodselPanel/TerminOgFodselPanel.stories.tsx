@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
+import preview from '../../.storybook/preview';
 import { TerminOgFodselPanel } from './TerminOgFodselPanel';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/termin-og-fodsel',
   component: TerminOgFodselPanel,
   parameters: {
@@ -32,20 +32,16 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof TerminOgFodselPanel>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const ForeldrepengeSak: Story = {
+export const ForeldrepengeSak = meta.story({
   args: {
     erForeldrepenger: true,
   },
-};
+});
 
-export const ErIkkeForeldrepengeSak: Story = {
+export const ErIkkeForeldrepengeSak = meta.story({
   args: {
     erForeldrepenger: false,
   },
-};
+});

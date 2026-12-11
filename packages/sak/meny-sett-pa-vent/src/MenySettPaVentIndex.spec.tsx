@@ -1,12 +1,11 @@
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import dayjs from 'dayjs';
 
 import * as stories from './MenySettPaVentIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 const initFrist = (): string => {
   const date = dayjs().toDate();
@@ -19,7 +18,7 @@ describe('MenySettPaVentIndex', () => {
     const settBehandlingPaVent = vi.fn();
     const lukkModal = vi.fn();
 
-    render(<Default settBehandlingPaVent={settBehandlingPaVent} lukkModal={lukkModal} />);
+    render(<Default.Component settBehandlingPaVent={settBehandlingPaVent} lukkModal={lukkModal} />);
 
     expect(await screen.findByText('Behandlingen settes på vent')).toBeInTheDocument();
 

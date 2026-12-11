@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './ReservasjonsstatusPanel.stories';
 
-const { ErIkkeReservert, ErReservertPåAnnenBruker, ErReservertPåInnloggetBruker } = composeStories(stories);
+const { ErIkkeReservert, ErReservertPåAnnenBruker, ErReservertPåInnloggetBruker } = stories;
 
 describe('ReservasjonsstatusPanel', () => {
   it('skal kunne reservere når behandlingen ikke allerede er reservert', async () => {

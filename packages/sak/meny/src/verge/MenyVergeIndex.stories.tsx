@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk, promiseAction } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { MenyVergeIndex } from './MenyVergeIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak-meny/verge',
   component: MenyVergeIndex,
   args: {
@@ -14,19 +14,16 @@ const meta = {
     opprettVerge: promiseAction('onOpprettVerge'),
     fjernVerge: promiseAction('onFjernVerge'),
   },
-} satisfies Meta<typeof MenyVergeIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const LeggeTilVerge: Story = {
+export const LeggeTilVerge = meta.story({
   args: {
     type: 'OPPRETT',
     verge: undefined,
   },
-};
+});
 
-export const FjerneVerge: Story = {
+export const FjerneVerge = meta.story({
   args: {
     type: 'FJERN',
     verge: {
@@ -37,4 +34,4 @@ export const FjerneVerge: Story = {
       gyldigTom: '2025-12-31',
     },
   },
-};
+});

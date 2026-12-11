@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -13,6 +11,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { FastsattOpptjening } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { OpptjeningVilkarProsessIndex } from './OpptjeningVilkarProsessIndex';
 
 const defaultFastsattOpptjening = {
@@ -38,7 +37,7 @@ const defaultFastsattOpptjening = {
 
 const defaultAksjonspunkt = lagAksjonspunkt(AksjonspunktKode.VURDER_OPPTJENINGSVILKÅRET);
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof OpptjeningVilkarProsessIndex> }>().meta({
   title: 'prosess/prosess-vilkar-opptjening',
   component: OpptjeningVilkarProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -50,27 +49,24 @@ const meta = {
     harAktivitetSomKanGiOpptjening: true,
   },
   render: args => <OpptjeningVilkarProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof OpptjeningVilkarProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ÅpentAksjonspunkt: Story = {
+export const ÅpentAksjonspunkt = meta.story({
   args: {
     fastsattOpptjening: defaultFastsattOpptjening,
     aksjonspunkterForPanel: [defaultAksjonspunkt],
   },
-};
+});
 
-export const ÅpentAksjonspunktSvangerskapspenger: Story = {
+export const ÅpentAksjonspunktSvangerskapspenger = meta.story({
   args: {
     fagsak: lagFagsak({ fagsakYtelseType: 'SVP' }),
     fastsattOpptjening: defaultFastsattOpptjening,
     aksjonspunkterForPanel: [defaultAksjonspunkt],
   },
-};
+});
 
-export const ÅpentAksjonspunktMedOppholdsperiode: Story = {
+export const ÅpentAksjonspunktMedOppholdsperiode = meta.story({
   args: {
     fastsattOpptjening: {
       opptjeningperiode: {
@@ -99,9 +95,9 @@ export const ÅpentAksjonspunktMedOppholdsperiode: Story = {
     } satisfies FastsattOpptjening,
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_SVANGERSKAPSPENGERVILKÅRET)],
   },
-};
+});
 
-export const ÅpentAksjonspunktMenUtenAktiviteter: Story = {
+export const ÅpentAksjonspunktMenUtenAktiviteter = meta.story({
   args: {
     fastsattOpptjening: {
       ...defaultFastsattOpptjening,
@@ -114,17 +110,17 @@ export const ÅpentAksjonspunktMenUtenAktiviteter: Story = {
     harAktivitetSomKanGiOpptjening: false,
     aksjonspunkterForPanel: [defaultAksjonspunkt],
   },
-};
+});
 
-export const ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold: Story = {
+export const ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold = meta.story({
   args: {
     fastsattOpptjening: defaultFastsattOpptjening,
     harAktivitetSomKanGiOpptjening: false,
     aksjonspunkterForPanel: [defaultAksjonspunkt],
   },
-};
+});
 
-export const TidligereOppfyltMenKunUtenlandskArbeidsforhold: Story = {
+export const TidligereOppfyltMenKunUtenlandskArbeidsforhold = meta.story({
   args: {
     status: 'OPPFYLT',
     fastsattOpptjening: defaultFastsattOpptjening,
@@ -133,11 +129,11 @@ export const TidligereOppfyltMenKunUtenlandskArbeidsforhold: Story = {
       lagAksjonspunkt(AksjonspunktKode.VURDER_OPPTJENINGSVILKÅRET, { status: 'UTFO', kanLoses: true }),
     ],
   },
-};
+});
 
-export const HarIkkeAksjonspunkt: Story = {
+export const HarIkkeAksjonspunkt = meta.story({
   args: {
     fastsattOpptjening: defaultFastsattOpptjening,
     aksjonspunkterForPanel: [],
   },
-};
+});

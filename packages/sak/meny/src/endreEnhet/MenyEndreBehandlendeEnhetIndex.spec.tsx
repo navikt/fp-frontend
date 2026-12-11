@@ -1,17 +1,16 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './MenyEndreBehandlendeEnhetIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('MenyEndreBehandlendeEnhetIndex', () => {
   it('skal velge og lagre ny enhet', async () => {
     const lagreNyBehandlendeEnhet = vi.fn();
     const lukkModal = vi.fn();
 
-    render(<Default nyBehandlendeEnhet={lagreNyBehandlendeEnhet} lukkModal={lukkModal} />);
+    render(<Default.Component nyBehandlendeEnhet={lagreNyBehandlendeEnhet} lukkModal={lukkModal} />);
 
     expect(await screen.findByText('Endre behandlende enhet for valgt behandling')).toBeInTheDocument();
     expect(screen.getByText('OK').closest('button')).toBeDisabled();
@@ -36,7 +35,7 @@ describe('MenyEndreBehandlendeEnhetIndex', () => {
   it('skal avbryte endring av enhet', async () => {
     const lagreNyBehandlendeEnhet = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default nyBehandlendeEnhet={lagreNyBehandlendeEnhet} lukkModal={lukkModal} />);
+    render(<Default.Component nyBehandlendeEnhet={lagreNyBehandlendeEnhet} lukkModal={lukkModal} />);
     expect(await screen.findByText('Endre behandlende enhet for valgt behandling')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Avbryt'));

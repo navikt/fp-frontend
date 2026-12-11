@@ -1,10 +1,10 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
 import { VentefristUtløperPanel } from './VentefristUtløperPanel';
 
@@ -75,7 +75,7 @@ const BEHANDLINGER_PÅ_VENT = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/nokkeltall/VentefristUtløperPanel',
   component: VentefristUtløperPanel,
   decorators: [withIntl, withQueryClient],
@@ -97,9 +97,6 @@ const meta = {
     const alleKodeverk = useQuery(losKodeverkOptions()).data;
     return alleKodeverk ? <VentefristUtløperPanel {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof VentefristUtløperPanel>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

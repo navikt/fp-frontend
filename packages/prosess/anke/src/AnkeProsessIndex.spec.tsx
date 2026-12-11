@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 
 import * as stories from './AnkeProsessIndex.stories';
@@ -11,11 +10,11 @@ const {
   HjemsendResultat,
   AvvisResultat,
   StadfestResultat,
-} = composeStories(stories);
+} = stories;
 
 describe('AnkeProsessIndex', () => {
   it('skal vise historisk anke som er omgjort i fpsak', async () => {
-    render(<OmjørResultatTilUgunst />);
+    render(<OmjørResultatTilUgunst.Component />);
 
     expect(await screen.findByText('Ankebehandling')).toBeInTheDocument();
 
@@ -37,7 +36,7 @@ describe('AnkeProsessIndex', () => {
   });
 
   it('skal vise historisk anke som er opphevet i fpsak', async () => {
-    render(<OpphevResultat />);
+    render(<OpphevResultat.Component />);
 
     expect(await screen.findByText('Ankebehandling')).toBeInTheDocument();
 
@@ -60,7 +59,7 @@ describe('AnkeProsessIndex', () => {
   });
 
   it('skal vise historisk anke som er hjemsendt i fpsak', async () => {
-    render(<HjemsendResultat />);
+    render(<HjemsendResultat.Component />);
 
     expect(await screen.findByText('Ankebehandling')).toBeInTheDocument();
 
@@ -83,7 +82,7 @@ describe('AnkeProsessIndex', () => {
   });
 
   it('skal vise historisk anke som er avvist i fpsak', async () => {
-    render(<AvvisResultat />);
+    render(<AvvisResultat.Component />);
 
     expect(await screen.findByText('Ankebehandling')).toBeInTheDocument();
 
@@ -110,7 +109,7 @@ describe('AnkeProsessIndex', () => {
   });
 
   it('skal vise historisk anke som er stadfestet i fpsak', async () => {
-    render(<StadfestResultat />);
+    render(<StadfestResultat.Component />);
 
     expect(await screen.findByText('Ankebehandling')).toBeInTheDocument();
 
@@ -133,7 +132,7 @@ describe('AnkeProsessIndex', () => {
   });
 
   it('skal vise at anke er behandlet i Kabal', async () => {
-    render(<ErBehandletIKabal />);
+    render(<ErBehandletIKabal.Component />);
 
     expect(await screen.findByText('Ankebehandling')).toBeInTheDocument();
 
@@ -141,7 +140,7 @@ describe('AnkeProsessIndex', () => {
   });
 
   it('skal vise at anke er under behandling i Kabal', async () => {
-    render(<UnderBehandlingIKabal />);
+    render(<UnderBehandlingIKabal.Component />);
 
     expect(await screen.findByText('Ankebehandling')).toBeInTheDocument();
 

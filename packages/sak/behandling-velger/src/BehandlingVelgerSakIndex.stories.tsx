@@ -1,15 +1,15 @@
 import { useState } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk, alleKodeverkTilbakekreving, lagFagsakBehandling } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { BehandlingVelgerSakIndex } from './BehandlingVelgerSakIndex';
 
 import '@navikt/ft-ui-komponenter/dist/style.css';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-behandling-velger',
   component: BehandlingVelgerSakIndex,
   args: {
@@ -42,12 +42,9 @@ const meta = {
       </div>
     );
   },
-} satisfies Meta<typeof BehandlingVelgerSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     behandlinger: [
       lagFagsakBehandling({
@@ -119,15 +116,15 @@ export const Default: Story = {
       }),
     ],
   },
-};
+});
 
-export const IngenBehandlinger: Story = {
+export const IngenBehandlinger = meta.story({
   args: {
     behandlinger: [],
   },
-};
+});
 
-export const KlageOgKlageTilbakekreving: Story = {
+export const KlageOgKlageTilbakekreving = meta.story({
   args: {
     skalViseAlleBehandlinger: true,
     behandlinger: [
@@ -151,9 +148,9 @@ export const KlageOgKlageTilbakekreving: Story = {
       }),
     ],
   },
-};
+});
 
-export const TilbakekrevingUtenFptilbakeKodeverk: Story = {
+export const TilbakekrevingUtenFptilbakeKodeverk = meta.story({
   args: {
     alleKodeverkTilbakekreving: undefined,
     behandlinger: [
@@ -175,4 +172,4 @@ export const TilbakekrevingUtenFptilbakeKodeverk: Story = {
       }),
     ],
   },
-};
+});
