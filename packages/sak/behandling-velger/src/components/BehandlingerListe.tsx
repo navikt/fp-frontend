@@ -8,7 +8,7 @@ import dayjs from 'dayjs';
 import type { AlleKodeverk, AlleKodeverkTilbakekreving, FagsakBehandlingDto } from '@navikt/fp-types';
 
 import { BehandlingInformasjon, finnBehandlingNavn } from './BehandlingInformasjon';
-import { CardSelect, type CardSelectHandle, type CardSelectOption } from './card-select/CardSelect';
+import { CardSelect, type CardSelectHandle, type CardSelectOption } from './CardSelect/CardSelect';
 
 interface Props {
   ref?: Ref<CardSelectHandle>;
