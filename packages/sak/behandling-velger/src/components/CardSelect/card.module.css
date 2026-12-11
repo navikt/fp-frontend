@@ -1,0 +1,58 @@
+.card {
+  display: grid;
+  gap: var(--ax-space-8);
+  grid-template-columns: minmax(0, 1fr) auto;
+  isolation: isolate;
+  position: relative;
+
+  &[data-interactive='true']:not([data-pressed='true']):hover {
+    background-color: var(--ax-bg-moderate-hover);
+  }
+
+  &[data-pressed='true'] {
+    background-color: var(--ax-bg-moderate-pressed);
+  }
+}
+
+.primaryAction {
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+  inset: 0;
+  padding: 0;
+  position: absolute;
+
+  &:focus-visible {
+    outline: 2px solid var(--ax-border-focus);
+    outline-offset: -2px;
+  }
+}
+
+.trigger:focus-visible,
+.triggerAction:focus-visible {
+  outline: 3px solid var(--ax-border-focus);
+  outline-offset: 3px;
+}
+
+.content {
+  align-self: center;
+}
+
+.content :is(a, button) {
+  position: relative;
+  z-index: 1;
+}
+
+.selectedIcon {
+  align-self: center;
+  color: var(--ax-text-subtle);
+  width: var(--ax-space-24);
+}
+
+.chevron {
+  align-self: center;
+  color: var(--ax-text-subtle);
+  display: flex;
+  pointer-events: none;
+}

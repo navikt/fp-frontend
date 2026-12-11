@@ -1,5 +1,7 @@
+import { useState } from 'react';
+
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Decorator, Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -23,6 +25,9 @@ import { notEmpty } from '@navikt/fp-utils';
 import { initFetchFpsak, initFetchFptilbake, oppgaverForFagsaker } from '../../.storybook/testdata';
 import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../data/fagsakApi';
 import { FagsakData } from '../fagsak/FagsakData';
+import { BEHANDLING_SNARVEG_IDER } from '../snarveger/snarvegDefinisjoner';
+import { SnarvegerProvider, useRegistrerSnarveg } from '../snarveger/SnarvegerContext';
+import { useGlobalSnarveger } from '../snarveger/useGlobalSnarveger';
 import { FagsakProfileIndex } from './FagsakProfileIndex';
 
 import messages from '../../i18n/nb_NO.json';
@@ -150,6 +155,30 @@ export const BehandlingErIkkeValgt: Story = {
   },
 };
 
+export const BehandlingMedSnarveger: Story = {
+  ...BehandlingErValgt,
+  decorators: [
+    Story => (
+      <SnarvegerProvider>
+        <SnarvegLytter />
+        <Story />
+      </SnarvegerProvider>
+    ),
+  ],
+};
+
+export const BehandlingMedUtvidedeDetaljer: Story = {
+  ...BehandlingErValgt,
+  decorators: [
+    (Story, context) => (
+      <SnarvegerProvider>
+        <SnarvegLytter />
+        <UtvidedeDetaljer Story={Story} args={context.args} />
+      </SnarvegerProvider>
+    ),
+  ],
+};
+
 export const FptilbakeKodeverkManglar: Story = {
   beforeEach({ msw }) {
     msw.use(http.get(getHref(FagsakRel.KODEVERK_FPTILBAKE), () => new HttpResponse(null, { status: 500 })));
@@ -171,4 +200,21 @@ export const FptilbakeKodeverkManglar: Story = {
       ],
     }),
   },
+};
+
+const SnarvegLytter = () => {
+  useGlobalSnarveger();
+  return null;
+};
+
+const UtvidedeDetaljer = ({
+  Story,
+  args,
+}: {
+  Story: Parameters<Decorator>[0];
+  args: Parameters<Decorator>[1]['args'];
+}) => {
+  const [utvidet, setUtvidet] = useState(true);
+  useRegistrerSnarveg(BEHANDLING_SNARVEG_IDER.UTVID_DETALJER, () => setUtvidet(false));
+  return <Story args={{ ...args, visUtvidetBehandlingDetaljer: utvidet }} />;
 };
