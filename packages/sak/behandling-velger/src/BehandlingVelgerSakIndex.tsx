@@ -6,7 +6,7 @@ import { createIntl } from '@navikt/ft-utils';
 import type { AlleKodeverk, AlleKodeverkTilbakekreving, FagsakBehandlingDto } from '@navikt/fp-types';
 
 import { BehandlingerListe } from './components/BehandlingerListe';
-import type { CardSelectHandle } from './components/card-select/CardSelect';
+import type { CardSelectHandle } from './components/CardSelect/CardSelect';
 
 import messages from '../i18n/nb_NO.json';
 
