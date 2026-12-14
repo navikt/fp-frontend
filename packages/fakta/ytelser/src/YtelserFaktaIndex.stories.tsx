@@ -87,3 +87,13 @@ export const UtenTilgrensedeYtelser = meta.story({
     },
   },
 });
+
+export const UtenYtelser = meta.story({
+  args: {
+    inntektArbeidYtelse: {
+      innvilgetRelatertTilgrensendeYtelserForAnnenForelder: [],
+      relatertTilgrensendeYtelserForAnnenForelder: [],
+      relatertTilgrensendeYtelserForSøker: [],
+    },
+  },
+});

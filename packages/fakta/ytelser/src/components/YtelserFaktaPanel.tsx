@@ -1,6 +1,6 @@
 import { FormattedMessage } from 'react-intl';
 
-import { Heading, VStack } from '@navikt/ds-react';
+import { BodyShort, Heading, VStack } from '@navikt/ds-react';
 
 import type { InntektArbeidYtelse } from '@navikt/fp-types';
 
@@ -16,7 +16,13 @@ export const YtelserFaktaPanel = ({ inntektArbeidYtelse }: Props) => (
       <Heading size="small" level="2">
         <FormattedMessage id="YtelserFaktaPanel.SokersYtelser" />
       </Heading>
-      <PersonYtelserTable ytelser={inntektArbeidYtelse.relatertTilgrensendeYtelserForSøker} />
+      {inntektArbeidYtelse.relatertTilgrensendeYtelserForSøker.length > 0 ? (
+        <PersonYtelserTable ytelser={inntektArbeidYtelse.relatertTilgrensendeYtelserForSøker} />
+      ) : (
+        <BodyShort size="small">
+          <FormattedMessage id="YtelserFaktaPanel.IngenYtelserForSoker" />
+        </BodyShort>
+      )}
     </VStack>
     {inntektArbeidYtelse.relatertTilgrensendeYtelserForAnnenForelder.length > 0 && (
       <VStack gap="space-16">
