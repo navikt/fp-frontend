@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './BehandlingSupportIndex.stories';
 
-const { NårBehandlingErValgt, SkalViseFraBeslutter } = composeStories(stories);
+const { NårBehandlingErValgt, SkalViseFraBeslutter } = stories;
 
 describe('BehandlingSupportIndex', () => {
   it('skal vise historikk-panelet som default', async () => {

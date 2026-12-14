@@ -1,12 +1,12 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../data/fplosAvdelingslederApi';
 import { ReservasjonerTabell } from './ReservasjonerTabell';
 
@@ -14,7 +14,7 @@ import messages from '../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/reservasjoner/ReservasjonerTabell',
   component: ReservasjonerTabell,
   decorators: [withIntl, withQueryClient],
@@ -26,12 +26,9 @@ const meta = {
     const { data: kodeverkLos } = useQuery(losKodeverkOptions());
     return kodeverkLos ? <ReservasjonerTabell {...args} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof ReservasjonerTabell>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ViseAtIngenReservasjonerBleFunnet: Story = {
+export const ViseAtIngenReservasjonerBleFunnet = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
@@ -41,7 +38,7 @@ export const ViseAtIngenReservasjonerBleFunnet: Story = {
       http.post(LosUrl.FLYTT_RESERVASJON, () => new HttpResponse(null, { status: 200 })),
     );
   },
-};
+});
 
 const generateReservasjoner = () => {
   const saksbehandlere = [
@@ -104,7 +101,7 @@ const generateReservasjoner = () => {
   return reservasjoner;
 };
 
-export const VisTabellMedReservasjoner: Story = {
+export const VisTabellMedReservasjoner = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
@@ -114,4 +111,4 @@ export const VisTabellMedReservasjoner: Story = {
       http.post(LosUrl.FLYTT_RESERVASJON, () => new HttpResponse(null, { status: 200 })),
     );
   },
-};
+});

@@ -64,8 +64,8 @@ export const OmsorgOgAdopsjonPanel = ({
     name: `${OMSORG_NAME_PREFIX}.fødselsdato`,
   });
 
-  const oppdaterAntallBarn = (antallBarn: number | undefined) => {
-    if (antallBarn === undefined || antallBarn <= 0) {
+  const oppdaterAntallBarn = (antallBarn: number | string | null) => {
+    if (typeof antallBarn !== 'number' || antallBarn <= 0) {
       return;
     }
     const ønsketAntall = Math.min(Math.max(antallBarn, 0), MAX_ANTALL_BARN);
@@ -126,7 +126,7 @@ export const OmsorgOgAdopsjonPanel = ({
           label={<FormattedMessage id="Registrering.Adopsjon.AntallBarn" />}
           readOnly={readOnly}
           htmlSize={8}
-          parse={value => removeSpacesFromNumber(value)}
+          parse={removeSpacesFromNumber}
           validate={[...(erAdopsjon ? [required] : []), hasValidInteger, validateMinAntallBarn, validateMaxAntallBarn]}
           onChange={oppdaterAntallBarn}
         />

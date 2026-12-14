@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './ReservertOppgaveTabell.stories';
 
-const { Default, TomOppgaveTabell } = composeStories(stories);
+const { Default, TomOppgaveTabell } = stories;
 
 describe('ReservertOppgaveTabell', () => {
   it('skal vise tabell med behandlinger', async () => {

@@ -1,10 +1,9 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { type PanelDataArgs, withPanelData } from '@navikt/fp-storybook-utils';
 import type { AnkeVurdering } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { AnkeTrygderettsbehandlingProsessIndex } from './AnkeTrygderettsbehandlingProsessIndex';
 
 const defaultAnkeVurderingResultat = {
@@ -16,17 +15,16 @@ const defaultAnkeVurderingResultat = {
   erSubsidiartRealitetsbehandles: false,
 };
 
-const meta = {
-  title: 'prosess/anke/prosess-anke-trygderettsbehandling',
-  component: AnkeTrygderettsbehandlingProsessIndex,
-  decorators: [withPanelData],
-  render: args => <AnkeTrygderettsbehandlingProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof AnkeTrygderettsbehandlingProsessIndex>>;
-export default meta;
+const meta = preview
+  .type<{ args: PanelDataArgs & ComponentProps<typeof AnkeTrygderettsbehandlingProsessIndex> }>()
+  .meta({
+    title: 'prosess/anke/prosess-anke-trygderettsbehandling',
+    component: AnkeTrygderettsbehandlingProsessIndex,
+    decorators: [withPanelData],
+    render: args => <AnkeTrygderettsbehandlingProsessIndex {...args} />,
+  });
 
-type Story = StoryObj<typeof meta>;
-
-export const ResultatVedOmgjortResultat: Story = {
+export const ResultatVedOmgjortResultat = meta.story({
   args: {
     ankeVurdering: {
       ankeVurderingResultat: {
@@ -39,9 +37,9 @@ export const ResultatVedOmgjortResultat: Story = {
       },
     } satisfies AnkeVurdering,
   },
-};
+});
 
-export const ResultatVedOpphevetResultat: Story = {
+export const ResultatVedOpphevetResultat = meta.story({
   args: {
     ankeVurdering: {
       ankeVurderingResultat: {
@@ -53,9 +51,9 @@ export const ResultatVedOpphevetResultat: Story = {
       },
     } satisfies AnkeVurdering,
   },
-};
+});
 
-export const ResultatVedHjemsendtResultat: Story = {
+export const ResultatVedHjemsendtResultat = meta.story({
   args: {
     ankeVurdering: {
       ankeVurderingResultat: {
@@ -67,9 +65,9 @@ export const ResultatVedHjemsendtResultat: Story = {
       },
     } satisfies AnkeVurdering,
   },
-};
+});
 
-export const ResultatVedAvvistResultat: Story = {
+export const ResultatVedAvvistResultat = meta.story({
   args: {
     ankeVurdering: {
       ankeVurderingResultat: {
@@ -80,9 +78,9 @@ export const ResultatVedAvvistResultat: Story = {
       },
     } satisfies AnkeVurdering,
   },
-};
+});
 
-export const ResultatVedStadfestetResultat: Story = {
+export const ResultatVedStadfestetResultat = meta.story({
   args: {
     ankeVurdering: {
       ankeVurderingResultat: {
@@ -93,9 +91,9 @@ export const ResultatVedStadfestetResultat: Story = {
       },
     } satisfies AnkeVurdering,
   },
-};
+});
 
-export const ErBehandletIKabel: Story = {
+export const ErBehandletIKabel = meta.story({
   args: {
     ankeVurdering: {
       ankeVurderingResultat: {
@@ -105,9 +103,9 @@ export const ErBehandletIKabel: Story = {
       behandletAvKabal: true,
     } satisfies AnkeVurdering,
   },
-};
+});
 
-export const ErUnderBehandlingIKabel: Story = {
+export const ErUnderBehandlingIKabel = meta.story({
   args: {
     ankeVurdering: {
       ankeVurderingResultat: {
@@ -117,4 +115,4 @@ export const ErUnderBehandlingIKabel: Story = {
       underBehandlingKabal: true,
     } satisfies AnkeVurdering,
   },
-};
+});

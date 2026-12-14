@@ -1,9 +1,11 @@
+import addonA11y from '@storybook/addon-a11y';
+import addonLinks from '@storybook/addon-links';
 import type { Preview } from '@storybook/react';
 import dayjs from 'dayjs';
-import { mswLoader } from 'msw-storybook-addon/csf3';
+import addonMsw from 'msw-storybook-addon';
 import type { SetupWorker } from 'msw/browser';
 
-import { withThemeDecorator } from '@navikt/fp-storybook-utils';
+import { withThemeDecorator } from './withThemeDecorator';
 
 import 'dayjs/locale/nb.js';
 import '@navikt/ds-css';
@@ -15,13 +17,10 @@ dayjs.locale('nb');
 
 import './index.css';
 
-export const decorators = [withThemeDecorator];
-
-export const globalTypes = {
+const globalTypes = {
   theme: {
     name: 'Tema',
     description: 'Aksel tema',
-    defaultValue: 'light',
     toolbar: {
       title: 'Tema',
       icon: 'circlehollow',
@@ -33,9 +32,11 @@ export const globalTypes = {
   },
 } satisfies Preview['globalTypes'];
 
-const preview: Preview = {
-  loaders: [
-    mswLoader(async () => {
+export const previewAnnotations = {
+  addons: [
+    addonA11y(),
+    addonLinks(),
+    addonMsw(async () => {
       if (import.meta.env.MODE === 'test') {
         const { setupServer } = await import('msw/node');
         const server = setupServer();
@@ -54,8 +55,9 @@ const preview: Preview = {
       return worker;
     }),
   ],
-  decorators,
+  decorators: [withThemeDecorator],
   globalTypes,
+  initialGlobals: {
+    theme: 'light',
+  },
 };
-
-export default preview;

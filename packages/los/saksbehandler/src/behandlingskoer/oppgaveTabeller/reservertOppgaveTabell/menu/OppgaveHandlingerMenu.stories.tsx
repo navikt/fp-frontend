@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../../../.storybook/preview';
 import { LosUrl } from '../../../../data/fplosSaksbehandlerApi';
 import { OppgaveHandlingerMenu } from './OppgaveHandlingerMenu';
 
@@ -21,7 +21,7 @@ const saksbehandlereForSaksliste = [
     ansattAvdeling: 'Avdeling B',
   },
 ];
-const meta = {
+const meta = preview.meta({
   title: 'behandlingskoer/OppgaveHandlingerMenu',
   component: OppgaveHandlingerMenu,
   decorators: [withIntl, withQueryClient],
@@ -62,10 +62,7 @@ const meta = {
       andreKriterier: [],
     },
   },
-} satisfies Meta<typeof OppgaveHandlingerMenu>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-export const Default: Story = {
+});
+export const Default = meta.story({
   args: {},
-};
+});

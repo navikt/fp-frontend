@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -11,13 +10,13 @@ const {
   DekningsgradOgStartdatoErEndret,
   StartdatoForForeldrepengerOgDekningsgradMedAnnenPart,
   HarFåttDekningsgradAksjonspunkt,
-} = composeStories(stories);
+} = stories;
 
 describe('SakenFaktaIndex', () => {
   it('skal få aksjonspunkt om innehenting av dokumentasjon, svar at vil bli innhentet og bekreft', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<ApentAksjonspunktForInnhentingAvDokumentasjon submitCallback={lagre} />);
+    render(<ApentAksjonspunktForInnhentingAvDokumentasjon.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText(
@@ -44,7 +43,7 @@ describe('SakenFaktaIndex', () => {
   it('skal få feilmelding når en ikke har fylt ut alle feltene under Opptjening utland', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<ApentAksjonspunktForInnhentingAvDokumentasjon submitCallback={lagre} />);
+    render(<ApentAksjonspunktForInnhentingAvDokumentasjon.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText(
@@ -65,7 +64,7 @@ describe('SakenFaktaIndex', () => {
   it('skal lagre ny startdato for foreldrepenger', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<StartdatoForForeldrepengerOgDekningsgrad submitCallback={lagre} />);
+    render(<StartdatoForForeldrepengerOgDekningsgrad.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Startdato for foreldrepengeperioden')).toBeInTheDocument();
     expect(screen.getByText('Tirsdag 1. januar 2019')).toBeInTheDocument();
@@ -97,7 +96,7 @@ describe('SakenFaktaIndex', () => {
   it('skal endre dekningsgrad', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<StartdatoForForeldrepengerOgDekningsgrad submitCallback={lagre} />);
+    render(<StartdatoForForeldrepengerOgDekningsgrad.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Dekningsgrad')).toBeInTheDocument();
 
@@ -119,7 +118,7 @@ describe('SakenFaktaIndex', () => {
   });
 
   it('skal vise begge parter for dekningsgrad', async () => {
-    render(<StartdatoForForeldrepengerOgDekningsgradMedAnnenPart />);
+    render(<StartdatoForForeldrepengerOgDekningsgradMedAnnenPart.Component />);
 
     expect(await screen.findByText('Dekningsgrad')).toBeInTheDocument();
 
@@ -129,19 +128,19 @@ describe('SakenFaktaIndex', () => {
   });
 
   it('skal skjule lagreknappen hvis dekningsgrad blir read-only under redigering', async () => {
-    const { rerender } = render(<DekningsgradMedReadOnly />);
+    const { rerender } = render(<DekningsgradMedReadOnly.Component />);
     expect(await screen.findByText('Dekningsgrad')).toBeInTheDocument();
 
     await userEvent.click(screen.getByTitle('Endre dekningsgrad'));
     expect(screen.getByText('Overstyr')).toBeInTheDocument();
 
-    rerender(<DekningsgradMedReadOnly isReadOnly />);
+    rerender(<DekningsgradMedReadOnly.Component isReadOnly />);
 
     expect(screen.queryByText('Overstyr')).not.toBeInTheDocument();
   });
 
   it('skal vise at dekningsgrad er endret', async () => {
-    render(<DekningsgradOgStartdatoErEndret />);
+    render(<DekningsgradOgStartdatoErEndret.Component />);
     expect(await screen.findByText('Startdato for foreldrepengeperioden')).toBeInTheDocument();
     expect(screen.getByText('Tirsdag 1. januar 2019')).toBeInTheDocument();
     expect(screen.getByText('Startdato er endret fordi...')).toBeInTheDocument();
@@ -155,7 +154,7 @@ describe('SakenFaktaIndex', () => {
   it('skal løse dekningsgrad AP', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<HarFåttDekningsgradAksjonspunkt submitCallback={lagre} />);
+    render(<HarFåttDekningsgradAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(
       await screen.findByText('Mor og far har søkt med ulik dekningsgrad. Kontroller hvilken som stemmer.'),

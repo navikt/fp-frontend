@@ -1,16 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './InnsynProsessIndex.stories';
 
-const { PanelForVurderingAvInnsyn } = composeStories(stories);
+const { PanelForVurderingAvInnsyn } = stories;
 
 describe('InnsynProsessIndex', () => {
   it('skal fylle ut og så bekrefte avslått innsyn', async () => {
     const lagre = vi.fn();
 
-    render(<PanelForVurderingAvInnsyn submitCallback={lagre} />);
+    render(<PanelForVurderingAvInnsyn.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Innsynsbehandling')).toBeInTheDocument();
     expect(screen.getByText('Følg manuelle rutiner for innsynsbehandling')).toBeInTheDocument();
@@ -66,7 +65,7 @@ describe('InnsynProsessIndex', () => {
   it('skal ikke sende sett på vent eller frist når resultat endres fra innvilget til avslått', async () => {
     const lagre = vi.fn();
 
-    render(<PanelForVurderingAvInnsyn submitCallback={lagre} />);
+    render(<PanelForVurderingAvInnsyn.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Innsynsbehandling')).toBeInTheDocument();
 
@@ -98,7 +97,7 @@ describe('InnsynProsessIndex', () => {
   });
 
   it('skal ekspandere liste med vedtaksdokumenter', async () => {
-    render(<PanelForVurderingAvInnsyn />);
+    render(<PanelForVurderingAvInnsyn.Component />);
 
     expect(await screen.findByText('Innsynsbehandling')).toBeInTheDocument();
 
@@ -115,7 +114,7 @@ describe('InnsynProsessIndex', () => {
   it('skal fylle ut og så bekrefte innvilget innsyn', async () => {
     const lagre = vi.fn();
 
-    render(<PanelForVurderingAvInnsyn submitCallback={lagre} />);
+    render(<PanelForVurderingAvInnsyn.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Innsynsbehandling')).toBeInTheDocument();
 

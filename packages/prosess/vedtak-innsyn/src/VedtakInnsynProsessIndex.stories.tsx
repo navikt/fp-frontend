@@ -1,6 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
@@ -12,9 +11,10 @@ import {
   withPanelData,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { VedtakInnsynProsessIndex } from './VedtakInnsynProsessIndex';
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof VedtakInnsynProsessIndex> }>().meta({
   title: 'prosess/innsyn/prosess-vedtak-innsyn',
   component: VedtakInnsynProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -37,12 +37,9 @@ const meta = {
     ],
   },
   render: args => <VedtakInnsynProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof VedtakInnsynProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const PanelForInnvilgetVedtak: Story = {
+export const PanelForInnvilgetVedtak = meta.story({
   args: {
     innsyn: {
       dokumenter: [
@@ -63,9 +60,9 @@ export const PanelForInnvilgetVedtak: Story = {
       innsynMottattDato: '2019-01-01',
     },
   },
-};
+});
 
-export const PanelForAvvistVedtak: Story = {
+export const PanelForAvvistVedtak = meta.story({
   args: {
     innsyn: {
       dokumenter: [
@@ -86,9 +83,9 @@ export const PanelForAvvistVedtak: Story = {
       innsynMottattDato: '2019-01-01',
     },
   },
-};
+});
 
-export const PanelForAvvistVedtakReadonly: Story = {
+export const PanelForAvvistVedtakReadonly = meta.story({
   args: {
     isReadOnly: true,
     aksjonspunkterForPanel: [
@@ -117,4 +114,4 @@ export const PanelForAvvistVedtakReadonly: Story = {
       innsynMottattDato: '2019-01-01',
     },
   },
-};
+});

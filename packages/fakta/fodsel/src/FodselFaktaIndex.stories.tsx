@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,72 +10,71 @@ import {
   withPanelOverstyring,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { FodselFaktaIndex } from './FodselFaktaIndex';
 
-const meta = {
-  title: 'fakta/fakta-fodsel',
-  component: FodselFaktaIndex,
-  decorators: [withMellomlagretFormData, withPanelData, withPanelOverstyring],
-  args: {
-    kanOverstyreAccess: { isEnabled: false, employeeHasAccess: false },
-    overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_FAKTA_OM_FØDSEL,
-    isReadOnly: false,
-    aksjonspunkterForPanel: [],
-    terminbekreftelseDokument: {
-      journalpostId: '1',
-      dokumentId: '2',
-      saksnummer: '3',
-    },
-    fødsel: {
-      søknad: {
-        barn: [],
-        termindato: '2025-06-10',
-        utstedtdato: '2025-05-10',
-        antallBarn: 1,
+const meta = preview
+  .type<{ args: PanelDataArgs & PanelOverstyringContextArgs & ComponentProps<typeof FodselFaktaIndex> }>()
+  .meta({
+    title: 'fakta/fakta-fodsel',
+    component: FodselFaktaIndex,
+    decorators: [withMellomlagretFormData, withPanelData, withPanelOverstyring],
+    args: {
+      kanOverstyreAccess: { isEnabled: false, employeeHasAccess: false },
+      overstyringApKode: AksjonspunktKode.OVERSTYRING_AV_FAKTA_OM_FØDSEL,
+      isReadOnly: false,
+      aksjonspunkterForPanel: [],
+      terminbekreftelseDokument: {
+        journalpostId: '1',
+        dokumentId: '2',
+        saksnummer: '3',
       },
-      register: {
-        barn: [
-          {
-            fødselsdato: '2025-06-03',
-          },
-        ],
-      },
-      gjeldende: {
-        fødselDokumetasjonStatus: 'DOKUMENTERT',
-        termin: {
-          kilde: 'SØKNAD',
+      fødsel: {
+        søknad: {
+          barn: [],
           termindato: '2025-06-10',
-        },
-        antallBarn: {
-          kilde: 'SØKNAD',
-          antall: 1,
-        },
-        utstedtdato: {
-          kilde: 'SØKNAD',
           utstedtdato: '2025-05-10',
+          antallBarn: 1,
         },
-        barn: [
-          {
-            kilde: 'FOLKEREGISTER',
-            barn: {
+        register: {
+          barn: [
+            {
               fødselsdato: '2025-06-03',
             },
-            kanOverstyres: false,
+          ],
+        },
+        gjeldende: {
+          fødselDokumetasjonStatus: 'DOKUMENTERT',
+          termin: {
+            kilde: 'SØKNAD',
+            termindato: '2025-06-10',
           },
-        ],
+          antallBarn: {
+            kilde: 'SØKNAD',
+            antall: 1,
+          },
+          utstedtdato: {
+            kilde: 'SØKNAD',
+            utstedtdato: '2025-05-10',
+          },
+          barn: [
+            {
+              kilde: 'FOLKEREGISTER',
+              barn: {
+                fødselsdato: '2025-06-03',
+              },
+              kanOverstyres: false,
+            },
+          ],
+        },
       },
     },
-  },
-  render: args => <FodselFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & PanelOverstyringContextArgs & ComponentProps<typeof FodselFaktaIndex>>;
+    render: args => <FodselFaktaIndex {...args} />,
+  });
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const APTerminbekreftelse: Story = {
+export const APTerminbekreftelse = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.SJEKK_TERMINBEKREFTELSE)],
     fødsel: {
@@ -108,9 +105,9 @@ export const APTerminbekreftelse: Story = {
       },
     },
   },
-};
+});
 
-export const APSjekkManglendeFødselPåEngangstønad: Story = {
+export const APSjekkManglendeFødselPåEngangstønad = meta.story({
   args: {
     terminbekreftelseDokument: undefined,
     fødsel: {
@@ -142,8 +139,8 @@ export const APSjekkManglendeFødselPåEngangstønad: Story = {
     },
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL)],
   },
-};
-export const APSjekkManglendeFødselPåForeldrepenger: Story = {
+});
+export const APSjekkManglendeFødselPåForeldrepenger = meta.story({
   args: {
     terminbekreftelseDokument: undefined,
     fødsel: {
@@ -182,9 +179,9 @@ export const APSjekkManglendeFødselPåForeldrepenger: Story = {
     },
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL)],
   },
-};
+});
 
-export const APSjekkManglendeFødselDifferanseIAntallBarn: Story = {
+export const APSjekkManglendeFødselDifferanseIAntallBarn = meta.story({
   args: {
     terminbekreftelseDokument: undefined,
     fødsel: {
@@ -228,9 +225,9 @@ export const APSjekkManglendeFødselDifferanseIAntallBarn: Story = {
     },
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL)],
   },
-};
+});
 
-export const APSjekkManglendeFødselUtenTermindatoFraSøknad = {
+export const APSjekkManglendeFødselUtenTermindatoFraSøknad = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL)],
     fødsel: {
@@ -238,20 +235,15 @@ export const APSjekkManglendeFødselUtenTermindatoFraSøknad = {
         barn: [
           {
             fødselsdato: '2025-06-04',
-            dødsdato: null,
             barnNummer: 1,
           },
         ],
-        termindato: null,
-        utstedtdato: null,
         antallBarn: 1,
       },
       register: {
         barn: [],
       },
       gjeldende: {
-        termin: null,
-        utstedtdato: null,
         antallBarn: {
           kilde: 'SØKNAD',
           antall: 1,
@@ -261,7 +253,6 @@ export const APSjekkManglendeFødselUtenTermindatoFraSøknad = {
             kilde: 'SØKNAD',
             barn: {
               fødselsdato: '2025-06-04',
-              dødsdato: null,
               barnNummer: 1,
             },
             kanOverstyres: true,
@@ -271,17 +262,17 @@ export const APSjekkManglendeFødselUtenTermindatoFraSøknad = {
       },
     },
   },
-};
+});
 
-export const APSjekkManglendeFødselUtførtOgUtført: Story = {
+export const APSjekkManglendeFødselUtførtOgUtført = meta.story({
   args: {
     isReadOnly: true,
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL, { status: 'UTFO' })],
     terminbekreftelseDokument: undefined,
   },
-};
+});
 
-export const APSjekkManglendeFødselVedDødfødselForEnTvilling: Story = {
+export const APSjekkManglendeFødselVedDødfødselForEnTvilling = meta.story({
   args: {
     terminbekreftelseDokument: undefined,
     fødsel: {
@@ -336,15 +327,15 @@ export const APSjekkManglendeFødselVedDødfødselForEnTvilling: Story = {
       },
     },
   },
-};
+});
 
-export const OverstyringSomOverstyrer: Story = {
+export const OverstyringSomOverstyrer = meta.story({
   args: {
     kanOverstyreAccess: { isEnabled: true, employeeHasAccess: true },
   },
-};
+});
 
-export const OverstyrtSettSomOverstyrer: Story = {
+export const OverstyrtSettSomOverstyrer = meta.story({
   args: {
     kanOverstyreAccess: { isEnabled: true, employeeHasAccess: true },
     initialToggleState: true,
@@ -356,9 +347,9 @@ export const OverstyrtSettSomOverstyrer: Story = {
       }),
     ],
   },
-};
+});
 
-export const OverstyrtSettSomSBH: Story = {
+export const OverstyrtSettSomSBH = meta.story({
   args: {
     kanOverstyreAccess: { isEnabled: false, employeeHasAccess: false },
     initialToggleState: true,
@@ -370,4 +361,4 @@ export const OverstyrtSettSomSBH: Story = {
       }),
     ],
   },
-};
+});

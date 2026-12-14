@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
@@ -11,7 +10,7 @@ vi.mock('@navikt/fp-los-felles', async importOriginal => ({
   LukkedeOppgaverPanel: vi.fn(() => null),
 }));
 
-const { IngenSakslister, ToSakslister } = composeStories(stories);
+const { IngenSakslister, ToSakslister } = stories;
 
 describe('EndreSakslisterPanel', () => {
   it('skal vise at ingen behandlingskøer er laget og så legge til en ny kø', async () => {

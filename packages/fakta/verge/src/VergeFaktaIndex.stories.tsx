@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   alleKodeverk,
@@ -12,13 +10,14 @@ import {
   withPanelData,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { VergeFaktaIndex } from './VergeFaktaIndex';
 
 const merknaderFraBeslutter = {
   notAccepted: false,
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof VergeFaktaIndex> }>().meta({
   title: 'fakta/fakta-verge',
   component: VergeFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -30,20 +29,17 @@ const meta = {
     },
   },
   render: args => <VergeFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof VergeFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ÅpentAksjonpunkt: Story = {
+export const ÅpentAksjonpunkt = meta.story({
   args: {
     verge: undefined,
     isReadOnly: false,
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_VERGE)],
   },
-};
+});
 
-export const ReadOnlyUtført: Story = {
+export const ReadOnlyUtført = meta.story({
   args: {
     verge: {
       vergeType: 'ADVOKAT',
@@ -55,9 +51,9 @@ export const ReadOnlyUtført: Story = {
     isReadOnly: true,
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_VERGE, { status: 'UTFO' })],
   },
-};
+});
 
-export const UtenAksjonpunkt: Story = {
+export const UtenAksjonpunkt = meta.story({
   args: {
     verge: {
       vergeType: 'ADVOKAT',
@@ -69,4 +65,4 @@ export const UtenAksjonpunkt: Story = {
     isReadOnly: true,
     aksjonspunkterForPanel: [],
   },
-};
+});

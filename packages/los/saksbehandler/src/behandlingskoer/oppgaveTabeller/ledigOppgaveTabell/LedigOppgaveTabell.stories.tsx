@@ -1,7 +1,6 @@
 import { type ComponentProps } from 'react';
 
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
@@ -9,6 +8,7 @@ import { action } from 'storybook/actions';
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import { type LosAsyncPollingStatus, type OppgaveDto } from '@navikt/fp-types';
 
+import preview from '../../../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../../../data/fplosSaksbehandlerApi';
 import { LedigOppgaveTabell } from './LedigOppgaveTabell';
 
@@ -42,7 +42,7 @@ const OPPGAVER_TIL_BEHANDLING = [
   },
 ] satisfies OppgaveDto[];
 
-const meta = {
+const meta = preview.type<{ args: ComponentProps<typeof LedigOppgaveTabell> }>().meta({
   title: 'behandlingskoer/LedigOppgaveTabell',
   component: LedigOppgaveTabell,
   decorators: [withIntl, withQueryClient],
@@ -55,12 +55,9 @@ const meta = {
     const alleKodeverk = useQuery(losKodeverkOptions()).data;
     return alleKodeverk ? <LedigOppgaveTabell {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<ComponentProps<typeof LedigOppgaveTabell>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
@@ -85,9 +82,9 @@ export const Default: Story = {
   args: {
     antallOppgaver: 4,
   },
-};
+});
 
-export const TomOppgaveTabell: Story = {
+export const TomOppgaveTabell = meta.story({
   beforeEach({ msw }) {
     let erFørsteKall = true;
     msw.use(
@@ -110,4 +107,4 @@ export const TomOppgaveTabell: Story = {
       http.get('https://www.test.com/api/result', () => HttpResponse.json([])),
     );
   },
-};
+});

@@ -2,14 +2,14 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { PermisjonIndex } from './PermisjonIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/permisjon',
   component: PermisjonIndex,
   parameters: {
@@ -35,29 +35,25 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof PermisjonIndex>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const SokerErMor: Story = {
+export const SokerErMor = meta.story({
   args: {
     foreldreType: 'MOR',
     erEndringssøknad: false,
   },
-};
+});
 
-export const SokerErFar: Story = {
+export const SokerErFar = meta.story({
   args: {
     foreldreType: 'FAR',
     erEndringssøknad: false,
   },
-};
+});
 
-export const ErEndringssøknad: Story = {
+export const ErEndringssøknad = meta.story({
   args: {
     foreldreType: 'MOR',
     erEndringssøknad: true,
   },
-};
+});

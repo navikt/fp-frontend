@@ -1,26 +1,23 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../../.storybook/preview';
 import { KlageBehandlingModal } from './KlageBehandlingModal';
 
 import messages from '../../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'behandling/klage/KlageBehandlingModal',
   component: KlageBehandlingModal,
   decorators: [withIntl],
-} satisfies Meta<typeof KlageBehandlingModal>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     visModal: true,
     lukkModal: action('button-click'),
   },
-};
+});

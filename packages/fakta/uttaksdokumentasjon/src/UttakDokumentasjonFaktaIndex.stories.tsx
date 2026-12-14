@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -11,6 +9,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { AktivitetskravGrunnlagArbeid, DokumentasjonVurderingBehov } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { UttakDokumentasjonFaktaIndex } from './UttakDokumentasjonFaktaIndex';
 
 const aktivitetskravGrunnlagListe = [
@@ -83,29 +82,26 @@ const automatiskAvklartBehovListe = [
   },
 ] satisfies DokumentasjonVurderingBehov[];
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof UttakDokumentasjonFaktaIndex> }>().meta({
   title: 'fakta/fakta-uttaksdokumentasjon',
   component: UttakDokumentasjonFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
   render: args => <UttakDokumentasjonFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof UttakDokumentasjonFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const AksjonspunktMedUavklartePerioder: Story = {
+export const AksjonspunktMedUavklartePerioder = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_UTTAK_DOKUMENTASJON)],
     dokumentasjonVurderingBehov: opprettetDokumentasjonVurderingBehovListe,
   },
-};
+});
 
-export const ReadonlyAutomatiskAvklartPeriodeAAReg: Story = {
+export const ReadonlyAutomatiskAvklartPeriodeAAReg = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     dokumentasjonVurderingBehov: automatiskAvklartBehovListe,
   },
-};
+});
 
 const utfortDokumentasjonVurderingBehovListe = [
   {
@@ -143,7 +139,7 @@ const utfortDokumentasjonVurderingBehovListe = [
   },
 ] satisfies DokumentasjonVurderingBehov[];
 
-export const AksjonspunktSomErBekreftetOgBehandlingAvsluttet: Story = {
+export const AksjonspunktSomErBekreftetOgBehandlingAvsluttet = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.VURDER_UTTAK_DOKUMENTASJON, {
@@ -153,9 +149,9 @@ export const AksjonspunktSomErBekreftetOgBehandlingAvsluttet: Story = {
     dokumentasjonVurderingBehov: utfortDokumentasjonVurderingBehovListe,
     isReadOnly: true,
   },
-};
+});
 
-export const AksjonspunktErBekreftetMenBehandlingErÅpen: Story = {
+export const AksjonspunktErBekreftetMenBehandlingErÅpen = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.VURDER_UTTAK_DOKUMENTASJON, {
@@ -174,11 +170,11 @@ export const AksjonspunktErBekreftetMenBehandlingErÅpen: Story = {
       },
     ],
   },
-};
+});
 
-export const UavklartePerioderMenIkkeAksjonspunktEnnå: Story = {
+export const UavklartePerioderMenIkkeAksjonspunktEnnå = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     dokumentasjonVurderingBehov: opprettetDokumentasjonVurderingBehovListe,
   },
-};
+});

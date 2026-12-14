@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -12,7 +11,7 @@ const {
   MedBelopKunFra,
   MedBelopKunTil,
   MedAvsluttedeOppgaver,
-} = composeStories(stories);
+} = stories;
 
 const hentSorteringBoks = () => {
   const sorteringLabel = screen.getByText('Sortering');

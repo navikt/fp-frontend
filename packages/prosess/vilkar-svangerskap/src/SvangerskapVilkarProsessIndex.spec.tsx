@@ -1,17 +1,16 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './SvangerskapVilkarProsessIndex.stories';
 
 const { ÅpentAksjonspunktSkalKunneInnvilge, ÅpentAksjonspunktSkalIkkeKunneInnvilge, OppfyltVilkår, AvslåttVilkår } =
-  composeStories(stories);
+  stories;
 
 describe('SvangerskapVilkarProsessIndex', () => {
   it('skal bestemme at vilkåret ikke er oppfylt fordi en ikke har perioder som kan innvilges', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonspunktSkalIkkeKunneInnvilge submitCallback={lagre} />);
+    render(<ÅpentAksjonspunktSkalIkkeKunneInnvilge.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Svangerskap')).toBeInTheDocument();
     expect(screen.getByText('Rett til svangerskapspenger')).toBeInTheDocument();
@@ -38,7 +37,7 @@ describe('SvangerskapVilkarProsessIndex', () => {
   it('skal kunne bestemme at vilkåret er oppfylt når en har perioder som kan innvilges', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonspunktSkalKunneInnvilge submitCallback={lagre} />);
+    render(<ÅpentAksjonspunktSkalKunneInnvilge.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Svangerskap')).toBeInTheDocument();
     expect(screen.getByText('Rett til svangerskapspenger')).toBeInTheDocument();
@@ -62,7 +61,7 @@ describe('SvangerskapVilkarProsessIndex', () => {
   });
 
   it('skal vise at vilkår er oppfylt', async () => {
-    render(<OppfyltVilkår />);
+    render(<OppfyltVilkår.Component />);
 
     expect(await screen.findByText('Svangerskap')).toBeInTheDocument();
     expect(screen.getByText('Vilkåret er oppfylt')).toBeInTheDocument();
@@ -74,7 +73,7 @@ describe('SvangerskapVilkarProsessIndex', () => {
   });
 
   it('skal vise at vilkår er avslått', async () => {
-    render(<AvslåttVilkår />);
+    render(<AvslåttVilkår.Component />);
 
     expect(await screen.findByText('Svangerskap')).toBeInTheDocument();
     expect(screen.getByText('Vilkåret er avslått')).toBeInTheDocument();

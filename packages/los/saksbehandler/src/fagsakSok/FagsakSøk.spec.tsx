@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './FagsakSøk.stories';
 
-const { Default, IngentingBleFunnet } = composeStories(stories);
+const { Default, IngentingBleFunnet } = stories;
 
 describe('FagsakSøk', () => {
   it('skal vise tabell med saksnummer og behandlinger', async () => {

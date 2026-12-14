@@ -1,9 +1,8 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { type PanelDataArgs, withPanelData } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { AnkeResultatProsessIndex } from './AnkeResultatProsessIndex';
 
 const ankeVurderingResultat = {
@@ -28,17 +27,14 @@ const ankeVurderingDefault = {
   ankeVurderingResultat: ankeVurderingResultat,
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof AnkeResultatProsessIndex> }>().meta({
   title: 'prosess/anke/prosess-anke-resultat',
   component: AnkeResultatProsessIndex,
   decorators: [withPanelData],
   render: args => <AnkeResultatProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof AnkeResultatProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ResultatVedStadfestYtelsesvedtak: Story = {
+export const ResultatVedStadfestYtelsesvedtak = meta.story({
   args: {
     ankeVurdering: {
       ...ankeVurderingDefault,
@@ -48,9 +44,9 @@ export const ResultatVedStadfestYtelsesvedtak: Story = {
       },
     },
   },
-};
+});
 
-export const ResultatVedOppheveOgHjemsende: Story = {
+export const ResultatVedOppheveOgHjemsende = meta.story({
   args: {
     ankeVurdering: {
       ...ankeVurderingDefault,
@@ -60,9 +56,9 @@ export const ResultatVedOppheveOgHjemsende: Story = {
       },
     },
   },
-};
+});
 
-export const ResultatVedOmgjør: Story = {
+export const ResultatVedOmgjør = meta.story({
   args: {
     ankeVurdering: {
       ...ankeVurderingDefault,
@@ -73,10 +69,10 @@ export const ResultatVedOmgjør: Story = {
       },
     },
   },
-};
+});
 
-export const ResultatVedAvvis: Story = {
+export const ResultatVedAvvis = meta.story({
   args: {
     ankeVurdering: ankeVurderingDefault,
   },
-};
+});

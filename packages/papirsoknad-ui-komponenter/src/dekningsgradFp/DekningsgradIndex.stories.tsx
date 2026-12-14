@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
+import preview from '../../.storybook/preview';
 import { DekningsgradIndex } from './DekningsgradIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/dekningsgrad',
   component: DekningsgradIndex,
   parameters: {
@@ -32,8 +32,6 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof DekningsgradIndex>;
+});
 
-export default meta;
-
-export const Default: StoryObj<typeof meta> = {};
+export const Default = meta.story();

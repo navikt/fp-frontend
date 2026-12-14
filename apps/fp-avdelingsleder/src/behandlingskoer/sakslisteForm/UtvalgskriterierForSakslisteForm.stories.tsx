@@ -1,10 +1,10 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { lagNySaksliste } from '../../../testdata/lagNySaksliste';
 import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
 import { UtvalgskriterierForSakslisteForm } from './UtvalgskriterierForSakslisteForm';
@@ -13,7 +13,7 @@ import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/behandlingskoer/UtvalgskriterierForSakslisteForm',
   component: UtvalgskriterierForSakslisteForm,
   decorators: [withIntl, withQueryClient],
@@ -35,13 +35,10 @@ const meta = {
 
     return kodeverkLos ? <UtvalgskriterierForSakslisteForm {...args} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof UtvalgskriterierForSakslisteForm>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const MedGittNavn: Story = {
+export const MedGittNavn = meta.story({
   args: {
     valgtSaksliste: lagNySaksliste({ navn: 'liste' }),
   },
-};
+});

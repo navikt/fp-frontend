@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './SaksbehandlereTabell.stories';
 
-const { Default, TomTabell, MedSaksbehandlerUtenAnsattAvdeling } = composeStories(stories);
+const { Default, TomTabell, MedSaksbehandlerUtenAnsattAvdeling } = stories;
 
 describe('SaksbehandlereTabell', () => {
   it('skal vise to saksbehandlere i tabell', async () => {

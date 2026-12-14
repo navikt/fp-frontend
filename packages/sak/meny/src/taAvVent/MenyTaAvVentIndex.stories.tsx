@@ -1,18 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
+import preview from '../../.storybook/preview';
 import { MenyTaAvVentIndex } from './MenyTaAvVentIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-meny-ta-av-vent',
   component: MenyTaAvVentIndex,
   args: {
     taBehandlingAvVent: action('button-click'),
     lukkModal: action('button-click'),
   },
-} satisfies Meta<typeof MenyTaAvVentIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

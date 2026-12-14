@@ -1,6 +1,5 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { http, HttpResponse } from 'msw';
@@ -8,6 +7,7 @@ import { http, HttpResponse } from 'msw';
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import type { OppgaverForAvdelingPerDato } from '@navikt/fp-types';
 
+import preview from '../../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
 import { TilBehandlingPanel } from './TilBehandlingPanel';
 
@@ -138,7 +138,7 @@ const OPPGAVER_PER_DATO = [
   },
 ] satisfies OppgaverForAvdelingPerDato[];
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/nokkeltall/TilBehandlingPanel',
   component: TilBehandlingPanel,
   decorators: [withIntl, withQueryClient],
@@ -160,9 +160,6 @@ const meta = {
     const alleKodeverk = useQuery(losKodeverkOptions()).data;
     return alleKodeverk ? <TilBehandlingPanel {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof TilBehandlingPanel>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

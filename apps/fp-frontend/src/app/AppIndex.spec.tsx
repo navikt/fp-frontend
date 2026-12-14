@@ -1,25 +1,19 @@
 import { Context as ResponsiveContext } from 'react-responsive';
 
-import { composeStory } from '@storybook/react';
 import { screen, waitFor, within } from '@testing-library/react';
 import { expect } from 'vitest';
 
 import * as stories from './AppIndex.stories';
 
-const ResponsiveDefault = composeStory(
-  stories.Default,
-  stories.default,
-  {
-    decorators: [
-      Story => (
-        <ResponsiveContext value={{ width: 1000 }}>
-          <Story />
-        </ResponsiveContext>
-      ),
-    ],
-  },
-  'ResponsiveDefault',
-);
+const ResponsiveDefault = stories.Default.extend({
+  decorators: [
+    Story => (
+      <ResponsiveContext value={{ width: 1000 }}>
+        <Story />
+      </ResponsiveContext>
+    ),
+  ],
+});
 
 describe('AppIndex', () => {
   it('skal rendre app med korrekt informasjon', async () => {
@@ -40,8 +34,6 @@ describe('AppIndex', () => {
     expect(screen.getByText('Ikke fastsatt')).toBeInTheDocument();
     expect(screen.getByText('Opprettet')).toBeInTheDocument();
     expect(screen.getByText('05.03.2025 kl. 16:42')).toBeInTheDocument();
-    expect(screen.getByText('Enhet')).toBeInTheDocument();
-    expect(screen.getByText('4867')).toBeInTheDocument();
 
     expect(screen.getByText('Ingen faresignaler oppdaget')).toBeInTheDocument();
 

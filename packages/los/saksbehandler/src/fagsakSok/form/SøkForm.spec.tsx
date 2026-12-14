@@ -1,14 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './SøkForm.stories';
 
-const { Søkeskjema } = composeStories(stories);
+const { Søkeskjema } = stories;
 
 describe('SøkForm', () => {
   it('skal rendre søke-komponent korrekt', () => {
-    render(<Søkeskjema />);
+    render(<Søkeskjema.Component />);
     expect(screen.getByTitle('Søk')).toBeInTheDocument();
     expect(screen.getByText('Du kan søke saksnummer, fødselsnummer eller D-nummer.')).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Søk' })).toBeInTheDocument();
@@ -18,7 +17,7 @@ describe('SøkForm', () => {
 
   it('skal skrive inn ugyldig fødselsnummer og vise feilmelding', async () => {
     const onSubmitMock = vi.fn();
-    render(<Søkeskjema onSubmit={onSubmitMock} />);
+    render(<Søkeskjema.Component onSubmit={onSubmitMock} />);
 
     await userEvent.type(screen.getByRole('searchbox', { name: 'Søk' }), 'Dette er ikke et gyldig nr');
 
@@ -31,7 +30,7 @@ describe('SøkForm', () => {
 
   it('skal skrive inn gyldig fødselsnummer og sende inn resultat', async () => {
     const onSubmitMock = vi.fn();
-    render(<Søkeskjema onSubmit={onSubmitMock} />);
+    render(<Søkeskjema.Component onSubmit={onSubmitMock} />);
 
     await userEvent.type(screen.getByRole('searchbox', { name: 'Søk' }), '07078518434');
 
@@ -47,7 +46,7 @@ describe('SøkForm', () => {
 
   it('skal skrive inn gyldig fødselsnummer med space foran og bak og så kunne sende inn resultat', async () => {
     const onSubmitMock = vi.fn();
-    render(<Søkeskjema onSubmit={onSubmitMock} />);
+    render(<Søkeskjema.Component onSubmit={onSubmitMock} />);
 
     await userEvent.type(screen.getByRole('searchbox', { name: 'Søk' }), ' 07078518434 ');
 
@@ -63,7 +62,7 @@ describe('SøkForm', () => {
 
   it('skal reservere behandling ved søk', async () => {
     const onSubmitMock = vi.fn();
-    render(<Søkeskjema onSubmit={onSubmitMock} />);
+    render(<Søkeskjema.Component onSubmit={onSubmitMock} />);
 
     await userEvent.type(screen.getByRole('searchbox', { name: 'Søk' }), '07078518434');
 

@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { delay, http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -18,6 +17,7 @@ import {
 import type { TotrinnskontrollAksjonspunkt, TotrinnskontrollSkjermlenkeContext } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake } from '../../../.storybook/testdata/index';
 import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../../data/fagsakApi';
 import { FagsakData } from '../../fagsak/FagsakData';
@@ -130,7 +130,7 @@ const FAGSAK = lagFagsak({
   },
 });
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/TotrinnskontrollIndex',
   decorators: [withIntl, withRouter, withQueryClient],
   component: TotrinnskontrollIndex,
@@ -165,24 +165,21 @@ const meta = {
 
     return kodeverk ? <TotrinnskontrollIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof TotrinnskontrollIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(http.post(wrapUrl(LAGRE_TOTRINNSAKSJONSPUNKT_HREF), () => new HttpResponse(null, { status: 200 })));
   },
-};
+});
 
-export const LagringFeiler: Story = {
+export const LagringFeiler = meta.story({
   beforeEach({ msw }) {
     msw.use(http.post(wrapUrl(LAGRE_TOTRINNSAKSJONSPUNKT_HREF), () => new HttpResponse(null, { status: 500 })));
   },
-};
+});
 
-export const LagringTarTid: Story = {
+export const LagringTarTid = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.post(wrapUrl(LAGRE_TOTRINNSAKSJONSPUNKT_HREF), async () => {
@@ -191,4 +188,4 @@ export const LagringTarTid: Story = {
       }),
     );
   },
-};
+});

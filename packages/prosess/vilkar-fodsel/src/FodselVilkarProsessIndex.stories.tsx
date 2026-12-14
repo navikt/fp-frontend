@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,9 +10,10 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { BehandlingFpSak, Vilkår } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { FodselVilkarProsessIndex } from './FodselVilkarProsessIndex';
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof FodselVilkarProsessIndex> }>().meta({
   title: 'prosess/prosess-vilkar-fodsel',
   component: FodselVilkarProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -22,19 +21,16 @@ const meta = {
     vilkårForPanel: [lagVilkår('FP_VK_1')] satisfies Vilkår[],
   },
   render: args => <FodselVilkarProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof FodselVilkarProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ÅpentAksjonspunkt: Story = {
+export const ÅpentAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_OM_SØKER_HAR_MOTTATT_STØTTE)],
     status: 'IKKE_VURDERT',
   },
-};
+});
 
-export const OppfyltVilkår: Story = {
+export const OppfyltVilkår = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(
@@ -50,9 +46,9 @@ export const OppfyltVilkår: Story = {
     isSubmittable: false,
     status: 'OPPFYLT',
   },
-};
+});
 
-export const AvslåttVilkår: Story = {
+export const AvslåttVilkår = meta.story({
   args: {
     behandling: {
       uuid: '1',
@@ -90,4 +86,4 @@ export const AvslåttVilkår: Story = {
     isSubmittable: false,
     status: 'IKKE_OPPFYLT',
   },
-};
+});

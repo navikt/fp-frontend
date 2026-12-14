@@ -3821,6 +3821,10 @@ export const alleKodeverk: AlleKodeverk = {
       navn: 'Fakta om opptjening',
     },
     {
+      kode: 'FAKTA_OM_ARBEIDSAVKLARINGSPENGER',
+      navn: 'Fakta om arbeidsavklaringspenger',
+    },
+    {
       kode: 'FAKTA_OM_ARBEIDSFORHOLD',
       navn: 'Fakta om arbeidsforhold',
     },
@@ -3875,6 +3879,10 @@ export const alleKodeverk: AlleKodeverk = {
     {
       kode: 'FAKTA_OM_VERGE',
       navn: 'Fakta om verge/fullmektig',
+    },
+    {
+      kode: 'FAKTA_OM_REFUSJON',
+      navn: 'Fakta om refusjon',
     },
     {
       kode: 'FORMKRAV_KLAGE_KA',

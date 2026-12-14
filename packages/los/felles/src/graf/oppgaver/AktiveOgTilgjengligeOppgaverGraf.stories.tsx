@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import dayjs from 'dayjs';
 
 import type { KøStatistikkDto } from '@navikt/fp-types';
 
+import preview from '../../../.storybook/preview';
 import { AktiveOgTilgjengeligeOppgaverGraf } from './AktiveOgTilgjengeligeOppgaverGraf';
 
 // Hjelpefunksjon for relative datoer
@@ -10,13 +10,10 @@ const getTidspunktForAntallTimerSiden = (hours: number): string => {
   return dayjs().subtract(hours, 'hour').toISOString();
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'los/AktiveOgTilgjengeligeOppgaverGraf',
   component: AktiveOgTilgjengeligeOppgaverGraf,
-} satisfies Meta<typeof AktiveOgTilgjengeligeOppgaverGraf>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const HURTIG_KO_DATA: KøStatistikkDto[] = [
   // gap på ~13 timer
@@ -44,11 +41,11 @@ const HURTIG_KO_DATA: KøStatistikkDto[] = [
   { tidspunkt: getTidspunktForAntallTimerSiden(0), aktive: 29, tilgjengelige: 9, ventende: 44, avsluttet: 31 },
 ];
 
-export const HurtigKo: Story = {
+export const HurtigKo = meta.story({
   args: {
     aktiveOgLedigeTidslinje: HURTIG_KO_DATA,
   },
-};
+});
 
 const A02_REGISTRERE_PAPIRSOKNAD_DATA: KøStatistikkDto[] = [
   // gap på ~13 timer
@@ -77,11 +74,11 @@ const A02_REGISTRERE_PAPIRSOKNAD_DATA: KøStatistikkDto[] = [
   { tidspunkt: getTidspunktForAntallTimerSiden(0), aktive: 25, tilgjengelige: 25, ventende: 38, avsluttet: 33 },
 ];
 
-export const A02RegistrerePapirsøknad: Story = {
+export const A02RegistrerePapirsøknad = meta.story({
   args: {
     aktiveOgLedigeTidslinje: A02_REGISTRERE_PAPIRSOKNAD_DATA,
   },
-};
+});
 
 const ALLE_SAKER_DATA: KøStatistikkDto[] = [
   // gap på ~13 timer
@@ -236,8 +233,8 @@ const ALLE_SAKER_DATA: KøStatistikkDto[] = [
   },
 ];
 
-export const A18AlleSaker: Story = {
+export const A18AlleSaker = meta.story({
   args: {
     aktiveOgLedigeTidslinje: ALLE_SAKER_DATA,
   },
-};
+});

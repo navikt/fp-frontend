@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { http, HttpResponse } from 'msw';
@@ -8,6 +7,7 @@ import { action } from 'storybook/actions';
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import type { KøStatistikkDto, SakslisteDto } from '@navikt/fp-types';
 
+import preview from '../../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../../data/fplosSaksbehandlerApi';
 import { SakslisteVelgerForm } from './SakslisteVelgerForm';
 
@@ -75,7 +75,7 @@ const køStatistikkMock = VERDIER.map((avsluttet, i) => lagStatistikk(avsluttet,
   dayjs(statistikk.tidspunkt).isBefore(dayjs().add(1, 'second')),
 );
 
-const meta = {
+const meta = preview.meta({
   title: 'behandlingskoer/SakslisteVelgerForm',
   component: SakslisteVelgerForm,
   decorators: [withIntl, withQueryClient],
@@ -101,18 +101,15 @@ const meta = {
     const alleKodeverk = useQuery(losKodeverkOptions()).data;
     return alleKodeverk ? <SakslisteVelgerForm {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof SakslisteVelgerForm>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     sakslister: [saksliste1],
   },
-};
+});
 
-export const MedAvsluttedeOppgaver: Story = {
+export const MedAvsluttedeOppgaver = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
@@ -123,9 +120,9 @@ export const MedAvsluttedeOppgaver: Story = {
   args: {
     sakslister: [saksliste1],
   },
-};
+});
 
-export const MedToSakslister: Story = {
+export const MedToSakslister = meta.story({
   args: {
     sakslister: [
       saksliste1,
@@ -157,15 +154,15 @@ export const MedToSakslister: Story = {
       },
     ],
   },
-};
+});
 
-export const MedIngenSakslister: Story = {
+export const MedIngenSakslister = meta.story({
   args: {
     sakslister: [],
   },
-};
+});
 
-export const MedFlereEnnTreSaksbehandlere: Story = {
+export const MedFlereEnnTreSaksbehandlere = meta.story({
   args: {
     sakslister: [
       {
@@ -200,9 +197,9 @@ export const MedFlereEnnTreSaksbehandlere: Story = {
       },
     ],
   },
-};
+});
 
-export const MedBelopFraOgTil: Story = {
+export const MedBelopFraOgTil = meta.story({
   args: {
     sakslister: [
       {
@@ -225,9 +222,9 @@ export const MedBelopFraOgTil: Story = {
       },
     ],
   },
-};
+});
 
-export const MedBelopKunFra: Story = {
+export const MedBelopKunFra = meta.story({
   args: {
     sakslister: [
       {
@@ -249,9 +246,9 @@ export const MedBelopKunFra: Story = {
       },
     ],
   },
-};
+});
 
-export const MedBelopKunTil: Story = {
+export const MedBelopKunTil = meta.story({
   args: {
     sakslister: [
       {
@@ -273,4 +270,4 @@ export const MedBelopKunTil: Story = {
       },
     ],
   },
-};
+});

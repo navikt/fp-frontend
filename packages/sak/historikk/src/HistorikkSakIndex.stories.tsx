@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { alleKodeverk, alleKodeverkTilbakekreving, withRouter } from '@navikt/fp-storybook-utils';
 import type { Historikkinnslag } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { HistorikkSakIndex } from './HistorikkSakIndex';
 
 const locationMock = { key: 'test', pathname: 'test', search: 'test', state: {}, hash: 'test' };
@@ -198,7 +197,7 @@ const historikkInnslag: Historikkinnslag[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'sak-historikk',
   component: HistorikkSakIndex,
   decorators: [withRouter, story => <div style={{ width: '600px' }}>{story()}</div>],
@@ -211,12 +210,8 @@ const meta = {
     getBehandlingLocation: () => locationMock,
     createLocationForSkjermlenke: () => locationMock,
   },
-} satisfies Meta<typeof HistorikkSakIndex>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
-};
+});

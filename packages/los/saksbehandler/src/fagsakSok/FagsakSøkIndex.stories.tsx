@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { LosUrl } from '../data/fplosSaksbehandlerApi';
 import { FagsakSøkIndex } from './FagsakSøkIndex';
 
@@ -11,7 +11,7 @@ import messages from '../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'søk/FagsakSøkIndex',
   component: FagsakSøkIndex,
   decorators: [withIntl, withQueryClient],
@@ -31,9 +31,6 @@ const meta = {
     åpneFagsak: action('åpneFagsak'),
     kanSaksbehandle: true,
   },
-} satisfies Meta<typeof FagsakSøkIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

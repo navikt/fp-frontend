@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,6 +10,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { BeregningsresultatDagytelse, FamilieHendelse, Soknad, StønadskontoType } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { TilkjentYtelseProsessIndex } from './TilkjentYtelseProsessIndex';
 
 const defaultFamiliehendelse = {
@@ -76,7 +75,7 @@ const søknad = {
   },
 } satisfies Soknad;
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof TilkjentYtelseProsessIndex> }>().meta({
   title: 'prosess/prosess-tilkjent-ytelse',
   component: TilkjentYtelseProsessIndex,
   decorators: [withPanelData],
@@ -90,18 +89,15 @@ const meta = {
     fagsak: lagFagsak(),
   },
   render: args => <TilkjentYtelseProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof TilkjentYtelseProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const UtenAksjonspunkt: Story = {
+export const UtenAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [],
   },
-};
+});
 
-export const UtførtAksjonspunkt: Story = {
+export const UtførtAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.UTGÅTT_5090, {
@@ -110,9 +106,9 @@ export const UtførtAksjonspunkt: Story = {
       }),
     ],
   },
-};
+});
 
-export const MedFeriepengegrunnlag: Story = {
+export const MedFeriepengegrunnlag = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.UTGÅTT_5090)],
     feriepengegrunnlag: {
@@ -128,9 +124,9 @@ export const MedFeriepengegrunnlag: Story = {
       ],
     },
   },
-};
+});
 
-export const MedFeriepengegrunnlagFlereÅrOgAndeler: Story = {
+export const MedFeriepengegrunnlagFlereÅrOgAndeler = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     arbeidsgiverOpplysningerPerId: {
@@ -184,9 +180,9 @@ export const MedFeriepengegrunnlagFlereÅrOgAndeler: Story = {
       ],
     },
   },
-};
+});
 
-export const MedBarnFodtLengeForForstePeriode: Story = {
+export const MedBarnFodtLengeForForstePeriode = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     familiehendelse: {
@@ -195,9 +191,9 @@ export const MedBarnFodtLengeForForstePeriode: Story = {
       },
     } satisfies FamilieHendelse,
   },
-};
+});
 
-export const MedPeriodeUtenDagsats: Story = {
+export const MedPeriodeUtenDagsats = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     beregningresultat: {
@@ -228,9 +224,9 @@ export const MedPeriodeUtenDagsats: Story = {
       ],
     } satisfies BeregningsresultatDagytelse,
   },
-};
+});
 
-export const MedAvslåttPeriodeUtenDagsats: Story = {
+export const MedAvslåttPeriodeUtenDagsats = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     beregningresultat: {
@@ -261,4 +257,4 @@ export const MedAvslåttPeriodeUtenDagsats: Story = {
       ],
     } satisfies BeregningsresultatDagytelse,
   },
-};
+});

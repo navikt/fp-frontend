@@ -58,6 +58,7 @@ export const totrinnskontrollaksjonspunktTextCodes: Record<string, keyof typeof 
   [AksjonspunktKode.VURDER_OPPTJENINGSVILKÅRET]: 'ToTrinnsForm.Opptjening.VurderOpptjeningsvilkåret',
 
   [AksjonspunktKode.VURDER_REFUSJON_BERGRUNN]: 'ToTrinnsForm.Beregningsgrunnlag.Refusjonsstart',
+  [AksjonspunktKode.OVERSTYRING_AV_REFUSJON]: 'ToTrinnsForm.Refusjon.OverstyrtRefusjonskrav',
   [AksjonspunktKode.VURDER_ARBEIDSFORHOLD_INNTEKTSMELDING]: 'ToTrinnsForm.ArbeidOgInntekt.ManueltOpprettet',
 };
 

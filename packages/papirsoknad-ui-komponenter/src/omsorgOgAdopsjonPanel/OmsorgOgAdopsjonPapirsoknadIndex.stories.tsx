@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
+import preview from '../../.storybook/preview';
 import { OmsorgOgAdopsjonPapirsoknadIndex } from './OmsorgOgAdopsjonPapirsoknadIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/omsorg-og-adopsjon',
   component: OmsorgOgAdopsjonPapirsoknadIndex,
   args: {
@@ -34,29 +34,25 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof OmsorgOgAdopsjonPapirsoknadIndex>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const ForFodselEngangstønad: Story = {
+export const ForFodselEngangstønad = meta.story({
   args: {
     isForeldrepengerFagsak: false,
     familieHendelseType: 'FODSL',
   },
-};
+});
 
-export const ForAdopsjonEngangstønad: Story = {
+export const ForAdopsjonEngangstønad = meta.story({
   args: {
     isForeldrepengerFagsak: false,
     familieHendelseType: 'ADPSJN',
   },
-};
+});
 
-export const ForAdopsjonForeldrepenger: Story = {
+export const ForAdopsjonForeldrepenger = meta.story({
   args: {
     isForeldrepengerFagsak: true,
     familieHendelseType: 'ADPSJN',
   },
-};
+});

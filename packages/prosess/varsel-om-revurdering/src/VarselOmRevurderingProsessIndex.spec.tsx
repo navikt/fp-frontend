@@ -1,18 +1,17 @@
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import dayjs from 'dayjs';
 
 import * as stories from './VarselOmRevurderingProsessIndex.stories';
 
-const { ForFørstegangsbehandling, ForRevurdering } = composeStories(stories);
+const { ForFørstegangsbehandling, ForRevurdering } = stories;
 
 describe('VarselOmRevurderingProsessIndex', () => {
   it('skal for førstegangsbehandling velge å ikke sende varsel til søker og så bekrefte', async () => {
     const lagre = vi.fn();
 
-    render(<ForFørstegangsbehandling submitCallback={lagre} />);
+    render(<ForFørstegangsbehandling.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Varsel om revurdering')).toBeInTheDocument();
     expect(screen.getByText('Vurder om varsel om revurdering skal sendes til søker')).toBeInTheDocument();
@@ -36,7 +35,7 @@ describe('VarselOmRevurderingProsessIndex', () => {
     const lagre = vi.fn();
     const forhåndsvis = vi.fn();
 
-    render(<ForFørstegangsbehandling submitCallback={lagre} previewCallback={forhåndsvis} />);
+    render(<ForFørstegangsbehandling.Component submitCallback={lagre} previewCallback={forhåndsvis} />);
 
     expect(await screen.findByText('Varsel om revurdering')).toBeInTheDocument();
 
@@ -73,7 +72,7 @@ describe('VarselOmRevurderingProsessIndex', () => {
   it('skal for revurdering velge å ikke sende varsel til søker og så bekrefte', async () => {
     const lagre = vi.fn();
 
-    render(<ForRevurdering submitCallback={lagre} />);
+    render(<ForRevurdering.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Varsel om revurdering')).toBeInTheDocument();
     expect(screen.getByText('Vurder om varsel om revurdering skal sendes til søker')).toBeInTheDocument();

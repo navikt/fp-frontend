@@ -111,25 +111,28 @@ Prefer non-null assertions only on array/object index access (`arr[0]!`, `obj[ke
 
 ### Testing pattern — stories as test fixtures
 
-Tests use `composeStories` from `@storybook/react` to render story variants rather than duplicating test data setup. The `describe` block name must match the filename (enforced by a custom ESLint rule).
+Tests render story variants (CSF factories) rather than duplicating test data setup. Use `Story.Component` with `render`, or `await Story.run()`. Read args through `Story.composed.args`. The `describe` block name must match the filename (enforced by a custom ESLint rule).
 
 ```tsx
 // MyComponent.spec.tsx
-import { composeStories } from '@storybook/react';
 import * as stories from './MyComponent.stories';
 
-const { Default, WithError } = composeStories(stories);
+const { Default, WithError } = stories;
 
 describe('MyComponent', () => {
   // must match filename base
   it('should ...', async () => {
-    render(<Default />);
+    render(<Default.Component submitCallback={vi.fn()} />);
     // ...
   });
 });
 ```
 
+Test-only story variants belong in the stories file with `tags: ['!dev', '!autodocs']`. `Story.extend()` does not give a `.Component`.
+
 ### Stories pattern
+
+Stories use CSF factories (CSF4): `preview.meta({...})` / `preview.type<{ args: ... }>().meta({...})` and `meta.story({...})`, with `import preview from '../.storybook/preview'`. Each package's `.storybook/main.ts` and `preview.tsx` wrap the shared root config (`defineMain(config)` / `definePreview(previewAnnotations)`), so `npx storybook automigrate csf-factories --config-dir <package>/.storybook` only migrates story files. Mock HTTP with `beforeEach({ msw }) { msw.use(...) }`; `parameters.msw` is not supported.
 
 Story files use `withPanelData` and `withMellomlagretFormData` decorators from `@navikt/fp-storybook-utils`. Callback props typed as `() => Promise<void>` should use `action(...)` from `storybook/actions`.
 

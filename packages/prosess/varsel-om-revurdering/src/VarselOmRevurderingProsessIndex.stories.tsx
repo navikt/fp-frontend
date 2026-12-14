@@ -1,6 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
@@ -12,9 +11,10 @@ import {
   withPanelData,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { VarselOmRevurderingProsessIndex } from './VarselOmRevurderingProsessIndex';
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof VarselOmRevurderingProsessIndex> }>().meta({
   component: VarselOmRevurderingProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
   args: {
@@ -23,24 +23,21 @@ const meta = {
     isReadOnly: false,
   },
   render: args => <VarselOmRevurderingProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof VarselOmRevurderingProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ForFørstegangsbehandling: Story = {
+export const ForFørstegangsbehandling = meta.story({
   args: {
     behandling: lagBehandling({ språkkode: 'NN' }),
   },
-};
+});
 
-export const ForRevurdering: Story = {
+export const ForRevurdering = meta.story({
   args: {
     behandling: lagBehandling({ språkkode: 'NN', type: 'BT-004' }),
   },
-};
+});
 
-export const Readonly: Story = {
+export const Readonly = meta.story({
   args: {
     behandling: lagBehandling({ språkkode: 'NN' }),
     isReadOnly: true,
@@ -48,4 +45,4 @@ export const Readonly: Story = {
       lagAksjonspunkt(AksjonspunktKode.VARSEL_REVURDERING_MANUELL, { begrunnelse: 'Test begrunnelse' }),
     ],
   },
-};
+});

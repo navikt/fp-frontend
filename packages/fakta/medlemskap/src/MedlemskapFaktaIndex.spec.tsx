@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
@@ -7,11 +6,11 @@ import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 
 import * as stories from './MedlemskapFaktaIndex.stories';
 
-const { Default, ForutgåendeMedlemskap } = composeStories(stories);
+const { Default, ForutgåendeMedlemskap } = stories;
 
 describe('MedlemskapFaktaIndex', () => {
   it('skal vise medlemspanel med aksjonspunkt', async () => {
-    render(<Default submitCallback={vi.fn()} />);
+    render(<Default.Component submitCallback={vi.fn()} />);
     expect(
       await screen.findByText(
         'Det er usikkert om søker er bosatt i Norge. Vurder om søker har medlemskap i folketrygden.',
@@ -183,7 +182,7 @@ describe('MedlemskapFaktaIndex', () => {
   it('skal ikke sende medlemFom når vurderingen endres til oppfylt', async () => {
     const submitCallback = vi.fn(() => Promise.resolve());
 
-    render(<ForutgåendeMedlemskap submitCallback={submitCallback} />);
+    render(<ForutgåendeMedlemskap.Component submitCallback={submitCallback} />);
 
     await userEvent.click(screen.getByLabelText('Ikke oppfylt'));
     await userEvent.selectOptions(screen.getByLabelText('Avslagsårsak'), '1052');

@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect } from 'vitest';
 
 import * as stories from './MenyVergeIndex.stories';
 
-const { LeggeTilVerge, FjerneVerge } = composeStories(stories);
+const { LeggeTilVerge, FjerneVerge } = stories;
 
 describe('MenyVergeIndex', () => {
   const opprettVerge = vi.fn();
@@ -17,7 +16,7 @@ describe('MenyVergeIndex', () => {
   });
 
   it('skal opprette verge som er person', async () => {
-    render(<LeggeTilVerge opprettVerge={opprettVerge} lukkModal={lukkModal} />);
+    render(<LeggeTilVerge.Component opprettVerge={opprettVerge} lukkModal={lukkModal} />);
 
     expect(await screen.findByText('Opprett verge/fullmektig?')).toBeInTheDocument();
 
@@ -40,7 +39,7 @@ describe('MenyVergeIndex', () => {
   });
 
   it('skal opprette verge som er organisasjon', async () => {
-    render(<LeggeTilVerge opprettVerge={opprettVerge} lukkModal={lukkModal} />);
+    render(<LeggeTilVerge.Component opprettVerge={opprettVerge} lukkModal={lukkModal} />);
 
     expect(await screen.findByText('Opprett verge/fullmektig?')).toBeInTheDocument();
 
@@ -63,7 +62,7 @@ describe('MenyVergeIndex', () => {
   });
 
   it('skal vise modal for fjerne og så velge å fjerne verge', async () => {
-    render(<FjerneVerge fjernVerge={fjernVerge} lukkModal={lukkModal} />);
+    render(<FjerneVerge.Component fjernVerge={fjernVerge} lukkModal={lukkModal} />);
 
     expect(await screen.findByText('Fjern verge/fullmektig?')).toBeInTheDocument();
 

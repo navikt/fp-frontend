@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { RhfForm } from '@navikt/ft-form-hooks';
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../../.storybook/preview';
 import { kriterieFilterOptions, losKodeverkOptions, LosUrl } from '../../../data/fplosAvdelingslederApi';
 import { AndreKriterierVelger } from './AndreKriterierVelger';
 
@@ -30,17 +30,14 @@ const defaultMswHandlers = [
   http.post(LosUrl.ENDRE_EKSISTERENDE_SAKSLISTE, () => new HttpResponse(null, { status: 200 })),
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/behandlingskoer/AndreKriterierVelger',
   component: AndreKriterierVelger,
   decorators: [withIntl, withQueryClient],
   beforeEach({ msw }) {
     msw.use(...defaultMswHandlers);
   },
-} satisfies Meta<typeof AndreKriterierVelger>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const lagRender = (defaultValues: Record<string, unknown>) => {
   const AndreKriterierVelgerStory = () => {
@@ -60,26 +57,26 @@ const lagRender = (defaultValues: Record<string, unknown>) => {
   return AndreKriterierVelgerStory;
 };
 
-export const Default: Story = {
+export const Default = meta.story({
   render: lagRender({
     fagsakYtelseTyper: [],
     behandlingTyper: [],
     andreKriterie: { inkluder: ['ARBEID_INNTEKT'], ekskluder: [] },
   }),
-};
+});
 
-export const MedFpOgFørstegang: Story = {
+export const MedFpOgFørstegang = meta.story({
   render: lagRender({
     fagsakYtelseTyper: ['FP'],
     behandlingTyper: ['BT-002'],
     andreKriterie: { inkluder: ['ARBEID_INNTEKT'], ekskluder: [] },
   }),
-};
+});
 
-export const MedEngangsstønad: Story = {
+export const MedEngangsstønad = meta.story({
   render: lagRender({
     fagsakYtelseTyper: ['ES'],
     behandlingTyper: [],
     andreKriterie: { inkluder: ['BARE_FAR_RETT'], ekskluder: [] },
   }),
-};
+});

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
 import { CopyButton, Detail, HStack, VStack } from '@navikt/ds-react';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import type { InfotrygdVedtak } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { UtbetalingsdataIs15Index } from './UtbetalingsdataIs15Index';
 
-const meta = {
+const meta = preview.meta({
   title: 'utbetalingsdata/UtbetalingsdataIs15Index',
   component: UtbetalingsdataIs15Index,
   args: {
@@ -35,12 +35,9 @@ const meta = {
       </VStack>
     );
   },
-} satisfies Meta<typeof UtbetalingsdataIs15Index>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     infotrygdVedtak: {
       saker: [
@@ -210,13 +207,13 @@ export const Default: Story = {
       ],
     },
   },
-};
+});
 
-export const IngenData: Story = {
+export const IngenData = meta.story({
   args: {
     infotrygdVedtak: {
       saker: [],
       vedtakKjeder: [],
     },
   },
-};
+});

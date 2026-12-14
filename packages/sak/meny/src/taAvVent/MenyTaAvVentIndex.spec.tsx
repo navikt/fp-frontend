@@ -1,16 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './MenyTaAvVentIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('MenyTaAvVentIndex', () => {
   it('skal vise modal og velge å åpne ta behandling av vent', async () => {
     const taBehandlingAvVent = vi.fn();
     const lukkModal = vi.fn();
-    render(<Default taBehandlingAvVent={taBehandlingAvVent} lukkModal={lukkModal} />);
+    render(<Default.Component taBehandlingAvVent={taBehandlingAvVent} lukkModal={lukkModal} />);
 
     expect(await screen.findByText('Ta behandlingen av vent?')).toBeInTheDocument();
 

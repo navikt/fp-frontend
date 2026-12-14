@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -8,11 +7,11 @@ const {
   EttArbeidsforholdUtenSluttdatoForPermisjon,
   FlereArbeidsforhold,
   ArbeidsforholdManglerArbeidsgiveropplysninger,
-} = composeStories(stories);
+} = stories;
 
 describe('PermisjonFaktaIndex', () => {
   it('skal rendre når arbeidsgiveropplysninger mangler for et arbeidsforhold', async () => {
-    render(<ArbeidsforholdManglerArbeidsgiveropplysninger />);
+    render(<ArbeidsforholdManglerArbeidsgiveropplysninger.Component />);
 
     expect(await screen.findByText('Fakta om permisjon')).toBeInTheDocument();
     expect(screen.getByText('BEDRIFT AS')).toBeInTheDocument();
@@ -22,7 +21,7 @@ describe('PermisjonFaktaIndex', () => {
   it('skal velge å ta med arbeidsforholdet og så bekrefte', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<EttArbeidsforholdUtenSluttdatoForPermisjon submitCallback={lagreVurdering} />);
+    render(<EttArbeidsforholdUtenSluttdatoForPermisjon.Component submitCallback={lagreVurdering} />);
 
     expect(await screen.findByText('Fakta om permisjon')).toBeInTheDocument();
     expect(
@@ -63,7 +62,7 @@ describe('PermisjonFaktaIndex', () => {
   it('skal ta med ett av to arbeidsforhold og så bekrefte', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<FlereArbeidsforhold submitCallback={lagreVurdering} />);
+    render(<FlereArbeidsforhold.Component submitCallback={lagreVurdering} />);
 
     expect(await screen.findByText('Fakta om permisjon')).toBeInTheDocument();
     expect(

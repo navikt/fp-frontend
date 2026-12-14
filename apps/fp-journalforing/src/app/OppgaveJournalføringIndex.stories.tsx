@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 
 import { withQueryClient, withRouter } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { FpmottakUrl } from '../data/journalføringApi';
 import type { Journalpost, JournalpostTilstand } from '../typer/journalpostTsType';
 import { erEndeligJournalført } from '../utils/journalpostTilstandUtils';
 import { OppgaveJournalføringIndex } from './OppgaveJournalføringIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'journalføring/journalføring/OppgaveJournalføringIndex',
   component: OppgaveJournalføringIndex,
   decorators: [withRouter, withQueryClient],
@@ -18,10 +18,7 @@ const meta = {
   args: {
     ansattIdent: 'X123456',
   },
-} satisfies Meta<typeof OppgaveJournalføringIndex>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const getDetaljertJournalpostMal = (medBruker: boolean, tilstand: JournalpostTilstand): Journalpost => ({
   journalpostId: '986547336994',
@@ -112,7 +109,7 @@ const getDetaljertJournalpostMal = (medBruker: boolean, tilstand: JournalpostTil
     : [],
 });
 
-export const ViseOppgaverIListe: Story = {
+export const ViseOppgaverIListe = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FpmottakUrl.ALLE_JOURNAL_OPPGAVER, () =>
@@ -162,9 +159,9 @@ export const ViseOppgaverIListe: Story = {
       http.post(FpmottakUrl.OPPDATER_MED_BRUKER, () => HttpResponse.json(getDetaljertJournalpostMal(true, 'MOTTATT'))),
     );
   },
-};
+});
 
-export const ViseOppgaverUtenBruker: Story = {
+export const ViseOppgaverUtenBruker = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FpmottakUrl.ALLE_JOURNAL_OPPGAVER, () =>
@@ -214,9 +211,9 @@ export const ViseOppgaverUtenBruker: Story = {
       http.post(FpmottakUrl.OPPDATER_MED_BRUKER, () => HttpResponse.json(getDetaljertJournalpostMal(true, 'MOTTATT'))),
     );
   },
-};
+});
 
-export const SøkeOppJournalpostSomLiggerPåAnnenSak: Story = {
+export const SøkeOppJournalpostSomLiggerPåAnnenSak = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FpmottakUrl.ALLE_JOURNAL_OPPGAVER, () => HttpResponse.json([])),
@@ -226,9 +223,9 @@ export const SøkeOppJournalpostSomLiggerPåAnnenSak: Story = {
       http.post(FpmottakUrl.FERDIGSTILL_JOURNALFØRING, () => HttpResponse.json({ saksnummer: '12345678' })),
     );
   },
-};
+});
 
-export const FinnerIkkeJournalpostVedSøkOgIngenOppgaver: Story = {
+export const FinnerIkkeJournalpostVedSøkOgIngenOppgaver = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FpmottakUrl.ALLE_JOURNAL_OPPGAVER, () => HttpResponse.json([])),
@@ -236,9 +233,9 @@ export const FinnerIkkeJournalpostVedSøkOgIngenOppgaver: Story = {
       http.post(FpmottakUrl.FERDIGSTILL_JOURNALFØRING, () => HttpResponse.json({ saksnummer: '12345678' })),
     );
   },
-};
+});
 
-export const IngenOppgaver: Story = {
+export const IngenOppgaver = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FpmottakUrl.ALLE_JOURNAL_OPPGAVER, () => HttpResponse.json([])),
@@ -250,7 +247,7 @@ export const IngenOppgaver: Story = {
       http.post(FpmottakUrl.OPPDATER_MED_BRUKER, () => HttpResponse.json(getDetaljertJournalpostMal(true, 'MOTTATT'))),
     );
   },
-};
+});
 
 const OPPGAVE_RESERVERT_AV_MEG = {
   journalpostId: '345681257',
@@ -265,7 +262,7 @@ const OPPGAVE_RESERVERT_AV_MEG = {
   kilde: 'LOKAL',
 };
 
-export const JournalføringFeiler: Story = {
+export const JournalføringFeiler = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FpmottakUrl.ALLE_JOURNAL_OPPGAVER, () => HttpResponse.json([OPPGAVE_RESERVERT_AV_MEG])),
@@ -275,9 +272,9 @@ export const JournalføringFeiler: Story = {
       http.post(FpmottakUrl.FERDIGSTILL_JOURNALFØRING, () => new HttpResponse(null, { status: 500 })),
     );
   },
-};
+});
 
-export const JournalførPåNySakOgDeretterPåAnnenSak: Story = {
+export const JournalførPåNySakOgDeretterPåAnnenSak = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FpmottakUrl.ALLE_JOURNAL_OPPGAVER, () => HttpResponse.json([OPPGAVE_RESERVERT_AV_MEG])),
@@ -293,4 +290,4 @@ export const JournalførPåNySakOgDeretterPåAnnenSak: Story = {
       http.post(FpmottakUrl.KNYTT_JOURNALPOST_TIL_ANNEN_SAK, () => HttpResponse.json({ saksnummer: '22222222' })),
     );
   },
-};
+});

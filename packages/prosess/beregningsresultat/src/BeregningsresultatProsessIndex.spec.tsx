@@ -1,13 +1,12 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 
 import * as stories from './BeregningsresultatProsessIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('BeregningsresultatProsessIndex', () => {
   it('skal vise panel med beregningsinformasjon', async () => {
-    render(<Default />);
+    render(<Default.Component />);
 
     expect(await screen.findByText('Beregning')).toBeInTheDocument();
     expect(screen.getByText('Sats')).toBeInTheDocument();

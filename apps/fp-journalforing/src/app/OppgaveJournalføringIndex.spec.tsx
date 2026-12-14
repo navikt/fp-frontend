@@ -1,11 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './OppgaveJournalføringIndex.stories';
 
-const { ViseOppgaverIListe, IngenOppgaver, JournalføringFeiler, JournalførPåNySakOgDeretterPåAnnenSak } =
-  composeStories(stories);
+const { ViseOppgaverIListe, IngenOppgaver, JournalføringFeiler, JournalførPåNySakOgDeretterPåAnnenSak } = stories;
 
 const erFerdigstillKall = (request: unknown) =>
   request instanceof Request && request.method === 'POST' && request.url.endsWith('/fpmottak/api/sak/ferdigstill');

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import type { Journalpost } from '../../typer/journalpostTsType';
 import type { Oppgave } from '../../typer/oppgaveTsType';
 import { DokumentTittel } from '../../utils/dokumentTittel';
@@ -117,7 +117,7 @@ const journalpostKlage = {
   ],
 } satisfies Journalpost;
 
-const meta = {
+const meta = preview.meta({
   title: 'journalføring/journalføring/Journalpost',
   component: JournalpostDetaljer,
   decorators: [withIntl, withQueryClient],
@@ -130,44 +130,41 @@ const meta = {
     forhåndsvisBruker: action('button-click'),
     flyttTilGosys: action('button-click'),
   },
-} satisfies Meta<typeof JournalpostDetaljer>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const VisOppgaveForSubmitReservertAvMeg: Story = {
+export const VisOppgaveForSubmitReservertAvMeg = meta.story({
   args: {
     oppgave: { ...defaultOppgave, reservertAv: saksbehandler },
     journalpost: detaljertJournalpostMal,
     ansattIdent: saksbehandler,
   },
-};
+});
 
-export const VisJournalpostKlage: Story = {
+export const VisJournalpostKlage = meta.story({
   args: {
     oppgave: { ...defaultOppgave, reservertAv: saksbehandler },
     journalpost: journalpostKlage,
     ansattIdent: saksbehandler,
   },
-};
+});
 
-export const VisOppgaveReservertAvAndre: Story = {
+export const VisOppgaveReservertAvAndre = meta.story({
   args: {
-    ...VisOppgaveForSubmitReservertAvMeg.args,
+    ...VisOppgaveForSubmitReservertAvMeg.input.args,
     ansattIdent: 'X123456',
   },
-};
+});
 
-export const VisOppgaveIkkeReservert: Story = {
+export const VisOppgaveIkkeReservert = meta.story({
   args: {
-    ...VisOppgaveReservertAvAndre.args,
+    ...VisOppgaveReservertAvAndre.input.args,
     oppgave: defaultOppgave,
   },
-};
+});
 
-export const VisFlyttTilGosysOmKildeGosys: Story = {
+export const VisFlyttTilGosysOmKildeGosys = meta.story({
   args: {
-    ...VisOppgaveReservertAvAndre.args,
+    ...VisOppgaveReservertAvAndre.input.args,
     oppgave: { ...defaultOppgave, kilde: 'LOKAL' },
   },
-};
+});

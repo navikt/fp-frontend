@@ -1,7 +1,7 @@
 import { MemoryRouter, Route, Routes } from 'react-router';
 
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, ReactRenderer, StoryObj } from '@storybook/react';
+import type { ReactRenderer } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -17,9 +17,17 @@ import {
 import type { BehandlingTillatteOperasjoner, Fagsak, FagsakBehandlingDto } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../.storybook/preview';
 import { behandling, initFetchFpsak, initFetchFptilbake, oppgaverForFagsaker } from '../../.storybook/testdata';
 import { BehandlingUrl } from '../data/behandlingApi';
-import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../data/fagsakApi';
+import {
+  FagsakRel,
+  FagsakUrl,
+  initFetchFpTilbakeOptions,
+  initFetchOptions,
+  useFagsakApi,
+  wrapUrl,
+} from '../data/fagsakApi';
 import { RequestPendingProvider } from '../data/polling/RequestPendingContext';
 import { FagsakIndex } from './FagsakIndex';
 
@@ -124,7 +132,7 @@ const fagsakFpTilbake = {
   behandlinger: [],
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/FagsakIndex',
   decorators: [withIntl, withQueryClient, withRequestPendingProvider],
   component: FagsakIndex,
@@ -145,9 +153,10 @@ const meta = {
   render: function Render() {
     //Må hente data til cache før testa komponent blir kalla
     const { status } = useQuery(initFetchOptions());
+    const { status: fpTilbakeStatus } = useQuery(initFetchFpTilbakeOptions());
     const { kodeverkOptions, fptilbake } = useFagsakApi();
     const { data: kodeverk } = useQuery(kodeverkOptions(status === 'success'));
-    const { data: kodeverkFpTilbake } = useQuery(fptilbake.kodeverkOptions(status === 'success'));
+    const { data: kodeverkFpTilbake } = useQuery(fptilbake.kodeverkOptions(fpTilbakeStatus === 'success'));
 
     return kodeverk && kodeverkFpTilbake ? (
       <MemoryRouter initialEntries={['/fagsak/352018689/']}>
@@ -159,9 +168,6 @@ const meta = {
       <LoadingPanel />
     );
   },
-} satisfies Meta<typeof FagsakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

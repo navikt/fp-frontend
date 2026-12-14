@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './PermisjonIndex.stories';
 
-const { SokerErMor, SokerErFar, ErEndringssøknad } = composeStories(stories);
+const { SokerErMor, SokerErFar, ErEndringssøknad } = stories;
 
 const velgOverføring = async (årsak: string) => {
   await userEvent.click(screen.getByText('Søker ønsker å overta kvote'));

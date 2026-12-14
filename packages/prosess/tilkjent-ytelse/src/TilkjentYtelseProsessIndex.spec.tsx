@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -10,11 +9,11 @@ const {
   MedPeriodeUtenDagsats,
   MedAvslåttPeriodeUtenDagsats,
   MedFeriepengegrunnlagFlereÅrOgAndeler,
-} = composeStories(stories);
+} = stories;
 
 describe('TilkjentYtelseProsessIndex', () => {
   it('skal samle feriepengegrunnlaget i én tabell med opptjeningsår over tilhørende andeler', async () => {
-    render(<MedFeriepengegrunnlagFlereÅrOgAndeler />);
+    render(<MedFeriepengegrunnlagFlereÅrOgAndeler.Component />);
 
     const panel = screen.getByRole('region', { name: 'Feriepengegrunnlag' });
     await userEvent.click(within(panel).getByRole('button', { name: 'Vis mer' }));
@@ -39,7 +38,7 @@ describe('TilkjentYtelseProsessIndex', () => {
   });
 
   it('skal bruke felles tidslinjekontroller uten å endre valgt beregningsperiode', async () => {
-    render(<UtenAksjonspunkt />);
+    render(<UtenAksjonspunkt.Component />);
 
     await userEvent.click(screen.getByRole('button', { name: /fra 01\.01\.2018/ }));
 
@@ -68,11 +67,11 @@ describe('TilkjentYtelseProsessIndex', () => {
   });
 
   it('skal beholde sluttdatojusteringen ved zoom av en periode til og med månedsslutt', async () => {
-    const perioder = UtenAksjonspunkt.args.beregningresultat?.perioder
+    const perioder = UtenAksjonspunkt.composed.args.beregningresultat.perioder
       ?.slice(0, 1)
       .map(periode => ({ ...periode, fom: '2019-01-01', tom: '2019-03-31' }));
     render(
-      <UtenAksjonspunkt
+      <UtenAksjonspunkt.Component
         beregningresultat={{
           perioder,
         }}
@@ -90,7 +89,7 @@ describe('TilkjentYtelseProsessIndex', () => {
   });
 
   it('skal se på tilkjent ytelse uten aksjonspunkt', async () => {
-    render(<UtenAksjonspunkt />);
+    render(<UtenAksjonspunkt.Component />);
 
     expect(await screen.findByText('Tilkjent ytelse')).toBeInTheDocument();
 
@@ -105,7 +104,7 @@ describe('TilkjentYtelseProsessIndex', () => {
   });
 
   it('skal lese tidligere løst aksjonspunkt', async () => {
-    render(<UtførtAksjonspunkt />);
+    render(<UtførtAksjonspunkt.Component />);
 
     expect(await screen.findByText('Tilkjent ytelse')).toBeInTheDocument();
     expect(
@@ -118,7 +117,7 @@ describe('TilkjentYtelseProsessIndex', () => {
   });
 
   it('skal vise advarsel og detaljer når en innvilget periode har 0 i dagsats', async () => {
-    render(<MedPeriodeUtenDagsats />);
+    render(<MedPeriodeUtenDagsats.Component />);
 
     expect(await screen.findByText('Tilkjent ytelse')).toBeInTheDocument();
     expect(
@@ -138,7 +137,7 @@ describe('TilkjentYtelseProsessIndex', () => {
   });
 
   it('skal ikke vise advarsel eller periode når nullperioden har alle andeler avslått', async () => {
-    render(<MedAvslåttPeriodeUtenDagsats />);
+    render(<MedAvslåttPeriodeUtenDagsats.Component />);
 
     expect(await screen.findByText('Tilkjent ytelse')).toBeInTheDocument();
     expect(
@@ -155,9 +154,9 @@ describe('TilkjentYtelseProsessIndex', () => {
     'skal ikke vise nullperioden uten andeler ($andeler)',
     ({ andeler }) => {
       render(
-        <MedPeriodeUtenDagsats
+        <MedPeriodeUtenDagsats.Component
           beregningresultat={{
-            perioder: MedPeriodeUtenDagsats.args.beregningresultat?.perioder?.map(periode => ({
+            perioder: MedPeriodeUtenDagsats.composed.args.beregningresultat.perioder?.map(periode => ({
               ...periode,
               andeler: periode.dagsats === 0 ? andeler : periode.andeler,
             })),

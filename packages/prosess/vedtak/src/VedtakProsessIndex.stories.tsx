@@ -1,6 +1,5 @@
 import { type ComponentProps, useState } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
@@ -23,6 +22,7 @@ import type {
 
 import mal from '../.storybook/brevmal/mal.html?raw';
 import redigertInnhold from '../.storybook/brevmal/redigertInnhold.html?raw';
+import preview from '../.storybook/preview';
 import { VedtakEditeringProvider } from './VedtakEditeringContext';
 import { VedtakProsessIndex } from './VedtakProsessIndex';
 
@@ -106,7 +106,7 @@ type MetaArgs = PanelDataArgs & {
   harHentBrevOverstyringLenke?: boolean;
 } & ComponentProps<typeof VedtakProsessIndex>;
 
-const meta = {
+const meta = preview.type<{ args: MetaArgs }>().meta({
   title: 'prosess/prosess-vedtak',
   component: VedtakProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData, withRouter],
@@ -151,23 +151,20 @@ const meta = {
       </VedtakEditeringProvider>
     );
   },
-} satisfies Meta<MetaArgs>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /*
  * Førstegangssøknad - Foreldrepenger
  */
 
-export const InnvilgetForeldrepengerTilGodkjenningForSaksbehandler: Story = {
+export const InnvilgetForeldrepengerTilGodkjenningForSaksbehandler = meta.story({
   args: {
     behandling: defaultBehandling,
     beregningsresultat: defaultberegningresultatDagytelse,
   },
-};
+});
 
-export const GodkjentForeldrepengerForSaksbehandler: Story = {
+export const GodkjentForeldrepengerForSaksbehandler = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -176,9 +173,9 @@ export const GodkjentForeldrepengerForSaksbehandler: Story = {
     beregningsresultat: defaultberegningresultatDagytelse,
     isReadOnly: true,
   },
-};
+});
 
-export const GodkjentForeldrepengerMedManueltBrevForSaksbehandlerMedOverstyring: Story = {
+export const GodkjentForeldrepengerMedManueltBrevForSaksbehandlerMedOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -197,9 +194,9 @@ export const GodkjentForeldrepengerMedManueltBrevForSaksbehandlerMedOverstyring:
     isReadOnly: true,
     brevOverstyring: { opprinneligHtml: mal, redigertHtml: redigertInnhold },
   },
-};
+});
 
-export const AvslåttForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring: Story = {
+export const AvslåttForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -211,9 +208,9 @@ export const AvslåttForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring:
     } satisfies BehandlingFpSak,
     beregningsresultat: defaultberegningresultatDagytelse,
   },
-};
+});
 
-export const GodkjentAvslagForForeldrepengerForSaksbehandlerMedOverstyring: Story = {
+export const GodkjentAvslagForForeldrepengerForSaksbehandlerMedOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -227,9 +224,9 @@ export const GodkjentAvslagForForeldrepengerForSaksbehandlerMedOverstyring: Stor
     beregningsresultat: defaultberegningresultatDagytelse,
     isReadOnly: true,
   },
-};
+});
 
-export const InnvilgetForeldrepengerDerBeregningErManueltFastsatt: Story = {
+export const InnvilgetForeldrepengerDerBeregningErManueltFastsatt = meta.story({
   args: {
     beregningsresultat: defaultberegningresultatDagytelse,
     beregningsgrunnlag: {
@@ -247,9 +244,9 @@ export const InnvilgetForeldrepengerDerBeregningErManueltFastsatt: Story = {
       ],
     } satisfies Beregningsgrunnlag,
   },
-};
+});
 
-export const AvslåttForeldrepengerDerBeregningErManueltFastsatt: Story = {
+export const AvslåttForeldrepengerDerBeregningErManueltFastsatt = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -276,9 +273,9 @@ export const AvslåttForeldrepengerDerBeregningErManueltFastsatt: Story = {
       ],
     } satisfies Beregningsgrunnlag,
   },
-};
+});
 
-export const TeksterForAksjonspunkterSomSaksbehandlerMåTaStillingTil: Story = {
+export const TeksterForAksjonspunkterSomSaksbehandlerMåTaStillingTil = meta.story({
   args: {
     aksjonspunkterForPanel: [
       defaultAksjonspunkt,
@@ -311,9 +308,9 @@ export const TeksterForAksjonspunkterSomSaksbehandlerMåTaStillingTil: Story = {
       ],
     } satisfies Beregningsgrunnlag,
   },
-};
+});
 
-export const OppgaverForAksjonspunkterSomSaksbehandlerMåTaStillingTil: Story = {
+export const OppgaverForAksjonspunkterSomSaksbehandlerMåTaStillingTil = meta.story({
   args: {
     aksjonspunkterForPanel: [
       defaultAksjonspunkt,
@@ -425,13 +422,13 @@ export const OppgaverForAksjonspunkterSomSaksbehandlerMåTaStillingTil: Story = 
       },
     ],
   },
-};
+});
 
 /*
  * Førstegangssøknad - Engangsstøand
  */
 
-export const InnvilgetEngangsstønadTilGodkjenningForSaksbehandlerUtenOverstyring: Story = {
+export const InnvilgetEngangsstønadTilGodkjenningForSaksbehandlerUtenOverstyring = meta.story({
   args: {
     behandling: defaultBehandling,
     beregningsresultat: {
@@ -444,9 +441,9 @@ export const InnvilgetEngangsstønadTilGodkjenningForSaksbehandlerUtenOverstyrin
       fagsakYtelseType: 'ES',
     },
   },
-};
+});
 
-export const GodkjentEngangsstønadForSaksbehandlerUtenOverstyring: Story = {
+export const GodkjentEngangsstønadForSaksbehandlerUtenOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -463,9 +460,9 @@ export const GodkjentEngangsstønadForSaksbehandlerUtenOverstyring: Story = {
     },
     isReadOnly: true,
   },
-};
+});
 
-export const InnvilgetEngangsstønadTilGodkjenningForSaksbehandlerMedOverstyring: Story = {
+export const InnvilgetEngangsstønadTilGodkjenningForSaksbehandlerMedOverstyring = meta.story({
   args: {
     beregningsresultat: {
       antallBarn: 2,
@@ -477,9 +474,9 @@ export const InnvilgetEngangsstønadTilGodkjenningForSaksbehandlerMedOverstyring
       fagsakYtelseType: 'ES',
     },
   },
-};
+});
 
-export const InnvilgetEngangsstønadDerBeregningErManueltFastsatt: Story = {
+export const InnvilgetEngangsstønadDerBeregningErManueltFastsatt = meta.story({
   args: {
     beregningsresultat: {
       antallBarn: 2,
@@ -505,9 +502,9 @@ export const InnvilgetEngangsstønadDerBeregningErManueltFastsatt: Story = {
       ],
     } satisfies Beregningsgrunnlag,
   },
-};
+});
 
-export const AvslåttEngangsstønadDerBeregningErManueltFastsatt: Story = {
+export const AvslåttEngangsstønadDerBeregningErManueltFastsatt = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -528,26 +525,26 @@ export const AvslåttEngangsstønadDerBeregningErManueltFastsatt: Story = {
       fagsakYtelseType: 'ES',
     },
   },
-};
+});
 
 /*
  * Førstegangssøknad - Svangerskapspenger
  */
 
-export const InnvilgetSvangerskapspengerTilGodkjenningForSaksbehandlerMedOverstyring: Story = {
+export const InnvilgetSvangerskapspengerTilGodkjenningForSaksbehandlerMedOverstyring = meta.story({
   args: {
     fagsak: {
       ...defaultSak,
       fagsakYtelseType: 'SVP',
     },
   },
-};
+});
 
 /*
  * Revurdering - Foreldrepenger
  */
 
-export const InnvilgetRevurderingForeldrepengerTilGodkjenningForSaksbehandlerUtenOverstyring: Story = {
+export const InnvilgetRevurderingForeldrepengerTilGodkjenningForSaksbehandlerUtenOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -561,42 +558,9 @@ export const InnvilgetRevurderingForeldrepengerTilGodkjenningForSaksbehandlerUte
     } satisfies BehandlingFpSak,
     beregningsresultat: defaultberegningresultatDagytelse,
   },
-};
+});
 
-export const GodkjentRevurderingForeldrepengerForSaksbehandlerUtenOverstyring: Story = {
-  args: {
-    behandling: {
-      ...defaultBehandling,
-      type: 'BT-004',
-      status: 'AVSLU',
-      behandlingsresultat: {
-        type: 'INNVILGET',
-        konsekvenserForYtelsen: ['ENDRING_I_BEREGNING', 'FORELDREPENGER_OPPHØRER'],
-        vedtaksbrevStatus: 'VEDTAKSBREV_PRODUSERES',
-        id: 0,
-      },
-    } satisfies BehandlingFpSak,
-    beregningsresultat: defaultberegningresultatDagytelse,
-  },
-};
-
-export const InnvilgetRevurderingForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring: Story = {
-  args: {
-    behandling: {
-      ...defaultBehandling,
-      type: 'BT-004',
-      behandlingsresultat: {
-        type: 'INNVILGET',
-        konsekvenserForYtelsen: ['ENDRING_I_BEREGNING', 'FORELDREPENGER_OPPHØRER'],
-        vedtaksbrevStatus: 'VEDTAKSBREV_PRODUSERES',
-        id: 0,
-      },
-    } satisfies BehandlingFpSak,
-    beregningsresultat: defaultberegningresultatDagytelse,
-  },
-};
-
-export const GodkjentRevurderingForeldrepengerForSaksbehandlerMedOverstyring: Story = {
+export const GodkjentRevurderingForeldrepengerForSaksbehandlerUtenOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -611,9 +575,42 @@ export const GodkjentRevurderingForeldrepengerForSaksbehandlerMedOverstyring: St
     } satisfies BehandlingFpSak,
     beregningsresultat: defaultberegningresultatDagytelse,
   },
-};
+});
 
-export const GodkjentRevurderingForeldrepengerMedManueltBrevForSaksbehandlerMedOverstyring: Story = {
+export const InnvilgetRevurderingForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring = meta.story({
+  args: {
+    behandling: {
+      ...defaultBehandling,
+      type: 'BT-004',
+      behandlingsresultat: {
+        type: 'INNVILGET',
+        konsekvenserForYtelsen: ['ENDRING_I_BEREGNING', 'FORELDREPENGER_OPPHØRER'],
+        vedtaksbrevStatus: 'VEDTAKSBREV_PRODUSERES',
+        id: 0,
+      },
+    } satisfies BehandlingFpSak,
+    beregningsresultat: defaultberegningresultatDagytelse,
+  },
+});
+
+export const GodkjentRevurderingForeldrepengerForSaksbehandlerMedOverstyring = meta.story({
+  args: {
+    behandling: {
+      ...defaultBehandling,
+      type: 'BT-004',
+      status: 'AVSLU',
+      behandlingsresultat: {
+        type: 'INNVILGET',
+        konsekvenserForYtelsen: ['ENDRING_I_BEREGNING', 'FORELDREPENGER_OPPHØRER'],
+        vedtaksbrevStatus: 'VEDTAKSBREV_PRODUSERES',
+        id: 0,
+      },
+    } satisfies BehandlingFpSak,
+    beregningsresultat: defaultberegningresultatDagytelse,
+  },
+});
+
+export const GodkjentRevurderingForeldrepengerMedManueltBrevForSaksbehandlerMedOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -630,9 +627,9 @@ export const GodkjentRevurderingForeldrepengerMedManueltBrevForSaksbehandlerMedO
     beregningsresultat: defaultberegningresultatDagytelse,
     isReadOnly: true,
   },
-};
+});
 
-export const AvslåttRevurderingForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring: Story = {
+export const AvslåttRevurderingForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -646,9 +643,9 @@ export const AvslåttRevurderingForeldrepengerTilGodkjenningForSaksbehandlerMedO
     } satisfies BehandlingFpSak,
     originaltBeregningsresultat: defaultberegningresultatDagytelse,
   },
-};
+});
 
-export const GodkjentRevurderingAvslagForForeldrepengerForSaksbehandlerMedOverstyring: Story = {
+export const GodkjentRevurderingAvslagForForeldrepengerForSaksbehandlerMedOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -663,9 +660,9 @@ export const GodkjentRevurderingAvslagForForeldrepengerForSaksbehandlerMedOverst
     originaltBeregningsresultat: defaultberegningresultatDagytelse,
     isReadOnly: true,
   },
-};
+});
 
-export const OpphørForRevurderingForeldrepengerForSaksbehandlerMedOverstyring: Story = {
+export const OpphørForRevurderingForeldrepengerForSaksbehandlerMedOverstyring = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -680,9 +677,9 @@ export const OpphørForRevurderingForeldrepengerForSaksbehandlerMedOverstyring: 
     beregningsresultat: defaultberegningresultatDagytelse,
     isReadOnly: true,
   },
-};
+});
 
-export const InnvilgetForRevurderingForeldrepengerDerBeregningErManueltFastsatt: Story = {
+export const InnvilgetForRevurderingForeldrepengerDerBeregningErManueltFastsatt = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -710,9 +707,9 @@ export const InnvilgetForRevurderingForeldrepengerDerBeregningErManueltFastsatt:
       ],
     } satisfies Beregningsgrunnlag,
   },
-};
+});
 
-export const AvslåttForRevurderingForeldrepengerDerSøknadsfristvilkåretIkkeErOppfylt: Story = {
+export const AvslåttForRevurderingForeldrepengerDerSøknadsfristvilkåretIkkeErOppfylt = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -742,9 +739,9 @@ export const AvslåttForRevurderingForeldrepengerDerSøknadsfristvilkåretIkkeEr
       ],
     } satisfies Beregningsgrunnlag,
   },
-};
+});
 
-export const OpphørForRevurderingForeldrepengerDerBeregningErManueltFastsatt: Story = {
+export const OpphørForRevurderingForeldrepengerDerBeregningErManueltFastsatt = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -772,9 +769,9 @@ export const OpphørForRevurderingForeldrepengerDerBeregningErManueltFastsatt: S
       ],
     } satisfies Beregningsgrunnlag,
   },
-};
+});
 
-export const SkalIkkeProduseresBrev: Story = {
+export const SkalIkkeProduseresBrev = meta.story({
   args: {
     behandling: {
       ...defaultBehandling,
@@ -791,11 +788,11 @@ export const SkalIkkeProduseresBrev: Story = {
       satsVerdi: 0,
     } satisfies BeregningsresultatEs,
   },
-};
+});
 
-export const SkalIkkeKunneRedigereVedtaksbrevNårEnIkkeHarLenke: Story = {
+export const SkalIkkeKunneRedigereVedtaksbrevNårEnIkkeHarLenke = meta.story({
   args: {
-    ...InnvilgetForeldrepengerTilGodkjenningForSaksbehandler.args,
+    ...InnvilgetForeldrepengerTilGodkjenningForSaksbehandler.input.args,
     harHentBrevOverstyringLenke: false,
   },
-};
+});

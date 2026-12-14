@@ -1,10 +1,10 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { losKodeverkOptions, LosUrl, oppgaverForAvdelingOptions } from '../data/fplosAvdelingslederApi';
 import { NøkkeltallbokserPanel } from './NøkkeltallbokserPanel';
 
@@ -63,7 +63,7 @@ const OPPGAVER_FOR_AVDELING = [
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/status/NøkkeltallbokserPanel',
   component: NøkkeltallbokserPanel,
   decorators: [withIntl, withQueryClient],
@@ -86,9 +86,6 @@ const meta = {
     const oppgaverForAvdeling = useQuery(oppgaverForAvdelingOptions(props.valgtAvdelingEnhet)).data;
     return alleKodeverk && oppgaverForAvdeling.length > 0 ? <NøkkeltallbokserPanel {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof NøkkeltallbokserPanel>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

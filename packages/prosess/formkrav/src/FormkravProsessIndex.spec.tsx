@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -8,13 +7,13 @@ const {
   FormkravPanelForAksjonspunktNfp,
   FormkravPanelForAksjonspunktKaIkkePåklagd,
   FormkravPanelForAksjonspunktKaValgtBehandling,
-} = composeStories(stories);
+} = stories;
 
 describe('FormkravProsessIndex', () => {
   it('skal fylle ut og bekrefte skjema for NFP', async () => {
     const lagre = vi.fn();
 
-    render(<FormkravPanelForAksjonspunktNfp submitCallback={lagre} />);
+    render(<FormkravPanelForAksjonspunktNfp.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Vurder formkrav')).toBeInTheDocument();
     expect(screen.getByText('Fvl §§ 28, 31, 32, 33 og ftrl § 21-12')).toBeInTheDocument();
@@ -53,7 +52,7 @@ describe('FormkravProsessIndex', () => {
   it('skal kunne fylle ut fritekst og mellomlagre når en velger nei på et spørsmål', async () => {
     const mellomlagre = vi.fn();
 
-    render(<FormkravPanelForAksjonspunktNfp lagreFormkravVurdering={mellomlagre} />);
+    render(<FormkravPanelForAksjonspunktNfp.Component lagreFormkravVurdering={mellomlagre} />);
 
     expect(await screen.findByText('Vurder formkrav')).toBeInTheDocument();
 
@@ -90,7 +89,7 @@ describe('FormkravProsessIndex', () => {
   });
 
   it('skal vise informasjon for KA når ikke påklagd', async () => {
-    render(<FormkravPanelForAksjonspunktKaIkkePåklagd />);
+    render(<FormkravPanelForAksjonspunktKaIkkePåklagd.Component />);
 
     expect(await screen.findByText('Vurder formkrav')).toBeInTheDocument();
 
@@ -112,7 +111,7 @@ describe('FormkravProsessIndex', () => {
   });
 
   it('skal vise informasjon for KA når påklagd', async () => {
-    render(<FormkravPanelForAksjonspunktKaValgtBehandling />);
+    render(<FormkravPanelForAksjonspunktKaValgtBehandling.Component />);
 
     expect(await screen.findByText('Vurder formkrav')).toBeInTheDocument();
 

@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
@@ -7,7 +6,7 @@ import * as api from '@navikt/fp-los-felles';
 
 import * as stories from './NotatModal.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('NotatModal', () => {
   it('skal legge til notat på reservasjon', async () => {

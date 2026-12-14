@@ -1,14 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './UtbetalingsdataIs15Index.stories';
 
-const { Default, IngenData } = composeStories(stories);
+const { Default, IngenData } = stories;
 
 describe('UtbetalingsdataIs15Index', () => {
   it('skal få feilmelding når en søker på ugyldig fødselsnummer', async () => {
-    render(<Default />);
+    render(<Default.Component />);
 
     expect(await screen.findByText('Søk i Infotrygd')).toBeInTheDocument();
     expect(screen.getByText('Fødselsnummer')).toBeInTheDocument();
@@ -22,7 +21,7 @@ describe('UtbetalingsdataIs15Index', () => {
   });
 
   it('skal få søkeresultat ved bruk av gyldig fødselsnummer', async () => {
-    render(<Default />);
+    render(<Default.Component />);
 
     expect(await screen.findByText('Søk i Infotrygd')).toBeInTheDocument();
     expect(screen.getByText('Fødselsnummer')).toBeInTheDocument();
@@ -46,7 +45,7 @@ describe('UtbetalingsdataIs15Index', () => {
   });
 
   it('skal vise tomtilstand når vedtaket har tomme lister for arbeidsforhold og utbetalinger', async () => {
-    render(<Default />);
+    render(<Default.Component />);
 
     const søkeInput = screen.getByLabelText('Fødselsnummer');
     await userEvent.type(søkeInput, '07078518434');
@@ -71,7 +70,7 @@ describe('UtbetalingsdataIs15Index', () => {
   });
 
   it('skal få søkeresultat men ingen data', async () => {
-    render(<IngenData />);
+    render(<IngenData.Component />);
 
     expect(await screen.findByText('Søk i Infotrygd')).toBeInTheDocument();
     expect(screen.getByText('Fødselsnummer')).toBeInTheDocument();

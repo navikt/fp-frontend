@@ -1,8 +1,9 @@
 import { setProjectAnnotations } from '@storybook/react';
+import { definePreview } from '@storybook/react-vite';
 import * as matchers from '@testing-library/jest-dom/matchers';
 import { beforeAll, expect, vi } from 'vitest';
 
-import globalStorybookConfig from '../../../.storybook/preview-storybook';
+import { previewAnnotations } from '../../../.storybook/preview-storybook';
 
 // Node 26+ defines localStorage/sessionStorage as native getters on globalThis
 // that return undefined (unless --localstorage-file is provided). Vitest's
@@ -23,7 +24,7 @@ if (jsdomWindow) {
 
 expect.extend(matchers);
 
-const annotations = setProjectAnnotations(globalStorybookConfig);
+const annotations = setProjectAnnotations(definePreview(previewAnnotations).composed);
 
 // Run Storybook's beforeAll hook
 beforeAll(annotations.beforeAll);

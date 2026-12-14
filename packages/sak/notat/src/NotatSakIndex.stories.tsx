@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import dayjs from 'dayjs';
 import { action } from 'storybook/actions';
 
+import preview from '../.storybook/preview';
 import { NotatSakIndex } from './NotatSakIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-notat',
   component: NotatSakIndex,
   args: {
@@ -36,12 +36,9 @@ const meta = {
       </div>
     );
   },
-} satisfies Meta<typeof NotatSakIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     notater: [
       {
@@ -62,9 +59,9 @@ export const Default: Story = {
     ],
     kanSaksbehandle: true,
   },
-};
+});
 
-export const ErVeileder: Story = {
+export const ErVeileder = meta.story({
   args: {
     notater: [
       {
@@ -85,4 +82,4 @@ export const ErVeileder: Story = {
     ],
     kanSaksbehandle: false,
   },
-};
+});

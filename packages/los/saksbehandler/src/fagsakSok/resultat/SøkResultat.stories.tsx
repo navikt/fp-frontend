@@ -1,11 +1,11 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { losKodeverkOptions, LosUrl } from '../../data/fplosSaksbehandlerApi';
 import { SøkResultat } from './SøkResultat';
 
@@ -13,7 +13,7 @@ import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'søk/SøkResultat',
   component: SøkResultat,
   decorators: [withIntl, withQueryClient],
@@ -32,12 +32,9 @@ const meta = {
     const alleKodeverk = useQuery(losKodeverkOptions()).data;
     return alleKodeverk ? <SøkResultat {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof SøkResultat>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     fagsaker: [
       {
@@ -79,4 +76,4 @@ export const Default: Story = {
       },
     ],
   },
-};
+});

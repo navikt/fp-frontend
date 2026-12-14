@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import type { DekoratorLenke } from '@navikt/fp-sak-dekorator';
 
+import preview from '../../.storybook/preview';
 import { FellesDekorator } from './FellesDekorator';
 
 const interneLenker: DekoratorLenke[] = [
@@ -12,7 +12,7 @@ const interneLenker: DekoratorLenke[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'FellesDekorator',
   component: FellesDekorator,
   parameters: {
@@ -33,31 +33,28 @@ const meta = {
     theme: 'light',
     setTheme: action('setTheme'),
   },
-} satisfies Meta<typeof FellesDekorator>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const VisFeilmeldingSomLiggIUrl: Story = {
+export const VisFeilmeldingSomLiggIUrl = meta.story({
   args: {
     queryStrings: {
       errorcode: 'Rest.ErrorMessage.General',
       errormessage: 'Dette er en feilmelding',
     },
   },
-};
+});
 
-export const VisTekniskFeilmelding: Story = {
+export const VisTekniskFeilmelding = meta.story({
   args: {
     crashMessage: 'test is undefined',
   },
-};
+});
 
-export const SkjulFeilmelding: Story = {
+export const SkjulFeilmelding = meta.story({
   args: {
     crashMessage: 'test is undefined',
     hideErrorMessages: true,
   },
-};
+});

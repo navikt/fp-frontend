@@ -1,11 +1,10 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
 
 import * as stories from './LagreSoknadPapirsoknadIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('LagreSoknadPapirsoknadIndex', () => {
   it('skal bekrefte opplysninger', async () => {
@@ -45,7 +44,7 @@ describe('LagreSoknadPapirsoknadIndex', () => {
         submitCallback: lagre,
       },
       args: {
-        ...Default.args,
+        ...Default.composed.args,
         onSubmitUfullstendigsoknad: lagreUfullstendigsoknad,
       },
     });

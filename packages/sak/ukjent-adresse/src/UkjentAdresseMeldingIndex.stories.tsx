@@ -1,6 +1,7 @@
-import type { Meta, ReactRenderer, StoryObj } from '@storybook/react';
+import type { ReactRenderer } from '@storybook/react';
 import type { DecoratorFunction } from 'storybook/internal/types';
 
+import preview from '../.storybook/preview';
 import { UkjentAdresseMeldingIndex } from './UkjentAdresseMeldingIndex';
 
 const withWidthProvider: DecoratorFunction<ReactRenderer> = Story => (
@@ -9,13 +10,10 @@ const withWidthProvider: DecoratorFunction<ReactRenderer> = Story => (
   </div>
 );
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-ukjent-adresse',
   component: UkjentAdresseMeldingIndex,
   decorators: [withWidthProvider],
-} satisfies Meta<typeof UkjentAdresseMeldingIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const IngenAdresse: Story = {};
+export const IngenAdresse = meta.story();

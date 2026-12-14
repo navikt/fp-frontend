@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './HistorikkSakIndex.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('HistorikkSakIndex', () => {
   it('skal vise alle historikkinnslag', async () => {

@@ -1,13 +1,12 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 
 import * as stories from './DokumenterSakIndex.stories';
 
-const { Default, IngenDokumenter } = composeStories(stories);
+const { Default, IngenDokumenter } = stories;
 
 describe('DokumenterSakIndex', () => {
   it('skal vise tre dokumenter i listen', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     expect(await screen.findByText('Inn/ut')).toBeInTheDocument();
     expect(screen.getByText('Dokument')).toBeInTheDocument();
     expect(screen.getByText('Gjelder')).toBeInTheDocument();
@@ -28,7 +27,7 @@ describe('DokumenterSakIndex', () => {
   });
 
   it('skal vise at ingen dokumenter finnes på saken', async () => {
-    render(<IngenDokumenter />);
+    render(<IngenDokumenter.Component />);
     expect(await screen.findByText('Det finnes ingen dokumenter på saken')).toBeInTheDocument();
   });
 });

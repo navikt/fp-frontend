@@ -2,12 +2,12 @@ import { useForm } from 'react-hook-form';
 
 import { Button, VStack } from '@navikt/ds-react';
 import { RhfForm } from '@navikt/ft-form-hooks';
-import type { Meta, StoryObj } from '@storybook/react';
 
+import preview from '../../.storybook/preview';
 import { SoknadData } from '../felles/SoknadData';
 import { RettigheterPapirsoknadIndex } from './RettigheterPapirsoknadIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'ui-komponenter/rettigheter',
   component: RettigheterPapirsoknadIndex,
   args: {
@@ -30,31 +30,27 @@ const meta = {
       </RhfForm>
     );
   },
-} satisfies Meta<typeof RettigheterPapirsoknadIndex>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const MorFødsel: Story = {
+export const MorFødsel = meta.story({
   args: {
     soknadData: new SoknadData('FP', 'FODSL', 'MOR'),
   },
-};
+});
 
-export const FarFodsel: Story = {
+export const FarFodsel = meta.story({
   args: {
     soknadData: new SoknadData('FP', 'FODSL', 'FAR'),
   },
-};
+});
 
-export const MorAdopterer: Story = {
+export const MorAdopterer = meta.story({
   args: {
     soknadData: new SoknadData('FP', 'ADPSJN', 'MOR'),
   },
-};
-export const FarAdopterer: Story = {
+});
+export const FarAdopterer = meta.story({
   args: {
     soknadData: new SoknadData('FP', 'ADPSJN', 'FAR'),
   },
-};
+});

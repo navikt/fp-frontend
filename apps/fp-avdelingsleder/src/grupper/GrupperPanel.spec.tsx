@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './GrupperPanel.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('GrupperPanel', () => {
   it('skal vise gruppe i tabell', async () => {

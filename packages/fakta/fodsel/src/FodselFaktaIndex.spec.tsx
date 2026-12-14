@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
@@ -12,13 +11,13 @@ const {
   APSjekkManglendeFødselPåForeldrepenger,
   OverstyringSomOverstyrer,
   OverstyrtSettSomOverstyrer,
-} = composeStories(stories);
+} = stories;
 
 describe('FodselFaktaIndex', () => {
   it('skal vise fakta i revurdering ved fødselshendelse', () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<Default submitCallback={lagre} />);
+    render(<Default.Component submitCallback={lagre} />);
 
     const situasjon = within(screen.getByLabelText('Gjeldende opplysninger'));
 
@@ -53,7 +52,7 @@ describe('FodselFaktaIndex', () => {
     it('skal bekrefte aksjonspunkt for termin', async () => {
       const lagre = vi.fn(() => Promise.resolve());
 
-      render(<APTerminbekreftelse submitCallback={lagre} />);
+      render(<APTerminbekreftelse.Component submitCallback={lagre} />);
 
       expect(await screen.findByText('Kontroller terminbekreftelse')).toBeInTheDocument();
 
@@ -110,7 +109,7 @@ describe('FodselFaktaIndex', () => {
     it('skal bekrefte aksjonspunkt for manglende fødsel ved å velge at dokumentasjon foreligger', async () => {
       const lagre = vi.fn(() => Promise.resolve());
 
-      render(<APSjekkManglendeFødselPåForeldrepenger submitCallback={lagre} />);
+      render(<APSjekkManglendeFødselPåForeldrepenger.Component submitCallback={lagre} />);
 
       const apBoks = within(screen.getByLabelText('Kontroller opplysninger om fødsel'));
       expect(apBoks.getByText('Er barnet født?')).toBeInTheDocument();
@@ -158,7 +157,7 @@ describe('FodselFaktaIndex', () => {
     it('skal vise feilmelding når fødselsdato er for langt unna termindato', async () => {
       const lagre = vi.fn(() => Promise.resolve());
 
-      render(<APSjekkManglendeFødselPåForeldrepenger submitCallback={lagre} />);
+      render(<APSjekkManglendeFødselPåForeldrepenger.Component submitCallback={lagre} />);
 
       const apBoks = within(screen.getByLabelText('Kontroller opplysninger om fødsel'));
 
@@ -179,7 +178,7 @@ describe('FodselFaktaIndex', () => {
     });
 
     it('skal vise feilmelding når et barn er for langt unna termindato selv om første barn er gyldig', async () => {
-      render(<APSjekkManglendeFødselPåForeldrepenger submitCallback={vi.fn()} />);
+      render(<APSjekkManglendeFødselPåForeldrepenger.Component submitCallback={vi.fn()} />);
 
       const apBoks = within(screen.getByLabelText('Kontroller opplysninger om fødsel'));
 
@@ -207,7 +206,7 @@ describe('FodselFaktaIndex', () => {
 
     it('skal bekrefte aksjonspunkt for manglende fødsel ved å velge at dokumentasjon ikke foreligger', async () => {
       const lagre = vi.fn(() => Promise.resolve());
-      render(<APSjekkManglendeFødselPåEngangstønad submitCallback={lagre} />);
+      render(<APSjekkManglendeFødselPåEngangstønad.Component submitCallback={lagre} />);
 
       const apBoks = within(screen.getByLabelText('Kontroller opplysninger om fødsel'));
       expect(apBoks.getByText('Bekreft og fortsett').closest('button')).toBeDisabled();
@@ -231,7 +230,7 @@ describe('FodselFaktaIndex', () => {
   describe('overstyring', () => {
     it('skal kunne avbryte en ny overstyring uten å lagre', async () => {
       const lagre = vi.fn(() => Promise.resolve());
-      render(<OverstyringSomOverstyrer submitCallback={lagre} />);
+      render(<OverstyringSomOverstyrer.Component submitCallback={lagre} />);
 
       await userEvent.click(screen.getByRole('button', { name: 'Overstyr' }));
       await userEvent.click(screen.getByRole('button', { name: 'Avbryt' }));
@@ -241,7 +240,7 @@ describe('FodselFaktaIndex', () => {
     });
 
     it('skal ikke vise avbryt når overstyringsaksjonspunktet allerede finnes', () => {
-      render(<OverstyrtSettSomOverstyrer />);
+      render(<OverstyrtSettSomOverstyrer.Component />);
 
       const overstyringBoks = within(screen.getByLabelText('Overstyring av fødselsdetaljer'));
       expect(overstyringBoks.getByRole('button', { name: 'Bekreft' })).toBeInTheDocument();
@@ -250,7 +249,7 @@ describe('FodselFaktaIndex', () => {
 
     it('skal overstyre termindato og legge til et barn', async () => {
       const lagre = vi.fn(() => Promise.resolve());
-      render(<OverstyringSomOverstyrer submitCallback={lagre} />);
+      render(<OverstyringSomOverstyrer.Component submitCallback={lagre} />);
 
       expect(screen.getByText('Fakta om fødsel')).toBeInTheDocument();
       await userEvent.click(screen.getByText('Overstyr'));
@@ -299,8 +298,8 @@ describe('FodselFaktaIndex', () => {
     it('skal ikke kunne overstyre når det finnes fødselaksjonspunkt', () => {
       const lagre = vi.fn(() => Promise.resolve());
       render(
-        <OverstyringSomOverstyrer
-          aksjonspunkterForPanel={APTerminbekreftelse.args.aksjonspunkterForPanel}
+        <OverstyringSomOverstyrer.Component
+          aksjonspunkterForPanel={APTerminbekreftelse.composed.args.aksjonspunkterForPanel}
           submitCallback={lagre}
         />,
       );

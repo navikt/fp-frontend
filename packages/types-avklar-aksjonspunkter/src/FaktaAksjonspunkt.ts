@@ -28,6 +28,7 @@ import type { ManuellKontrollBesteberegningAP } from './fakta/ManuellKontrollBes
 import type { MerkOpptjeningUtlandAp } from './fakta/MerkOpptjeningUtlandAp';
 import type { OverstyringAvklarStartdatoForPeriodenAp } from './fakta/OverstyringAvklarStartdatoForPeriodenAp';
 import type { OverstyringDekningsgradAp } from './fakta/OverstyringDekningsgradAp';
+import type { OverstyringRefusjonAp } from './fakta/OverstyringRefusjonAp';
 import type { OverstyringRettigheterAp } from './fakta/OverstyringRettigheterAp';
 import type { VurderArbeidsforholdInntektsmeldingAp } from './fakta/VurderArbeidsforholdInntektsmeldingAp';
 import type { VurderArbeidsforholdPermisjonAp } from './fakta/VurderArbeidsforholdPermisjonAp';
@@ -64,6 +65,7 @@ export type FaktaAksjonspunkt =
   | VurderDokumentasjonAp
   | VurderArbeidsforholdPermisjonAp
   | OverstyringDekningsgradAp
+  | OverstyringRefusjonAp
   | OverstyringRettigheterAp
   | BekreftAnnenpartsUttakEøsAp
   | AvklarDekningsgradAp

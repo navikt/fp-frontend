@@ -1,22 +1,20 @@
-import type { Decorator, Meta, StoryObj } from '@storybook/react';
+import type { Decorator } from '@storybook/react';
 
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { SnarvegerProvider } from './SnarvegerContext';
 import { SnarvegerOversikt } from './SnarvegerOversikt';
 
 import messages from '../../i18n/nb_NO.json';
 
-const meta = {
+const meta = preview.meta({
   title: 'snarveger/SnarvegerOversikt',
   component: SnarvegerOversikt,
   decorators: [getIntlDecorator(messages), withSnarvegerProvider],
-} satisfies Meta<typeof SnarvegerOversikt>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 
 function withSnarvegerProvider(Story: Parameters<Decorator>[0]) {
   return (

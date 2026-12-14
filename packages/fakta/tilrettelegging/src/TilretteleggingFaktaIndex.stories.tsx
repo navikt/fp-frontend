@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -18,6 +16,7 @@ import {
   type SvpTilrettelegging,
 } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { TilretteleggingFaktaIndex } from './TilretteleggingFaktaIndex';
 
 const TILRETTELEGGING_PERMISJON: SvpTilrettelegging = {
@@ -239,7 +238,7 @@ const ARBEIDSGIVEROPPLYSNINGER_PER_ID: ArbeidsgiverOpplysningerPerId = {
   342_352_362: lagArbeidsgiver('342352362', 'Lagt til av saksbehandler'),
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof TilretteleggingFaktaIndex> }>().meta({
   title: 'fakta/fakta-tilrettelegging',
   component: TilretteleggingFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -248,38 +247,35 @@ const meta = {
     isReadOnly: false,
   },
   render: args => <TilretteleggingFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof TilretteleggingFaktaIndex>>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const defaultAksjonspunkt = lagAksjonspunkt(AksjonspunktKode.VURDER_SVP_TILRETTELEGGING);
 
-export const TilretteleggingMedVelferdspermisjon: Story = {
+export const TilretteleggingMedVelferdspermisjon = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     svangerskapspengerTilrettelegging: TILRETTELEGGING_PERMISJON,
     arbeidOgInntekt: SPESIELL_ARBEID_OG_INNTEKT,
   },
-};
+});
 
-export const TilretteleggingMed100ProsentVelferdspermisjon: Story = {
+export const TilretteleggingMed100ProsentVelferdspermisjon = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     svangerskapspengerTilrettelegging: TILRETTELEGGING_MED_100_PROSENT_PERMISJON,
     arbeidOgInntekt: SPESIELL_ARBEID_OG_INNTEKT,
   },
-};
+});
 
-export const SokerVarIkkeAnsattDaBehovetForTilretteleggingOppstod: Story = {
+export const SokerVarIkkeAnsattDaBehovetForTilretteleggingOppstod = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     svangerskapspengerTilrettelegging: SVANGERSKAPSPENGER_TIL_RETTELEGGING_FOR_FRILANSER,
     arbeidOgInntekt: DEFAULT_ARBEID_OG_INNTEKT,
   },
-};
+});
 
-export const HarOpphold: Story = {
+export const HarOpphold = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     svangerskapspengerTilrettelegging: {
@@ -334,9 +330,9 @@ export const HarOpphold: Story = {
     },
     arbeidOgInntekt: SPESIELL_ARBEID_OG_INNTEKT,
   },
-};
+});
 
-export const HarFerieOpphold: Story = {
+export const HarFerieOpphold = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     svangerskapspengerTilrettelegging: {
@@ -357,9 +353,9 @@ export const HarFerieOpphold: Story = {
     },
     arbeidOgInntekt: SPESIELL_ARBEID_OG_INNTEKT,
   },
-};
+});
 
-export const ErReadonly: Story = {
+export const ErReadonly = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     svangerskapspengerTilrettelegging: {
@@ -409,17 +405,17 @@ export const ErReadonly: Story = {
     arbeidOgInntekt: SPESIELL_ARBEID_OG_INNTEKT,
     isReadOnly: true,
   },
-};
+});
 
-export const UtenAksjonspunkt: Story = {
+export const UtenAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     svangerskapspengerTilrettelegging: TILRETTELEGGING_PERMISJON,
     arbeidOgInntekt: SPESIELL_ARBEID_OG_INNTEKT,
   },
-};
+});
 
-export const ErRevurdering: Story = {
+export const ErRevurdering = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.VURDER_SVP_TILRETTELEGGING, {
@@ -459,9 +455,9 @@ export const ErRevurdering: Story = {
     },
     arbeidOgInntekt: SPESIELL_ARBEID_OG_INNTEKT,
   },
-};
+});
 
-export const KanSplittes: Story = {
+export const KanSplittes = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     svangerskapspengerTilrettelegging: {
@@ -589,9 +585,9 @@ export const KanSplittes: Story = {
       ],
     },
   },
-};
+});
 
-export const TilretteleggingMedOverstyrtUtbetalingsgrad: Story = {
+export const TilretteleggingMedOverstyrtUtbetalingsgrad = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     svangerskapspengerTilrettelegging: {
@@ -628,4 +624,4 @@ export const TilretteleggingMedOverstyrtUtbetalingsgrad: Story = {
     },
     arbeidOgInntekt: SPESIELL_ARBEID_OG_INNTEKT,
   },
-};
+});

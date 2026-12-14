@@ -1,7 +1,6 @@
 import { MemoryRouter, Route, Routes } from 'react-router';
 
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -10,6 +9,7 @@ import { alleKodeverk, withQueryClient } from '@navikt/fp-storybook-utils';
 import type { Aktor, Person } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake } from '../../.storybook/testdata';
 import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../data/fagsakApi';
 import { AktørIndex } from './AktørIndex';
@@ -54,7 +54,7 @@ const AKTØR_INFO = {
   person: PERSON,
 } satisfies Aktor;
 
-const meta = {
+const meta = preview.meta({
   title: 'app/AktørIndex',
   decorators: [withQueryClient],
   component: AktørIndex,
@@ -77,12 +77,9 @@ const meta = {
       <LoadingPanel />
     );
   },
-} satisfies Meta<typeof AktørIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FagsakUrl.INIT_FETCH, () => HttpResponse.json(initFetchFpsak)),
@@ -91,9 +88,9 @@ export const Default: Story = {
       http.get(FagsakUrl.AKTOER_INFO, () => HttpResponse.json(AKTØR_INFO)),
     );
   },
-};
+});
 
-export const IngenFagsaker: Story = {
+export const IngenFagsaker = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FagsakUrl.INIT_FETCH, () => HttpResponse.json(initFetchFpsak)),
@@ -107,9 +104,9 @@ export const IngenFagsaker: Story = {
       ),
     );
   },
-};
+});
 
-export const AktørInfoKallFeilet: Story = {
+export const AktørInfoKallFeilet = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FagsakUrl.INIT_FETCH, () => HttpResponse.json(initFetchFpsak)),
@@ -118,4 +115,4 @@ export const AktørInfoKallFeilet: Story = {
       http.get(FagsakUrl.AKTOER_INFO, () => new HttpResponse(null, { status: 500 })),
     );
   },
-};
+});

@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import { type SaksbehandlereOgSaksbehandlerGrupper } from '@navikt/fp-types';
 
+import preview from '../../.storybook/preview';
 import { LosUrl } from '../data/fplosAvdelingslederApi';
 import { GrupperPanel } from './GrupperPanel';
 
@@ -48,7 +48,7 @@ const SAKSBEHANDLERE_OG_SAKSBEHANDLER_GRUPPER = {
   ],
 } satisfies SaksbehandlereOgSaksbehandlerGrupper;
 
-const meta = {
+const meta = preview.meta({
   title: 'los/avdelingsleder/grupper/GrupperPanel',
   component: GrupperPanel,
   decorators: [withIntl, withQueryClient],
@@ -67,9 +67,6 @@ const meta = {
     valgtAvdelingEnhet: '1',
     avdelingensSaksbehandlere: AVDELING_SAKSBEHANDLERE,
   },
-} satisfies Meta<typeof GrupperPanel>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

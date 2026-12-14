@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -9,6 +8,7 @@ import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import type { Dokument } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../../.storybook/preview';
 import { initFetchFpsak } from '../../../.storybook/testdata/index';
 import { FagsakRel, FagsakUrl, initFetchOptions, wrapUrl } from '../../data/fagsakApi';
 import { UtvidEllerMinskKnapp } from '../UtvidEllerMinskKnapp';
@@ -21,7 +21,7 @@ const withIntl = getIntlDecorator(messages);
 const getHref = (rel: string) =>
   getCleanUrlString(wrapUrl(notEmpty(initFetchFpsak.sakLinks.find(link => link.rel === rel)).href));
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/DokumentIndex',
   decorators: [withIntl, withQueryClient],
   component: DokumentIndex,
@@ -40,12 +40,9 @@ const meta = {
 
     return status === 'success' ? <DokumentIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof DokumentIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const DetFinnesDokumenterPåSak: Story = {
+export const DetFinnesDokumenterPåSak = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FagsakUrl.INIT_FETCH, () => HttpResponse.json(initFetchFpsak)),
@@ -81,9 +78,9 @@ export const DetFinnesDokumenterPåSak: Story = {
     behandlingUuid: '11212',
     behandlingVersjon: 1,
   },
-};
+});
 
-export const DetFinnesIngenDokumenterPåSak: Story = {
+export const DetFinnesIngenDokumenterPåSak = meta.story({
   beforeEach({ msw }) {
     msw.use(
       http.get(FagsakUrl.INIT_FETCH, () => HttpResponse.json(initFetchFpsak)),
@@ -92,4 +89,4 @@ export const DetFinnesIngenDokumenterPåSak: Story = {
   },
 
   args: {},
-};
+});

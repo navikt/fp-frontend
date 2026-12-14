@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
@@ -17,13 +16,13 @@ const {
   AvklarAnnenForelderRettBareFarRett,
   RevurderingManuell,
   KanRedigereRettighetstype,
-} = composeStories(stories);
+} = stories;
 
 describe('OmsorgOgRettFaktaIndex', () => {
   it('skal velge å ha aleneomsorg for barnet', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<HarAksjonspunktForAvklarAleneomsorg submitCallback={lagreVurdering} />);
+    render(<HarAksjonspunktForAvklarAleneomsorg.Component submitCallback={lagreVurdering} />);
 
     expect(screen.queryByText('Rettighetstype')).not.toBeInTheDocument();
     expect(await screen.findByText('Vurder om søker har aleneomsorg for barnet.')).toBeInTheDocument();
@@ -59,7 +58,7 @@ describe('OmsorgOgRettFaktaIndex', () => {
   it('skal velge å ikke ha aleneomsorg for barnet', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<HarAksjonspunktForAvklarAleneomsorg submitCallback={lagreVurdering} />);
+    render(<HarAksjonspunktForAvklarAleneomsorg.Component submitCallback={lagreVurdering} />);
 
     expect(screen.queryByText('Rettighetstype')).not.toBeInTheDocument();
 
@@ -87,7 +86,7 @@ describe('OmsorgOgRettFaktaIndex', () => {
   });
 
   it('skal vise flere barn', async () => {
-    render(<HarAksjonspunktForAvklarAleneomsorgMedFlereBarn />);
+    render(<HarAksjonspunktForAvklarAleneomsorgMedFlereBarn.Component />);
 
     expect(await screen.findByText('Vurder om søker har aleneomsorg for barnet.')).toBeInTheDocument();
     expect(screen.getByText('Barnet, Tutta Utvikler')).toBeInTheDocument();
@@ -98,7 +97,7 @@ describe('OmsorgOgRettFaktaIndex', () => {
   it('skal vurdere at den andre forelderen har rett til foreldrepenger', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<HarAksjonspunktForAvklarAnnenForelderRett submitCallback={lagreVurdering} />);
+    render(<HarAksjonspunktForAvklarAnnenForelderRett.Component submitCallback={lagreVurdering} />);
 
     expect(await screen.findByText('Vurder om den andre forelderen har rett til foreldrepenger.')).toBeInTheDocument();
     expect(screen.queryByText('Rettighetstype')).not.toBeInTheDocument();
@@ -123,7 +122,7 @@ describe('OmsorgOgRettFaktaIndex', () => {
   it('skal vurdere at den andre forelderen ikke har rett til foreldrepenger', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<HarAksjonspunktForAvklarAnnenForelderRett submitCallback={lagreVurdering} />);
+    render(<HarAksjonspunktForAvklarAnnenForelderRett.Component submitCallback={lagreVurdering} />);
 
     expect(await screen.findByText('Vurder om den andre forelderen har rett til foreldrepenger.')).toBeInTheDocument();
     expect(screen.queryByText('Rettighetstype')).not.toBeInTheDocument();
@@ -154,7 +153,7 @@ describe('OmsorgOgRettFaktaIndex', () => {
   });
 
   it('skal vise at bare far har rett til foreldrepenger når mor er uføretrygd', async () => {
-    render(<AvklarAnnenForelderRettBareFarRett isReadOnly />);
+    render(<AvklarAnnenForelderRettBareFarRett.Component isReadOnly />);
 
     expect(await screen.findByText('Rettighetstype')).toBeInTheDocument();
     expect(screen.getAllByText('Har annen forelder rett til foreldrepenger i Norge?')).toHaveLength(2);
@@ -186,7 +185,7 @@ describe('OmsorgOgRettFaktaIndex', () => {
   });
 
   it('skal vise i readonly modus for historisk valgte options når revurdering åpnes', async () => {
-    render(<RevurderingManuell isReadOnly={true} />);
+    render(<RevurderingManuell.Component isReadOnly={true} />);
 
     expect(await screen.findByText('Rettighetstype')).toBeInTheDocument();
 
@@ -223,7 +222,7 @@ describe('OmsorgOgRettFaktaIndex', () => {
   it('skal kunne redigere rettighetstype uten overstyrerrolle', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<KanRedigereRettighetstype submitCallback={lagreVurdering} />);
+    render(<KanRedigereRettighetstype.Component submitCallback={lagreVurdering} />);
 
     const redigerKnapp = screen.getByRole('button', { name: 'Rediger rettighetstype' });
     expect(redigerKnapp).toBeInTheDocument();
@@ -243,18 +242,18 @@ describe('OmsorgOgRettFaktaIndex', () => {
   });
 
   it('skal skjule redigeringsknappen i read-only-modus', () => {
-    render(<KanRedigereRettighetstype isReadOnly />);
+    render(<KanRedigereRettighetstype.Component isReadOnly />);
 
     expect(screen.queryByRole('button', { name: 'Rediger rettighetstype' })).not.toBeInTheDocument();
   });
 
   it('skal ikke sende skjulte felter videre når søker endrer til aleneomsorg', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
-    const omsorgOgRett = notEmpty(HarAksjonspunktForAvklarAleneomsorg.args.omsorgOgRett);
+    const omsorgOgRett = notEmpty(HarAksjonspunktForAvklarAleneomsorg.composed.args.omsorgOgRett);
 
     // relasjonsRolleType må vera ulik MORA for at "Mottar annen forelder uføretrygd"-feltet skal visast.
     render(
-      <HarAksjonspunktForAvklarAleneomsorg
+      <HarAksjonspunktForAvklarAleneomsorg.Component
         submitCallback={lagreVurdering}
         omsorgOgRett={{ ...omsorgOgRett, relasjonsRolleType: 'FARA' }}
       />,
@@ -300,7 +299,7 @@ describe('OmsorgOgRettFaktaIndex', () => {
   it('skal ikke sende skjulte felter videre når annen forelder har rett i Norge', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 
-    render(<HarAksjonspunktForAvklarAnnenForelderRett submitCallback={lagreVurdering} />);
+    render(<HarAksjonspunktForAvklarAnnenForelderRett.Component submitCallback={lagreVurdering} />);
 
     expect(await screen.findByText('Vurder om den andre forelderen har rett til foreldrepenger.')).toBeInTheDocument();
 
@@ -341,9 +340,9 @@ describe('OmsorgOgRettFaktaIndex', () => {
   });
 
   it('skal vise rå landkode når bostedsland ikke finnes i kodeverket', async () => {
-    const omsorgOgRett = notEmpty(HarAksjonspunktForAvklarAnnenForelderRett.args.omsorgOgRett);
+    const omsorgOgRett = notEmpty(HarAksjonspunktForAvklarAnnenForelderRett.composed.args.omsorgOgRett);
     render(
-      <HarAksjonspunktForAvklarAnnenForelderRett
+      <HarAksjonspunktForAvklarAnnenForelderRett.Component
         omsorgOgRett={{
           ...omsorgOgRett,
           søknad: {
@@ -359,9 +358,9 @@ describe('OmsorgOgRettFaktaIndex', () => {
   });
 
   it('skal bruke riktig aksjonspunktbegrunnelse for hvert skjema når begge aksjonspunkt finnes', async () => {
-    const omsorgOgRett = notEmpty(HarAksjonspunktForAvklarAleneomsorg.args.omsorgOgRett);
+    const omsorgOgRett = notEmpty(HarAksjonspunktForAvklarAleneomsorg.composed.args.omsorgOgRett);
     render(
-      <HarAksjonspunktForAvklarAleneomsorg
+      <HarAksjonspunktForAvklarAleneomsorg.Component
         isReadOnly
         aksjonspunkterForPanel={[
           lagAksjonspunkt(AksjonspunktKode.MANUELL_KONTROLL_AV_OM_BRUKER_HAR_ALENEOMSORG, {

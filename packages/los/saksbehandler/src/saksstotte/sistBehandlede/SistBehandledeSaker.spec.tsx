@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './SistBehandledeSaker.stories';
 
-const { Default, IngenBehandlinger } = composeStories(stories);
+const { Default, IngenBehandlinger } = stories;
 
 describe('SistBehandledeSaker', () => {
   it('skal vise sist behandlede saker', async () => {

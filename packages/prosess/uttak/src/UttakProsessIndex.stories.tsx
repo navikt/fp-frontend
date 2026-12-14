@@ -1,6 +1,5 @@
-import { type ComponentProps } from 'react';
+import { type ComponentProps, useState } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
@@ -21,6 +20,7 @@ import type {
   UttakStonadskontoer,
 } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { muligeÅrsaker } from '../testdata/muligeÅrsaker';
 import { UttakProsessIndex } from './UttakProsessIndex';
 
@@ -144,7 +144,7 @@ const arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId = {
   994_884_174: lagArbeidsgiver('994884174', 'Nav'),
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof UttakProsessIndex> }>().meta({
   title: 'prosess/prosess-uttak',
   component: UttakProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -162,12 +162,9 @@ const meta = {
     annenForelderUttakEøs: undefined,
   },
   render: args => <UttakProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof UttakProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const AksjonspunktDerValgtStønadskontoIkkeFinnes: Story = {
+export const AksjonspunktDerValgtStønadskontoIkkeFinnes = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.FASTSETT_UTTAKPERIODER)],
     uttaksresultat: {
@@ -255,9 +252,48 @@ export const AksjonspunktDerValgtStønadskontoIkkeFinnes: Story = {
       endringsdato: '2022-10-20',
     },
   },
+});
+
+const UttakMedPanelbytte = (props: ComponentProps<typeof UttakProsessIndex>) => {
+  const [visUttak, setVisUttak] = useState(true);
+  return (
+    <>
+      <button onClick={() => setVisUttak(!visUttak)}>{visUttak ? 'Lukk uttak' : 'Åpne uttak'}</button>
+      {visUttak && <UttakProsessIndex {...props} />}
+    </>
+  );
 };
 
-export const PeriodeMedGraderingUtenAksjonspunkt: Story = {
+export const GjenåpnetUttak = meta.story({
+  ...AksjonspunktDerValgtStønadskontoIkkeFinnes.input,
+  tags: ['!dev', '!autodocs'],
+  render: args => <UttakMedPanelbytte {...args} />,
+});
+
+export const UttakMedTomSaldoForEttArbeidsforhold = meta.story({
+  ...AksjonspunktDerValgtStønadskontoIkkeFinnes.input,
+  tags: ['!dev', '!autodocs'],
+  render: args => (
+    <UttakProsessIndex
+      {...args}
+      uttaksresultat={{
+        ...args.uttaksresultat,
+        perioderSøker: args.uttaksresultat.perioderSøker.map((periode, index) =>
+          index === 1
+            ? {
+                ...periode,
+                manuellBehandlingÅrsak: '5001',
+                periodeType: 'MØDREKVOTE',
+                periodeResultatType: 'MANUELL_BEHANDLING',
+              }
+            : periode,
+        ),
+      }}
+    />
+  ),
+});
+
+export const PeriodeMedGraderingUtenAksjonspunkt = meta.story({
   args: {
     uttaksresultat: {
       perioderSøker: [
@@ -438,9 +474,9 @@ export const PeriodeMedGraderingUtenAksjonspunkt: Story = {
       endringsdato: '2019-10-11',
     },
   },
-};
+});
 
-export const AksjonspunktIRevurdering: Story = {
+export const AksjonspunktIRevurdering = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     uttaksresultat: {
@@ -591,9 +627,9 @@ export const AksjonspunktIRevurdering: Story = {
       endringsdato: '2019-10-11',
     },
   },
-};
+});
 
-export const ProsessUttakToParter: Story = {
+export const ProsessUttakToParter = meta.story({
   args: {
     uttaksresultat: {
       perioderSøker: [
@@ -829,9 +865,9 @@ export const ProsessUttakToParter: Story = {
       endringsdato: '2022-10-20',
     },
   },
-};
+});
 
-export const AksjonspunktForFar: Story = {
+export const AksjonspunktForFar = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     fagsak: lagFagsak({
@@ -1019,7 +1055,7 @@ export const AksjonspunktForFar: Story = {
       endringsdato: '2022-11-10',
     },
   },
-};
+});
 
 const uttakStønadskontoerForUgyldigForbrukt = {
   ...uttakStonadskontoer,
@@ -1032,7 +1068,7 @@ const uttakStønadskontoerForUgyldigForbrukt = {
   },
 } satisfies UttakStonadskontoer;
 
-export const StønadskontoMedUgyldigForbruk: Story = {
+export const StønadskontoMedUgyldigForbruk = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     uttakStonadskontoer: uttakStønadskontoerForUgyldigForbrukt,
@@ -1081,9 +1117,9 @@ export const StønadskontoMedUgyldigForbruk: Story = {
       endringsdato: '2022-10-20',
     },
   },
-};
+});
 
-export const VisAdvarselNårProsentIArbeidTotaltErMindreEnn100Prosent: Story = {
+export const VisAdvarselNårProsentIArbeidTotaltErMindreEnn100Prosent = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     uttaksresultat: {
@@ -1127,9 +1163,9 @@ export const VisAdvarselNårProsentIArbeidTotaltErMindreEnn100Prosent: Story = {
       endringsdato: '2022-10-20',
     },
   },
-};
+});
 
-export const VisAdvarselNårUtbetalingsgradOgProsentArbeidOverstiger100Prosent: Story = {
+export const VisAdvarselNårUtbetalingsgradOgProsentArbeidOverstiger100Prosent = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     uttaksresultat: {
@@ -1173,9 +1209,9 @@ export const VisAdvarselNårUtbetalingsgradOgProsentArbeidOverstiger100Prosent: 
       endringsdato: '2022-10-20',
     },
   },
-};
+});
 
-export const VisOppholdsperiode: Story = {
+export const VisOppholdsperiode = meta.story({
   args: {
     aksjonspunkterForPanel: [defaultAksjonspunkt],
     uttaksresultat: {
@@ -1319,9 +1355,9 @@ export const VisOppholdsperiode: Story = {
       endringsdato: '2021-02-03',
     },
   },
-};
+});
 
-export const MorPerioderI_EØSFarSamtidigUttak: Story = {
+export const MorPerioderI_EØSFarSamtidigUttak = meta.story({
   args: {
     fagsak: lagFagsak({
       relasjonsRolleType: 'FARA',
@@ -1439,4 +1475,4 @@ export const MorPerioderI_EØSFarSamtidigUttak: Story = {
       },
     ],
   },
-};
+});

@@ -43,8 +43,8 @@ export const FagsakProfile = ({
   const sorterteFagsakMarkeringer =
     fagsakMarkeringTekster?.toSorted((markering1, markering2) => markering1.localeCompare(markering2)) ?? [];
   return (
-    <VStack gap="space-16">
-      <HStack gap="space-16">
+    <VStack gap="space-12">
+      <HStack gap="space-16" wrap={false}>
         {!isWrappedUnder && <SidePanelProfileKnapp toggleSideMeny={toggleSideMeny} visSideMeny={visSideMeny} />}
         <Heading size="medium" level="3">
           {fagsakYtelseType.navn}
@@ -54,7 +54,11 @@ export const FagsakProfile = ({
             content={intl.formatMessage({ id: 'FagsakProfile.Dekningsgrad' }, { dekningsgrad })}
             placement="bottom"
           >
-            <Tag data-color="info" variant="outline">{`${dekningsgrad}%`}</Tag>
+            <Tag
+              data-color="info"
+              variant="outline"
+              className="shrink-0 self-start whitespace-nowrap"
+            >{`${dekningsgrad}%`}</Tag>
           </Tooltip>
         )}
       </HStack>

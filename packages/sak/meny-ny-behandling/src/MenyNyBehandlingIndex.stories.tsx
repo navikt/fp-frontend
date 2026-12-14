@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 import type { BehandlingOppretting } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { MenyNyBehandlingIndex } from './MenyNyBehandlingIndex';
 
 const BEHANDLING_OPPRETTING: BehandlingOppretting[] = [
@@ -21,7 +21,7 @@ const BEHANDLING_OPPRETTING: BehandlingOppretting[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-meny-ny-behandling',
   component: MenyNyBehandlingIndex,
   args: {
@@ -35,12 +35,9 @@ const meta = {
     revurderingArsaker: alleKodeverk.BehandlingÅrsakType,
     harKlagebehandling: true,
   },
-} satisfies Meta<typeof MenyNyBehandlingIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     tilbakekrevingRevurderingArsaker: [],
     kanTilbakekrevingOpprettes: {
@@ -48,9 +45,9 @@ export const Default: Story = {
       kanRevurderingOpprettes: false,
     },
   },
-};
+});
 
-export const ForTilbakekreving: Story = {
+export const ForTilbakekreving = meta.story({
   args: {
     tilbakekrevingRevurderingArsaker: [
       {
@@ -67,4 +64,4 @@ export const ForTilbakekreving: Story = {
       kanRevurderingOpprettes: true,
     },
   },
-};
+});

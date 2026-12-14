@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -6,11 +5,11 @@ import { notEmpty } from '@navikt/fp-utils';
 
 import * as stories from './InntektsmeldingFaktaIndex.stories';
 
-const { InntektsmeldingDefault, IngenInntektsmeldinger } = composeStories(stories);
+const { InntektsmeldingDefault, IngenInntektsmeldinger } = stories;
 
 describe('InntektsmeldingFaktaIndex', () => {
   it('skal vise en tommelding når ingen inntektsmeldinger er registrert', () => {
-    render(<IngenInntektsmeldinger />);
+    render(<IngenInntektsmeldinger.Component />);
 
     expect(screen.getByRole('heading', { name: 'Inntektsmeldinger', level: 2 })).toBeVisible();
     expect(screen.getByText('Ingen inntektsmeldinger er registrert')).toBeInTheDocument();
@@ -18,7 +17,7 @@ describe('InntektsmeldingFaktaIndex', () => {
   });
 
   it('Skal kunne sortere tabellen', async () => {
-    render(<InntektsmeldingDefault />);
+    render(<InntektsmeldingDefault.Component />);
 
     expect(screen.getByRole('heading', { name: 'Inntektsmeldinger', level: 2 })).toBeVisible();
     expect(screen.getByRole('table')).toBeInTheDocument();
@@ -36,9 +35,9 @@ describe('InntektsmeldingFaktaIndex', () => {
 
   // eslint-disable-next-line vitest/expect-expect -- assertes i hjelpefunksjon
   it('skal beholde rekkefølgen når flere startdatoer mangler', async () => {
-    const inntektsmeldinger = notEmpty(InntektsmeldingDefault.args.inntektsmeldinger);
+    const inntektsmeldinger = notEmpty(InntektsmeldingDefault.composed.args.inntektsmeldinger);
     render(
-      <InntektsmeldingDefault
+      <InntektsmeldingDefault.Component
         inntektsmeldinger={[
           {
             ...inntektsmeldinger[0]!,
@@ -65,9 +64,9 @@ describe('InntektsmeldingFaktaIndex', () => {
   });
 
   it('skal vise ingen bortfalte naturalytelser når aktive perioder ikke gir et bortfall', async () => {
-    const inntektsmeldinger = notEmpty(InntektsmeldingDefault.args.inntektsmeldinger);
+    const inntektsmeldinger = notEmpty(InntektsmeldingDefault.composed.args.inntektsmeldinger);
     render(
-      <InntektsmeldingDefault
+      <InntektsmeldingDefault.Component
         inntektsmeldinger={[
           {
             ...inntektsmeldinger[0]!,

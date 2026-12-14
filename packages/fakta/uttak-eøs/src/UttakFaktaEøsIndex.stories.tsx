@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -11,9 +9,10 @@ import {
   withPanelData,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { UttakFaktaEøsIndex } from './UttakFaktaEøsIndex';
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof UttakFaktaEøsIndex> }>().meta({
   title: 'fakta/fakta-uttak-eøs',
   component: UttakFaktaEøsIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -23,12 +22,9 @@ const meta = {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_UTTAK_I_EØS_FOR_ANNENPART)],
   },
   render: args => <UttakFaktaEøsIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof UttakFaktaEøsIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ÅpentAksjonspunktMedPerioder: Story = {
+export const ÅpentAksjonspunktMedPerioder = meta.story({
   args: {
     annenForelderUttakEøs: [
       {
@@ -51,9 +47,9 @@ export const ÅpentAksjonspunktMedPerioder: Story = {
       },
     ],
   },
-};
+});
 
-export const ÅpentAksjonspunktMedPerioderSomDelerSammeFom: Story = {
+export const ÅpentAksjonspunktMedPerioderSomDelerSammeFom = meta.story({
   args: {
     annenForelderUttakEøs: [
       {
@@ -70,15 +66,15 @@ export const ÅpentAksjonspunktMedPerioderSomDelerSammeFom: Story = {
       },
     ],
   },
-};
+});
 
-export const AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg: Story = {
+export const AksjonspunktOpprettetUtenTidligereVurderingSkalIkkeHaDefaultValg = meta.story({
   args: {
     annenForelderUttakEøs: [],
   },
-};
+});
 
-export const AksjonspunktErUtførtHvorIngenPerioderErRegistrert: Story = {
+export const AksjonspunktErUtførtHvorIngenPerioderErRegistrert = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.AVKLAR_UTTAK_I_EØS_FOR_ANNENPART, {
@@ -87,9 +83,9 @@ export const AksjonspunktErUtførtHvorIngenPerioderErRegistrert: Story = {
     ],
     annenForelderUttakEøs: [],
   },
-};
+});
 
-export const OverstyringSkalIkkeVæreTilgjengligHvisDetForeliggerAksjonspunktSomKanLøsesEllerEndres: Story = {
+export const OverstyringSkalIkkeVæreTilgjengligHvisDetForeliggerAksjonspunktSomKanLøsesEllerEndres = meta.story({
   args: {
     harSattEndringsdato: true,
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_UTTAK_I_EØS_FOR_ANNENPART, { status: 'UTFO' })],
@@ -102,9 +98,9 @@ export const OverstyringSkalIkkeVæreTilgjengligHvisDetForeliggerAksjonspunktSom
       },
     ],
   },
-};
+});
 
-export const OverstyringSkalVæreMuligHvisDetForeliggerEnTidligereVurderingMedRegistrertePerioder: Story = {
+export const OverstyringSkalVæreMuligHvisDetForeliggerEnTidligereVurderingMedRegistrertePerioder = meta.story({
   args: {
     harSattEndringsdato: true,
     aksjonspunkterForPanel: [],
@@ -117,12 +113,12 @@ export const OverstyringSkalVæreMuligHvisDetForeliggerEnTidligereVurderingMedRe
       },
     ],
   },
-};
+});
 
-export const OverstyringSkalVæreMuligHvisDetForeliggerEnTidligereVurderingMedIngenPerioder: Story = {
+export const OverstyringSkalVæreMuligHvisDetForeliggerEnTidligereVurderingMedIngenPerioder = meta.story({
   args: {
     harSattEndringsdato: true,
     aksjonspunkterForPanel: [],
     annenForelderUttakEøs: [],
   },
-};
+});

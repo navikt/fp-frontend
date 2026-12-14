@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -11,13 +10,13 @@ const {
   AksjonspunktErBekreftetMenBehandlingErÅpen,
   UavklartePerioderMenIkkeAksjonspunktEnnå,
   ReadonlyAutomatiskAvklartPeriodeAAReg,
-} = composeStories(stories);
+} = stories;
 
 describe('UttakDokumentasjonFaktaIndex', () => {
   it('skal avklare perioder og så bekrefte aksjonspunkt', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<AksjonspunktMedUavklartePerioder submitCallback={lagre} />);
+    render(<AksjonspunktMedUavklartePerioder.Component submitCallback={lagre} />);
 
     expect(screen.getByText('Kontroller dokumentasjon')).toBeInTheDocument();
     expect(screen.getAllByText('Til vurdering').length).toBeGreaterThan(0);
@@ -117,7 +116,7 @@ describe('UttakDokumentasjonFaktaIndex', () => {
   });
 
   it('skal vise bekreftet periode i tabell når behandling er avsluttet', () => {
-    render(<AksjonspunktSomErBekreftetOgBehandlingAvsluttet />);
+    render(<AksjonspunktSomErBekreftetOgBehandlingAvsluttet.Component />);
 
     expect(screen.queryByText('Kontroller dokumentasjon')).not.toBeInTheDocument();
 
@@ -128,7 +127,7 @@ describe('UttakDokumentasjonFaktaIndex', () => {
 
   it('skal vise bekreftet periode i tabell og så endre den', async () => {
     const lagre = vi.fn(() => Promise.resolve());
-    render(<AksjonspunktErBekreftetMenBehandlingErÅpen submitCallback={lagre} />);
+    render(<AksjonspunktErBekreftetMenBehandlingErÅpen.Component submitCallback={lagre} />);
 
     expect(screen.queryByText('Kontroller dokumentasjon')).not.toBeInTheDocument();
 
@@ -170,7 +169,7 @@ describe('UttakDokumentasjonFaktaIndex', () => {
       .mockImplementationOnce(() => rejectedSubmit)
       .mockImplementationOnce(() => Promise.resolve());
 
-    render(<AksjonspunktMedUavklartePerioder submitCallback={lagre} />);
+    render(<AksjonspunktMedUavklartePerioder.Component submitCallback={lagre} />);
 
     expect(screen.getByText('Kontroller dokumentasjon')).toBeInTheDocument();
 
@@ -205,7 +204,7 @@ describe('UttakDokumentasjonFaktaIndex', () => {
   });
 
   it('skal vise tabellrader uten aksjonspunktmarkeringer som ikke kan åpnes når det ikke er aksjonspunkt', async () => {
-    render(<UavklartePerioderMenIkkeAksjonspunktEnnå />);
+    render(<UavklartePerioderMenIkkeAksjonspunktEnnå.Component />);
     expect(screen.getByRole('heading', { name: 'Uttaksdokumentasjon' })).toBeInTheDocument();
     expect(screen.queryByText('Kontroller dokumentasjon')).not.toBeInTheDocument();
     expect(screen.queryByText('Til vurdering')).not.toBeInTheDocument();
@@ -216,7 +215,7 @@ describe('UttakDokumentasjonFaktaIndex', () => {
   });
 
   it('skal ikke vise vurderingsalternativer for automatisk godkjent periode i lesemodus', async () => {
-    render(<ReadonlyAutomatiskAvklartPeriodeAAReg />);
+    render(<ReadonlyAutomatiskAvklartPeriodeAAReg.Component />);
     expect(screen.getByText('Automatisk godkjent (Aa-reg)')).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('18.11.2022 - 03.12.2022'));

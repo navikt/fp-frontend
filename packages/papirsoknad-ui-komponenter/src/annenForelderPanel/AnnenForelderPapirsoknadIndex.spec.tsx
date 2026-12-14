@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './AnnenForelderPapirsoknadIndex.stories';
 
-const { SokerErMor, SokerErFar } = composeStories(stories);
+const { SokerErMor, SokerErFar } = stories;
 
 describe('AnnenForelderPapirsoknadIndex', () => {
   it.each([

@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './BehandlingMenuIndex.stories';
 
-const { ValgNårBehandlingErValgt, ValgNårBehandlingIkkeErValgt } = composeStories(stories);
+const { ValgNårBehandlingErValgt, ValgNårBehandlingIkkeErValgt } = stories;
 
 describe('BehandlingMenuIndex', () => {
   it('skal vise alle menyhandlinger når behandling er valgt', async () => {

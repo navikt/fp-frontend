@@ -1,40 +1,29 @@
 import { Context as ResponsiveContext } from 'react-responsive';
 
-import { composeStories, composeStory } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './FagsakIndex.stories';
 
-const { Default } = composeStories(stories);
-const DefaultForStorskjerm = composeStory(
-  stories.Default,
-  stories.default,
-  {
-    decorators: [
-      Story => (
-        <ResponsiveContext value={{ width: 1702 }}>
-          <Story />
-        </ResponsiveContext>
-      ),
-    ],
-  },
-  'DefaultForStorskjerm',
-);
-const DefaultForSmåskjerm = composeStory(
-  stories.Default,
-  stories.default,
-  {
-    decorators: [
-      Story => (
-        <ResponsiveContext value={{ width: 1408 }}>
-          <Story />
-        </ResponsiveContext>
-      ),
-    ],
-  },
-  'DefaultForSmåskjerm',
-);
+const { Default } = stories;
+const DefaultForStorskjerm = stories.Default.extend({
+  decorators: [
+    Story => (
+      <ResponsiveContext value={{ width: 1702 }}>
+        <Story />
+      </ResponsiveContext>
+    ),
+  ],
+});
+const DefaultForSmåskjerm = stories.Default.extend({
+  decorators: [
+    Story => (
+      <ResponsiveContext value={{ width: 1408 }}>
+        <Story />
+      </ResponsiveContext>
+    ),
+  ],
+});
 
 describe('FagsakIndex', () => {
   it('skal vise fagsak-delen av app og vente på at behandling skal vises', async () => {

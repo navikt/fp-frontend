@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react';
 
 import { TIDENES_ENDE } from '@navikt/ft-utils';
-import type { Meta, StoryObj } from '@storybook/react';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
@@ -12,6 +11,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import { type Personadresse, type PersonopplysningerBasis, type Ytelsefordeling } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { OmsorgFaktaIndex } from './OmsorgFaktaIndex';
 
 const adresse1 = {
@@ -73,7 +73,7 @@ const merknaderFraBeslutter = {
   notAccepted: false,
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof OmsorgFaktaIndex> }>().meta({
   title: 'fakta/fakta-omsorg',
   component: OmsorgFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -81,12 +81,9 @@ const meta = {
     ytelsefordeling,
   },
   render: args => <OmsorgFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof OmsorgFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg: Story = {
+export const ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg = meta.story({
   args: {
     personoversikt: { barn: [defaultBarn], annenPart: defaultAnnenPart, bruker: defaultBruker },
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_LØPENDE_OMSORG)],
@@ -94,4 +91,4 @@ export const ÅpentAksjonspunktForKontrollAvOmBrukerHarOmsorg: Story = {
       [AksjonspunktKode.AVKLAR_LØPENDE_OMSORG]: merknaderFraBeslutter,
     },
   },
-};
+});

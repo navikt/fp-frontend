@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../../../.storybook/preview';
 import { IverksetterVedtakStatusModal } from './IverksetterVedtakStatusModal';
 
 import messages from '../../../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'behandling/vedtak/IverksetterVedtakStatusModal',
   component: IverksetterVedtakStatusModal,
   decorators: [withIntl],
@@ -17,14 +17,11 @@ const meta = {
     visModal: true,
     lukkModal: action('button-click'),
   },
-} satisfies Meta<typeof IverksetterVedtakStatusModal>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
+export const VisIverksetterVedtakInnvilget = meta.story();
 
-export const VisIverksetterVedtakInnvilget: Story = {};
-
-export const VisIverksetterVedtakAvslatt: Story = {
+export const VisIverksetterVedtakAvslatt = meta.story({
   args: {
     behandlingsresultat: {
       type: 'AVSLÅTT',
@@ -33,4 +30,4 @@ export const VisIverksetterVedtakAvslatt: Story = {
       vedtaksbrevStatus: 'INGEN_VEDTAKSBREV',
     },
   },
-};
+});

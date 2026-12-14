@@ -1,14 +1,13 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 import dayjs from 'dayjs';
 
 import * as stories from './PersonInfo.stories';
 
-const { PersonkortMedDiskresjonskodeForMann, PersonkortForDødKvinne } = composeStories(stories);
+const { PersonkortMedDiskresjonskodeForMann, PersonkortForDødKvinne } = stories;
 
 describe('PersonInfo', () => {
   it('skal vise personkort for mann som har diskresjonskode 7', async () => {
-    render(<PersonkortMedDiskresjonskodeForMann />);
+    render(<PersonkortMedDiskresjonskodeForMann.Component />);
 
     const alder = dayjs().diff('1980-10-10', 'years');
 
@@ -19,7 +18,7 @@ describe('PersonInfo', () => {
   });
 
   it('skal vise personkort for død kvinne', async () => {
-    render(<PersonkortForDødKvinne />);
+    render(<PersonkortForDødKvinne.Component />);
 
     expect(await screen.findByText('Olga Pettersen')).toBeInTheDocument();
     expect(screen.getByText('232323 32123')).toBeInTheDocument();

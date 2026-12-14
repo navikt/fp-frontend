@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,6 +10,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { Ytelsefordeling } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { SakenFaktaIndex } from './SakenFaktaIndex';
 
 const defaultYtelsefordeling = {
@@ -30,7 +29,7 @@ const defaultYtelsefordeling = {
   },
 } satisfies Ytelsefordeling;
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof SakenFaktaIndex> }>().meta({
   title: 'fakta/fakta-saken',
   component: SakenFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -40,18 +39,15 @@ const meta = {
     ytelsefordeling: defaultYtelsefordeling,
   },
   render: args => <SakenFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof SakenFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const StartdatoForForeldrepengerOgDekningsgrad: Story = {
+export const StartdatoForForeldrepengerOgDekningsgrad = meta.story({
   args: {
     aksjonspunkterForPanel: [],
   },
-};
+});
 
-export const StartdatoForForeldrepengerOgDekningsgradMedAnnenPart: Story = {
+export const StartdatoForForeldrepengerOgDekningsgradMedAnnenPart = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     fagsak: lagFagsak({
@@ -71,9 +67,9 @@ export const StartdatoForForeldrepengerOgDekningsgradMedAnnenPart: Story = {
       },
     }),
   },
-};
+});
 
-export const DekningsgradMedReadOnly: Story = {
+export const DekningsgradMedReadOnly = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     fagsak: lagFagsak({
@@ -93,22 +89,22 @@ export const DekningsgradMedReadOnly: Story = {
       },
     }),
   },
-};
+});
 
-export const ApentAksjonspunktForInnhentingAvDokumentasjon: Story = {
+export const ApentAksjonspunktForInnhentingAvDokumentasjon = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AUTOMATISK_MARKERING_AV_UTENLANDSSAK)],
   },
-};
+});
 
-export const ApentAksjonspunktForInnhentingAvDokumentasjonVedSvp: Story = {
+export const ApentAksjonspunktForInnhentingAvDokumentasjonVedSvp = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AUTOMATISK_MARKERING_AV_UTENLANDSSAK)],
     fagsak: lagFagsak({ fagsakYtelseType: 'SVP' }),
   },
-};
+});
 
-export const AksjonspunktErIkkeGodkjentAvBeslutter: Story = {
+export const AksjonspunktErIkkeGodkjentAvBeslutter = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AUTOMATISK_MARKERING_AV_UTENLANDSSAK)],
     alleMerknaderFraBeslutter: {
@@ -117,9 +113,9 @@ export const AksjonspunktErIkkeGodkjentAvBeslutter: Story = {
       },
     },
   },
-};
+});
 
-export const DekningsgradOgStartdatoErEndret: Story = {
+export const DekningsgradOgStartdatoErEndret = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.OVERSTYRING_AV_DEKNINGSGRAD, {
@@ -143,9 +139,9 @@ export const DekningsgradOgStartdatoErEndret: Story = {
       },
     } satisfies Ytelsefordeling,
   },
-};
+});
 
-export const HarFåttDekningsgradAksjonspunkt: Story = {
+export const HarFåttDekningsgradAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_DEKNINGSGRAD)],
     fagsak: lagFagsak({
@@ -179,9 +175,9 @@ export const HarFåttDekningsgradAksjonspunkt: Story = {
       },
     } satisfies Ytelsefordeling,
   },
-};
+});
 
-export const HarFåttDekningsgradAksjonspunktMedUkjentAndrePart: Story = {
+export const HarFåttDekningsgradAksjonspunktMedUkjentAndrePart = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_DEKNINGSGRAD)],
     fagsak: lagFagsak({
@@ -206,9 +202,9 @@ export const HarFåttDekningsgradAksjonspunktMedUkjentAndrePart: Story = {
       },
     } satisfies Ytelsefordeling,
   },
-};
+});
 
-export const DekningsgradAksjonspunktErSendtTIlbakeFraBeslutter: Story = {
+export const DekningsgradAksjonspunktErSendtTIlbakeFraBeslutter = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.AVKLAR_DEKNINGSGRAD, {
@@ -252,4 +248,4 @@ export const DekningsgradAksjonspunktErSendtTIlbakeFraBeslutter: Story = {
       },
     } satisfies Ytelsefordeling,
   },
-};
+});

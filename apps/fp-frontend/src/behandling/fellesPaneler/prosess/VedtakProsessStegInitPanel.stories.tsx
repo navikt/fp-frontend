@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
@@ -13,13 +12,9 @@ import {
   withQueryClient,
   withRouter,
 } from '@navikt/fp-storybook-utils';
-import type {
-  BehandlingFpSak,
-  BeregningsresultatDagytelse,
-  BeregningsresultatEs,
-  Fagsak,
-} from '@navikt/fp-types';
+import type { BehandlingFpSak, BeregningsresultatDagytelse, BeregningsresultatEs, Fagsak } from '@navikt/fp-types';
 
+import preview from '../../../../.storybook/preview';
 import { BehandlingDataProvider } from '../../felles/context/BehandlingDataContext';
 import { ProsessMenyContext } from '../../felles/prosess/ProsessMeny';
 import { VedtakProsessStegInitPanel } from './VedtakProsessStegInitPanel';
@@ -52,7 +47,7 @@ const fpResultat: BeregningsresultatDagytelse = { perioder: [] };
 
 type Args = { behandling: BehandlingFpSak; fagsak: Fagsak; erEngangsstønad: boolean };
 
-const meta = {
+const meta = preview.type<{ args: Args }>().meta({
   title: 'behandling/VedtakProsessStegInitPanel',
   decorators: [withQueryClient, withRouter, withIntl],
   render: ({ behandling, fagsak, erEngangsstønad }) => (
@@ -78,36 +73,26 @@ const meta = {
       </BehandlingDataProvider>
     </ProsessMenyContext>
   ),
-} satisfies Meta<Args>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const EngangsstønadRevurderingUtenEndring: Story = {
-  parameters: {
-    msw: {
-      handlers: [
-        handler(ES_RESULTAT, esResultat),
-        handler(ES_ORIGINAL, esResultat),
-      ],
-    },
+export const EngangsstønadRevurderingUtenEndring = meta.story({
+  beforeEach({ msw }) {
+    msw.use(handler(ES_RESULTAT, esResultat), handler(ES_ORIGINAL, esResultat));
   },
   args: {
     erEngangsstønad: true,
     fagsak: lagFagsak({ fagsakYtelseType: 'ES' }),
     behandling: lagRevurdering('INNVILGET', [ES_RESULTAT, ES_ORIGINAL]),
   },
-};
+});
 
-export const ForeldrepengerRevurderingAvslagEtterInnvilget: Story = {
-  parameters: {
-    msw: {
-      handlers: [handler(FP_ORIGINAL, fpResultat)],
-    },
+export const ForeldrepengerRevurderingAvslagEtterInnvilget = meta.story({
+  beforeEach({ msw }) {
+    msw.use(handler(FP_ORIGINAL, fpResultat));
   },
   args: {
     erEngangsstønad: false,
     fagsak: lagFagsak({ fagsakYtelseType: 'FP' }),
     behandling: lagRevurdering('AVSLÅTT', [FP_ORIGINAL]),
   },
-};
+});

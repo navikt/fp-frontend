@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './ReservasjonerTabell.stories';
 
-const { ViseAtIngenReservasjonerBleFunnet, VisTabellMedReservasjoner } = composeStories(stories);
+const { ViseAtIngenReservasjonerBleFunnet, VisTabellMedReservasjoner } = stories;
 
 describe('ReservasjonerTabell', () => {
   it('skal vise tekst som viser at ingen reservasjoner er lagt til', async () => {

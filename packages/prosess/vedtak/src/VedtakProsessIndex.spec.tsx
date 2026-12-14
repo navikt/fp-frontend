@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
@@ -15,7 +14,7 @@ const {
   GodkjentForeldrepengerMedManueltBrevForSaksbehandlerMedOverstyring,
   SkalIkkeProduseresBrev,
   SkalIkkeKunneRedigereVedtaksbrevNårEnIkkeHarLenke,
-} = composeStories(stories);
+} = stories;
 
 describe('VedtakProsessIndex', () => {
   beforeAll(() => {
@@ -40,7 +39,10 @@ describe('VedtakProsessIndex', () => {
     const forhåndsvis = vi.fn();
 
     render(
-      <InnvilgetForeldrepengerTilGodkjenningForSaksbehandler submitCallback={lagre} previewCallback={forhåndsvis} />,
+      <InnvilgetForeldrepengerTilGodkjenningForSaksbehandler.Component
+        submitCallback={lagre}
+        previewCallback={forhåndsvis}
+      />,
     );
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
@@ -74,7 +76,10 @@ describe('VedtakProsessIndex', () => {
     const forhåndsvis = vi.fn();
 
     render(
-      <InnvilgetForeldrepengerTilGodkjenningForSaksbehandler submitCallback={lagre} previewCallback={forhåndsvis} />,
+      <InnvilgetForeldrepengerTilGodkjenningForSaksbehandler.Component
+        submitCallback={lagre}
+        previewCallback={forhåndsvis}
+      />,
     );
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
@@ -101,7 +106,7 @@ describe('VedtakProsessIndex', () => {
   it('skal redigere innvilget vedtaksbrev, åpne redigeringsmodal, forkaste overstyring og så fatte vedtak', async () => {
     const lagre = vi.fn();
 
-    render(<InnvilgetForeldrepengerTilGodkjenningForSaksbehandler submitCallback={lagre} />);
+    render(<InnvilgetForeldrepengerTilGodkjenningForSaksbehandler.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
 
@@ -135,7 +140,7 @@ describe('VedtakProsessIndex', () => {
   it('skal forhåndsvise avslått vedtaksbrev og så fatte vedtak uten å skrive inn fritekst', async () => {
     const lagre = vi.fn();
 
-    render(<AvslåttForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring submitCallback={lagre} />);
+    render(<AvslåttForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Foreldrepenger er avslått')).toBeInTheDocument();
@@ -157,7 +162,7 @@ describe('VedtakProsessIndex', () => {
   it('skal forhåndsvise avslått vedtaksbrev og så fatte vedtak med fritekst', async () => {
     const lagre = vi.fn();
 
-    render(<AvslåttForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring submitCallback={lagre} />);
+    render(<AvslåttForeldrepengerTilGodkjenningForSaksbehandlerMedOverstyring.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Foreldrepenger er avslått')).toBeInTheDocument();
@@ -190,7 +195,7 @@ describe('VedtakProsessIndex', () => {
   it('skal vise info om hva saksbehandler må ta stilling til før godkjenning', async () => {
     const lagre = vi.fn();
 
-    render(<TeksterForAksjonspunkterSomSaksbehandlerMåTaStillingTil submitCallback={lagre} />);
+    render(<TeksterForAksjonspunkterSomSaksbehandlerMåTaStillingTil.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Foreldrepenger er innvilget')).toBeInTheDocument();
@@ -225,7 +230,9 @@ describe('VedtakProsessIndex', () => {
 
   it('skal vise oppgaver for aksjonspunkter saksbehandler må ta stilling til før godkjenning', async () => {
     const ferdigstillOppgave = vi.fn();
-    render(<OppgaverForAksjonspunkterSomSaksbehandlerMåTaStillingTil ferdigstillOppgave={ferdigstillOppgave} />);
+    render(
+      <OppgaverForAksjonspunkterSomSaksbehandlerMåTaStillingTil.Component ferdigstillOppgave={ferdigstillOppgave} />,
+    );
 
     const visMerKnapper = screen.getAllByText('Vis mer');
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
@@ -318,7 +325,7 @@ describe('VedtakProsessIndex', () => {
   it('skal vise innvilget vedtaksbrev for engangsstønad og så fatte vedtak', async () => {
     const lagre = vi.fn();
 
-    render(<InnvilgetEngangsstønadTilGodkjenningForSaksbehandlerUtenOverstyring submitCallback={lagre} />);
+    render(<InnvilgetEngangsstønadTilGodkjenningForSaksbehandlerUtenOverstyring.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Engangsstønad er innvilget')).toBeInTheDocument();
@@ -345,7 +352,11 @@ describe('VedtakProsessIndex', () => {
   it('skal vise revurdering av foreldrepenger', async () => {
     const lagre = vi.fn();
 
-    render(<InnvilgetRevurderingForeldrepengerTilGodkjenningForSaksbehandlerUtenOverstyring submitCallback={lagre} />);
+    render(
+      <InnvilgetRevurderingForeldrepengerTilGodkjenningForSaksbehandlerUtenOverstyring.Component
+        submitCallback={lagre}
+      />,
+    );
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Endring i beregning og Foreldrepenger opphører')).toBeInTheDocument();
@@ -368,7 +379,7 @@ describe('VedtakProsessIndex', () => {
   });
 
   it('skal vise panel der saksbehandler har overstyrt vedtaksbrev og innvilget sak (readonly)', async () => {
-    render(<GodkjentForeldrepengerMedManueltBrevForSaksbehandlerMedOverstyring />);
+    render(<GodkjentForeldrepengerMedManueltBrevForSaksbehandlerMedOverstyring.Component />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Automatisk vedtaksbrev')).toBeInTheDocument();
@@ -379,7 +390,7 @@ describe('VedtakProsessIndex', () => {
   });
 
   it('skal vise en infotekst og skjul editeringslenke når brev ikke skal sendes ut', async () => {
-    render(<SkalIkkeProduseresBrev />);
+    render(<SkalIkkeProduseresBrev.Component />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Det blir ikke sendt vedtaksbrev i denne behandlingen')).toBeInTheDocument();
@@ -387,7 +398,7 @@ describe('VedtakProsessIndex', () => {
   });
 
   it('skal ikke vise redigeringslenke når en ikke har lenke for å hente brevoverstyring', async () => {
-    render(<SkalIkkeKunneRedigereVedtaksbrevNårEnIkkeHarLenke />);
+    render(<SkalIkkeKunneRedigereVedtaksbrevNårEnIkkeHarLenke.Component />);
 
     expect(await screen.findByText('Vedtak')).toBeInTheDocument();
     expect(screen.getByText('Foreldrepenger er innvilget')).toBeInTheDocument();

@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -8,7 +7,7 @@ const {
   SorteringsvelgerNårMangeBehandlingstyperErValgt,
   SorteringsvelgerNårKunTilbakekrevingErValgt,
   SorteringsvelgerNårDynamiskPeriodeErValgt,
-} = composeStories(stories);
+} = stories;
 
 describe('SorteringVelger', () => {
   it('skal vise tre sorteringsvalg når mange behandlingstyper er valgt', async () => {

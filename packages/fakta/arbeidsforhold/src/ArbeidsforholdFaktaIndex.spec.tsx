@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -15,11 +14,11 @@ const {
   SokerErIPermisjon,
   SokerErIkkeIPermisjon,
   ArbeidsforholdetSkalBenyttesUtenInntektsmelding,
-} = composeStories(stories);
+} = stories;
 
 describe('ArbeidsforholdFaktaIndex', () => {
   it('skal vise bindestrek når stillingsprosent mangler', async () => {
-    render(<ArbeidsforholdUtenStillingsprosent />);
+    render(<ArbeidsforholdUtenStillingsprosent.Component />);
 
     const arbeidsforholdRad = (await screen.findByText('KIWI (999999999)')).closest('tr');
     if (!arbeidsforholdRad) {
@@ -31,7 +30,7 @@ describe('ArbeidsforholdFaktaIndex', () => {
   });
 
   it('skal vise at arbeidsforholdet er oppdatert og behandlingen har fortsatt uten IM', async () => {
-    render(<ArbeidsforholdetSkalBenyttesUtenInntektsmelding />);
+    render(<ArbeidsforholdetSkalBenyttesUtenInntektsmelding.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('KIWI (999999999)')).toBeInTheDocument();
@@ -59,7 +58,7 @@ describe('ArbeidsforholdFaktaIndex', () => {
   });
 
   it('skal vise at arbeidsforholdet er manuelt oppdatert av saksbehandler', async () => {
-    render(<ManueltOpprettetArbeidsforhold />);
+    render(<ManueltOpprettetArbeidsforhold.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('KIWI')).toBeInTheDocument();
@@ -79,7 +78,7 @@ describe('ArbeidsforholdFaktaIndex', () => {
   });
 
   it('skal vise at det er valgt at arbeidsforholdet ikke er aktivt', async () => {
-    render(<ArbeidsforholdetErIkkeAktivt />);
+    render(<ArbeidsforholdetErIkkeAktivt.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('KIWI (999999999)')).toBeInTheDocument();
@@ -100,7 +99,7 @@ describe('ArbeidsforholdFaktaIndex', () => {
   });
 
   it('skal vise at det er valgt at arbeidsforholdet skal fjernes', async () => {
-    render(<FjernArbeidsforholdet />);
+    render(<FjernArbeidsforholdet.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('KIWI (999999999)')).toBeInTheDocument();
@@ -119,7 +118,7 @@ describe('ArbeidsforholdFaktaIndex', () => {
   });
 
   it('skal vise tabell med flere arbeidsforhold', async () => {
-    render(<FlereArbeidsforholdITabell />);
+    render(<FlereArbeidsforholdITabell.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('KIWI (999999999)')).toBeInTheDocument();
@@ -153,14 +152,14 @@ describe('ArbeidsforholdFaktaIndex', () => {
   });
 
   it('skal vise at ingen arbeidsforhold er registrert', async () => {
-    render(<IngenArbeidsforholdRegistrert />);
+    render(<IngenArbeidsforholdRegistrert.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('Ingen arbeidsforhold registrert')).toBeInTheDocument();
   });
 
   it('skal vise at arbeidsforholdet er oppdatert og ytelsen avslått grunnet manglende opplysninger', async () => {
-    render(<OppdaterArbeidsforholdOgAvslaGrunnetManglendeOpplysninger />);
+    render(<OppdaterArbeidsforholdOgAvslaGrunnetManglendeOpplysninger.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('KIWI (999999999)')).toBeInTheDocument();
@@ -180,7 +179,7 @@ describe('ArbeidsforholdFaktaIndex', () => {
   });
 
   it('skal vise at søker er i permisjon og at IM ikke er nødvendig', async () => {
-    render(<SokerErIPermisjon />);
+    render(<SokerErIPermisjon.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('KIWI (999999999)')).toBeInTheDocument();
@@ -197,7 +196,7 @@ describe('ArbeidsforholdFaktaIndex', () => {
   });
 
   it('skal vise at søker ikke er i permisjon og at en fortsetter behandlingen uten IM', async () => {
-    render(<SokerErIkkeIPermisjon />);
+    render(<SokerErIkkeIPermisjon.Component />);
 
     expect(await screen.findByText('Arbeidsforhold som er aktive ved permisjonsstart')).toBeInTheDocument();
     expect(screen.getByText('KIWI (999999999)')).toBeInTheDocument();

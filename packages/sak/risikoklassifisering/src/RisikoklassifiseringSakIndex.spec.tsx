@@ -1,25 +1,24 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './RisikoklassifiseringSakIndex.stories';
 
-const { IngenRisikoklassifisering, LavRisikoklassifisering, HøyRisikoklassifisering } = composeStories(stories);
+const { IngenRisikoklassifisering, LavRisikoklassifisering, HøyRisikoklassifisering } = stories;
 
 describe('RisikoklassifiseringSakIndex', () => {
   it('skal mangle klassifisering', async () => {
-    render(<IngenRisikoklassifisering />);
+    render(<IngenRisikoklassifisering.Component />);
     expect(await screen.findByText('Venter på mulige faresignaler')).toBeInTheDocument();
   });
 
   it('skal vise ingen faresignaler når en har lav klassifisering', async () => {
-    render(<LavRisikoklassifisering />);
+    render(<LavRisikoklassifisering.Component />);
     expect(await screen.findByText('Ingen faresignaler oppdaget')).toBeInTheDocument();
   });
 
   it('skal vurdere faresignaler som ikke reelle', async () => {
     const lagreAksjonspunkt = vi.fn();
-    render(<HøyRisikoklassifisering submitAksjonspunkt={lagreAksjonspunkt} />);
+    render(<HøyRisikoklassifisering.Component submitAksjonspunkt={lagreAksjonspunkt} />);
     expect(await screen.findByText('Faresignaler oppdaget')).toBeInTheDocument();
     expect(await screen.findByText('Vurder faresignalene')).toBeInTheDocument();
 
@@ -47,7 +46,7 @@ describe('RisikoklassifiseringSakIndex', () => {
 
   it('skal vurdere faresignaler som reelle', async () => {
     const lagreAksjonspunkt = vi.fn();
-    render(<HøyRisikoklassifisering submitAksjonspunkt={lagreAksjonspunkt} />);
+    render(<HøyRisikoklassifisering.Component submitAksjonspunkt={lagreAksjonspunkt} />);
     expect(await screen.findByText('Faresignaler oppdaget')).toBeInTheDocument();
     expect(screen.getByText('Vurder faresignalene')).toBeInTheDocument();
 
@@ -76,7 +75,7 @@ describe('RisikoklassifiseringSakIndex', () => {
 
   it('skal få feilmelding når en ikke krysser av type vurdering og vurdering er for kort', async () => {
     const lagreAksjonspunkt = vi.fn();
-    render(<HøyRisikoklassifisering submitAksjonspunkt={lagreAksjonspunkt} />);
+    render(<HøyRisikoklassifisering.Component submitAksjonspunkt={lagreAksjonspunkt} />);
     expect(await screen.findByText('Faresignaler oppdaget')).toBeInTheDocument();
     expect(screen.getByText('Bekreft og fortsett').closest('button')).toBeDisabled();
 
@@ -96,7 +95,7 @@ describe('RisikoklassifiseringSakIndex', () => {
 
   it('skal få feilmelding når en ikke krysser av grunn til at sak er innvilget eller avslått', async () => {
     const lagreAksjonspunkt = vi.fn();
-    render(<HøyRisikoklassifisering submitAksjonspunkt={lagreAksjonspunkt} />);
+    render(<HøyRisikoklassifisering.Component submitAksjonspunkt={lagreAksjonspunkt} />);
     expect(await screen.findByText('Faresignaler oppdaget')).toBeInTheDocument();
 
     const vurderingInput = screen.getByLabelText('Vurdering');

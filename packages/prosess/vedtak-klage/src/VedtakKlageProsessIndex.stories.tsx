@@ -1,12 +1,12 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { lagAksjonspunkt, lagBehandling, type PanelDataArgs, withPanelData } from '@navikt/fp-storybook-utils';
 import type { KlageVurdering } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { VedtakKlageProsessIndex } from './VedtakKlageProsessIndex';
 
 const behandling = lagBehandling({
@@ -17,7 +17,7 @@ const behandling = lagBehandling({
   },
 });
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof VedtakKlageProsessIndex> }>().meta({
   title: 'prosess/klage/prosess-vedtak-klage',
   component: VedtakKlageProsessIndex,
   decorators: [withPanelData],
@@ -27,12 +27,9 @@ const meta = {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.FORESLÅ_VEDTAK)],
   },
   render: args => <VedtakKlageProsessIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof VedtakKlageProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const VedtakspanelDerKlageErVurdertAvNk: Story = {
+export const VedtakspanelDerKlageErVurdertAvNk = meta.story({
   args: {
     klageVurdering: {
       klageVurderingResultatNK: {
@@ -52,9 +49,9 @@ export const VedtakspanelDerKlageErVurdertAvNk: Story = {
       },
     } satisfies KlageVurdering,
   },
-};
+});
 
-export const VedtakspanelDerKlageErVurdertAvNfp: Story = {
+export const VedtakspanelDerKlageErVurdertAvNfp = meta.story({
   args: {
     klageVurdering: {
       klageVurderingResultatNK: {
@@ -74,4 +71,4 @@ export const VedtakspanelDerKlageErVurdertAvNfp: Story = {
       },
     } satisfies KlageVurdering,
   },
-};
+});

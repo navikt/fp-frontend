@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react';
 
 import { TIDENES_ENDE } from '@navikt/ft-utils';
-import type { Meta, StoryObj } from '@storybook/react';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
@@ -12,6 +11,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import { type OmsorgOgRett, type Personadresse, type PersonopplysningerBasis } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { OmsorgOgRettFaktaIndex } from './OmsorgOgRettFaktaIndex';
 
 const adresse1 = {
@@ -95,7 +95,7 @@ const aleneOmsorgForOmsorgOgRett: OmsorgOgRett = {
   rettighetstype: 'ALENEOMSORG',
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof OmsorgOgRettFaktaIndex> }>().meta({
   title: 'fakta/fakta-omsorg-og-rett',
   component: OmsorgOgRettFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -107,19 +107,16 @@ const meta = {
     },
   },
   render: args => <OmsorgOgRettFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof OmsorgOgRettFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const HarAksjonspunktForAvklarAleneomsorg: Story = {
+export const HarAksjonspunktForAvklarAleneomsorg = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.MANUELL_KONTROLL_AV_OM_BRUKER_HAR_ALENEOMSORG)],
     omsorgOgRett: aleneOmsorgForOmsorgOgRett,
   },
-};
+});
 
-export const HarAksjonspunktForAvklarAleneomsorgMedFlereBarn: Story = {
+export const HarAksjonspunktForAvklarAleneomsorgMedFlereBarn = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.MANUELL_KONTROLL_AV_OM_BRUKER_HAR_ALENEOMSORG)],
     personoversikt: {
@@ -137,9 +134,9 @@ export const HarAksjonspunktForAvklarAleneomsorgMedFlereBarn: Story = {
       bruker: defaultBruker,
     },
   },
-};
+});
 
-export const HarAksjonspunktForAvklarAnnenForelderRett: Story = {
+export const HarAksjonspunktForAvklarAnnenForelderRett = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.AVKLAR_FAKTA_ANNEN_FORELDER_HAR_RETT)],
     omsorgOgRett: {
@@ -163,9 +160,9 @@ export const HarAksjonspunktForAvklarAnnenForelderRett: Story = {
       rettighetstype: 'BEGGE_RETT',
     },
   },
-};
+});
 
-export const AvklarAnnenForelderRettBareFarRett: Story = {
+export const AvklarAnnenForelderRettBareFarRett = meta.story({
   args: {
     aksjonspunkterForPanel: [
       lagAksjonspunkt(AksjonspunktKode.AVKLAR_FAKTA_ANNEN_FORELDER_HAR_RETT, {
@@ -203,9 +200,9 @@ export const AvklarAnnenForelderRettBareFarRett: Story = {
       rettighetstype: 'BARE_FAR_RETT_MOR_UFØR',
     },
   },
-};
+});
 
-export const RevurderingManuell: Story = {
+export const RevurderingManuell = meta.story({
   args: {
     isReadOnly: false,
     omsorgOgRett: {
@@ -237,8 +234,8 @@ export const RevurderingManuell: Story = {
       rettighetstype: 'BARE_FAR_RETT_MOR_UFØR',
     },
   },
-};
-export const KanRedigereRettighetstype: Story = {
+});
+export const KanRedigereRettighetstype = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     isReadOnly: false,
@@ -263,8 +260,8 @@ export const KanRedigereRettighetstype: Story = {
       rettighetstype: 'BEGGE_RETT',
     },
   },
-};
-export const KanRedigereRettighetstypeFarOgAlleredeLøstAP: Story = {
+});
+export const KanRedigereRettighetstypeFarOgAlleredeLøstAP = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     isReadOnly: false,
@@ -297,4 +294,4 @@ export const KanRedigereRettighetstypeFarOgAlleredeLøstAP: Story = {
       rettighetstype: 'BARE_FAR_RETT',
     },
   },
-};
+});

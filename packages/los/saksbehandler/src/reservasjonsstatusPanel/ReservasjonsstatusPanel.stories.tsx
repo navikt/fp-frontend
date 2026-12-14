@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 
 import { withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { LosUrl } from '../data/fplosSaksbehandlerApi';
 import { ReservasjonsstatusPanel } from './ReservasjonsstatusPanel';
 
@@ -38,7 +38,7 @@ const oppgaver = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'ReservasjonsstatusPanel',
   component: ReservasjonsstatusPanel,
   decorators: [withQueryClient],
@@ -46,47 +46,44 @@ const meta = {
   beforeEach({ msw }) {
     msw.use(http.get(LosUrl.OPPGAVER_FOR_FAGSAKER, () => HttpResponse.json(oppgaver)));
   },
-} satisfies Meta<typeof ReservasjonsstatusPanel>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ErIkkeReservert: Story = {
+export const ErIkkeReservert = meta.story({
   args: {
     saksnummer: '12345',
     behandlingUuid: oppgaver[0]!.behandlingId,
     kanVeilede: false,
   },
-};
+});
 
-export const ErReservertPåInnloggetBruker: Story = {
+export const ErReservertPåInnloggetBruker = meta.story({
   args: {
     saksnummer: '12345',
     behandlingUuid: oppgaver[1]!.behandlingId,
     kanVeilede: false,
   },
-};
+});
 
-export const ErReservertPåAnnenBruker: Story = {
+export const ErReservertPåAnnenBruker = meta.story({
   args: {
     saksnummer: '12345',
     behandlingUuid: oppgaver[2]!.behandlingId,
     kanVeilede: false,
   },
-};
+});
 
-export const VeilederReservertPåAnnenBruker: Story = {
+export const VeilederReservertPåAnnenBruker = meta.story({
   args: {
     saksnummer: '12345',
     behandlingUuid: oppgaver[2]!.behandlingId,
     kanVeilede: true,
   },
-};
+});
 
-export const VeilederReservertPåInnloggetBruker: Story = {
+export const VeilederReservertPåInnloggetBruker = meta.story({
   args: {
     saksnummer: '12345',
     behandlingUuid: oppgaver[1]!.behandlingId,
     kanVeilede: true,
   },
-};
+});

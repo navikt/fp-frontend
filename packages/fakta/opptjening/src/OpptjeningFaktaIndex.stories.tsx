@@ -1,7 +1,5 @@
 import type { ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -12,6 +10,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { ArbeidsgiverOpplysningerPerId } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { OpptjeningFaktaIndex } from './OpptjeningFaktaIndex';
 
 const merknaderFraBeslutter = {
@@ -22,7 +21,7 @@ const arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId = {
   123_456_789: lagArbeidsgiver('123456789', 'EQUINOR ASA AVD STATOIL SOKKELVIRKSOMHET'),
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof OpptjeningFaktaIndex> }>().meta({
   title: 'fakta/fakta-opptjening',
   component: OpptjeningFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -33,12 +32,9 @@ const meta = {
     },
   },
   render: args => <OpptjeningFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof OpptjeningFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const MedAksjonspunkt: Story = {
+export const MedAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING)],
     opptjening: {
@@ -131,9 +127,9 @@ export const MedAksjonspunkt: Story = {
       ],
     },
   },
-};
+});
 
-export const UtenAksjonspunkt: Story = {
+export const UtenAksjonspunkt = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     opptjening: {
@@ -173,9 +169,9 @@ export const UtenAksjonspunkt: Story = {
       ],
     },
   },
-};
+});
 
-export const MedToLikePerioderForSammeAktivitetstype: Story = {
+export const MedToLikePerioderForSammeAktivitetstype = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING)],
     opptjening: {
@@ -228,9 +224,9 @@ export const MedToLikePerioderForSammeAktivitetstype: Story = {
       ],
     },
   },
-};
+});
 
-export const MedAlleOpptjeningsaktiviteterFiltrertBort: Story = {
+export const MedAlleOpptjeningsaktiviteterFiltrertBort = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING)],
     opptjening: {
@@ -260,4 +256,4 @@ export const MedAlleOpptjeningsaktiviteterFiltrertBort: Story = {
       ferdiglignetNæring: [],
     },
   },
-};
+});

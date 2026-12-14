@@ -1,13 +1,12 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 
 import * as stories from './YtelserFaktaIndex.stories';
 
-const { YtelserForHovedsøker, YtelserForHovedsøkerOgAnnenPart, UtenTilgrensedeYtelser } = composeStories(stories);
+const { YtelserForHovedsøker, YtelserForHovedsøkerOgAnnenPart, UtenTilgrensedeYtelser, UtenYtelser } = stories;
 
 describe('YtelserFaktaIndex', () => {
   it('skal vise ytelser for hovedsøker', async () => {
-    render(<YtelserForHovedsøker />);
+    render(<YtelserForHovedsøker.Component />);
 
     expect(await screen.findByText('Søkers ytelser')).toBeInTheDocument();
     expect(screen.queryByText('Annen parts ytelser')).not.toBeInTheDocument();
@@ -32,7 +31,7 @@ describe('YtelserFaktaIndex', () => {
   });
 
   it('skal vise ytelser for hovedsøker og annen part', async () => {
-    render(<YtelserForHovedsøkerOgAnnenPart />);
+    render(<YtelserForHovedsøkerOgAnnenPart.Component />);
 
     expect(await screen.findByText('Søkers ytelser')).toBeInTheDocument();
 
@@ -46,7 +45,7 @@ describe('YtelserFaktaIndex', () => {
   });
 
   it('skal vise ytelser for hovedsøker uten tilgrensede ytelser', async () => {
-    render(<UtenTilgrensedeYtelser />);
+    render(<UtenTilgrensedeYtelser.Component />);
 
     expect(await screen.findByText('Søkers ytelser')).toBeInTheDocument();
 
@@ -55,8 +54,17 @@ describe('YtelserFaktaIndex', () => {
     expect(screen.getByText('Ingen')).toBeInTheDocument();
   });
 
+  it('skal vise en melding i stedet for en tom tabell når alle ytelseslistene er tomme', async () => {
+    render(<UtenYtelser.Component />);
+
+    expect(await screen.findByRole('heading', { name: 'Søkers ytelser' })).toBeInTheDocument();
+    expect(screen.getByText('Ingen ytelser fra Nav')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Annen parts ytelser' })).not.toBeInTheDocument();
+  });
+
   it('skal sette sikker rel-attributt på lenker som åpnes i ny fane', async () => {
-    render(<YtelserForHovedsøker />);
+    render(<YtelserForHovedsøker.Component />);
 
     const lenke = await screen.findByRole('link', { name: '12' });
 

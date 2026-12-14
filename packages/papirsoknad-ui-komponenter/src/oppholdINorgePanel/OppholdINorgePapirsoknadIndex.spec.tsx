@@ -1,12 +1,11 @@
 import { DDMMYYYY_DATE_FORMAT, ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import { composeStories } from '@storybook/react';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import dayjs from 'dayjs';
 
 import * as stories from './OppholdINorgePapirsoknadIndex.stories';
 
-const { ForFodsel, ForAdopsjon } = composeStories(stories);
+const { ForFodsel, ForAdopsjon } = stories;
 
 describe('OppholdINorgePapirsoknadIndex', () => {
   it('skal svare ja på alle spørsmåla for fødsel', async () => {

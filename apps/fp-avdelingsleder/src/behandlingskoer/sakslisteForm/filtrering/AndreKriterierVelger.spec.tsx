@@ -1,10 +1,9 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './AndreKriterierVelger.stories';
 
-const { Default, MedFpOgFørstegang, MedEngangsstønad } = composeStories(stories);
+const { Default, MedFpOgFørstegang, MedEngangsstønad } = stories;
 
 describe('AndreKriterierVelger', () => {
   it('skal vise pluss/minus-knapper for Arbeid og inntekt der det er inkludert fra før', async () => {
@@ -48,7 +47,7 @@ describe('AndreKriterierVelger', () => {
   it('skal skjule Bare far har rett i UI når Engangsstønad er valgt', async () => {
     // Merk: testen verifiserer kun at kriteriet skjules i UI.
     // Opprydding av BARE_FAR_RETT fra andreKriterie i formstate (via setValue i useEffect)
-    // dekkes ikke her, da composeStories ikke eksponerer formstate utad.
+    // dekkes ikke her, da storyen ikke eksponerer formstate utad.
     await MedEngangsstønad.run();
 
     await waitFor(() => {

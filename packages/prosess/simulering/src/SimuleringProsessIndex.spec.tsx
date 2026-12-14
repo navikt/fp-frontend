@@ -1,17 +1,16 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './SimuleringProsessIndex.stories';
 
 const { AksjonspunktVurderFeilutbetaling, SimuleringspanelUtenAksjonspunkt, AksjonspunktKontrollerEtterbetaling } =
-  composeStories(stories);
+  stories;
 
 describe('SimuleringProsessIndex', () => {
   it('skal velge ingen tilbakebetaling og så bekrefte', async () => {
     const lagre = vi.fn();
 
-    render(<AksjonspunktVurderFeilutbetaling submitCallback={lagre} />);
+    render(<AksjonspunktVurderFeilutbetaling.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Simulering')).toBeInTheDocument();
     expect(screen.getByText('Vurder videre behandling av tilbakekreving')).toBeInTheDocument();
@@ -45,7 +44,7 @@ describe('SimuleringProsessIndex', () => {
   it('skal velge å opprett tilbakekreving, sende varsel og så bekrefte', async () => {
     const lagre = vi.fn();
 
-    render(<AksjonspunktVurderFeilutbetaling submitCallback={lagre} />);
+    render(<AksjonspunktVurderFeilutbetaling.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Simulering')).toBeInTheDocument();
 
@@ -77,7 +76,7 @@ describe('SimuleringProsessIndex', () => {
   it('skal ikke forhåndsvise varsel når fritekst inneholder ugyldige tegn', async () => {
     const forhåndsvis = vi.fn();
 
-    render(<AksjonspunktVurderFeilutbetaling previewFptilbakeCallback={forhåndsvis} />);
+    render(<AksjonspunktVurderFeilutbetaling.Component previewFptilbakeCallback={forhåndsvis} />);
 
     expect(await screen.findByText('Simulering')).toBeInTheDocument();
 
@@ -97,7 +96,7 @@ describe('SimuleringProsessIndex', () => {
   });
 
   it('skal vise og så skjule verdier i tabell', async () => {
-    render(<AksjonspunktVurderFeilutbetaling />);
+    render(<AksjonspunktVurderFeilutbetaling.Component />);
 
     expect(await screen.findByText('Simulering')).toBeInTheDocument();
 
@@ -116,7 +115,7 @@ describe('SimuleringProsessIndex', () => {
   });
 
   it('skal ikke vise aksjonspunkt-tekst og input-felter når en ikke har aksjonspunkt', async () => {
-    render(<SimuleringspanelUtenAksjonspunkt />);
+    render(<SimuleringspanelUtenAksjonspunkt.Component />);
 
     expect(await screen.findByText('Simulering')).toBeInTheDocument();
     expect(screen.queryByText('Vurder videre behandling av tilbakekreving')).not.toBeInTheDocument();
@@ -137,7 +136,7 @@ describe('SimuleringProsessIndex', () => {
   it('skal kunne løse aksjonspunkt for stor etterbetaling til søker', async () => {
     const lagre = vi.fn();
 
-    render(<AksjonspunktKontrollerEtterbetaling submitCallback={lagre} />);
+    render(<AksjonspunktKontrollerEtterbetaling.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Simulering')).toBeInTheDocument();
     expect(

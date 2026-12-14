@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect } from 'vitest';
@@ -8,7 +7,7 @@ import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import * as stories from './RegistrerPapirsoknadPanel.stories';
 
 const { ForeldrepengerFørstegangssøknad, SvangerskapspengerFørstegangssøknad, EngangsstonadFørstegangssøknad } =
-  composeStories(stories);
+  stories;
 
 describe('RegistrerPapirsoknadPanel', () => {
   it('skal sende inn ufullstendig foreldrepenger-søknad med riktige felter', async () => {
@@ -17,7 +16,7 @@ describe('RegistrerPapirsoknadPanel', () => {
 
     await ForeldrepengerFørstegangssøknad.run({
       args: {
-        ...ForeldrepengerFørstegangssøknad.args,
+        ...ForeldrepengerFørstegangssøknad.composed.args,
         lagrePapirsøknad,
         lagreUfullstendigPapirsøknad,
       },
@@ -42,7 +41,7 @@ describe('RegistrerPapirsoknadPanel', () => {
 
     await EngangsstonadFørstegangssøknad.run({
       args: {
-        ...EngangsstonadFørstegangssøknad.args,
+        ...EngangsstonadFørstegangssøknad.composed.args,
         lagrePapirsøknad,
         lagreUfullstendigPapirsøknad,
       },
@@ -67,7 +66,7 @@ describe('RegistrerPapirsoknadPanel', () => {
 
     await SvangerskapspengerFørstegangssøknad.run({
       args: {
-        ...SvangerskapspengerFørstegangssøknad.args,
+        ...SvangerskapspengerFørstegangssøknad.composed.args,
         lagrePapirsøknad,
         lagreUfullstendigPapirsøknad,
       },

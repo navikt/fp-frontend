@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen } from '@testing-library/react';
 import { expect } from 'vitest';
 
@@ -16,18 +15,18 @@ const {
   FamilieMedTermin,
   FamilieMedOmsorgovertakelse,
   FamilieMedAdopsjon,
-} = composeStories(stories);
+} = stories;
 
 describe('VisittkortSakIndex', () => {
   it('skal vise visittkort for far', async () => {
-    render(<UtenAnnenPart />);
+    render(<UtenAnnenPart.Component />);
 
     expect(await screen.findByText('Espen Utvikler')).toBeInTheDocument();
     expect(screen.getByText('123456 78910')).toBeInTheDocument();
   });
 
   it('skal vise visittkort for begge parter', async () => {
-    render(<PersonopplysningerForBeggeParter />);
+    render(<PersonopplysningerForBeggeParter.Component />);
 
     expect(screen.getByText('Klara Ku')).toBeInTheDocument();
     expect(screen.getByText('656565 78787')).toBeInTheDocument();
@@ -37,7 +36,7 @@ describe('VisittkortSakIndex', () => {
   });
 
   it('skal vise visittkort med diskresjonskode og død annenpart', async () => {
-    render(<MedDiskresjonskodeOgDødAnnenpart />);
+    render(<MedDiskresjonskodeOgDødAnnenpart.Component />);
 
     expect(await screen.findByText('Espen Utvikler')).toBeInTheDocument();
     expect(screen.getByText('123456 78910')).toBeInTheDocument();
@@ -49,7 +48,7 @@ describe('VisittkortSakIndex', () => {
   });
 
   it('skal vise visittkort for ungdom under 18 med verge', async () => {
-    render(<MedVergeOgBrukerUnder18 />);
+    render(<MedVergeOgBrukerUnder18.Component />);
 
     expect(await screen.findByText('Klara Ku')).toBeInTheDocument();
     expect(screen.getByText('656565 78787')).toBeInTheDocument();
@@ -58,7 +57,7 @@ describe('VisittkortSakIndex', () => {
   });
 
   it('skal vise verge-merke på søker og ikke på annen part når far søker', async () => {
-    render(<FarSomSøkerMedVergeOgMorSomAnnenPart />);
+    render(<FarSomSøkerMedVergeOgMorSomAnnenPart.Component />);
 
     const verge = await screen.findByText('Verge');
     const farKort = screen.getByText('Espen Utvikler').parentElement;
@@ -69,7 +68,7 @@ describe('VisittkortSakIndex', () => {
   });
 
   it('skal vise visittkort for ukjent annen part', async () => {
-    render(<ForAnnenPartDerAktørIdErUkjent />);
+    render(<ForAnnenPartDerAktørIdErUkjent.Component />);
 
     expect(await screen.findByText('Klara Ku')).toBeInTheDocument();
     expect(screen.getByText('656565 78787')).toBeInTheDocument();
@@ -82,8 +81,8 @@ describe('VisittkortSakIndex', () => {
     ['omsorgovertakelse', ['Omsorgsovertakelse 21.01.2020'], FamilieMedOmsorgovertakelse],
     ['adopsjon', ['Omsorgsovertakelse 21.01.2020 (2 barn)'], FamilieMedAdopsjon],
     ['dødfødsel', ['Født 21.01.2020', 'Død'], FamilieMedDødfødtBarn],
-  ])('skal vise visittkort med familiehendelse: %s', (_, expected, Component) => {
-    render(<Component />);
+  ])('skal vise visittkort med familiehendelse: %s', (_, expected, Story) => {
+    render(<Story.Component />);
     for (const text of expected) {
       expect(screen.getByText(text)).toBeInTheDocument();
     }

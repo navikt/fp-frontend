@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react';
 
 import { TIDENES_ENDE } from '@navikt/ft-utils';
-import type { Meta, StoryObj } from '@storybook/react';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
@@ -12,6 +11,7 @@ import {
   withPanelData,
 } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { lagMedlemskap } from '../.storybook/testdata/lagMedlemskap';
 import { MedlemskapFaktaIndex } from './MedlemskapFaktaIndex';
 
@@ -24,7 +24,7 @@ const vilkårForPanel = [
   }),
 ];
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof MedlemskapFaktaIndex> }>().meta({
   title: 'fakta/fakta-medlemskap-v3',
   component: MedlemskapFaktaIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -32,28 +32,25 @@ const meta = {
     vilkårForPanel,
   },
   render: args => <MedlemskapFaktaIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof MedlemskapFaktaIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     medlemskap: lagMedlemskap(),
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_MEDLEMSKAPSVILKÅRET)],
   },
-};
+});
 
-export const ForutgåendeMedlemskap: Story = {
+export const ForutgåendeMedlemskap = meta.story({
   args: {
     medlemskap: lagMedlemskap({
       avvik: ['BOSATT_UTENLANDSADRESSE'],
     }),
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_FORUTGÅENDE_MEDLEMSKAPSVILKÅR)],
   },
-};
+});
 
-export const VurderingAvMedlemskapMedlemskapMedEtAvvik: Story = {
+export const VurderingAvMedlemskapMedlemskapMedEtAvvik = meta.story({
   args: {
     medlemskap: lagMedlemskap({
       avvik: ['BOSATT_UTENLANDSADRESSE'],
@@ -84,14 +81,14 @@ export const VurderingAvMedlemskapMedlemskapMedEtAvvik: Story = {
     }),
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.VURDER_MEDLEMSKAPSVILKÅRET)],
   },
-};
+});
 
-export const TidligereVurderingAvMedlemskapMedEtAvvik: Story = {
+export const TidligereVurderingAvMedlemskapMedEtAvvik = meta.story({
   args: {
-    ...VurderingAvMedlemskapMedlemskapMedEtAvvik.args.medlemskap,
+    ...VurderingAvMedlemskapMedlemskapMedEtAvvik.input.args.medlemskap,
     isReadOnly: true,
     medlemskap: lagMedlemskap({
-      ...VurderingAvMedlemskapMedlemskapMedEtAvvik.args.medlemskap,
+      ...VurderingAvMedlemskapMedlemskapMedEtAvvik.input.args.medlemskap,
       manuellBehandlingResultat: {
         avslagskode: '1025',
       },
@@ -103,9 +100,9 @@ export const TidligereVurderingAvMedlemskapMedEtAvvik: Story = {
       }),
     ],
   },
-};
+});
 
-export const LegacyVurderingAvLøpendeMedlemskap: Story = {
+export const LegacyVurderingAvLøpendeMedlemskap = meta.story({
   args: {
     isReadOnly: true,
     medlemskap: lagMedlemskap({
@@ -149,9 +146,9 @@ export const LegacyVurderingAvLøpendeMedlemskap: Story = {
       }),
     ],
   },
-};
+});
 
-export const LegacyVurdertInngangsvilkårMedlemskap: Story = {
+export const LegacyVurdertInngangsvilkårMedlemskap = meta.story({
   args: {
     isReadOnly: true,
     medlemskap: lagMedlemskap({
@@ -173,4 +170,4 @@ export const LegacyVurdertInngangsvilkårMedlemskap: Story = {
       }),
     ],
   },
-};
+});

@@ -1,16 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './FodselVilkarProsessIndex.stories';
 
-const { ÅpentAksjonspunkt, OppfyltVilkår, AvslåttVilkår } = composeStories(stories);
+const { ÅpentAksjonspunkt, OppfyltVilkår, AvslåttVilkår } = stories;
 
 describe('FodselVilkarProsessIndex', () => {
   it('skal bestemme at vilkåret er oppfylt og så løse aksjonspunkt', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonspunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fødsel')).toBeInTheDocument();
     expect(screen.getByText('§ 14-17 første ledd')).toBeInTheDocument();
@@ -34,7 +33,7 @@ describe('FodselVilkarProsessIndex', () => {
   it('skal bestemme at vilkåret ikke er oppfylt og så løse aksjonspunkt', async () => {
     const lagre = vi.fn();
 
-    render(<ÅpentAksjonspunkt submitCallback={lagre} />);
+    render(<ÅpentAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fødsel')).toBeInTheDocument();
 
@@ -61,7 +60,7 @@ describe('FodselVilkarProsessIndex', () => {
   });
 
   it('skal vise at vilkår er oppfylt', async () => {
-    render(<OppfyltVilkår />);
+    render(<OppfyltVilkår.Component />);
 
     expect(await screen.findByText('Fødsel')).toBeInTheDocument();
     expect(screen.getByText('Vilkåret er oppfylt')).toBeInTheDocument();
@@ -72,7 +71,7 @@ describe('FodselVilkarProsessIndex', () => {
   });
 
   it('skal vise at vilkår er avslått', async () => {
-    render(<AvslåttVilkår />);
+    render(<AvslåttVilkår.Component />);
 
     expect(await screen.findByText('Fødsel')).toBeInTheDocument();
     expect(screen.getByText('Vilkåret er avslått')).toBeInTheDocument();

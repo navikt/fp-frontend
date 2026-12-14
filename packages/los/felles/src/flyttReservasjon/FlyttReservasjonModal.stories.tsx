@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { withQueryClient } from '@navikt/fp-storybook-utils';
 
+import preview from '../../.storybook/preview';
 import { LosUrlFelles } from '../api/fplosFellesApi';
 import { FlyttReservasjonModal } from './FlyttReservasjonModal';
 
-const meta = {
+const meta = preview.meta({
   title: 'los/FlyttReservasjonModal',
   component: FlyttReservasjonModal,
   decorators: [withQueryClient],
@@ -34,11 +34,8 @@ const meta = {
     ],
     isLoadingSaksbehandlere: false,
   },
-} satisfies Meta<typeof FlyttReservasjonModal>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
-};
+});

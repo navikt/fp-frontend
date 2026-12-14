@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 
+import preview from '../.storybook/preview';
 import { MenyEndreUtlandIndex } from './MenyEndreUtlandIndex';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-meny-endre-utland',
   component: MenyEndreUtlandIndex,
   args: {
@@ -14,9 +14,6 @@ const meta = {
     lukkModal: action('button-click'),
     fagsakMarkeringerKodeverk: alleKodeverk.FagsakMarkering,
   },
-} satisfies Meta<typeof MenyEndreUtlandIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

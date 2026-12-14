@@ -1,22 +1,21 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './BesteberegningFaktaIndex.stories';
 
 const { BesteberegningMedDagpengerOgArbeid, BesteberegningMedAvvik, BesteberegningMedTomBeregningsgrunnlagPeriode } =
-  composeStories(stories);
+  stories;
 
 describe('BesteberegningFaktaIndex', () => {
   it('skal rendre uten å krasje når beregningsgrunnlagPeriode er tom', async () => {
-    render(<BesteberegningMedTomBeregningsgrunnlagPeriode />);
+    render(<BesteberegningMedTomBeregningsgrunnlagPeriode.Component />);
 
     expect(await screen.findByText('Inntektsgrunnlag for besteberegning')).toBeInTheDocument();
     expect(screen.queryByText('Beregning etter § 14-7 første ledd gir beste beregning.')).not.toBeInTheDocument();
   });
 
   it('skal se at tabell renderes med korrekt antall måneder og at passende navn vises for aktivitetene', async () => {
-    render(<BesteberegningMedDagpengerOgArbeid />);
+    render(<BesteberegningMedDagpengerOgArbeid.Component />);
     expect(await screen.findByText('Beregning etter § 14-7 første ledd gir beste beregning.')).toBeInTheDocument();
     expect(screen.getByText('Inntektsgrunnlag for besteberegning')).toBeInTheDocument();
     expect(screen.queryByText('Beregning etter § 14-7 tredje ledd gir beste beregning.')).not.toBeInTheDocument();
@@ -36,7 +35,7 @@ describe('BesteberegningFaktaIndex', () => {
   });
 
   it('skal deaktivere bekreft-knappen igjen når checkboxen fjernes', async () => {
-    render(<BesteberegningMedAvvik />);
+    render(<BesteberegningMedAvvik.Component />);
 
     const checkbox = await screen.findByRole('checkbox');
     const bekreftKnapp = screen.getByText('Bekreft og fortsett').closest('button');
@@ -56,7 +55,7 @@ describe('BesteberegningFaktaIndex', () => {
   it('skal bekrefte aksjonspunkt for vurder besteberegning', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<BesteberegningMedAvvik submitCallback={lagre} />);
+    render(<BesteberegningMedAvvik.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Bekreft og fortsett')).toBeInTheDocument();
     expect(screen.getByText('Bekreft og fortsett').closest('button')).toBeDisabled();

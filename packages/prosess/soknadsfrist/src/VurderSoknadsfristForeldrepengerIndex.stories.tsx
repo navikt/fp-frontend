@@ -1,7 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import {
   lagAksjonspunkt,
@@ -11,6 +9,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { Soknad } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { VurderSoknadsfristForeldrepengerIndex } from './VurderSoknadsfristForeldrepengerIndex';
 
 const soknad = {
@@ -25,18 +24,17 @@ const soknad = {
   manglendeVedlegg: [],
 } satisfies Soknad;
 
-const meta = {
-  title: 'prosess/prosess-soknadsfrist',
-  component: VurderSoknadsfristForeldrepengerIndex,
-  decorators: [withMellomlagretFormData, withPanelData],
-  args: {
-    soknad,
-    aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_SØKNADSFRIST)],
-  },
-  render: args => <VurderSoknadsfristForeldrepengerIndex {...args} />,
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof VurderSoknadsfristForeldrepengerIndex>>;
-export default meta;
+const meta = preview
+  .type<{ args: PanelDataArgs & ComponentProps<typeof VurderSoknadsfristForeldrepengerIndex> }>()
+  .meta({
+    title: 'prosess/prosess-soknadsfrist',
+    component: VurderSoknadsfristForeldrepengerIndex,
+    decorators: [withMellomlagretFormData, withPanelData],
+    args: {
+      soknad,
+      aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_SØKNADSFRIST)],
+    },
+    render: args => <VurderSoknadsfristForeldrepengerIndex {...args} />,
+  });
 
-type Story = StoryObj<typeof meta>;
-
-export const PanelForSoknadsfrist: Story = {};
+export const PanelForSoknadsfrist = meta.story();

@@ -1,6 +1,5 @@
 import { type ComponentProps } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
@@ -12,6 +11,7 @@ import {
 } from '@navikt/fp-storybook-utils';
 import type { KlageVurdering } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { type TransformedValues } from './components/nfp/BehandleKlageFormNfp';
 import type { KlagevurderingForhåndsvisData } from './components/nfp/PreviewKlageLink';
 import { KlagevurderingProsessIndex } from './KlagevurderingProsessIndex';
@@ -26,7 +26,7 @@ const defaultKlageFormkravResultat = {
   påKlagdBehandlingUuid: '',
 };
 
-const meta = {
+const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof KlagevurderingProsessIndex> }>().meta({
   title: 'prosess/klage/prosess-klagevurdering',
   component: KlagevurderingProsessIndex,
   decorators: [withMellomlagretFormData, withPanelData],
@@ -37,12 +37,9 @@ const meta = {
   render: props => {
     return <KlagevurderingProsessIndex {...props} />;
   },
-} satisfies Meta<PanelDataArgs & ComponentProps<typeof KlagevurderingProsessIndex>>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const MedholdIKlageNk: Story = {
+export const MedholdIKlageNk = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     klageVurdering: {
@@ -61,9 +58,9 @@ export const MedholdIKlageNk: Story = {
       aktuelleHjemler: ['14-17'],
     } satisfies KlageVurdering,
   },
-};
+});
 
-export const StadfestKlageNk: Story = {
+export const StadfestKlageNk = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     klageVurdering: {
@@ -80,9 +77,9 @@ export const StadfestKlageNk: Story = {
       aktuelleHjemler: ['14-17'],
     } satisfies KlageVurdering,
   },
-};
+});
 
-export const HjemsendtIKlageNk: Story = {
+export const HjemsendtIKlageNk = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     klageVurdering: {
@@ -100,9 +97,9 @@ export const HjemsendtIKlageNk: Story = {
       aktuelleHjemler: ['14-17'],
     } satisfies KlageVurdering,
   },
-};
+});
 
-export const OpphevIKlageNk: Story = {
+export const OpphevIKlageNk = meta.story({
   args: {
     aksjonspunkterForPanel: [],
     klageVurdering: {
@@ -120,9 +117,9 @@ export const OpphevIKlageNk: Story = {
       aktuelleHjemler: ['14-17'],
     } satisfies KlageVurdering,
   },
-};
+});
 
-export const KlagevurderingMedAksjonspunktNfp: Story = {
+export const KlagevurderingMedAksjonspunktNfp = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.MANUELL_VURDERING_AV_KLAGE_NFP)],
     klageVurdering: {
@@ -133,4 +130,4 @@ export const KlagevurderingMedAksjonspunktNfp: Story = {
       aktuelleHjemler: ['14-17'],
     } satisfies KlageVurdering,
   },
-};
+});

@@ -1,17 +1,15 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './JournalpostDetaljer.stories';
 
-const { VisOppgaveForSubmitReservertAvMeg, VisFlyttTilGosysOmKildeGosys, VisJournalpostKlage } =
-  composeStories(stories);
+const { VisOppgaveForSubmitReservertAvMeg, VisFlyttTilGosysOmKildeGosys, VisJournalpostKlage } = stories;
 
 describe('JournalpostDetaljer', () => {
   it('skal kunne journalføre på eksisterende sak', async () => {
     const journalfør = vi.fn();
 
-    render(<VisOppgaveForSubmitReservertAvMeg submitJournalføring={journalfør} />);
+    render(<VisOppgaveForSubmitReservertAvMeg.Component submitJournalføring={journalfør} />);
     expect(await screen.findByText('Søker Søkersen')).toBeInTheDocument();
 
     expect(screen.getByText('12048714373')).toBeInTheDocument();
@@ -57,7 +55,7 @@ describe('JournalpostDetaljer', () => {
   it('skal ikke kunne lage ny sak når kanOppretteSak = false', async () => {
     const journalfør = vi.fn();
 
-    render(<VisJournalpostKlage submitJournalføring={journalfør} />);
+    render(<VisJournalpostKlage.Component submitJournalføring={journalfør} />);
     expect(screen.getByText('Journalfør').closest('button')).toBeDisabled();
     expect(screen.getByText('Avbryt').closest('button')).toBeEnabled();
 
@@ -83,7 +81,7 @@ describe('JournalpostDetaljer', () => {
   it('skal kunne journalføre på ny sak', async () => {
     const journalfør = vi.fn();
 
-    render(<VisOppgaveForSubmitReservertAvMeg submitJournalføring={journalfør} />);
+    render(<VisOppgaveForSubmitReservertAvMeg.Component submitJournalføring={journalfør} />);
     expect(await screen.findByText('Søker Søkersen')).toBeInTheDocument();
 
     expect(screen.getByText('12048714373')).toBeInTheDocument();
@@ -140,7 +138,7 @@ describe('JournalpostDetaljer', () => {
   it('skal kunne journalføre på generell sak', async () => {
     const journalfør = vi.fn();
 
-    render(<VisOppgaveForSubmitReservertAvMeg submitJournalføring={journalfør} />);
+    render(<VisOppgaveForSubmitReservertAvMeg.Component submitJournalføring={journalfør} />);
     expect(await screen.findByText('Søker Søkersen')).toBeInTheDocument();
     expect(screen.getByText('Journalfør').closest('button')).toBeDisabled();
     expect(screen.getByText('Avbryt').closest('button')).toBeEnabled();
@@ -183,7 +181,7 @@ describe('JournalpostDetaljer', () => {
   it('skal ikke kunne flytte oppgaven til gosys om det er allerede en gosys oppgave', async () => {
     const journalfør = vi.fn();
 
-    render(<VisOppgaveForSubmitReservertAvMeg submitJournalføring={journalfør} />);
+    render(<VisOppgaveForSubmitReservertAvMeg.Component submitJournalføring={journalfør} />);
     expect(await screen.findByText('Søker Søkersen')).toBeInTheDocument();
     expect(screen.getByText('Journalfør').closest('button')).toBeDisabled();
     expect(screen.getByText('Avbryt').closest('button')).toBeEnabled();
@@ -194,7 +192,7 @@ describe('JournalpostDetaljer', () => {
   it('skal kunne flytte oppgaven til gosys', async () => {
     const journalfør = vi.fn();
 
-    render(<VisFlyttTilGosysOmKildeGosys submitJournalføring={journalfør} />);
+    render(<VisFlyttTilGosysOmKildeGosys.Component submitJournalføring={journalfør} />);
     expect(await screen.findByText('Søker Søkersen')).toBeInTheDocument();
     expect(screen.getByText('Journalfør').closest('button')).toBeDisabled();
     expect(screen.getByText('Avbryt').closest('button')).toBeEnabled();

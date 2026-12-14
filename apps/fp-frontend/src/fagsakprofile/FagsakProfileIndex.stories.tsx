@@ -1,5 +1,7 @@
+import { useState } from 'react';
+
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Decorator } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -20,9 +22,20 @@ import {
 import type { BehandlingTillatteOperasjoner } from '@navikt/fp-types';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake, oppgaverForFagsaker } from '../../.storybook/testdata';
-import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../data/fagsakApi';
+import {
+  FagsakRel,
+  FagsakUrl,
+  initFetchFpTilbakeOptions,
+  initFetchOptions,
+  useFagsakApi,
+  wrapUrl,
+} from '../data/fagsakApi';
 import { FagsakData } from '../fagsak/FagsakData';
+import { BEHANDLING_SNARVEG_IDER } from '../snarveger/snarvegDefinisjoner';
+import { SnarvegerProvider, useRegistrerSnarveg } from '../snarveger/SnarvegerContext';
+import { useGlobalSnarveger } from '../snarveger/useGlobalSnarveger';
 import { FagsakProfileIndex } from './FagsakProfileIndex';
 
 import messages from '../../i18n/nb_NO.json';
@@ -98,7 +111,7 @@ const FAGSAK = lagFagsak({
   },
 });
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/FagsakProfileIndex',
   decorators: [withIntl, withRouter, withQueryClient],
   component: FagsakProfileIndex,
@@ -126,31 +139,86 @@ const meta = {
   render: function Render(props) {
     //Må hente data til cache før testa komponent blir kalla
     const { status } = useQuery(initFetchOptions());
+    const { status: fpTilbakeStatus } = useQuery(initFetchFpTilbakeOptions());
     const { kodeverkOptions, fptilbake } = useFagsakApi();
     const { data: kodeverk } = useQuery(kodeverkOptions(status === 'success'));
-    const { status: kodeverkFpTilbakeStatus } = useQuery(fptilbake.kodeverkOptions(status === 'success'));
+    const { status: kodeverkFpTilbakeStatus } = useQuery(fptilbake.kodeverkOptions(fpTilbakeStatus === 'success'));
 
     return kodeverk && kodeverkFpTilbakeStatus !== 'pending' ? <FagsakProfileIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof FagsakProfileIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const BehandlingErValgt: Story = {
+export const BehandlingErValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
     behandlingUuid: '1',
   },
-};
+});
 
-export const BehandlingErIkkeValgt: Story = {
+export const ReservertAvAnnenSaksbehandler = meta.story({
+  decorators: [
+    Story => (
+      <div className="w-140 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    fagsakData: new FagsakData({ ...FAGSAK, dekningsgrad: 100 }),
+    behandlingUuid: '1',
+  },
+  beforeEach({ msw }) {
+    const oppgave = oppgaverForFagsaker[0]!;
+    msw.use(
+      http.get(LosUrl.OPPGAVER_FOR_FAGSAKER, () =>
+        HttpResponse.json([
+          {
+            ...oppgave,
+            saksnummer: FAGSAK.saksnummer,
+            behandlingId: '1',
+            reservasjonStatus: {
+              ...oppgave.reservasjonStatus,
+              erReservertAvInnloggetBruker: false,
+              reservertAvNavn: 'Anne Marie Johansen Berg Kristiansen',
+            },
+          },
+        ]),
+      ),
+    );
+  },
+});
+
+export const BehandlingErIkkeValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
   },
-};
+});
 
-export const FptilbakeKodeverkManglar: Story = {
+export const BehandlingMedSnarveger = meta.story({
+  args: BehandlingErValgt.input.args,
+  decorators: [
+    Story => (
+      <SnarvegerProvider>
+        <SnarvegLytter />
+        <Story />
+      </SnarvegerProvider>
+    ),
+  ],
+});
+
+export const BehandlingMedUtvidedeDetaljer = meta.story({
+  args: BehandlingErValgt.input.args,
+  decorators: [
+    (Story, context) => (
+      <SnarvegerProvider>
+        <SnarvegLytter />
+        <UtvidedeDetaljer Story={Story} args={context.args} />
+      </SnarvegerProvider>
+    ),
+  ],
+});
+
+export const FptilbakeKodeverkManglar = meta.story({
   beforeEach({ msw }) {
     msw.use(http.get(getHref(FagsakRel.KODEVERK_FPTILBAKE), () => new HttpResponse(null, { status: 500 })));
   },
@@ -171,4 +239,21 @@ export const FptilbakeKodeverkManglar: Story = {
       ],
     }),
   },
+});
+
+const SnarvegLytter = () => {
+  useGlobalSnarveger();
+  return null;
+};
+
+const UtvidedeDetaljer = ({
+  Story,
+  args,
+}: {
+  Story: Parameters<Decorator>[0];
+  args: Parameters<Decorator>[1]['args'];
+}) => {
+  const [utvidet, setUtvidet] = useState(true);
+  useRegistrerSnarveg(BEHANDLING_SNARVEG_IDER.UTVID_DETALJER, () => setUtvidet(false));
+  return <Story args={{ ...args, visUtvidetBehandlingDetaljer: utvidet }} />;
 };

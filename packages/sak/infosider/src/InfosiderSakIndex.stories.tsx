@@ -1,33 +1,29 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
+import preview from '../.storybook/preview';
 import { ForbiddenPage } from './ForbiddenPage';
 import { IngenBehandlingValgtPanel } from './IngenBehandlingValgtPanel';
 import { NotFoundPage } from './NotFoundPage';
 import { UnauthorizedPage } from './UnauthorizedPage';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-infosider',
-} satisfies Meta;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const HarIkkeTilgang: Story = {
+export const HarIkkeTilgang = meta.story({
   render: () => <ForbiddenPage renderSomLenke={tekst => <a href="test">{tekst}</a>} />,
-};
+});
 
-export const SideIkkeFunnet: Story = {
+export const SideIkkeFunnet = meta.story({
   render: () => <NotFoundPage renderSomLenke={tekst => <a href="test">{tekst}</a>} />,
-};
+});
 
-export const IkkeInnloggetBruker: Story = {
+export const IkkeInnloggetBruker = meta.story({
   render: () => <UnauthorizedPage renderSomLenke={tekst => <a href="test">{tekst}</a>} />,
-};
+});
 
-export const BehandlingErIkkeValgt: Story = {
+export const BehandlingErIkkeValgt = meta.story({
   render: () => <IngenBehandlingValgtPanel numBehandlinger={2} />,
-};
+});
 
-export const BehandlingerFinnesIkke: Story = {
+export const BehandlingerFinnesIkke = meta.story({
   render: () => <IngenBehandlingValgtPanel numBehandlinger={0} />,
-};
+});

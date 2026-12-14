@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk, alleKodeverkTilbakekreving, lagBehandling } from '@navikt/fp-storybook-utils';
 import type { BehandlingFpTilbake } from '@navikt/fp-types';
 
+import preview from '../.storybook/preview';
 import { MenyHenleggIndex } from './MenyHenleggIndex';
 
 const DEFAULT_TILBAKE_BEHANDLING = {
@@ -24,7 +24,7 @@ const DEFAULT_TILBAKE_BEHANDLING = {
   versjon: 2,
 } satisfies Omit<BehandlingFpTilbake, 'type'>;
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-meny-henlegg',
   component: MenyHenleggIndex,
   args: {
@@ -37,49 +37,46 @@ const meta = {
     lukkModal: action('button-click'),
     forhandsvisHenleggBehandling: action('button-click'),
   },
-} satisfies Meta<typeof MenyHenleggIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ForFørstegangssøknad: Story = {
+export const ForFørstegangssøknad = meta.story({
   args: {
     valgtBehandling: lagBehandling({ uuid: '23r2323', versjon: 2 }),
     behandlingResultatTyper: alleKodeverk.BehandlingResultatType,
   },
-};
+});
 
-export const ForKlage: Story = {
+export const ForKlage = meta.story({
   args: {
     valgtBehandling: lagBehandling({ uuid: '23r2323', versjon: 2, type: 'BT-003' }),
     behandlingResultatTyper: alleKodeverk.BehandlingResultatType,
   },
-};
+});
 
-export const ForInnsyn: Story = {
+export const ForInnsyn = meta.story({
   args: {
     valgtBehandling: lagBehandling({ uuid: '23r2323', versjon: 2, type: 'BT-006' }),
     behandlingResultatTyper: alleKodeverk.BehandlingResultatType,
   },
-};
+});
 
-export const ForTilbakekreving: Story = {
+export const ForTilbakekreving = meta.story({
   args: {
     valgtBehandling: { ...DEFAULT_TILBAKE_BEHANDLING, type: 'BT-007' } satisfies BehandlingFpTilbake,
     behandlingResultatTyper: alleKodeverkTilbakekreving.BehandlingResultatType,
   },
-};
+});
 
-export const ForTilbakekrevingRevurdering: Story = {
+export const ForTilbakekrevingRevurdering = meta.story({
   args: {
     valgtBehandling: { ...DEFAULT_TILBAKE_BEHANDLING, type: 'BT-009' } satisfies BehandlingFpTilbake,
     behandlingResultatTyper: alleKodeverkTilbakekreving.BehandlingResultatType,
   },
-};
+});
 
-export const ForRevurdering: Story = {
+export const ForRevurdering = meta.story({
   args: {
     valgtBehandling: lagBehandling({ uuid: '23r2323', versjon: 2, type: 'BT-004' }),
     behandlingResultatTyper: alleKodeverk.BehandlingResultatType,
   },
-};
+});

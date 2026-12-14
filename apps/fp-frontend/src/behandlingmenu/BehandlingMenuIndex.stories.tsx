@@ -1,5 +1,4 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Meta, StoryObj } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -16,8 +15,16 @@ import {
 } from '@navikt/fp-storybook-utils';
 import { notEmpty } from '@navikt/fp-utils';
 
+import preview from '../../.storybook/preview';
 import { initFetchFpsak, initFetchFptilbake } from '../../.storybook/testdata';
-import { FagsakRel, FagsakUrl, initFetchOptions, useFagsakApi, wrapUrl } from '../data/fagsakApi';
+import {
+  FagsakRel,
+  FagsakUrl,
+  initFetchFpTilbakeOptions,
+  initFetchOptions,
+  useFagsakApi,
+  wrapUrl,
+} from '../data/fagsakApi';
 import { FagsakData } from '../fagsak/FagsakData';
 import { BehandlingMenuIndex } from './BehandlingMenuIndex';
 
@@ -70,7 +77,7 @@ const HANDLERS = [
   http.post(getHref(FagsakRel.ENDRE_SAK_MARKERING), () => new HttpResponse(null, { status: 200 })),
 ];
 
-const meta = {
+const meta = preview.meta({
   title: 'fagsak/BehandlingMenuIndex',
   decorators: [withIntl, withRouter, withQueryClient],
   component: BehandlingMenuIndex,
@@ -90,31 +97,29 @@ const meta = {
   render: function Render(props) {
     //Må hente data til cache før testa komponent blir kalla
     const { status } = useQuery(initFetchOptions());
+    const { status: fpTilbakeStatus } = useQuery(initFetchFpTilbakeOptions());
     const { kodeverkOptions, fptilbake } = useFagsakApi();
     const { data: kodeverk } = useQuery(kodeverkOptions(status === 'success'));
-    const { data: kodeverkFpTilbake } = useQuery(fptilbake.kodeverkOptions(status === 'success'));
+    const { data: kodeverkFpTilbake } = useQuery(fptilbake.kodeverkOptions(fpTilbakeStatus === 'success'));
 
     return kodeverk && kodeverkFpTilbake ? <BehandlingMenuIndex {...props} /> : <LoadingPanel />;
   },
-} satisfies Meta<typeof BehandlingMenuIndex>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const ValgNårBehandlingErValgt: Story = {
+export const ValgNårBehandlingErValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
     behandlingUuid: '1',
   },
-};
+});
 
-export const ValgNårBehandlingIkkeErValgt: Story = {
+export const ValgNårBehandlingIkkeErValgt = meta.story({
   args: {
     fagsakData: new FagsakData(FAGSAK),
   },
-};
+});
 
-export const ValgNårVeileder: Story = {
+export const ValgNårVeileder = meta.story({
   beforeEach({ msw }) {
     msw.use(
       ...HANDLERS,
@@ -151,4 +156,4 @@ export const ValgNårVeileder: Story = {
       ],
     }),
   },
-};
+});

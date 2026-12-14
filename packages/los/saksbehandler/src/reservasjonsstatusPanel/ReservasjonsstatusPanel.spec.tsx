@@ -1,9 +1,8 @@
-import { composeStories } from '@storybook/react';
 import { screen } from '@testing-library/react';
 
 import * as stories from './ReservasjonsstatusPanel.stories';
 
-const { ErIkkeReservert, ErReservertPåAnnenBruker, ErReservertPåInnloggetBruker } = composeStories(stories);
+const { ErIkkeReservert, ErReservertPåAnnenBruker, ErReservertPåInnloggetBruker } = stories;
 
 describe('ReservasjonsstatusPanel', () => {
   it('skal kunne reservere når behandlingen ikke allerede er reservert', async () => {
@@ -18,6 +17,8 @@ describe('ReservasjonsstatusPanel', () => {
 
   it('skal ikke kunne reservere eller oppheve når behandlingen er reservert på annen bruker', async () => {
     await ErReservertPåAnnenBruker.run();
-    expect(await screen.findByText('Reservert på Ola Nordmann')).toBeInTheDocument();
+
+    const reservasjonsstatus = await screen.findByRole('button', { name: 'Reservert på Ola Nordmann' });
+    expect(reservasjonsstatus).toBeDisabled();
   });
 });

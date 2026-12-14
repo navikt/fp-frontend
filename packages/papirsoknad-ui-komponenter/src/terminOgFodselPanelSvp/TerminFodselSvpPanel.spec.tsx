@@ -1,5 +1,4 @@
 import { DDMMYYYY_DATE_FORMAT, ISO_DATE_FORMAT } from '@navikt/ft-utils';
-import { composeStories } from '@storybook/react';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import dayjs from 'dayjs';
@@ -7,7 +6,7 @@ import { expect } from 'vitest';
 
 import * as stories from './TerminFodselSvpPanel.stories';
 
-const { Default } = composeStories(stories);
+const { Default } = stories;
 
 describe('TerminFodselSvpPanel', () => {
   it('skal velge termindato og fødselsdato', async () => {

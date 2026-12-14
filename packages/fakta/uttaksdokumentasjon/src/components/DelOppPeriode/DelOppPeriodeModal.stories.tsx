@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
+import preview from '../../../.storybook/preview';
 import { DelOppPeriodeModal } from './DelOppPeriodeModal';
 
 import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const meta = {
+const meta = preview.meta({
   title: 'fakta/fakta-uttaksdokumentasjon-del-opp-periode-modal',
   component: DelOppPeriodeModal,
   decorators: [withIntl],
@@ -24,9 +24,6 @@ const meta = {
       aktivitetskravGrunnlag: [],
     },
   },
-} satisfies Meta<typeof DelOppPeriodeModal>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const VisModalForÅDeleOppPeriode: Story = {};
+export const VisModalForÅDeleOppPeriode = meta.story();
