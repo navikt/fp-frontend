@@ -516,7 +516,7 @@ describe('UttakFaktaIndex', () => {
   it('skal vise og sende inn gradering for overføring ved sykdom hos annen forelder', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisGradertOverføringsperiodeMedAksjonspunkt submitCallback={lagre} />);
+    render(<VisGradertOverføringsperiodeMedAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
     expect(screen.getByText('Mødrekvoten - Gradert 40%')).toBeInTheDocument();
@@ -554,7 +554,7 @@ describe('UttakFaktaIndex', () => {
   it('skal beholde gradering når overføringsårsak endres til ikke rett', async () => {
     const lagre = vi.fn(() => Promise.resolve());
 
-    render(<VisGradertOverføringsperiodeMedAksjonspunkt submitCallback={lagre} />);
+    render(<VisGradertOverføringsperiodeMedAksjonspunkt.Component submitCallback={lagre} />);
 
     expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
 

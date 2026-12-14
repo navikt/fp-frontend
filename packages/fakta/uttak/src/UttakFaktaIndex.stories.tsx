@@ -226,9 +226,9 @@ export const VisOverføringsperiodeMedAksjonspunkt = meta.story({
   },
 });
 
-export const VisGradertOverføringsperiodeMedAksjonspunkt: Story = {
+export const VisGradertOverføringsperiodeMedAksjonspunkt = meta.story({
   args: {
-    ...VisOverføringsperiodeMedAksjonspunkt.args,
+    ...VisOverføringsperiodeMedAksjonspunkt.input.args,
     uttakKontrollerFaktaPerioder: [
       {
         fom: '2022-11-12',
@@ -244,7 +244,7 @@ export const VisGradertOverføringsperiodeMedAksjonspunkt: Story = {
       },
     ],
   },
-};
+});
 
 export const VisAksjonspunktDerIngenPerioderFinnes = meta.story({
   args: {
