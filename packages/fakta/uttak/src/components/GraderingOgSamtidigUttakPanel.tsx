@@ -1,5 +1,5 @@
-import { type ReactElement, useEffect, useState } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { type ReactElement, useEffect } from 'react';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { FormattedMessage } from 'react-intl';
 
 import { Alert, HStack } from '@navikt/ds-react';
@@ -49,6 +49,7 @@ interface Props {
   faktaArbeidsforhold?: FaktaArbeidsforhold[];
   readOnly: boolean;
   alleKodeverk: AlleKodeverk;
+  visSamtidigUttak?: boolean;
 }
 
 export const GraderingOgSamtidigUttakPanel = ({
@@ -57,16 +58,16 @@ export const GraderingOgSamtidigUttakPanel = ({
   faktaArbeidsforhold,
   readOnly,
   alleKodeverk,
+  visSamtidigUttak = true,
 }: Props) => {
   const aRef = valgtPeriode?.arbeidsforhold?.arbeidsgiverReferanse;
   const arbeidsgiverFinnesIkke = aRef && aRef !== 'null' && !arbeidsgiverOpplysningerPerId[aRef];
 
-  const [visGradering, setVisGradering] = useState(!!valgtPeriode?.arbeidstidsprosent);
-  const [visSamtidigUttaksgradering, setVisSamtidigUttaksgradering] = useState(!!valgtPeriode?.samtidigUttaksprosent);
-  const toggleGradering = () => setVisGradering(old => !old);
-  const toggleSamtidigUttaksprosent = () => setVisSamtidigUttaksgradering(old => !old);
-
   const { unregister, control } = useFormContext<FormValues>();
+
+  const visGradering = useWatch({ control, name: 'harGradering' }) === true;
+  const harSamtidigUttaksprosent = useWatch({ control, name: 'harSamtidigUttaksprosent' }) === true;
+  const visSamtidigUttaksgradering = visSamtidigUttak && harSamtidigUttaksprosent;
 
   useEffect(() => {
     if (!visGradering) {
@@ -88,15 +89,15 @@ export const GraderingOgSamtidigUttakPanel = ({
           control={control}
           label={<FormattedMessage id="UttakFaktaDetailForm.HarGradering" />}
           readOnly={readOnly}
-          onChange={toggleGradering}
         />
-        <RhfCheckbox
-          name="harSamtidigUttaksprosent"
-          control={control}
-          label={<FormattedMessage id="UttakFaktaDetailForm.HarSamtidigUttaksprosent" />}
-          readOnly={readOnly}
-          onChange={toggleSamtidigUttaksprosent}
-        />
+        {visSamtidigUttak && (
+          <RhfCheckbox
+            name="harSamtidigUttaksprosent"
+            control={control}
+            label={<FormattedMessage id="UttakFaktaDetailForm.HarSamtidigUttaksprosent" />}
+            readOnly={readOnly}
+          />
+        )}
       </HStack>
       {!readOnly && arbeidsgiverFinnesIkke && (
         <Alert variant="info" className="self-start" size="small">

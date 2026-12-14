@@ -939,6 +939,7 @@ export type foreldrepenger_behandlingslager_uttak_fp_PeriodeResultatÅrsak =
   | '2037'
   | '2038'
   | '2039'
+  | '2040'
   | '4002'
   | '4003'
   | '4005'
@@ -1876,9 +1877,15 @@ export type tjenester_registrering_dto_OppholdDto = {
 };
 
 export type tjenester_registrering_dto_OverføringsperiodeDto = {
+  arbeidsgiverIdentifikator?: string;
+  erArbeidstaker?: boolean;
+  erFrilanser?: boolean;
+  erSelvstNæringsdrivende?: boolean;
   overforingArsak: foreldrepenger_behandlingslager_behandling_ytelsefordeling_årsak_OverføringÅrsak;
   periodeFom: string;
   periodeTom: string;
+  prosentandelArbeid?: number;
+  skalGraderes?: boolean;
 };
 
 export type tjenester_registrering_dto_RettigheterDto =

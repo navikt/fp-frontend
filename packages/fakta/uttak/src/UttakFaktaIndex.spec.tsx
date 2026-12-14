@@ -13,10 +13,30 @@ const {
   VisUttaksperiodeUtenAksjonspunktKanOverstyre,
   VisUttaksperiodeMedAksjonspunkt,
   VisUtsettelseperiodeMedAksjonspunkt,
+  VisGradertOverføringsperiodeMedAksjonspunkt,
   VisAksjonspunktDerIngenPerioderFinnes,
   VisAksjonspunktDerArbeidsfoholdErUkjentVedGradering,
   VisPanelDerAksjonspunktErLøstOgBehandlingAvsluttet,
 } = stories;
+
+const settPeriodeFra = async (dato: string) => {
+  const periodeFra = screen.getByLabelText('Periode fra');
+  await userEvent.clear(periodeFra);
+  await userEvent.type(periodeFra, dato);
+  fireEvent.blur(periodeFra);
+};
+
+const oppdaterOgHentPeriode = async (lagre: ReturnType<typeof vi.fn>) => {
+  await userEvent.click(screen.getByText('Oppdater'));
+
+  await userEvent.type(screen.getByLabelText('Begrunn endringene'), 'Dette er en begrunnelse');
+  await userEvent.click(screen.getByText('Bekreft og fortsett'));
+
+  await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
+
+  const [aksjonspunktSendtInn] = (lagre.mock.calls[0] as unknown as [BekreftUttaksperioderAp[]])[0];
+  return notEmpty(aksjonspunktSendtInn).perioder.find(periode => periode.fom === '2022-01-31');
+};
 
 describe('UttakFaktaIndex', () => {
   it('skal validere mot startdato etter at perioden for tapte dager er slettet', async () => {
@@ -493,6 +513,76 @@ describe('UttakFaktaIndex', () => {
     expect(oppdatertPeriode).toEqual(expect.objectContaining({ arbeidstidsprosent: 12, samtidigUttaksprosent: 34 }));
   });
 
+  it('skal vise og sende inn gradering for overføring ved sykdom hos annen forelder', async () => {
+    const lagre = vi.fn(() => Promise.resolve());
+
+    render(<VisGradertOverføringsperiodeMedAksjonspunkt.Component submitCallback={lagre} />);
+
+    expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
+    expect(screen.getByText('Mødrekvoten - Gradert 40%')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByTitle('Vis mer'));
+
+    expect(await screen.findByLabelText('Gradering %')).toBeInTheDocument();
+    expect(screen.getByLabelText('Gradering')).toBeChecked();
+    expect(screen.getByLabelText('Arbeidsgiver')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Samtidig uttaksprosent')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Flerbarnsdager')).not.toBeInTheDocument();
+
+    await settPeriodeFra('31.01.2022');
+
+    const arbeidstidsprosent = screen.getByLabelText('Gradering %');
+    await userEvent.clear(arbeidstidsprosent);
+    await userEvent.type(arbeidstidsprosent, '25');
+
+    const oppdatertPeriode = await oppdaterOgHentPeriode(lagre);
+    expect(oppdatertPeriode).toEqual(
+      expect.objectContaining({
+        uttakPeriodeType: 'MØDREKVOTE',
+        overføringÅrsak: 'SYKDOM_ANNEN_FORELDER',
+        arbeidstidsprosent: 25,
+        arbeidsforhold: {
+          arbeidsgiverReferanse: '910909088',
+          arbeidType: 'ORDINÆRT_ARBEID',
+        },
+      }),
+    );
+    expect(oppdatertPeriode?.samtidigUttaksprosent).toBeUndefined();
+    expect(oppdatertPeriode?.flerbarnsdager).toBeUndefined();
+  });
+
+  it('skal beholde gradering når overføringsårsak endres til ikke rett', async () => {
+    const lagre = vi.fn(() => Promise.resolve());
+
+    render(<VisGradertOverføringsperiodeMedAksjonspunkt.Component submitCallback={lagre} />);
+
+    expect(await screen.findByText('Fakta om uttak')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByTitle('Vis mer'));
+
+    await settPeriodeFra('31.01.2022');
+
+    await userEvent.selectOptions(screen.getByLabelText('Årsak'), 'INSTITUSJONSOPPHOLD_ANNEN_FORELDER');
+    expect(screen.getByLabelText('Gradering %')).toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByLabelText('Årsak'), 'IKKE_RETT_ANNEN_FORELDER');
+    expect(screen.getByLabelText('Gradering %')).toBeInTheDocument();
+    expect(screen.getByLabelText('Arbeidsgiver')).toBeInTheDocument();
+
+    const oppdatertPeriode = await oppdaterOgHentPeriode(lagre);
+    expect(oppdatertPeriode).toEqual(
+      expect.objectContaining({
+        uttakPeriodeType: 'MØDREKVOTE',
+        overføringÅrsak: 'IKKE_RETT_ANNEN_FORELDER',
+        arbeidstidsprosent: 40,
+        arbeidsforhold: {
+          arbeidsgiverReferanse: '910909088',
+          arbeidType: 'ORDINÆRT_ARBEID',
+        },
+      }),
+    );
+  });
+
   it('skal vise ulike felter for ulike periodetyper', async () => {
     render(<VisUtsettelseperiodeMedAksjonspunkt.Component />);
 
@@ -518,6 +608,11 @@ describe('UttakFaktaIndex', () => {
     expect(screen.queryByLabelText('Mors aktivitet')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Gradering %')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Arbeidsgiver')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Samtidig uttaksprosent')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Flerbarnsdager')).not.toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByLabelText('Årsak'), 'SYKDOM_ANNEN_FORELDER');
+    expect(await screen.findByLabelText('Gradering')).toBeInTheDocument();
     expect(screen.queryByLabelText('Samtidig uttaksprosent')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Flerbarnsdager')).not.toBeInTheDocument();
 

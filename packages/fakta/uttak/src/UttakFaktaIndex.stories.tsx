@@ -226,6 +226,26 @@ export const VisOverføringsperiodeMedAksjonspunkt = meta.story({
   },
 });
 
+export const VisGradertOverføringsperiodeMedAksjonspunkt = meta.story({
+  args: {
+    ...VisOverføringsperiodeMedAksjonspunkt.input.args,
+    uttakKontrollerFaktaPerioder: [
+      {
+        fom: '2022-11-12',
+        tom: '2022-12-01',
+        overføringÅrsak: OverføringÅrsak.SYKDOM_ANNEN_FORELDER,
+        uttakPeriodeType: 'MØDREKVOTE',
+        arbeidstidsprosent: 40,
+        arbeidsforhold: {
+          arbeidsgiverReferanse: '910909088',
+          arbeidType: 'ORDINÆRT_ARBEID',
+        },
+        periodeKilde: 'SØKNAD',
+      },
+    ],
+  },
+});
+
 export const VisAksjonspunktDerIngenPerioderFinnes = meta.story({
   args: {
     aksjonspunkterForPanel: [lagAksjonspunkt(AksjonspunktKode.FAKTA_UTTAK_INGEN_PERIODER)],

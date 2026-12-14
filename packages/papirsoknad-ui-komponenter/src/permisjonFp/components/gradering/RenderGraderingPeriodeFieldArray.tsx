@@ -1,4 +1,4 @@
-import { type ReactElement, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useFieldArray, useFormContext, type UseFormGetValues } from 'react-hook-form';
 import { FormattedMessage, useIntl } from 'react-intl';
 
@@ -7,9 +7,7 @@ import { RhfCheckbox, RhfDatepicker, RhfFieldArray, RhfSelect, RhfTextField } fr
 import {
   hasValidDate,
   hasValidDecimal,
-  hasValidFodselsnummer,
   hasValidInteger,
-  maxLengthOrFodselsnr,
   maxValue,
   minValue,
   required,
@@ -17,15 +15,17 @@ import {
 import { ISO_DATE_FORMAT, removeSpacesFromNumber } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
-import type { AlleKodeverk, Arbeidskategori, KodeverkMedNavn, UttakPeriodeType } from '@navikt/fp-types';
+import type { AlleKodeverk, UttakPeriodeType } from '@navikt/fp-types';
 
 import { FieldArrayRow } from '../../../felles/FieldArrayRow';
 import { GRADERING_PERIODE_FIELD_ARRAY_NAME, TIDSROM_PERMISJON_FORM_NAME_PREFIX } from '../../constants';
 import type { GraderingPeriode, PermisjonFormValues } from '../../types';
-import { getOverlappingValidator, getValiderFørEllerEtter } from '../permisjonValidering';
-import { mapUttakPeriodeTyper } from '../selectUtils';
-
-const maxLength9OrFodselsnr = maxLengthOrFodselsnr(9);
+import {
+  getOverlappingValidator,
+  getValiderFørEllerEtter,
+  validerAtArbeidsgiverIdErGyldig,
+} from '../permisjonValidering';
+import { mapArbeidskategori, mapUttakPeriodeTyper } from '../selectUtils';
 
 const FA_PREFIX = `${TIDSROM_PERMISJON_FORM_NAME_PREFIX}.${GRADERING_PERIODE_FIELD_ARRAY_NAME}`;
 
@@ -37,8 +37,6 @@ const defaultGraderingPeriode: GraderingPeriode = {
   arbeidskategoriType: undefined,
   skalGraderes: false,
 };
-
-const gyldigArbeidskategori = new Set<Arbeidskategori>(['ARBEIDSTAKER', 'SELVSTENDIG_NÆRINGSDRIVENDE', 'FRILANSER']);
 
 const minValue0 = minValue(0);
 const maxValue100 = maxValue(100);
@@ -207,21 +205,3 @@ const getValiderArbeidsgiverIdNårRequired =
     const arbeidsgiverIdentifikatorRequired = getValues(`${getPrefix(index)}.arbeidskategoriType`) === 'ARBEIDSTAKER';
     return arbeidsgiverIdentifikatorRequired ? required(arbeidsgiverIdentifikator) : undefined;
   };
-
-const validerAtArbeidsgiverIdErGyldig = (arbeidsgiverIdentifikator: string) => {
-  if (!arbeidsgiverIdentifikator) {
-    return;
-  }
-  return arbeidsgiverIdentifikator.length === 11
-    ? hasValidFodselsnummer(arbeidsgiverIdentifikator)
-    : maxLength9OrFodselsnr(arbeidsgiverIdentifikator);
-};
-
-const mapArbeidskategori = (typer: KodeverkMedNavn<'Arbeidskategori'>[]): ReactElement[] =>
-  typer
-    .filter(({ kode }) => gyldigArbeidskategori.has(kode))
-    .map(({ kode, navn }) => (
-      <option value={kode} key={kode}>
-        {navn}
-      </option>
-    ));

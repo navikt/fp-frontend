@@ -25,6 +25,13 @@ export type GraderingPeriode = Omit<GraderingDto, 'erArbeidstaker' | 'erFrilanse
   arbeidskategoriType?: Arbeidskategori;
 };
 
+export type OverføringPeriode = Pick<OverføringsperiodeDto, 'periodeFom' | 'periodeTom' | 'overforingArsak'> & {
+  skalGraderes?: boolean;
+  prosentandelArbeid?: number;
+  arbeidsgiverIdentifikator?: string;
+  arbeidskategoriType?: Arbeidskategori;
+};
+
 export type FormValuesUtsettelse = {
   skalUtsette?: boolean;
   [UTSETTELSE_PERIODE_FIELD_ARRAY_NAME]?: UtsettelseDto[];
@@ -37,7 +44,7 @@ export type FormValuesOpphold = {
 
 export type FormValuesOverforing = {
   skalOvertaKvote: boolean;
-  [OVERFØRING_PERIODE_FIELD_ARRAY_NAME]?: OverføringsperiodeDto[];
+  [OVERFØRING_PERIODE_FIELD_ARRAY_NAME]?: OverføringPeriode[];
 };
 
 export type FormValuesGradering = {

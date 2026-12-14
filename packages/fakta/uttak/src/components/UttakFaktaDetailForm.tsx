@@ -56,6 +56,9 @@ export const utledÅrsakstype = (valgtPeriode: KontrollerFaktaPeriodeMedApMarker
   return Årsakstype.UTTAK;
 };
 
+const kanHaGradering = (årsakstype: Årsakstype): boolean =>
+  årsakstype === Årsakstype.UTTAK || årsakstype === Årsakstype.OVERFØRING;
+
 const skalViseMorsAktivitet = (fagsak: Fagsak, årsakstype: Årsakstype, stønadskonto?: string): boolean =>
   fagsak.relasjonsRolleType !== 'MORA' &&
   ((årsakstype === Årsakstype.UTTAK && (stønadskonto === 'FELLESPERIODE' || stønadskonto === 'FORELDREPENGER')) ||
@@ -125,7 +128,9 @@ export const UttakFaktaDetailForm = ({
       formMethods.unregister('arbeidstidsprosent');
       formMethods.unregister('utsettelseÅrsak');
       formMethods.unregister('arbeidsgiverId');
+      formMethods.unregister('harGradering');
       formMethods.unregister('samtidigUttaksprosent');
+      formMethods.unregister('harSamtidigUttaksprosent');
       formMethods.unregister('morsAktivitet');
       formMethods.unregister('flerbarnsdager');
     }
@@ -267,13 +272,14 @@ export const UttakFaktaDetailForm = ({
               )}
             </HStack>
           )}
-          {årsakstype === Årsakstype.UTTAK && (
+          {kanHaGradering(årsakstype) && (
             <GraderingOgSamtidigUttakPanel
               valgtPeriode={valgtPeriode}
               arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
               faktaArbeidsforhold={faktaArbeidsforhold}
               readOnly={readOnly}
               alleKodeverk={alleKodeverk}
+              visSamtidigUttak={årsakstype === Årsakstype.UTTAK}
             />
           )}
           {visMorsAktivitet && (
@@ -371,6 +377,7 @@ const transformValues = (values: FormValues, fagsak: Fagsak): FaktaUttakPeriode 
   const { arsakstype } = values;
   const erUttak = arsakstype === Årsakstype.UTTAK;
   const harStønadskonto = erUttak || arsakstype === Årsakstype.OVERFØRING;
+  const harGradering = kanHaGradering(arsakstype);
 
   return {
     fom: values.fom,
@@ -381,10 +388,12 @@ const transformValues = (values: FormValues, fagsak: Fagsak): FaktaUttakPeriode 
     overføringÅrsak: arsakstype === Årsakstype.OVERFØRING ? values.overføringÅrsak : undefined,
     utsettelseÅrsak: arsakstype === Årsakstype.UTSETTELSE ? values.utsettelseÅrsak : undefined,
     oppholdÅrsak: arsakstype === Årsakstype.OPPHOLD ? values.oppholdÅrsak : undefined,
-    morsAktivitet: skalViseMorsAktivitet(fagsak, arsakstype, values.uttakPeriodeType) ? values.morsAktivitet : undefined,
+    morsAktivitet: skalViseMorsAktivitet(fagsak, arsakstype, values.uttakPeriodeType)
+      ? values.morsAktivitet
+      : undefined,
     flerbarnsdager: erUttak ? values.flerbarnsdager : undefined,
     arbeidsforhold:
-      erUttak && values.arbeidsgiverId
+      harGradering && values.arbeidsgiverId
         ? {
             arbeidsgiverReferanse:
               values.arbeidsgiverId.split('-', 1)[0] === 'undefined'
@@ -393,7 +402,7 @@ const transformValues = (values: FormValues, fagsak: Fagsak): FaktaUttakPeriode 
             arbeidType: values.arbeidsgiverId.split('-', 2)[1] as UttakArbeidType,
           }
         : undefined,
-    arbeidstidsprosent: erUttak ? parseOptionalNumber(values.arbeidstidsprosent) : undefined,
+    arbeidstidsprosent: harGradering ? parseOptionalNumber(values.arbeidstidsprosent) : undefined,
     samtidigUttaksprosent: erUttak ? parseOptionalNumber(values.samtidigUttaksprosent) : undefined,
   };
 };
