@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -12,7 +11,7 @@ const {
   FptilbakeKodeverkManglar,
   BehandlingMedSnarveger,
   BehandlingMedUtvidedeDetaljer,
-} = composeStories(stories);
+} = stories;
 
 describe('FagsakProfileIndex', () => {
   it('skal vise en behandling i liste når behandling er valgt', async () => {

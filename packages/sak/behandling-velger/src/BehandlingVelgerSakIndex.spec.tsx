@@ -1,4 +1,3 @@
-import { composeStories } from '@storybook/react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -12,18 +11,18 @@ const {
   AlleBehandlinger,
   KlageOgKlageTilbakekreving,
   TilbakekrevingUtenFptilbakeKodeverk,
-} = composeStories(stories);
+} = stories;
 
 describe('BehandlingVelgerSakIndex', () => {
   it('skal vise klage tilbakekreving som egen behandlingstittel', () => {
-    render(<KlageOgKlageTilbakekreving />);
+    render(<KlageOgKlageTilbakekreving.Component />);
     const liste = within(screen.getByRole('list'));
     expect(liste.getByRole('link', { name: 'Klage' })).toBeInTheDocument();
     expect(liste.getByRole('link', { name: 'Klage tilbakekreving' })).toBeInTheDocument();
   });
 
   it('skal beskrive dato og resultat på kort og utløser når behandlinger har samme navn', () => {
-    render(<AlleBehandlinger behandlingUuid="1" skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component behandlingUuid="1" skalViseAlleBehandlinger />);
     const første = within(screen.getByTestId('card-select-option-1')).getByRole('link', {
       name: 'Førstegangsbehandling',
     });
@@ -42,7 +41,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal vise kun en behandling når behandlingslisten ikke er ekspandert', async () => {
-    render(<AlleBehandlinger />);
+    render(<AlleBehandlinger.Component />);
     expect(await screen.findByText('Revurdering')).toBeInTheDocument();
     expect(screen.queryAllByTestId(/^card-select-option-/)).toHaveLength(0);
     expect(screen.getByTestId('card-select-selected')).toHaveTextContent('Revurdering');
@@ -71,7 +70,7 @@ describe('BehandlingVelgerSakIndex', () => {
       lagFagsakBehandling({ uuid: '3', type, behandlendeEnhetId: enhet }),
       lagFagsakBehandling({ uuid: '1' }),
     ];
-    render(<AlleBehandlinger behandlinger={behandlinger} skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component behandlinger={behandlinger} skalViseAlleBehandlinger />);
 
     for (const innhold of [
       within(screen.getByTestId('card-select-selected')),
@@ -85,7 +84,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal ekspandere behandlingslisten og da vise alle behandlinger', async () => {
-    render(<AlleBehandlinger behandlingUuid="1" />);
+    render(<AlleBehandlinger.Component behandlingUuid="1" />);
     expect(await screen.findByText('Førstegangsbehandling')).toBeInTheDocument();
 
     await userEvent.click(hentUtløser());
@@ -104,7 +103,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal bare markere valgt behandling i menyen, ikke feltet over', async () => {
-    render(<AlleBehandlinger behandlingUuid="1" />);
+    render(<AlleBehandlinger.Component behandlingUuid="1" />);
 
     const valgtBehandling = screen.getByTestId('card-select-selected');
     expect(valgtBehandling.querySelector('[data-pressed]')).toBeNull();
@@ -129,7 +128,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal bare vise lenke til nytt vindu for andre behandlinger uten å endre behandlingslisten', async () => {
-    render(<AlleBehandlinger behandlingUuid="1" />);
+    render(<AlleBehandlinger.Component behandlingUuid="1" />);
 
     expect(screen.queryByRole('link', { name: /i ny fane$/ })).not.toBeInTheDocument();
     await userEvent.click(hentUtløser());
@@ -157,7 +156,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal ha én knapp i feltet som åpner og lukker listen', async () => {
-    render(<AlleBehandlinger behandlingUuid="1" />);
+    render(<AlleBehandlinger.Component behandlingUuid="1" />);
 
     const valgtBehandling = within(screen.getByTestId('card-select-selected'));
     const utløser = valgtBehandling.getByRole('button');
@@ -186,7 +185,7 @@ describe('BehandlingVelgerSakIndex', () => {
     { utløser: 'Revurdering', tast: ' ', uuid: '3' },
     { utløser: 'Revurdering', tast: '{Enter}', uuid: '3' },
   ])('skal fokusere valgt behandling ved åpning med $tast fra $utløser', async ({ utløser, tast, uuid }) => {
-    render(<AlleBehandlinger behandlingUuid={uuid} />);
+    render(<AlleBehandlinger.Component behandlingUuid={uuid} />);
     const valgtKnapp = within(screen.getByTestId('card-select-selected')).getByRole('button', {
       name: /Revurdering|Førstegangsbehandling/,
     });
@@ -204,7 +203,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal åpne med pil ned på valgt behandling og navigere med piltaster og Home/End', async () => {
-    render(<AlleBehandlinger behandlingUuid="1" />);
+    render(<AlleBehandlinger.Component behandlingUuid="1" />);
     screen.getByRole('button', { name: 'Førstegangsbehandling' }).focus();
 
     await userEvent.keyboard('{ArrowDown}');
@@ -252,7 +251,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal ikke vise lenke til nytt vindu når saken bare har den aktive behandlingen', () => {
-    render(<EnBehandling />);
+    render(<EnBehandling.Component />);
 
     expect(screen.queryByRole('link', { name: /i ny fane$/ })).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
@@ -261,7 +260,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal vise plassholder og la den eneste behandlingen velges fra nedtrekket', async () => {
-    render(<EnBehandling behandlingUuid={undefined} />);
+    render(<EnBehandling.Component behandlingUuid={undefined} />);
 
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
     expect(screen.queryByText('Førstegangsbehandling')).not.toBeInTheDocument();
@@ -279,7 +278,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal velge behandling ved vanlig klikk på kortet uten å følge lenken', async () => {
-    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component skalViseAlleBehandlinger />);
     const kort = within(screen.getByTestId('card-select-option-2')).getByRole('link', { name: /^Dokumentinnsyn/ });
     expect(kort).toHaveAttribute('href', '/fagsak/123/behandling/2/?punkt=default&fakta=default');
     const klikk = new MouseEvent('click', { bubbles: true, cancelable: true });
@@ -292,7 +291,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it.each(['metaKey', 'ctrlKey'] as const)('skal la nettleseren åpne behandlingen i ny fane ved klikk med %s', tast => {
-    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component skalViseAlleBehandlinger />);
     const kort = within(screen.getByTestId('card-select-option-2')).getByRole('link', { name: /^Dokumentinnsyn/ });
     const klikk = new MouseEvent('click', { bubbles: true, cancelable: true, [tast]: true });
 
@@ -304,7 +303,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal kunne velge en annen behandling med tastaturet', async () => {
-    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component skalViseAlleBehandlinger />);
 
     screen.getByRole('link', { name: /^Dokumentinnsyn/ }).focus();
 
@@ -316,7 +315,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal vise gjeldende vedtak som synlig tekst bare på riktig behandling', () => {
-    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component skalViseAlleBehandlinger />);
 
     expect(screen.getAllByText('Gjeldende vedtak')).toHaveLength(1);
     expect(within(screen.getByTestId('card-select-option-1')).getByText('Gjeldende vedtak')).toBeVisible();
@@ -328,7 +327,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal bare vise avsluttet når behandlingen har en avsluttet dato', () => {
-    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component skalViseAlleBehandlinger />);
 
     expect(within(screen.getByTestId('card-select-option-3')).queryByText('Avsluttet')).not.toBeInTheDocument();
     expect(within(screen.getByTestId('card-select-option-1')).getAllByText('Avsluttet')).toHaveLength(2);
@@ -336,7 +335,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal beholde valgt behandling over menyen og vise alle valg med nyeste først', async () => {
-    render(<AlleBehandlinger behandlingUuid="1" />);
+    render(<AlleBehandlinger.Component behandlingUuid="1" />);
     expect(await screen.findByText('Førstegangsbehandling')).toBeInTheDocument();
 
     await userEvent.click(hentUtløser());
@@ -360,7 +359,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal lukke menyen uten navigasjon når valgt behandling velges på nytt', async () => {
-    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component skalViseAlleBehandlinger />);
 
     const utløser = within(screen.getByTestId('card-select-selected')).getByRole('button', { name: /Revurdering/ });
     const valgtRad = within(screen.getByTestId('card-select-option-3'));
@@ -378,7 +377,7 @@ describe('BehandlingVelgerSakIndex', () => {
   });
 
   it('skal lukke menyen med Escape og flytte fokus tilbake til feltet', async () => {
-    render(<AlleBehandlinger skalViseAlleBehandlinger />);
+    render(<AlleBehandlinger.Component skalViseAlleBehandlinger />);
 
     screen.getByRole('link', { name: /^Dokumentinnsyn/ }).focus();
 
@@ -393,7 +392,7 @@ describe('BehandlingVelgerSakIndex', () => {
   it('skal lukke menyen ved klikk utenfor og beholde fokus på det som klikkes', async () => {
     render(
       <>
-        <AlleBehandlinger />
+        <AlleBehandlinger.Component />
         <button type="button">Utenfor</button>
       </>,
     );
@@ -409,7 +408,7 @@ describe('BehandlingVelgerSakIndex', () => {
   it('skal gå gjennom behandlingene med Tab uten ikonlenkene og lukke menyen etter siste', async () => {
     render(
       <>
-        <AlleBehandlinger skalViseAlleBehandlinger />
+        <AlleBehandlinger.Component skalViseAlleBehandlinger />
         <button type="button">Utenfor</button>
       </>,
     );
@@ -440,7 +439,7 @@ describe('BehandlingVelgerSakIndex', () => {
     render(
       <>
         <button type="button">Før listen</button>
-        <AlleBehandlinger behandlingUuid={undefined} />
+        <AlleBehandlinger.Component behandlingUuid={undefined} />
         <button type="button">Etter listen</button>
       </>,
     );

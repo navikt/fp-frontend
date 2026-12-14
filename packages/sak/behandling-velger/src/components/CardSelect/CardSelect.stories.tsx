@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
+import preview from '../../../.storybook/preview';
 import { CardSelect } from './CardSelect';
 
-const meta = {
+const meta = preview.meta({
   title: 'sak/sak-behandling-velger/CardSelect',
   component: CardSelect,
   args: {
@@ -66,24 +66,21 @@ const meta = {
       />
     );
   },
-} satisfies Meta<typeof CardSelect>;
-export default meta;
+});
 
-type Story = StoryObj<typeof meta>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const Unselected: Story = {
+export const Unselected = meta.story({
   args: { value: undefined },
-};
+});
 
-export const SingleOption: Story = {
+export const SingleOption = meta.story({
   args: {
     value: undefined,
     options: [{ value: 'sms', label: <strong>SMS</strong> }],
   },
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
   args: { options: [], value: undefined },
-};
+});

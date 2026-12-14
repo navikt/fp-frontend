@@ -1,13 +1,12 @@
 import { createRef } from 'react';
 
-import { composeStories } from '@storybook/react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { CardSelectHandle } from './CardSelect';
 import * as stories from './CardSelect.stories';
 
-const { Default, Unselected, SingleOption, Empty } = composeStories(stories);
+const { Default, Unselected, SingleOption, Empty } = stories;
 
 const mangeValg = Array.from({ length: 10 }, (_, index) => ({
   value: String(index + 1),
@@ -17,7 +16,7 @@ const mangeValg = Array.from({ length: 10 }, (_, index) => ({
 describe('CardSelect', () => {
   it('skal åpne og fokusere valgt alternativ gjennom fokusgrensesnittet', async () => {
     const ref = createRef<CardSelectHandle>();
-    render(<Default ref={ref} />);
+    render(<Default.Component ref={ref} />);
 
     act(() => ref.current?.focusSelected());
 
@@ -34,7 +33,7 @@ describe('CardSelect', () => {
 
   it('skal fokusere første alternativ gjennom fokusgrensesnittet når ingen verdi er valgt', () => {
     const ref = createRef<CardSelectHandle>();
-    render(<Unselected ref={ref} />);
+    render(<Unselected.Component ref={ref} />);
 
     act(() => ref.current?.focusSelected());
 
@@ -43,7 +42,7 @@ describe('CardSelect', () => {
 
   it('skal fokusere statisk kort gjennom fokusgrensesnittet uten å åpne en meny', () => {
     const ref = createRef<CardSelectHandle>();
-    render(<SingleOption ref={ref} value="sms" />);
+    render(<SingleOption.Component ref={ref} value="sms" />);
 
     act(() => ref.current?.focusSelected());
 
@@ -64,7 +63,7 @@ describe('CardSelect', () => {
         </div>
       ),
     };
-    render(<SingleOption options={[epost]} value="epost" />);
+    render(<SingleOption.Component options={[epost]} value="epost" />);
 
     await userEvent.tab();
     const kort = screen.getByRole('group', { name: 'E-post' });
@@ -78,7 +77,7 @@ describe('CardSelect', () => {
   });
 
   it('skal nå handlinger i det valgte kortet med venstre/høyre piltast uten å åpne menyen', async () => {
-    render(<Default value="epost" />);
+    render(<Default.Component value="epost" />);
     const kort = within(screen.getByTestId('card-select-selected'));
 
     await userEvent.tab();
@@ -93,7 +92,7 @@ describe('CardSelect', () => {
   });
 
   it('skal ikke gi et statisk kort uten handlinger en tabulatorstopp', async () => {
-    render(<SingleOption value="sms" />);
+    render(<SingleOption.Component value="sms" />);
 
     await userEvent.tab();
 
@@ -101,7 +100,7 @@ describe('CardSelect', () => {
   });
 
   it('skal begrense menyen til tilgjengelig plass og oppdatere grensen når vinduet endres', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     const felt = screen.getByTestId('card-select-selected');
     const målFelt = vi.spyOn(felt, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 50, 500, 100));
 
@@ -119,7 +118,7 @@ describe('CardSelect', () => {
 
   it.each([undefined, 'ukjent'])('skal vise plassholderen for verdien %s og velge med tastaturet', async value => {
     const onChange = vi.fn();
-    render(<Unselected value={value} onChange={onChange} />);
+    render(<Unselected.Component value={value} onChange={onChange} />);
     expect(screen.getByText('Hvordan vil du bli varslet?')).toBeVisible();
     expect(screen.queryByText('Ingen kontaktmåter er tilgjengelige')).not.toBeInTheDocument();
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
@@ -152,7 +151,7 @@ describe('CardSelect', () => {
     { tast: '{ArrowDown}', valg: 'Valg 3' },
     { tast: '{ArrowUp}', valg: 'Valg 3' },
   ])('skal åpne listen med $tast og fokusere $valg', async ({ tast, valg }) => {
-    render(<Default options={mangeValg} value="3" />);
+    render(<Default.Component options={mangeValg} value="3" />);
     screen.getByRole('button', { name: 'Valg 3' }).focus();
 
     await userEvent.keyboard(tast);
@@ -161,7 +160,7 @@ describe('CardSelect', () => {
   });
 
   it.each(['Home', 'End', 'PageUp', 'PageDown'])('skal ikke åpne en lukket liste eller hindre rulling med %s', key => {
-    render(<Default options={mangeValg} value="3" />);
+    render(<Default.Component options={mangeValg} value="3" />);
     const utløser = screen.getByRole('button', { name: 'Valg 3' });
 
     const ikkeHindret = fireEvent.keyDown(utløser, { key });
@@ -171,7 +170,7 @@ describe('CardSelect', () => {
   });
 
   it('skal bli stående på første valg med pil opp', async () => {
-    render(<Default />);
+    render(<Default.Component />);
     screen.getByRole('button', { name: 'SMS Til mobil' }).focus();
     await userEvent.keyboard('{ArrowUp}');
     const liste = within(screen.getByRole('list'));
@@ -183,7 +182,7 @@ describe('CardSelect', () => {
   });
 
   it('skal flytte seks valg med PageUp og PageDown uten å gå utenfor listen', async () => {
-    render(<Unselected options={mangeValg} />);
+    render(<Unselected.Component options={mangeValg} />);
     screen.getByRole('button', { name: /Velg kontaktmåte/ }).focus();
     await userEvent.keyboard('{ArrowDown}');
     const liste = within(screen.getByRole('list'));
@@ -201,7 +200,7 @@ describe('CardSelect', () => {
   it('skal gå gjennom valgene med Tab og lukke menyen når fokus forlater den', async () => {
     render(
       <>
-        <Default />
+        <Default.Component />
         <button type="button">Etter velgeren</button>
       </>,
     );
@@ -220,7 +219,7 @@ describe('CardSelect', () => {
   it('skal kunne velge det eneste alternativet fra plassholderen og deretter vise et statisk kort', async () => {
     render(
       <>
-        <SingleOption />
+        <SingleOption.Component />
         <button type="button">Etter velgeren</button>
       </>,
     );
@@ -241,7 +240,7 @@ describe('CardSelect', () => {
   });
 
   it('skal vise egen tomtilstand uten plassholder eller nedtrekk når alternativene mangler', () => {
-    render(<Empty open />);
+    render(<Empty.Component open />);
     expect(screen.getByText('Ingen kontaktmåter er tilgjengelige')).toBeVisible();
     expect(screen.queryByText('Hvordan vil du bli varslet?')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();

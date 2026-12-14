@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
-import type { Decorator, Meta, StoryObj } from '@storybook/react';
+import type { Decorator } from '@storybook/react';
 import { useQuery } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
 import { getCleanUrlString } from 'msw/utils/get-clean-url-string';
@@ -194,8 +194,8 @@ export const BehandlingErIkkeValgt = meta.story({
   },
 });
 
-export const BehandlingMedSnarveger: Story = {
-  ...BehandlingErValgt,
+export const BehandlingMedSnarveger = meta.story({
+  args: BehandlingErValgt.input.args,
   decorators: [
     Story => (
       <SnarvegerProvider>
@@ -204,10 +204,10 @@ export const BehandlingMedSnarveger: Story = {
       </SnarvegerProvider>
     ),
   ],
-};
+});
 
-export const BehandlingMedUtvidedeDetaljer: Story = {
-  ...BehandlingErValgt,
+export const BehandlingMedUtvidedeDetaljer = meta.story({
+  args: BehandlingErValgt.input.args,
   decorators: [
     (Story, context) => (
       <SnarvegerProvider>
@@ -216,9 +216,9 @@ export const BehandlingMedUtvidedeDetaljer: Story = {
       </SnarvegerProvider>
     ),
   ],
-};
+});
 
-export const FptilbakeKodeverkManglar: Story = {
+export const FptilbakeKodeverkManglar = meta.story({
   beforeEach({ msw }) {
     msw.use(http.get(getHref(FagsakRel.KODEVERK_FPTILBAKE), () => new HttpResponse(null, { status: 500 })));
   },
@@ -239,7 +239,7 @@ export const FptilbakeKodeverkManglar: Story = {
       ],
     }),
   },
-};
+});
 
 const SnarvegLytter = () => {
   useGlobalSnarveger();

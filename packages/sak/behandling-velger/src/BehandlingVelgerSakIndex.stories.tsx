@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import { Box } from '@navikt/ds-react';
-import type { Meta, StoryObj } from '@storybook/react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk, alleKodeverkTilbakekreving, lagFagsakBehandling } from '@navikt/fp-storybook-utils';
@@ -44,9 +43,7 @@ const meta = preview.meta({
   },
 });
 
-type Story = StoryObj<typeof meta>;
-
-export const AlleBehandlinger: Story = {
+export const AlleBehandlinger = meta.story({
   args: {
     behandlingUuid: '3',
     behandlinger: [
@@ -121,7 +118,7 @@ export const AlleBehandlinger: Story = {
   },
 });
 
-export const MangeBehandlinger: Story = {
+export const MangeBehandlinger = meta.story({
   args: {
     skalViseAlleBehandlinger: true,
     behandlinger: Array.from({ length: 15 }, (_, index) => {
@@ -146,9 +143,9 @@ export const MangeBehandlinger: Story = {
       });
     }),
   },
-};
+});
 
-export const IngenBehandlinger: Story = {
+export const IngenBehandlinger = meta.story({
   args: {
     behandlinger: [],
   },
@@ -202,17 +199,17 @@ export const TilbakekrevingUtenFptilbakeKodeverk = meta.story({
       }),
     ],
   },
-};
+});
 
-export const IngenBehandlingErValgt: Story = {
+export const IngenBehandlingErValgt = meta.story({
   args: {
-    ...AlleBehandlinger.args,
+    ...AlleBehandlinger.input.args,
     behandlingUuid: undefined,
   },
-};
+});
 
-export const EnBehandling: Story = {
+export const EnBehandling = meta.story({
   args: {
     behandlinger: [lagFagsakBehandling({ uuid: '1' })],
   },
-};
+});
