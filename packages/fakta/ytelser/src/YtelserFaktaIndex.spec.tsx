@@ -58,7 +58,7 @@ describe('YtelserFaktaIndex', () => {
     render(<UtenYtelser.Component />);
 
     expect(await screen.findByRole('heading', { name: 'Søkers ytelser' })).toBeInTheDocument();
-    expect(screen.getByText('Ingen tilgrensende ytelser for søker.')).toBeInTheDocument();
+    expect(screen.getByText('Ingen ytelser fra Nav')).toBeInTheDocument();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Annen parts ytelser' })).not.toBeInTheDocument();
   });
