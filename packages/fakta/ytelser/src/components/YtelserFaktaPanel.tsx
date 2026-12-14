@@ -19,7 +19,7 @@ export const YtelserFaktaPanel = ({ inntektArbeidYtelse }: Props) => (
       {inntektArbeidYtelse.relatertTilgrensendeYtelserForSøker.length > 0 ? (
         <PersonYtelserTable ytelser={inntektArbeidYtelse.relatertTilgrensendeYtelserForSøker} />
       ) : (
-        <BodyShort size="small">
+        <BodyShort textColor="subtle">
           <FormattedMessage id="YtelserFaktaPanel.IngenYtelserForSoker" />
         </BodyShort>
       )}
