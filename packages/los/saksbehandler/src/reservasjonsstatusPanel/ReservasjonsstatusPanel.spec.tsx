@@ -17,6 +17,8 @@ describe('ReservasjonsstatusPanel', () => {
 
   it('skal ikke kunne reservere eller oppheve når behandlingen er reservert på annen bruker', async () => {
     await ErReservertPåAnnenBruker.run();
-    expect(await screen.findByText('Reservert på Ola Nordmann')).toBeInTheDocument();
+
+    const reservasjonsstatus = await screen.findByRole('button', { name: 'Reservert på Ola Nordmann' });
+    expect(reservasjonsstatus).toBeDisabled();
   });
 });
