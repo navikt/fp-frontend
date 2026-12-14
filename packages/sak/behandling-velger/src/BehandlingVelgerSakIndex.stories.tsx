@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { Box } from '@navikt/ds-react';
 import { action } from 'storybook/actions';
 
 import { alleKodeverk, alleKodeverkTilbakekreving, lagFagsakBehandling } from '@navikt/fp-storybook-utils';
@@ -15,37 +16,36 @@ const meta = preview.meta({
   args: {
     behandlingUuid: '1',
     skalViseAlleBehandlinger: false,
-    toggleVisAlleBehandlinger: action('button-click'),
-    renderRadSomLenke: () => <div>dummy</div>,
+    onOpenChange: action('onOpenChange'),
+    velgBehandling: action('velgBehandling'),
+    behandlingHref: uuid => `/fagsak/123/behandling/${uuid}/?punkt=default&fakta=default`,
     alleKodeverk: alleKodeverk,
     alleKodeverkTilbakekreving: alleKodeverkTilbakekreving,
   },
   render: function Render(storyArgs) {
     const [args, setArgs] = useState(storyArgs);
 
-    const toggleVisAlleBehandlinger = () => {
-      args.toggleVisAlleBehandlinger();
-      setArgs(oldArgs => ({ ...oldArgs, skalViseAlleBehandlinger: !oldArgs.skalViseAlleBehandlinger }));
-    };
-
     return (
-      <div style={{ width: '600px' }}>
+      <Box width="100%" maxWidth="600px">
         <BehandlingVelgerSakIndex
           {...args}
-          toggleVisAlleBehandlinger={toggleVisAlleBehandlinger}
-          renderRadSomLenke={(className, behandlingInfoKomponent) => (
-            <button type="button" className={className} onClick={toggleVisAlleBehandlinger}>
-              {behandlingInfoKomponent}
-            </button>
-          )}
+          onOpenChange={open => {
+            args.onOpenChange(open);
+            setArgs(oldArgs => ({ ...oldArgs, skalViseAlleBehandlinger: open }));
+          }}
+          velgBehandling={uuid => {
+            args.velgBehandling(uuid);
+            setArgs(oldArgs => ({ ...oldArgs, behandlingUuid: uuid, skalViseAlleBehandlinger: false }));
+          }}
         />
-      </div>
+      </Box>
     );
   },
 });
 
-export const Default = meta.story({
+export const AlleBehandlinger = meta.story({
   args: {
+    behandlingUuid: '3',
     behandlinger: [
       lagFagsakBehandling({
         behandlendeEnhetId: '4812',
@@ -118,6 +118,33 @@ export const Default = meta.story({
   },
 });
 
+export const MangeBehandlinger = meta.story({
+  args: {
+    skalViseAlleBehandlinger: true,
+    behandlinger: Array.from({ length: 15 }, (_, index) => {
+      const dato = `2025-01-${String(15 - index).padStart(2, '0')}`;
+      return lagFagsakBehandling({
+        uuid: String(index + 1),
+        type: index % 2 === 0 ? 'BT-004' : 'BT-002',
+        status: index === 0 ? 'UTRED' : 'AVSLU',
+        opprettet: `${dato}T09:30:00`,
+        avsluttet: index === 0 ? undefined : `${dato}T10:00:00`,
+        gjeldendeVedtak: index === 1,
+        behandlendeEnhetId: '4812',
+        behandlendeEnhetNavn: 'Nav familie- og pensjonsytelser Bergen',
+        behandlingsresultat:
+          index === 0
+            ? undefined
+            : {
+                type: 'INNVILGET',
+                id: index + 1,
+                vedtaksbrevStatus: 'INGEN_VEDTAKSBREV',
+              },
+      });
+    }),
+  },
+});
+
 export const IngenBehandlinger = meta.story({
   args: {
     behandlinger: [],
@@ -171,5 +198,18 @@ export const TilbakekrevingUtenFptilbakeKodeverk = meta.story({
         },
       }),
     ],
+  },
+});
+
+export const IngenBehandlingErValgt = meta.story({
+  args: {
+    ...AlleBehandlinger.input.args,
+    behandlingUuid: undefined,
+  },
+});
+
+export const EnBehandling = meta.story({
+  args: {
+    behandlinger: [lagFagsakBehandling({ uuid: '1' })],
   },
 });
