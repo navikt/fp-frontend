@@ -23,7 +23,7 @@
     "@navikt/fp-konstanter": "workspace:*",
     "@navikt/fp-sak-dekorator": "workspace:*",
     "@navikt/fp-sak-infosider": "workspace:*",
-    "@navikt/ft-utils": "9.0.0",
+    "@navikt/ft-utils": "9.0.1",
     "@tanstack/react-query": "5.108.6",
     "@tanstack/react-query-devtools": "5.108.6",
     "dayjs": "1.11.23",
