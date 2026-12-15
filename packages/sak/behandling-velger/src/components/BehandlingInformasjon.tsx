@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { FormattedMessage } from 'react-intl';
 
+import { StarIcon } from '@navikt/aksel-icons';
 import { BodyShort, Detail, HStack, Label, Tag, VStack } from '@navikt/ds-react';
 import { DateTimeLabel } from '@navikt/ft-ui-komponenter';
 
@@ -40,7 +41,7 @@ export const BehandlingInformasjon = ({
         {eksternLenke}
 
         {'gjeldendeVedtak' in behandling && behandling.gjeldendeVedtak && (
-          <Tag size="small" variant="moderate" data-color="neutral">
+          <Tag size="small" variant="moderate" data-color="meta-lime" icon={<StarIcon aria-hidden />}>
             <FormattedMessage id="BehandlingPickerItemContent.GjeldendeVedtak" />
           </Tag>
         )}
