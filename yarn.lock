@@ -2491,7 +2491,7 @@ __metadata:
     "@navikt/fp-utbetalingsdata-is15": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-fakta-beregning": "npm:18.0.1"
+    "@navikt/ft-fakta-beregning": "npm:18.0.2"
     "@navikt/ft-fakta-fordel-beregningsgrunnlag": "npm:19.0.3"
     "@navikt/ft-fakta-refusjon": "npm:2.1.0"
     "@navikt/ft-fakta-tilbakekreving-feilutbetaling": "npm:13.0.3"
@@ -4314,7 +4314,7 @@ __metadata:
     "@navikt/fp-config-typescript": "workspace:*"
     "@navikt/fp-kodeverk": "workspace:*"
     "@navikt/fp-types": "workspace:*"
-    "@navikt/ft-fakta-beregning": "npm:18.0.1"
+    "@navikt/ft-fakta-beregning": "npm:18.0.2"
     "@navikt/ft-fakta-fordel-beregningsgrunnlag": "npm:19.0.3"
     "@navikt/ft-fakta-tilbakekreving-feilutbetaling": "npm:13.0.3"
     "@navikt/ft-form-hooks": "npm:16.0.1"
@@ -4442,9 +4442,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@navikt/ft-fakta-beregning@npm:18.0.1":
-  version: 18.0.1
-  resolution: "@navikt/ft-fakta-beregning@npm:18.0.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-beregning%2F18.0.1%2F0065557a8ebb56f98b802b8ef748b60bf8e35cf9"
+"@navikt/ft-fakta-beregning@npm:18.0.2":
+  version: 18.0.2
+  resolution: "@navikt/ft-fakta-beregning@npm:18.0.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-beregning%2F18.0.2%2Fe1f2e02ad8e86059998a8442161cca6ad89f75f0"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
@@ -4460,7 +4460,7 @@ __metadata:
     react-dom: 19.x
     react-hook-form: 7.x
     react-intl: 12.x
-  checksum: 10/fc713ff4cfd0f473acd1455e66543a92373383105f50690f1d4eb0b04033a20bb44dcbe6280e4ab0c8978e268e604b07134ec470267068c22a5dbcde8ce24f19
+  checksum: 10/5c8312b5a1bc5b0705ea75e358230815b52163f757bfb4c53ed89502a6165897cffb060caf1f4569ff80354ab4377d3ed488b154d8981594ab3fbdafaf51c39e
   languageName: node
   linkType: hard
 
