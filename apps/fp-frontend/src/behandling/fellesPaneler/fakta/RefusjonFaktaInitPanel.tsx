@@ -72,6 +72,7 @@ export const RefusjonFaktaInitPanel = ({ arbeidsgiverOpplysningerPerId }: Props)
           arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
           readOnly={standardPanelProps.isReadOnly}
           erOverstyrer={rettigheter.kanOverstyreAccess.isEnabled}
+          kunOpphørAvRefusjon
           submitCallback={lagModifisertCallback(standardPanelProps.submitCallback)}
         />
       )}
