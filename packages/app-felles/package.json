@@ -24,28 +24,28 @@
     "@navikt/fp-sak-dekorator": "workspace:*",
     "@navikt/fp-sak-infosider": "workspace:*",
     "@navikt/ft-utils": "9.0.1",
-    "@tanstack/react-query": "5.108.6",
-    "@tanstack/react-query-devtools": "5.108.6",
+    "@tanstack/react-query": "5.108.7",
+    "@tanstack/react-query-devtools": "5.108.7",
     "dayjs": "1.11.23",
-    "ky": "2.2.0",
+    "ky": "2.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "12.2.3",
-    "react-router": "8.5.3"
+    "react-router": "8.5.4"
   },
   "devDependencies": {
     "@navikt/fp-config-eslint": "workspace:*",
     "@navikt/fp-config-typescript": "workspace:*",
     "@navikt/fp-config-vite": "workspace:*",
     "@navikt/fp-utils-test": "workspace:*",
-    "@storybook/react-vite": "11.0.3",
+    "@storybook/react-vite": "11.0.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "eslint": "10.16.0",
-    "storybook": "11.0.3",
+    "storybook": "11.0.5",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   }
 }
