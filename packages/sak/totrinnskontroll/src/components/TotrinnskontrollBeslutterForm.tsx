@@ -20,16 +20,14 @@ import type {
 } from '@navikt/fp-types';
 import { erTilbakekrevingBehandling } from '@navikt/fp-utils';
 
-import {
-  type AksjonspunktGodkjenningData,
-  AksjonspunktGodkjenningFieldArray,
-} from './AksjonspunktGodkjenningFieldArray';
+import type { AksjonspunktGodkjenningData, FormValues } from '../types/formValues';
+import { AksjonspunktGodkjenningFieldArray } from './AksjonspunktGodkjenningFieldArray';
 
-const erAlleGodkjent = (formState: AksjonspunktGodkjenningData[] = []) =>
-  formState.every(ap => ap.totrinnskontrollGodkjent);
+const erAlleGodkjent = (aksjonspunktGodkjenning: Record<string, AksjonspunktGodkjenningData>) =>
+  Object.values(aksjonspunktGodkjenning).every(ap => ap.totrinnskontrollGodkjent);
 
-const erAlleGodkjentEllerAvvist = (formState: AksjonspunktGodkjenningData[] = []) =>
-  formState.every(ap => ap.totrinnskontrollGodkjent !== undefined);
+const erAlleGodkjentEllerAvvist = (aksjonspunktGodkjenning: Record<string, AksjonspunktGodkjenningData>) =>
+  Object.values(aksjonspunktGodkjenning).every(ap => ap.totrinnskontrollGodkjent !== undefined);
 
 const harIkkeKonsekvenserForYtelsen = (
   konsekvenserForYtelsenKoder: KonsekvensForYtelsen[],
@@ -71,10 +69,6 @@ const finnArsaker = (vurderPaNyttArsaker: VurderÅrsak[]) =>
     return {};
   }, {});
 
-export type FormValues = {
-  aksjonspunktGodkjenning: AksjonspunktGodkjenningData[];
-};
-
 const buildInitialValues = (
   totrinnskontrollSkjermlenkeContext: (
     TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
@@ -82,13 +76,20 @@ const buildInitialValues = (
 ): FormValues => ({
   aksjonspunktGodkjenning: totrinnskontrollSkjermlenkeContext
     .flatMap(context => context.totrinnskontrollAksjonspunkter)
-    .map(ap => ({
-      aksjonspunktKode: ap.aksjonspunktKode,
-      totrinnskontrollGodkjent:
-        !ap.totrinnskontrollGodkjent && ap.vurderPaNyttArsaker.length === 0 ? undefined : ap.totrinnskontrollGodkjent,
-      besluttersBegrunnelse: decodeHtmlEntity(ap.besluttersBegrunnelse ?? undefined),
-      ...finnArsaker(ap.vurderPaNyttArsaker),
-    })),
+    .reduce(
+      (acc, ap) => ({
+        ...acc,
+        [ap.aksjonspunktKode]: {
+          totrinnskontrollGodkjent:
+            !ap.totrinnskontrollGodkjent && ap.vurderPaNyttArsaker.length === 0
+              ? undefined
+              : ap.totrinnskontrollGodkjent,
+          besluttersBegrunnelse: decodeHtmlEntity(ap.besluttersBegrunnelse ?? undefined),
+          ...finnArsaker(ap.vurderPaNyttArsaker),
+        },
+      }),
+      {},
+    ),
 });
 
 interface Props {
@@ -148,6 +149,7 @@ export const TotrinnskontrollBeslutterForm = ({
             <FormattedMessage id="HelpText.ToTrinnsKontroll" />
           </AksjonspunktHelpTextHTML>
         )}
+
         <AksjonspunktGodkjenningFieldArray
           behandling={behandling}
           erTilbakekreving={erTilbakekreving}
@@ -157,7 +159,8 @@ export const TotrinnskontrollBeslutterForm = ({
           faktaOmBeregningTilfeller={faktaOmBeregningTilfeller}
           lagLenke={lagLenke}
         />
-        <HStack gap="space-16" style={{ marginBottom: '50px' }}>
+
+        <HStack gap="space-16" className="mb-12">
           <Button
             variant="primary"
             size="small"

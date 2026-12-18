@@ -14,9 +14,9 @@ import type {
 } from '@navikt/fp-types';
 import type { FatterVedtakAp } from '@navikt/fp-types-avklar-aksjonspunkter';
 
-import { type AksjonspunktGodkjenningData } from './components/AksjonspunktGodkjenningFieldArray';
-import { type FormValues, TotrinnskontrollBeslutterForm } from './components/TotrinnskontrollBeslutterForm';
+import { TotrinnskontrollBeslutterForm } from './components/TotrinnskontrollBeslutterForm';
 import { TotrinnskontrollSaksbehandlerPanel } from './components/TotrinnskontrollSaksbehandlerPanel';
+import type { AksjonspunktGodkjenningData, FormValues } from './types/formValues';
 
 import messages from '../i18n/nb_NO.json';
 
@@ -90,12 +90,14 @@ export const TotrinnskontrollSakIndex = ({
   const erTilbakekreving = 'BT-007' === behandling.type || 'BT-009' === behandling.type;
 
   const submitHandler = (values: FormValues) => {
-    const aksjonspunktGodkjenningDtos = values.aksjonspunktGodkjenning.map(apData => ({
-      aksjonspunktKode: apData.aksjonspunktKode,
-      godkjent: !!apData.totrinnskontrollGodkjent,
-      begrunnelse: apData.besluttersBegrunnelse,
-      arsaker: getArsaker(apData),
-    }));
+    const aksjonspunktGodkjenningDtos = Object.entries(values.aksjonspunktGodkjenning).map(
+      ([aksjonspunktKode, apData]) => ({
+        aksjonspunktKode,
+        godkjent: !!apData.totrinnskontrollGodkjent,
+        begrunnelse: apData.besluttersBegrunnelse,
+        arsaker: getArsaker(apData),
+      }),
+    );
 
     const kode = erTilbakekreving ? ('5005' as const) : AksjonspunktKode.FATTER_VEDTAK;
     const fatterVedtakAksjonspunktDto = {
@@ -107,7 +109,9 @@ export const TotrinnskontrollSakIndex = ({
 
     return onSubmit({
       fatterVedtakAksjonspunktDto,
-      erAlleAksjonspunktGodkjent: values.aksjonspunktGodkjenning.every(ap => ap.totrinnskontrollGodkjent),
+      erAlleAksjonspunktGodkjent: Object.values(values.aksjonspunktGodkjenning).every(
+        ap => ap.totrinnskontrollGodkjent,
+      ),
     });
   };
 

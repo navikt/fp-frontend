@@ -1,4 +1,3 @@
-import { useFieldArray, useFormContext } from 'react-hook-form';
 import { type Location, NavLink } from 'react-router';
 
 import { BodyShort, Link, VStack } from '@navikt/ds-react';
@@ -15,34 +14,17 @@ import type {
 import { getAksjonspunkttekst } from './aksjonspunktTekster/aksjonspunktTekstUtleder';
 import { GodkjenningPanel } from './GodkjenningPanel';
 
-import styles from './aksjonspunktGodkjenningFieldArray.module.css';
-
-const FIELD_ARRAY_NAME = 'aksjonspunktGodkjenning';
-
-export type AksjonspunktGodkjenningData = {
-  aksjonspunktKode: string;
-  totrinnskontrollGodkjent?: boolean;
-  besluttersBegrunnelse?: string;
-  feilFakta?: boolean;
-  feilLov?: boolean;
-  feilSkjønn?: boolean;
-  feilUtredning?: boolean;
-  feilSaksflyt?: boolean;
-  feilBegrunnelse?: boolean;
-};
-
-type Props = {
+interface Props {
   behandling: FagsakBehandlingDto;
   totrinnskontrollSkjermlenkeContext: (
-    | TotrinnskontrollSkjermlenkeContext
-    | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
+    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
   )[];
   readOnly: boolean;
   erTilbakekreving: boolean;
   skjemalenkeTyper: KodeverkMedNavn<'SkjermlenkeType'>[] | KodeverkMedNavnTilbakekreving<'SkjermlenkeType'>[];
   faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
   lagLenke: (skjermlenkeCode: SkjermlenkeType) => Location | undefined;
-};
+}
 
 export const AksjonspunktGodkjenningFieldArray = ({
   behandling,
@@ -53,38 +35,12 @@ export const AksjonspunktGodkjenningFieldArray = ({
   faktaOmBeregningTilfeller,
   lagLenke,
 }: Props) => {
-  const { control, watch } = useFormContext<{
-    aksjonspunktGodkjenning: AksjonspunktGodkjenningData[];
-  }>();
-  const { fields } = useFieldArray({
-    control,
-    name: FIELD_ARRAY_NAME,
-  });
-
-  const aksjonspunktGodkjenning = watch('aksjonspunktGodkjenning');
-
   return (
     <VStack gap="space-24">
-      {fields.map((field, index) => {
-        const { aksjonspunktKode } = aksjonspunktGodkjenning[index]!;
-        const context = totrinnskontrollSkjermlenkeContext.find(c =>
-          c.totrinnskontrollAksjonspunkter.some(ta => ta.aksjonspunktKode === aksjonspunktKode),
-        );
-        const totrinnskontrollAksjonspunkt = context?.totrinnskontrollAksjonspunkter.find(
-          c => c.aksjonspunktKode === aksjonspunktKode,
-        );
-
-        if (!context || !totrinnskontrollAksjonspunkt) {
+      {totrinnskontrollSkjermlenkeContext.map(context => {
+        if (context.totrinnskontrollAksjonspunkter.length === 0) {
           return null;
         }
-
-        const aksjonspunktText = getAksjonspunkttekst(
-          behandling.status,
-          faktaOmBeregningTilfeller,
-          erTilbakekreving,
-          totrinnskontrollAksjonspunkt,
-          behandling.behandlingsresultat,
-        );
 
         const skjermlenkeTypeKodeverk = skjemalenkeTyper.find(
           skjemalenkeType => skjemalenkeType.kode === context.skjermlenkeType,
@@ -93,28 +49,36 @@ export const AksjonspunktGodkjenningFieldArray = ({
         const lenke = lagLenke(context.skjermlenkeType);
 
         return (
-          <div key={field.id}>
+          <VStack gap="space-16" key={context.skjermlenkeType}>
             {lenke && skjermlenkeTypeKodeverk && (
               <Link as={NavLink} to={lenke} onClick={() => scroll(0, 0)}>
                 {skjermlenkeTypeKodeverk.navn}
               </Link>
             )}
-            {aksjonspunktText.map((formattedMessage, i) => (
-              <div
-                key={aksjonspunktKode.concat('_'.concat(i.toString()))}
-                className={styles['aksjonspunktTextContainer']}
-              >
-                <BodyShort size="small">{formattedMessage}</BodyShort>
-              </div>
+            {context.totrinnskontrollAksjonspunkter.map(aksjonspunkt => (
+              <VStack gap="space-8" key={aksjonspunkt.aksjonspunktKode}>
+                <GodkjenningPanel
+                  readOnly={readOnly}
+                  aksjonspunktKode={aksjonspunkt.aksjonspunktKode}
+                  label={getAksjonspunkttekst(
+                    behandling.status,
+                    faktaOmBeregningTilfeller,
+                    erTilbakekreving,
+                    aksjonspunkt,
+                    behandling.behandlingsresultat,
+                  ).map((formattedMessage, i) => (
+                    <BodyShort as="span" key={lagKey(aksjonspunkt.aksjonspunktKode, i)} size="small">
+                      {formattedMessage}
+                    </BodyShort>
+                  ))}
+                />
+              </VStack>
             ))}
-            <GodkjenningPanel
-              index={index}
-              totrinnskontrollSkjermlenkeContext={totrinnskontrollSkjermlenkeContext}
-              readOnly={readOnly}
-            />
-          </div>
+          </VStack>
         );
       })}
     </VStack>
   );
 };
+
+const lagKey = (aksjonspunktKode: string, index: number) => aksjonspunktKode.concat('_'.concat(index.toString()));

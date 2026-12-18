@@ -34,13 +34,13 @@ describe('TotrinnskontrollSakIndex', () => {
         '@type': '5016',
         aksjonspunktGodkjenningDtos: [
           {
-            aksjonspunktKode: '5082',
+            aksjonspunktKode: '5035',
             arsaker: [],
             begrunnelse: undefined,
             godkjent: true,
           },
           {
-            aksjonspunktKode: '5035',
+            aksjonspunktKode: '5082',
             arsaker: [],
             begrunnelse: undefined,
             godkjent: true,
@@ -81,16 +81,16 @@ describe('TotrinnskontrollSakIndex', () => {
         '@type': '5016',
         aksjonspunktGodkjenningDtos: [
           {
-            aksjonspunktKode: '5082',
-            arsaker: [],
-            begrunnelse: undefined,
-            godkjent: true,
-          },
-          {
             aksjonspunktKode: '5035',
             arsaker: ['FEIL_FAKTA', 'FEIL_LOV'],
             begrunnelse: 'Dette er en begrunnelse',
             godkjent: false,
+          },
+          {
+            aksjonspunktKode: '5082',
+            arsaker: [],
+            begrunnelse: undefined,
+            godkjent: true,
           },
         ],
         begrunnelse: undefined,
