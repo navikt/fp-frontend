@@ -1,6 +1,10 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { AksjonspunktKode } from '@navikt/fp-kodeverk';
+import { lagFagsakBehandling } from '@navikt/fp-storybook-utils';
+
+import { lagTotrinnskontrollContext } from '../testdata/lagTotrinnskontrollContext';
 import * as stories from './TotrinnskontrollSakIndex.stories';
 
 const {
@@ -11,12 +15,59 @@ const {
 } = stories;
 
 describe('TotrinnskontrollSakIndex', () => {
-  it('skal vise én skjermlenke for flere aksjonspunkter om fødsel', async () => {
-    render(<FatterVedtakSomBeslutterMedAllePunkter.Component />);
+  it('skal vise én skjermlenke og sende inn egne vurderinger for aksjonspunktene under lenken', async () => {
+    const lagre = vi.fn<typeof FatterVedtakSomBeslutterMedAllePunkter.composed.args.onSubmit>();
+
+    render(
+      <FatterVedtakSomBeslutterMedAllePunkter.Component
+        behandling={lagFagsakBehandling({
+          status: 'FVED',
+          toTrinnsBehandling: true,
+          totrinnskontrollÅrsaker: [
+            lagTotrinnskontrollContext('FAKTA_OM_FOEDSEL', [
+              AksjonspunktKode.SJEKK_TERMINBEKREFTELSE,
+              AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL,
+            ]),
+          ],
+        })}
+        onSubmit={lagre}
+      />,
+    );
 
     expect(await screen.findAllByRole('link', { name: 'Fakta om fødsel' })).toHaveLength(1);
-    expect(screen.getByRole('radiogroup', { name: 'Opplysninger om termin er endret' })).toBeVisible();
-    expect(screen.getByRole('radiogroup', { name: 'Manglende opplysninger om fødsel er endret' })).toBeVisible();
+
+    const termin = screen.getByRole('radiogroup', { name: 'Opplysninger om termin er endret' });
+    const fødsel = screen.getByRole('radiogroup', { name: 'Manglende opplysninger om fødsel er endret' });
+    await userEvent.click(within(termin).getByRole('radio', { name: 'Godkjent' }));
+    await userEvent.click(within(fødsel).getByRole('radio', { name: 'Vurder på nytt' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Fakta' }));
+    await userEvent.type(screen.getByRole('textbox', { name: 'Begrunnelse' }), 'Fødselsdatoen må kontrolleres.');
+    await userEvent.click(screen.getByRole('button', { name: 'Send til saksbehandler' }));
+
+    await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
+
+    expect(lagre).toHaveBeenNthCalledWith(1, {
+      erAlleAksjonspunktGodkjent: false,
+      fatterVedtakAksjonspunktDto: {
+        '@type': '5016',
+        kode: '5016',
+        begrunnelse: undefined,
+        aksjonspunktGodkjenningDtos: [
+          {
+            aksjonspunktKode: AksjonspunktKode.SJEKK_TERMINBEKREFTELSE,
+            godkjent: true,
+            arsaker: [],
+            begrunnelse: undefined,
+          },
+          {
+            aksjonspunktKode: AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL,
+            godkjent: false,
+            arsaker: ['FEIL_FAKTA'],
+            begrunnelse: 'Fødselsdatoen må kontrolleres.',
+          },
+        ],
+      },
+    });
   });
 
   it('skal godkjenne begge aksjonspunktene', async () => {

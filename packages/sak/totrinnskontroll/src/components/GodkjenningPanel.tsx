@@ -54,7 +54,13 @@ export const GodkjenningPanel = ({ label, readOnly, aksjonspunktKode }: Props) =
         name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.totrinnskontrollGodkjent`}
         control={control}
         readOnly={readOnly}
-        legend={<VStack gap="space-4">{label}</VStack>}
+        legend={
+          label.length > 0 ? (
+            <VStack gap="space-4">{label}</VStack>
+          ) : (
+            <FormattedMessage id="GodkjenningPanel.Aksjonspunkt" values={{ kode: aksjonspunktKode }} />
+          )
+        }
         hideLegend={label.length === 0}
       >
         <HStack gap="space-16">
