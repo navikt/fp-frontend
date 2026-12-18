@@ -1,53 +1,55 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
 import { getIntlDecorator } from '@navikt/fp-storybook-utils';
 
-import { MinAktivitet } from './MinAktivitet';
+import preview from '../../../.storybook/preview';
+import { MinAktivitet, type MinAktivitetTall } from './MinAktivitet';
 
 import messages from '../../../i18n/nb_NO.json';
 
-const meta = {
+const withIntl = getIntlDecorator(messages);
+
+const saksbehandlerTall: MinAktivitetTall = {
+  ferdigbehandletUtenTotrinn: 3,
+  ferdigbehandletMedTotrinn: 3,
+  venterPåBeslutter: 2,
+  returnertFraBeslutter: 1,
+  påVent: 1,
+};
+
+const beslutterTall: MinAktivitetTall = {
+  ...saksbehandlerTall,
+  besluttet: 4,
+  returnertSomBeslutter: 1,
+};
+
+const meta = preview.meta({
   title: 'saksstotte/MinAktivitet',
   component: MinAktivitet,
-  decorators: [getIntlDecorator(messages)],
-} satisfies Meta<typeof MinAktivitet>;
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+  decorators: [withIntl],
   args: {
-    tall: {
-      ferdigbehandletUtenTotrinn: 3,
-      ferdigbehandletMedTotrinn: 3,
-      venterPåBeslutter: 2,
-      returnertFraBeslutter: 1,
-      påVent: 1,
-    },
     startÅpen: true,
   },
-};
+});
 
-export const Lukket: Story = {
-  args: { ...Default.args, startÅpen: false },
-};
-
-export const SomBeslutter: Story = {
+export const Default = meta.story({
   args: {
-    tall: {
-      ferdigbehandletUtenTotrinn: 3,
-      ferdigbehandletMedTotrinn: 3,
-      venterPåBeslutter: 2,
-      returnertFraBeslutter: 1,
-      besluttet: 4,
-      returnertSomBeslutter: 1,
-      påVent: 1,
-    },
-    startÅpen: true,
+    tall: saksbehandlerTall,
   },
-};
+});
 
-export const IngenAktivitet: Story = {
+export const Lukket = meta.story({
+  args: {
+    tall: saksbehandlerTall,
+    startÅpen: false,
+  },
+});
+
+export const SomBeslutter = meta.story({
+  args: {
+    tall: beslutterTall,
+  },
+});
+
+export const IngenAktivitet = meta.story({
   args: {
     tall: {
       ferdigbehandletUtenTotrinn: 0,
@@ -56,11 +58,10 @@ export const IngenAktivitet: Story = {
       returnertFraBeslutter: 0,
       påVent: 0,
     },
-    startÅpen: true,
   },
-};
+});
 
-export const IHoyreKolonne: Story = {
+export const IHoyreKolonne = meta.story({
   decorators: [
     Story => (
       <div style={{ maxWidth: '480px' }}>
@@ -68,5 +69,7 @@ export const IHoyreKolonne: Story = {
       </div>
     ),
   ],
-  args: SomBeslutter.args,
-};
+  args: {
+    tall: beslutterTall,
+  },
+});
