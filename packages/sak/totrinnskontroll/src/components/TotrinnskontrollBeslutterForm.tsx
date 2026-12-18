@@ -72,7 +72,8 @@ const finnArsaker = (vurderPaNyttArsaker: VurderÅrsak[]) =>
 interface Props {
   behandling: FagsakBehandlingDto;
   totrinnskontrollSkjermlenkeContext: (
-    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
+    | TotrinnskontrollSkjermlenkeContext
+    | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
   )[];
   forhandsvisVedtaksbrev: () => void;
   readOnly: boolean;

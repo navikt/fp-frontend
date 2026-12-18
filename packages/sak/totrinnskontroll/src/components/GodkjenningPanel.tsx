@@ -40,7 +40,7 @@ export const GodkjenningPanel = ({ label, readOnly, aksjonspunktKode }: Props) =
 
   const aksjonspunktGodkjenning = watch('aksjonspunktGodkjenning');
 
-  const { totrinnskontrollGodkjent } = aksjonspunktGodkjenning[aksjonspunktKode]!;
+  const { totrinnskontrollGodkjent } = aksjonspunktGodkjenning[aksjonspunktKode] ?? {};
 
   const feilmelding =
     !totrinnskontrollGodkjent && harIkkeValgtMinstEnFakta(getValues, aksjonspunktKode)
