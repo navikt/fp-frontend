@@ -3,9 +3,22 @@ import userEvent from '@testing-library/user-event';
 
 import * as stories from './TotrinnskontrollSakIndex.stories';
 
-const { FatterVedtakSomBeslutter, FatterVedtakSomBeslutterEtterRetur, UtredningSomSaksbehandlerEtterRetur } = stories;
+const {
+  FatterVedtakSomBeslutter,
+  FatterVedtakSomBeslutterEtterRetur,
+  FatterVedtakSomBeslutterMedAllePunkter,
+  UtredningSomSaksbehandlerEtterRetur,
+} = stories;
 
 describe('TotrinnskontrollSakIndex', () => {
+  it('skal vise én skjermlenke for flere aksjonspunkter om fødsel', async () => {
+    render(<FatterVedtakSomBeslutterMedAllePunkter.Component />);
+
+    expect(await screen.findAllByRole('link', { name: 'Fakta om fødsel' })).toHaveLength(1);
+    expect(screen.getByRole('radiogroup', { name: 'Opplysninger om termin er endret' })).toBeVisible();
+    expect(screen.getByRole('radiogroup', { name: 'Manglende opplysninger om fødsel er endret' })).toBeVisible();
+  });
+
   it('skal godkjenne begge aksjonspunktene', async () => {
     const lagre = vi.fn();
 
