@@ -55,25 +55,28 @@ export const AksjonspunktGodkjenningFieldArray = ({
                 {skjermlenkeTypeKodeverk.navn}
               </Link>
             )}
-            {context.totrinnskontrollAksjonspunkter.map(aksjonspunkt => (
-              <VStack gap="space-8" key={aksjonspunkt.aksjonspunktKode}>
-                <GodkjenningPanel
-                  readOnly={readOnly}
-                  aksjonspunktKode={aksjonspunkt.aksjonspunktKode}
-                  label={getAksjonspunkttekst(
-                    behandling.status,
-                    faktaOmBeregningTilfeller,
-                    erTilbakekreving,
-                    aksjonspunkt,
-                    behandling.behandlingsresultat,
-                  ).map((formattedMessage, i) => (
-                    <BodyShort as="span" key={lagKey(aksjonspunkt.aksjonspunktKode, i)} size="small">
-                      {formattedMessage}
-                    </BodyShort>
-                  ))}
-                />
-              </VStack>
-            ))}
+            {context.totrinnskontrollAksjonspunkter.map(aksjonspunkt => {
+              const aksjonspunktTexts = getAksjonspunkttekst(
+                behandling.status,
+                faktaOmBeregningTilfeller,
+                erTilbakekreving,
+                aksjonspunkt,
+                behandling.behandlingsresultat,
+              );
+              return (
+                <VStack gap="space-8" key={aksjonspunkt.aksjonspunktKode}>
+                  <GodkjenningPanel
+                    readOnly={readOnly}
+                    aksjonspunktKode={aksjonspunkt.aksjonspunktKode}
+                    label={aksjonspunktTexts.map((formattedMessage, i) => (
+                      <BodyShort key={lagKey(aksjonspunkt.aksjonspunktKode, i)} size="small">
+                        {formattedMessage}
+                      </BodyShort>
+                    ))}
+                  />
+                </VStack>
+              );
+            })}
           </VStack>
         );
       })}

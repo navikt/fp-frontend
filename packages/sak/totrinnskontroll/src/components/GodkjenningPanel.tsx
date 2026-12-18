@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { useFormContext, type UseFormGetValues } from 'react-hook-form';
 import { FormattedMessage } from 'react-intl';
 
@@ -29,7 +29,7 @@ const harIkkeValgtMinstEnFakta = (
 
 interface Props {
   aksjonspunktKode: string;
-  label: ReactNode;
+  label: ReactElement[];
   readOnly: boolean;
 }
 
@@ -54,7 +54,8 @@ export const GodkjenningPanel = ({ label, readOnly, aksjonspunktKode }: Props) =
         name={`${FIELD_ARRAY_NAME}.${aksjonspunktKode}.totrinnskontrollGodkjent`}
         control={control}
         readOnly={readOnly}
-        legend={label}
+        legend={<VStack gap="space-4">{label}</VStack>}
+        hideLegend={label.length === 0}
       >
         <HStack gap="space-16">
           <Radio value={true} size="small">

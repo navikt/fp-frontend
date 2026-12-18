@@ -69,29 +69,6 @@ const finnArsaker = (vurderPaNyttArsaker: VurderÅrsak[]) =>
     return {};
   }, {});
 
-const buildInitialValues = (
-  totrinnskontrollSkjermlenkeContext: (
-    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
-  )[],
-): FormValues => ({
-  aksjonspunktGodkjenning: totrinnskontrollSkjermlenkeContext
-    .flatMap(context => context.totrinnskontrollAksjonspunkter)
-    .reduce(
-      (acc, ap) => ({
-        ...acc,
-        [ap.aksjonspunktKode]: {
-          totrinnskontrollGodkjent:
-            !ap.totrinnskontrollGodkjent && ap.vurderPaNyttArsaker.length === 0
-              ? undefined
-              : ap.totrinnskontrollGodkjent,
-          besluttersBegrunnelse: decodeHtmlEntity(ap.besluttersBegrunnelse ?? undefined),
-          ...finnArsaker(ap.vurderPaNyttArsaker),
-        },
-      }),
-      {},
-    ),
-});
-
 interface Props {
   behandling: FagsakBehandlingDto;
   totrinnskontrollSkjermlenkeContext: (
@@ -195,3 +172,19 @@ export const TotrinnskontrollBeslutterForm = ({
     </RhfForm>
   );
 };
+
+const buildInitialValues = (skjermlenker: Props['totrinnskontrollSkjermlenkeContext']): FormValues => ({
+  aksjonspunktGodkjenning: Object.fromEntries<AksjonspunktGodkjenningData>(
+    skjermlenker
+      .flatMap(({ totrinnskontrollAksjonspunkter }) => totrinnskontrollAksjonspunkter)
+      .map(({ aksjonspunktKode, totrinnskontrollGodkjent, besluttersBegrunnelse, vurderPaNyttArsaker }) => [
+        aksjonspunktKode,
+        {
+          totrinnskontrollGodkjent:
+            !totrinnskontrollGodkjent && vurderPaNyttArsaker.length === 0 ? undefined : totrinnskontrollGodkjent,
+          besluttersBegrunnelse: decodeHtmlEntity(besluttersBegrunnelse ?? undefined),
+          ...finnArsaker(vurderPaNyttArsaker),
+        },
+      ]),
+  ),
+});

@@ -132,7 +132,7 @@ describe('TotrinnskontrollSakIndex', () => {
     expect(screen.getByText(/Denne er ikke godkjent fordi/)).toBeInTheDocument();
 
     expect(screen.getByText('Klageresultat NFP')).toBeInTheDocument();
-    expect(screen.getAllByText('Godkjent')).toHaveLength(2);
+    expect(screen.getByText('Godkjent')).toBeVisible();
   });
 
   it('skal ikke forhåndsvise åpne "Vurder på nytt"-bokser når AP aldri har vært sendt tilbake (FAGSYSTEM-424226)', async () => {

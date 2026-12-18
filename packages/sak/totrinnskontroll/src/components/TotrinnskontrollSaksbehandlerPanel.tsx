@@ -1,4 +1,4 @@
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import { type Location, NavLink } from 'react-router';
 
 import { CheckmarkIcon, XMarkOctagonIcon } from '@navikt/aksel-icons';
@@ -27,8 +27,8 @@ const VurderPåNyttPunkter = ({
   <div>
     {vurderPaNyttArsaker.map(item => (
       <HStack gap="space-8" align="center" key={item}>
-        <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" />
-        <div>{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</div>
+        <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" aria-hidden />
+        <BodyShort as="span">{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</BodyShort>
       </HStack>
     ))}
   </div>
@@ -55,7 +55,6 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
   faktaOmBeregningTilfeller,
   lagLenke,
 }: Props) => {
-  const intl = useIntl();
   return (
     <VStack gap="space-24">
       <BodyShort>
@@ -99,12 +98,10 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
 
                   {aksjonspunkt.totrinnskontrollGodkjent ? (
                     <HStack gap="space-8" align="center">
-                      <CheckmarkIcon
-                        title={intl.formatMessage({ id: 'ToTrinnsForm.Godkjent' })}
-                        color="var(--ax-success-600)"
-                        fontSize="2rem"
-                      />
-                      <FormattedMessage id="ToTrinnsForm.Godkjent" />
+                      <CheckmarkIcon color="var(--ax-success-600)" fontSize="2rem" aria-hidden />
+                      <BodyShort as="span">
+                        <FormattedMessage id="ToTrinnsForm.Godkjent" />
+                      </BodyShort>
                     </HStack>
                   ) : (
                     <VurderPåNyttPunkter

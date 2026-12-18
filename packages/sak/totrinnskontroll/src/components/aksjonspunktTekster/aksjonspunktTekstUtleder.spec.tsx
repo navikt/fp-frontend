@@ -404,7 +404,7 @@ describe('aksjonspunktTekstUtleder', () => {
     } satisfies TotrinnskontrollAksjonspunkt;
     const message = getAksjonspunkttekst(behandlingStatus, beregningTilfeller, erTilbakekreving, aksjonspunkt);
     expect(message[0]!).toEqual(
-      <div key="Vurder tidsbegrenset arbeidsforhold">Vurder tidsbegrenset arbeidsforhold</div>,
+      <span key="Vurder tidsbegrenset arbeidsforhold">Vurder tidsbegrenset arbeidsforhold</span>,
     );
   });
   it('skal vise korrekt tekst for aksjonspunkt 5058 ATFL i samme org', () => {
@@ -423,7 +423,7 @@ describe('aksjonspunktTekstUtleder', () => {
       },
     } satisfies TotrinnskontrollAksjonspunkt;
     const message = getAksjonspunkttekst(behandlingStatus, beregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!).toEqual(<div key="Vurder at og fl">Vurder at og fl</div>);
+    expect(message[0]!).toEqual(<span key="Vurder at og fl">Vurder at og fl</span>);
   });
   it('skal vise korrekte tekster for kombinasjon av aksjonspunkt 5058', () => {
     const beregningTilfeller = [
@@ -446,9 +446,9 @@ describe('aksjonspunktTekstUtleder', () => {
       },
     } satisfies TotrinnskontrollAksjonspunkt;
     const message = getAksjonspunkttekst(behandlingStatus, beregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!).toEqual(<div key="Vurder besteberegning">Vurder besteberegning</div>);
+    expect(message[0]!).toEqual(<span key="Vurder besteberegning">Vurder besteberegning</span>);
     expect(message[1]!).toEqual(
-      <div key="Vurder tidsbegrenset arbeidsforhold">Vurder tidsbegrenset arbeidsforhold</div>,
+      <span key="Vurder tidsbegrenset arbeidsforhold">Vurder tidsbegrenset arbeidsforhold</span>,
     );
   });
 });

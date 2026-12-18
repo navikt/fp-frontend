@@ -3,7 +3,6 @@ export type FormValues = {
 };
 
 export type AksjonspunktGodkjenningData = {
-  aksjonspunktKode: string;
   totrinnskontrollGodkjent?: boolean;
   besluttersBegrunnelse?: string;
   feilFakta?: boolean;
