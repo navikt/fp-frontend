@@ -7,18 +7,14 @@ import messages from '../../../i18n/nb_NO.json';
 
 const withIntl = getIntlDecorator(messages);
 
-const saksbehandlerTall: MinAktivitetTall = {
+const tall: MinAktivitetTall = {
   ferdigbehandletUtenTotrinn: 3,
   ferdigbehandletMedTotrinn: 3,
   venterPåBeslutter: 2,
   returnertFraBeslutter: 1,
-  påVent: 1,
-};
-
-const beslutterTall: MinAktivitetTall = {
-  ...saksbehandlerTall,
   besluttet: 4,
   returnertSomBeslutter: 1,
+  påVent: 1,
 };
 
 const meta = preview.meta({
@@ -32,20 +28,14 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   args: {
-    tall: saksbehandlerTall,
+    tall,
   },
 });
 
 export const Lukket = meta.story({
   args: {
-    tall: saksbehandlerTall,
+    tall,
     startÅpen: false,
-  },
-});
-
-export const SomBeslutter = meta.story({
-  args: {
-    tall: beslutterTall,
   },
 });
 
@@ -56,6 +46,8 @@ export const IngenAktivitet = meta.story({
       ferdigbehandletMedTotrinn: 0,
       venterPåBeslutter: 0,
       returnertFraBeslutter: 0,
+      besluttet: 0,
+      returnertSomBeslutter: 0,
       påVent: 0,
     },
   },
@@ -70,6 +62,6 @@ export const IHoyreKolonne = meta.story({
     ),
   ],
   args: {
-    tall: beslutterTall,
+    tall,
   },
 });

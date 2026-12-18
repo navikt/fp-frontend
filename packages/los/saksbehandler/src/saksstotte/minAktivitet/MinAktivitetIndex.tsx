@@ -10,19 +10,5 @@ export const MinAktivitetIndex = () => {
     return null;
   }
 
-  const erBeslutter = data.besluttet > 0 || data.returnertSomBeslutter > 0;
-
-  return (
-    <MinAktivitet
-      tall={{
-        ferdigbehandletUtenTotrinn: data.ferdigbehandletUtenTotrinn,
-        ferdigbehandletMedTotrinn: data.ferdigbehandletMedTotrinn,
-        påVent: data.påVent,
-        venterPåBeslutter: data.venterPåBeslutter,
-        returnertFraBeslutter: data.returnertFraBeslutter,
-        besluttet: erBeslutter ? data.besluttet : undefined,
-        returnertSomBeslutter: erBeslutter ? data.returnertSomBeslutter : undefined,
-      }}
-    />
-  );
+  return <MinAktivitet tall={data} />;
 };

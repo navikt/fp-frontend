@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 
 import * as stories from './MinAktivitet.stories';
 
-const { Default, Lukket, SomBeslutter } = stories;
+const { Default, IngenAktivitet, Lukket } = stories;
 
 const verdiFor = (navn: string) => screen.getByText(navn).closest('div')?.querySelector('dd')?.textContent;
 
@@ -15,14 +15,14 @@ describe('MinAktivitet', () => {
     expect(verdiFor('Satt på vent')).toBe('1');
     expect(verdiFor('Venter på beslutter')).toBe('2');
     expect(verdiFor('Retur fra beslutter')).toBe('1');
-    expect(screen.queryByText('Besluttet')).not.toBeInTheDocument();
-    expect(screen.queryByText('Retur som beslutter')).not.toBeInTheDocument();
-  });
-
-  it('skal vise beslutterrader når saksbehandler også er beslutter', () => {
-    render(<SomBeslutter.Component />);
     expect(verdiFor('Besluttet')).toBe('4');
     expect(verdiFor('Retur som beslutter')).toBe('1');
+  });
+
+  it('skal vise beslutterrader også når det ikke er beslutteraktivitet', () => {
+    render(<IngenAktivitet.Component />);
+    expect(verdiFor('Besluttet')).toBe('0');
+    expect(verdiFor('Retur som beslutter')).toBe('0');
   });
 
   it('skal vise fordeling på totrinn når ferdigbehandlet ekspanderes', async () => {

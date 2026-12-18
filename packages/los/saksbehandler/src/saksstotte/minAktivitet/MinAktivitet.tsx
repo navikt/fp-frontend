@@ -13,9 +13,8 @@ export type MinAktivitetTall = {
   ferdigbehandletMedTotrinn: number;
   venterPåBeslutter: number;
   returnertFraBeslutter: number;
-  /** Kun satt når saksbehandler også har beslutterrolle */
-  besluttet?: number;
-  returnertSomBeslutter?: number;
+  besluttet: number;
+  returnertSomBeslutter: number;
   påVent: number;
 };
 
@@ -90,10 +89,8 @@ export const MinAktivitet = ({ tall, startÅpen = false }: Props) => {
           detalj
           skjult={!visDetaljer}
         />
-        {tall.besluttet !== undefined && <Rad id="MinAktivitet.Besluttet" verdi={tall.besluttet} />}
-        {tall.returnertSomBeslutter !== undefined && (
-          <Rad id="MinAktivitet.ReturnertSomBeslutter" verdi={tall.returnertSomBeslutter} />
-        )}
+        <Rad id="MinAktivitet.Besluttet" verdi={tall.besluttet} />
+        <Rad id="MinAktivitet.ReturnertSomBeslutter" verdi={tall.returnertSomBeslutter} />
         <Rad id="MinAktivitet.PåVent" verdi={tall.påVent} />
         <Rad id="MinAktivitet.VenterPåBeslutter" verdi={tall.venterPåBeslutter} />
         <Rad id="MinAktivitet.ReturnertFraBeslutter" verdi={tall.returnertFraBeslutter} />
