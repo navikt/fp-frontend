@@ -4,6 +4,7 @@
   "ApprovalField.Godkjent": "Godkjent",
   "ApprovalField.Vurder": "Vurder på nytt",
 
+  "GodkjenningPanel.Aksjonspunkt": "Aksjonspunkt {kode}",
   "AksjonspunktGodkjenningArsakPanel.Begrunnelse": "Begrunnelse",
   "AksjonspunktGodkjenningArsakPanel.Arsak": "Årsak til retur",
   "AksjonspunktGodkjenningArsakPanel.Forklaring": "Feil, mangler og/eller behov for ytterligere begrunnelse knyttet til:",

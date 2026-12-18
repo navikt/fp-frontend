@@ -1,9 +1,8 @@
-import React, { type ReactNode } from 'react';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import { type Location, NavLink } from 'react-router';
 
 import { CheckmarkIcon, XMarkOctagonIcon } from '@navikt/aksel-icons';
-import { BodyShort, HStack, Link } from '@navikt/ds-react';
+import { BodyLong, BodyShort, HStack, Link, VStack } from '@navikt/ds-react';
 import { BTag, decodeHtmlEntity } from '@navikt/ft-utils';
 
 import type {
@@ -18,8 +17,6 @@ import type {
 
 import { getAksjonspunkttekst } from './aksjonspunktTekster/aksjonspunktTekstUtleder';
 
-import styles from './totrinnskontrollSaksbehandlerPanel.module.css';
-
 const VurderPåNyttPunkter = ({
   vurderPaNyttArsaker,
   vurderArsaker,
@@ -27,11 +24,11 @@ const VurderPåNyttPunkter = ({
   vurderPaNyttArsaker: VurderÅrsak[];
   vurderArsaker: KodeverkMedNavn<'VurderÅrsak'>[] | KodeverkMedNavnTilbakekreving<'VurderÅrsak'>[];
 }) => (
-  <div className={styles['approvalItem']}>
+  <div>
     {vurderPaNyttArsaker.map(item => (
-      <HStack gap="space-8" key={item}>
-        <XMarkOctagonIcon className={styles['xmark']} />
-        <div>{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</div>
+      <HStack gap="space-8" align="center" key={item}>
+        <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" aria-hidden />
+        <BodyShort as="span">{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</BodyShort>
       </HStack>
     ))}
   </div>
@@ -59,73 +56,72 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
   faktaOmBeregningTilfeller,
   lagLenke,
 }: Props) => {
-  const intl = useIntl();
   return (
-    <>
-      <div className={styles['resultatFraGodkjenningTextContainer']}>
+    <VStack gap="space-24">
+      <BodyShort>
         <FormattedMessage id="ToTrinnsForm.LøstAksjonspunkt" values={{ b: BTag }} />
-      </div>
+      </BodyShort>
+
       {totrinnskontrollSkjermlenkeContext.map(context => {
         const aksjonspunkter = context.totrinnskontrollAksjonspunkter;
         const skjermlenkeTypeKodeverk = skjemalenkeTyper.find(
           skjemalenkeType => skjemalenkeType.kode === context.skjermlenkeType,
         );
 
-        if (aksjonspunkter.length > 0) {
-          const lenke = lagLenke(context.skjermlenkeType);
-          return (
-            <React.Fragment key={context.skjermlenkeType}>
-              {lenke && skjermlenkeTypeKodeverk && (
-                <Link as={NavLink} to={lenke} onClick={() => scroll(0, 0)}>
-                  {skjermlenkeTypeKodeverk.navn}
-                </Link>
-              )}
-              {aksjonspunkter.map(aksjonspunkt => {
-                const aksjonspunktTexts = getAksjonspunkttekst(
-                  behandling.status,
-                  faktaOmBeregningTilfeller,
-                  erTilbakekreving,
-                  aksjonspunkt,
-                  behandling.behandlingsresultat,
-                );
-
-                return (
-                  <div key={aksjonspunkt.aksjonspunktKode} className={styles['approvalItemContainer']}>
-                    {aksjonspunktTexts.map((formattedMessage: ReactNode, index: number) => (
-                      <div
-                        key={aksjonspunkt.aksjonspunktKode.concat('_'.concat(index.toString()))}
-                        className={styles['aksjonspunktTextContainer']}
-                      >
-                        <BodyShort size="small">{formattedMessage}</BodyShort>
-                      </div>
-                    ))}
-                    <div className={styles['approvalItem']}>
-                      {aksjonspunkt.totrinnskontrollGodkjent ? (
-                        <HStack gap="space-8">
-                          <CheckmarkIcon
-                            title={intl.formatMessage({ id: 'ToTrinnsForm.Godkjent' })}
-                            className={styles['checkmarkIcon']}
-                          />
-                          <FormattedMessage id="ToTrinnsForm.Godkjent" />
-                        </HStack>
-                      ) : (
-                        <VurderPåNyttPunkter
-                          vurderPaNyttArsaker={aksjonspunkt.vurderPaNyttArsaker}
-                          vurderArsaker={vurderArsaker}
-                        />
-                      )}
-                    </div>
-                    <pre className={styles['approvalItem']}>
-                      {decodeHtmlEntity(aksjonspunkt.besluttersBegrunnelse ?? undefined)}
-                    </pre>
-                  </div>
-                );
-              })}
-            </React.Fragment>
-          );
+        if (aksjonspunkter.length === 0) {
+          return null;
         }
-        return null;
+        const lenke = lagLenke(context.skjermlenkeType);
+        return (
+          <VStack key={context.skjermlenkeType} gap="space-16">
+            {lenke && skjermlenkeTypeKodeverk && (
+              <Link as={NavLink} to={lenke} onClick={() => scroll(0, 0)}>
+                {skjermlenkeTypeKodeverk.navn}
+              </Link>
+            )}
+
+            {aksjonspunkter.map(aksjonspunkt => {
+              const aksjonspunktTexts = getAksjonspunkttekst(
+                behandling.status,
+                faktaOmBeregningTilfeller,
+                erTilbakekreving,
+                aksjonspunkt,
+                behandling.behandlingsresultat,
+              );
+
+              return (
+                <VStack gap="space-8" key={aksjonspunkt.aksjonspunktKode}>
+                  {aksjonspunktTexts.map((formattedMessage, index) => (
+                    <div key={aksjonspunkt.aksjonspunktKode.concat('_'.concat(index.toString()))}>
+                      <BodyShort size="small">{formattedMessage}</BodyShort>
+                    </div>
+                  ))}
+
+                  {aksjonspunkt.totrinnskontrollGodkjent ? (
+                    <HStack gap="space-8" align="center">
+                      <CheckmarkIcon color="var(--ax-success-600)" fontSize="2rem" aria-hidden />
+                      <BodyShort as="span">
+                        <FormattedMessage id="ToTrinnsForm.Godkjent" />
+                      </BodyShort>
+                    </HStack>
+                  ) : (
+                    <VurderPåNyttPunkter
+                      vurderPaNyttArsaker={aksjonspunkt.vurderPaNyttArsaker}
+                      vurderArsaker={vurderArsaker}
+                    />
+                  )}
+
+                  {aksjonspunkt.besluttersBegrunnelse && (
+                    <BodyLong className="whitespace-pre-wrap">
+                      {decodeHtmlEntity(aksjonspunkt.besluttersBegrunnelse)}
+                    </BodyLong>
+                  )}
+                </VStack>
+              );
+            })}
+          </VStack>
+        );
       })}
-    </>
+    </VStack>
   );
 };
