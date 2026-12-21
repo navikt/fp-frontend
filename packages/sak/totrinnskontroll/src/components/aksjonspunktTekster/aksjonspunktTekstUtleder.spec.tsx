@@ -1,21 +1,20 @@
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
+import { alleKodeverk } from '@navikt/fp-storybook-utils';
 import type {
   Behandlingsresultat,
   BehandlingStatus,
-  FaktaOmBeregningTilfelle,
-  KodeverkMedNavn,
   TotrinnskontrollAksjonspunkt,
   UttakPeriodeEndring,
 } from '@navikt/fp-types';
 
+import { totrinnskontrollaksjonspunktTextCodes } from '../../totrinnskontrollaksjonspunktTextCodes';
 import { getAksjonspunkttekst } from './aksjonspunktTekstUtleder';
-
-const behandlingStatusFVED = 'FVED' satisfies BehandlingStatus;
+import { OpptjeningTotrinnText } from './OpptjeningTotrinnText';
 
 const erTilbakekreving = false;
 
 const behandlingStatus = 'OPPRE' satisfies BehandlingStatus;
-const faktaOmBeregningTilfeller = {} as KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
+const faktaOmBeregningTilfeller = alleKodeverk.FaktaOmBeregningTilfelle;
 
 const defaultAksjonspunkt = {
   aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER,
@@ -28,427 +27,218 @@ const defaultAksjonspunkt = {
 } satisfies TotrinnskontrollAksjonspunkt;
 
 describe('aksjonspunktTekstUtleder', () => {
-  it.each(['FVED', 'UTRED'] satisfies BehandlingStatus[])(
-    'skal vise korrekt tekst for aksjonspunkt 6020 med behandlingsstatus %s',
-    status => {
-      const aksjonspunkt = {
-        ...defaultAksjonspunkt,
-        aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_REFUSJON,
-      } satisfies TotrinnskontrollAksjonspunkt;
+  describe('Tekstoppslag', () => {
+    it.each(Object.entries(totrinnskontrollaksjonspunktTextCodes))(
+      'skal bruke oppslagsverkets tekst-ID for aksjonspunkt %s',
+      (aksjonspunktKode, tekstId) => {
+        const aksjonspunkt = { ...defaultAksjonspunkt, aksjonspunktKode };
 
-      const message = getAksjonspunkttekst(status, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+        const meldinger = getAksjonspunkttekst(
+          behandlingStatus,
+          faktaOmBeregningTilfeller,
+          erTilbakekreving,
+          aksjonspunkt,
+        );
 
-      expect(message).toHaveLength(1);
-      expect(message[0]!.props.id).toEqual('ToTrinnsForm.Refusjon.OverstyrtRefusjonskrav');
-    },
-  );
-
-  it('skal vise korrekt tekst for aksjonspunkt 7002', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.AUTO_VENT_PÅ_FØDSELREGISTRERING,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Fødsel.VurderSokersRelasjon');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5001', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.SJEKK_TERMINBEKREFTELSE,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Fødsel.SjekkTerminbekreftelse');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5027', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Fødsel.SjekkManglendeFødsel');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 6003', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_FØDSELSVILKÅRET,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Fødsel.VilkarOverstyrt');
-  });
-
-  it('skal vise korrekt tekst for aksjonspunkt 5031', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.AVKLAR_OM_SØKER_HAR_MOTTATT_STØTTE,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.VurderTidligereUtbetaling');
-  });
-
-  it('skal vise korrekt tekst for aksjonspunkt 5038', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.FASTSETT_BEREGNINGSGRUNNLAG_ARBEIDSTAKER_FRILANS,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Beregning.InntektFastsatt');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5047', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.FASTSETT_BEREGNINGSGRUNNLAG_TIDSBEGRENSET_ARBEIDSFORHOLD,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Beregning.InntektFastsatt');
-  });
-
-  it('skal vise korrekt tekst for aksjonspunkt 5007', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.MANUELL_VURDERING_AV_SØKNADSFRISTVILKÅRET,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Soknadsfrist.ManueltVurdert');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5043', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.MANUELL_VURDERING_AV_SØKNADSFRIST,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Soknadsfrist.ManueltVurdert');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 6006', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_SØKNADSFRISTVILKÅRET,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Soknadsfrist.VilkarOverstyrt');
-  });
-
-  it('skal vise korrekt tekst for aksjonspunkt 5021', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.UTGÅTT_5021,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Medlemskap.VurderGyldigMedlemskap');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5019', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.UTGÅTT_5019,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Medlemskap.AvklarLovligOpphold');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5020', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.UTGÅTT_5020,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Medlemskap.VurderSokerBosatt');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5023', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.UTGÅTT_5023,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Medlemskap.AvklarOppholdsrett');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 6005', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_MEDLEMSKAPSVILKÅRET,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Medlemskap.VilkarOverstyrt');
-  });
-
-  it('skal vise korrekt tekst for aksjonspunkt 5039 varig endring', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.VURDER_VARIG_ENDRET_ELLER_NYOPPSTARTET_NÆRING_SELVSTENDIG_NÆRINGSDRIVENDE,
-      beregningDto: {
-        fastsattVarigEndringNæring: true,
+        expect(meldinger.map(melding => melding.props.id)).toEqual([tekstId]);
       },
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Beregning.VarigEndring');
+    );
   });
-  it('skal vise korrekt tekst for aksjonspunkt 5039 ikkje varig endring', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.VURDER_VARIG_ENDRET_ELLER_NYOPPSTARTET_NÆRING_SELVSTENDIG_NÆRINGSDRIVENDE,
 
-      beregningDto: {
-        fastsattVarigEndringNæring: false,
+  describe('Uttak', () => {
+    describe('Endringer i uttaksperioder', () => {
+      it.each([
+        [AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER, 'SLETTET', 'ToTrinnsForm.AvklarUttak.PeriodeSlettet'],
+        [AksjonspunktKode.FASTSETT_UTTAKPERIODER, 'SLETTET', 'ToTrinnsForm.AvklarUttak.PeriodeSlettet'],
+        [AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER, 'LAGT_TIL', 'ToTrinnsForm.AvklarUttak.PeriodeLagtTil'],
+        [AksjonspunktKode.FASTSETT_UTTAKPERIODER, 'LAGT_TIL', 'ToTrinnsForm.AvklarUttak.PeriodeLagtTil'],
+        [AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER, 'ENDRET', 'ToTrinnsForm.EndreUttak.PeriodeEndret'],
+        [AksjonspunktKode.FASTSETT_UTTAKPERIODER, 'ENDRET', 'ToTrinnsForm.ManueltFastsattUttak.PeriodeEndret'],
+        [
+          AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT,
+          'ENDRET',
+          'ToTrinnsForm.ManueltFastsattUttak.PeriodeEndret',
+        ],
+        [AksjonspunktKode.KONTROLLER_OPPLYSNINGER_OM_DØD, 'ENDRET', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        [
+          AksjonspunktKode.KONTROLLER_REALITETSBEHANDLING_ELLER_KLAGE,
+          'ENDRET',
+          'ToTrinnsForm.AvklarUttak.PeriodeEndret',
+        ],
+        [AksjonspunktKode.KONTROLLER_OPPLYSNINGER_OM_SØKNADSFRIST, 'ENDRET', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        [AksjonspunktKode.UTGÅTT_5067, 'ENDRET', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        [AksjonspunktKode.UTGÅTT_5069, 'ENDRET', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        [AksjonspunktKode.UTGÅTT_5075, 'ENDRET', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        [AksjonspunktKode.UTGÅTT_5078, 'ENDRET', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        [AksjonspunktKode.UTGÅTT_5079, 'ENDRET', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+      ] satisfies [string, UttakPeriodeEndring['typeEndring'], string][])(
+        'skal vise korrekt tekst for aksjonspunkt %s når perioden er %s',
+        (aksjonspunktKode, typeEndring, forventetId) => {
+          const aksjonspunkt = {
+            ...defaultAksjonspunkt,
+            aksjonspunktKode,
+            uttakPerioder: [{ fom: '2024-05-01', tom: '2025-01-20', typeEndring }],
+          } satisfies TotrinnskontrollAksjonspunkt;
+
+          const message = getAksjonspunkttekst(
+            behandlingStatus,
+            faktaOmBeregningTilfeller,
+            erTilbakekreving,
+            aksjonspunkt,
+          );
+          expect(message.map(melding => melding.props.id)).toEqual([forventetId]);
+        },
+      );
+    });
+
+    describe('Fakta om uttak', () => {
+      const endretPeriode = {
+        fom: '2024-05-01',
+        tom: '2025-01-20',
+        typeEndring: 'ENDRET',
+      } satisfies UttakPeriodeEndring;
+
+      it.each([
+        [AksjonspunktKode.FAKTA_UTTAK_GRADERING_UKJENT_AKTIVITET, true, ['ToTrinnsForm.AvklarUttak.PeriodeEndret']],
+        [AksjonspunktKode.FAKTA_UTTAK_INGEN_PERIODER, true, ['ToTrinnsForm.AvklarUttak.PeriodeEndret']],
+        [
+          AksjonspunktKode.FAKTA_UTTAK_MANUELT_SATT_STARTDATO_ULIK_SØKNAD_STARTDATO,
+          true,
+          ['ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        ],
+        [
+          AksjonspunktKode.FAKTA_UTTAK_GRADERING_AKTIVITET_UTEN_BEREGNINGSGRUNNLAG,
+          true,
+          ['ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        ],
+        [
+          AksjonspunktKode.OVERSTYRING_FAKTA_UTTAK,
+          true,
+          ['ToTrinnsForm.AvklarUttak.EndretAvSaksbehandler', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
+        ],
+        [AksjonspunktKode.OVERSTYRING_FAKTA_UTTAK, false, ['ToTrinnsForm.AvklarUttak.EndretAvSaksbehandler']],
+      ] satisfies [string, boolean, string[]][])(
+        'skal vise korrekte tekster for aksjonspunkt %s (har endret periode: %s)',
+        (aksjonspunktKode, harEndretPeriode, forventedeIder) => {
+          const aksjonspunkt = {
+            ...defaultAksjonspunkt,
+            aksjonspunktKode,
+            uttakPerioder: harEndretPeriode ? [endretPeriode] : [],
+          } satisfies TotrinnskontrollAksjonspunkt;
+
+          const message = getAksjonspunkttekst(
+            behandlingStatus,
+            faktaOmBeregningTilfeller,
+            erTilbakekreving,
+            aksjonspunkt,
+          );
+          expect(message.map(melding => melding.props.id)).toEqual(forventedeIder);
+        },
+      );
+    });
+  });
+
+  describe('Klage', () => {
+    it.each([
+      ['KLAGE_MEDHOLD', 'ToTrinnsForm.Klage.OmgjortTilGunst'],
+      ['KLAGE_DELVIS_MEDHOLD', 'ToTrinnsForm.Klage.DelvisOmgjortTilGunst'],
+      ['KLAGE_OMGJORT_UGUNST', 'ToTrinnsForm.Klage.OmgjortTilUgunst'],
+      ['KLAGE_YTELSESVEDTAK_OPPHEVET', 'ToTrinnsForm.Klage.OppheveYtelsesVedtak'],
+      ['KLAGE_AVVIST', 'ToTrinnsForm.Klage.Avvist'],
+      ['KLAGE_YTELSESVEDTAK_STADFESTET', 'ToTrinnsForm.Klage.StadfesteYtelsesVedtak'],
+      ['HJEMSENDE_UTEN_OPPHEVE', 'ToTrinnsForm.Klage.HjemsendUtenOpphev'],
+    ] satisfies [Behandlingsresultat['type'], string][])(
+      'skal vise korrekt tekst for manuell klagevurdering (5035) med resultat %s',
+      (type, forventetId) => {
+        expect(finnTekstIderForKlage(AksjonspunktKode.MANUELL_VURDERING_AV_KLAGE_NFP, type)).toEqual([forventetId]);
       },
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Beregning.IkkeVarigEndring');
-  });
+    );
 
-  it('skal vise korrekt tekst for aksjonspunkt 6008 slettet', () => {
-    const uttakPeriode = {
-      fom: '2024-05-01',
-      tom: '2025-01-20',
-      typeEndring: 'SLETTET',
-    } satisfies UttakPeriodeEndring;
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER,
-      beregningDto: { fastsattVarigEndringNæring: false, faktaOmBeregningTilfeller: [] },
-      uttakPerioder: [uttakPeriode],
-    } satisfies TotrinnskontrollAksjonspunkt;
+    it('skal vise avvisningstekst ved vurdering av formkrav (5082)', () => {
+      expect(finnTekstIderForKlage(AksjonspunktKode.VURDERING_AV_FORMKRAV_KLAGE_NFP, 'KLAGE_AVVIST')).toEqual([
+        'ToTrinnsForm.Klage.Avvist',
+      ]);
+    });
 
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.AvklarUttak.PeriodeSlettet');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5071 slettet', () => {
-    const uttakPeriode = {
-      fom: '2024-05-01',
-      tom: '2025-01-20',
-      typeEndring: 'SLETTET',
-    } satisfies UttakPeriodeEndring;
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.FASTSETT_UTTAKPERIODER,
-      uttakPerioder: [uttakPeriode],
-    } satisfies TotrinnskontrollAksjonspunkt;
-
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.AvklarUttak.PeriodeSlettet');
-  });
-
-  it('skal vise korrekt tekst for aksjonspunkt 6008 lagt til', () => {
-    const uttakPeriode = {
-      fom: '2024-05-01',
-      tom: '2025-01-20',
-      typeEndring: 'LAGT_TIL',
-    } satisfies UttakPeriodeEndring;
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER,
-
-      beregningDto: {
-        fastsattVarigEndringNæring: false,
-      },
-      uttakPerioder: [uttakPeriode],
-    } satisfies TotrinnskontrollAksjonspunkt;
-
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.AvklarUttak.PeriodeLagtTil');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5071 lagt til', () => {
-    const uttakPeriode = {
-      fom: '2024-05-01',
-      tom: '2025-01-20',
-      typeEndring: 'LAGT_TIL',
-    } satisfies UttakPeriodeEndring;
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.FASTSETT_UTTAKPERIODER,
-
-      beregningDto: {
-        fastsattVarigEndringNæring: false,
-      },
-      uttakPerioder: [uttakPeriode],
-    } satisfies TotrinnskontrollAksjonspunkt;
-
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.AvklarUttak.PeriodeLagtTil');
-  });
-
-  it('skal vise korrekt tekst for aksjonspunkt 6008 endret', () => {
-    const uttakPeriode = {
-      fom: '2024-05-01',
-      tom: '2025-01-20',
-      typeEndring: 'ENDRET',
-    } satisfies UttakPeriodeEndring;
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER,
-
-      beregningDto: {
-        fastsattVarigEndringNæring: false,
-      },
-      uttakPerioder: [uttakPeriode],
-    } satisfies TotrinnskontrollAksjonspunkt;
-
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.EndreUttak.PeriodeEndret');
-  });
-  it('skal vise innledende tekst og endret periode for aksjonspunkt 6065', () => {
-    const uttakPeriode = {
-      fom: '2024-05-01',
-      tom: '2025-01-20',
-      typeEndring: 'ENDRET',
-    } satisfies UttakPeriodeEndring;
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.OVERSTYRING_FAKTA_UTTAK,
-      uttakPerioder: [uttakPeriode],
-    } satisfies TotrinnskontrollAksjonspunkt;
-
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.AvklarUttak.EndretAvSaksbehandler');
-    expect(message[1]!.props.id).toEqual('ToTrinnsForm.AvklarUttak.PeriodeEndret');
-  });
-  it('skal vise innledende tekst uten perioder for aksjonspunkt 6065', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.OVERSTYRING_FAKTA_UTTAK,
-      uttakPerioder: [],
-    } satisfies TotrinnskontrollAksjonspunkt;
-
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message).toHaveLength(1);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.AvklarUttak.EndretAvSaksbehandler');
-  });
-  it('skal vise korrekt tekst for aksjonspunkt 5071 endret', () => {
-    const uttakPeriode = {
-      fom: '2024-05-01',
-      tom: '2025-01-20',
-      typeEndring: 'ENDRET',
-    } satisfies UttakPeriodeEndring;
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.FASTSETT_UTTAKPERIODER,
-
-      beregningDto: {
-        fastsattVarigEndringNæring: false,
-      },
-      uttakPerioder: [uttakPeriode],
-    } satisfies TotrinnskontrollAksjonspunkt;
-
-    const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.ManueltFastsattUttak.PeriodeEndret');
-  });
-
-  // Klage
-  // Klage medhold
-  it('skal vise korrekt tekst for aksjonspunkt 5035 medhold', () => {
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.MANUELL_VURDERING_AV_KLAGE_NFP,
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const behandlingsresultat = {
-      id: 1,
-      type: 'KLAGE_MEDHOLD',
-      vedtaksbrevStatus: 'INGEN_VEDTAKSBREV_KLAGEBEHANDLING',
-    } satisfies Behandlingsresultat;
-    const message = getAksjonspunkttekst(behandlingStatusFVED, [], false, aksjonspunkt, behandlingsresultat);
-    expect(message[0]!.props.id).toEqual('ToTrinnsForm.Klage.OmgjortTilGunst');
-  });
-  // Klage avslag
-  type KlageAvslagTestCase = {
-    beskrivelse: string;
-    type: Behandlingsresultat['type'];
-    faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
-    forventetId: string;
-  };
-  it.each([
-    {
-      beskrivelse: 'ytelsesvedtak opphevet',
-      type: 'KLAGE_YTELSESVEDTAK_OPPHEVET',
-      faktaOmBeregningTilfeller,
-      forventetId: 'ToTrinnsForm.Klage.OppheveYtelsesVedtak',
-    },
-    {
-      beskrivelse: 'klage avvist',
-      type: 'KLAGE_AVVIST',
-      faktaOmBeregningTilfeller: [],
-      forventetId: 'ToTrinnsForm.Klage.Avvist',
-    },
-    {
-      beskrivelse: 'ikke fastsatt',
-      type: 'KLAGE_YTELSESVEDTAK_STADFESTET',
-      faktaOmBeregningTilfeller: [],
-      forventetId: 'ToTrinnsForm.Klage.StadfesteYtelsesVedtak',
-    },
-  ] satisfies KlageAvslagTestCase[])(
-    'skal vise korrekt tekst for aksjonspunkt 5035 avslag $beskrivelse',
-    ({ type, faktaOmBeregningTilfeller: tilfeller, forventetId }) => {
+    const finnTekstIderForKlage = (aksjonspunktKode: string, type: Behandlingsresultat['type']) => {
       const behandlingsresultat = {
         id: 1,
         type,
         vedtaksbrevStatus: 'INGEN_VEDTAKSBREV_KLAGEBEHANDLING',
       } satisfies Behandlingsresultat;
+      const aksjonspunkt = { ...defaultAksjonspunkt, aksjonspunktKode };
+
+      return getAksjonspunkttekst('FVED', [], erTilbakekreving, aksjonspunkt, behandlingsresultat).map(
+        melding => melding.props.id,
+      );
+    };
+  });
+
+  describe('Opptjening', () => {
+    it('skal vise opptjeningsaktiviteten for aksjonspunkt 5051', () => {
+      const aktivitet = { aktivitetType: 'Arbeid', erEndring: false, godkjent: true };
       const aksjonspunkt = {
         ...defaultAksjonspunkt,
-        aksjonspunktKode: AksjonspunktKode.MANUELL_VURDERING_AV_KLAGE_NFP,
+        aksjonspunktKode: AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING,
+        opptjeningAktiviteter: [aktivitet],
       } satisfies TotrinnskontrollAksjonspunkt;
-      const message = getAksjonspunkttekst(behandlingStatusFVED, tilfeller, false, aksjonspunkt, behandlingsresultat);
-      expect(message[0]!.props.id).toEqual(forventetId);
-    },
-  );
 
-  it('skal vise korrekt tekst for aksjonspunkt 5058 vurder tidsbegrenset', () => {
-    const beregningTilfeller = [
-      {
-        kode: 'VURDER_TIDSBEGRENSET_ARBEIDSFORHOLD',
-        navn: 'Vurder tidsbegrenset arbeidsforhold',
-      },
-    ] satisfies KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.VURDER_FAKTA_FOR_ATFL_SN,
-      beregningDto: {
-        faktaOmBeregningTilfeller: ['VURDER_TIDSBEGRENSET_ARBEIDSFORHOLD'],
-        fastsattVarigEndringNæring: false,
-      },
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, beregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!).toEqual(
-      <span key="Vurder tidsbegrenset arbeidsforhold">Vurder tidsbegrenset arbeidsforhold</span>,
-    );
+      const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+      expect(message).toEqual([<OpptjeningTotrinnText key="Arbeid" aktivitet={aktivitet} />]);
+    });
   });
-  it('skal vise korrekt tekst for aksjonspunkt 5058 ATFL i samme org', () => {
-    const beregningTilfeller = [
-      {
-        kode: 'VURDER_AT_OG_FL_I_SAMME_ORGANISASJON',
-        navn: 'Vurder at og fl',
-      },
-    ] satisfies KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.VURDER_FAKTA_FOR_ATFL_SN,
-      beregningDto: {
-        faktaOmBeregningTilfeller: ['VURDER_AT_OG_FL_I_SAMME_ORGANISASJON'],
-        fastsattVarigEndringNæring: false,
-      },
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, beregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!).toEqual(<span key="Vurder at og fl">Vurder at og fl</span>);
-  });
-  it('skal vise korrekte tekster for kombinasjon av aksjonspunkt 5058', () => {
-    const beregningTilfeller = [
-      {
-        kode: 'VURDER_BESTEBEREGNING' satisfies FaktaOmBeregningTilfelle,
-        navn: 'Vurder besteberegning',
-      },
-      {
-        kode: 'VURDER_TIDSBEGRENSET_ARBEIDSFORHOLD' satisfies FaktaOmBeregningTilfelle,
-        navn: 'Vurder tidsbegrenset arbeidsforhold',
-      },
-    ] satisfies KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
 
-    const aksjonspunkt = {
-      ...defaultAksjonspunkt,
-      aksjonspunktKode: AksjonspunktKode.VURDER_FAKTA_FOR_ATFL_SN,
-      beregningDto: {
-        faktaOmBeregningTilfeller: ['VURDER_BESTEBEREGNING', 'VURDER_TIDSBEGRENSET_ARBEIDSFORHOLD'],
-        fastsattVarigEndringNæring: false,
+  describe('Beregning', () => {
+    it.each([
+      [true, 'ToTrinnsForm.Beregning.VarigEndring'],
+      [false, 'ToTrinnsForm.Beregning.IkkeVarigEndring'],
+    ])(
+      'skal vise korrekt tekst for aksjonspunkt 5039 når fastsattVarigEndringNæring er %s',
+      (fastsattVarigEndringNæring, forventetId) => {
+        const aksjonspunkt = {
+          ...defaultAksjonspunkt,
+          aksjonspunktKode: AksjonspunktKode.VURDER_VARIG_ENDRET_ELLER_NYOPPSTARTET_NÆRING_SELVSTENDIG_NÆRINGSDRIVENDE,
+          beregningDto: { fastsattVarigEndringNæring },
+        } satisfies TotrinnskontrollAksjonspunkt;
+
+        const message = getAksjonspunkttekst(
+          behandlingStatus,
+          faktaOmBeregningTilfeller,
+          erTilbakekreving,
+          aksjonspunkt,
+        );
+        expect(message[0]!.props.id).toEqual(forventetId);
       },
-    } satisfies TotrinnskontrollAksjonspunkt;
-    const message = getAksjonspunkttekst(behandlingStatus, beregningTilfeller, erTilbakekreving, aksjonspunkt);
-    expect(message[0]!).toEqual(<span key="Vurder besteberegning">Vurder besteberegning</span>);
-    expect(message[1]!).toEqual(
-      <span key="Vurder tidsbegrenset arbeidsforhold">Vurder tidsbegrenset arbeidsforhold</span>,
     );
+
+    it('skal vise korrekt tekst for aksjonspunkt 5058 ATFL i samme org', () => {
+      const aksjonspunkt = {
+        ...defaultAksjonspunkt,
+        aksjonspunktKode: AksjonspunktKode.VURDER_FAKTA_FOR_ATFL_SN,
+        beregningDto: {
+          faktaOmBeregningTilfeller: ['VURDER_AT_OG_FL_I_SAMME_ORGANISASJON'],
+          fastsattVarigEndringNæring: false,
+        },
+      } satisfies TotrinnskontrollAksjonspunkt;
+      const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+      const forventetTekst = 'Vurder om bruker er arbeidstaker og frilanser i samme organisasjon';
+      expect(message[0]!).toEqual(<span key={forventetTekst}>{forventetTekst}</span>);
+    });
+
+    it('skal vise korrekte tekster for kombinasjon av aksjonspunkt 5058', () => {
+      const aksjonspunkt = {
+        ...defaultAksjonspunkt,
+        aksjonspunktKode: AksjonspunktKode.VURDER_FAKTA_FOR_ATFL_SN,
+        beregningDto: {
+          faktaOmBeregningTilfeller: ['VURDER_BESTEBEREGNING', 'VURDER_TIDSBEGRENSET_ARBEIDSFORHOLD'],
+          fastsattVarigEndringNæring: false,
+        },
+      } satisfies TotrinnskontrollAksjonspunkt;
+      const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+      expect(message).toEqual([
+        <span key="Vurder om søker skal ha besteberegning">Vurder om søker skal ha besteberegning</span>,
+        <span key="Vurder tidsbegrenset arbeidsforhold">Vurder tidsbegrenset arbeidsforhold</span>,
+      ]);
+    });
   });
 });
