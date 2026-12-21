@@ -671,34 +671,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eslint-react/ast@npm:5.30.8":
-  version: 5.30.8
-  resolution: "@eslint-react/ast@npm:5.30.8"
+"@eslint-react/ast@npm:5.30.9":
+  version: 5.30.9
+  resolution: "@eslint-react/ast@npm:5.30.9"
   dependencies:
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
-    "@typescript-eslint/visitor-keys": "npm:^8.74.0"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
+    "@typescript-eslint/visitor-keys": "npm:^8.75.0"
   peerDependencies:
     eslint: "*"
     typescript: "*"
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/5538d15f4f0af50487ecac555b72c9f9f8e1a30e9aae45303f81fa2b19883ac50fbdc9d6067adca78ba93e8df202410eece2c474f774411d96613979a3408c7f
+  checksum: 10/eb396e17ed9647c24126e8d379e13dc3257cf0967430298960c2490192919660a9d65bf27878a167b2ae04422baf14009c132ee09bbad37f8c37ec8c0ae8a0bf
   languageName: node
   linkType: hard
 
-"@eslint-react/core@npm:5.30.8":
-  version: 5.30.8
-  resolution: "@eslint-react/core@npm:5.30.8"
+"@eslint-react/core@npm:5.30.9":
+  version: 5.30.9
+  resolution: "@eslint-react/core@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@eslint-react/jsx": "npm:5.30.8"
-    "@eslint-react/shared": "npm:5.30.8"
-    "@eslint-react/var": "npm:5.30.8"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@eslint-react/jsx": "npm:5.30.9"
+    "@eslint-react/shared": "npm:5.30.9"
+    "@eslint-react/var": "npm:5.30.9"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
     ts-pattern: "npm:^5.9.2"
   peerDependencies:
     eslint: "*"
@@ -706,76 +706,76 @@ __metadata:
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/f0ec856e1ec91f5079290179e38142c6ef28b2edfb623a64bfd307557dfa8c8d55b5b3552a6df86954c8f9cc756754bae8b1fa70cf52a7ca84833cee2ba747aa
+  checksum: 10/231b446b4eab958985239e7cc3e1b7c0a0dbc5dfbe9a76d47e25861a7bdbf74c1c90491e2445923b9ca186c20232816951f38ba75121e6774f9688309f2f857b
   languageName: node
   linkType: hard
 
-"@eslint-react/eslint-plugin@npm:5.30.8":
-  version: 5.30.8
-  resolution: "@eslint-react/eslint-plugin@npm:5.30.8"
+"@eslint-react/eslint-plugin@npm:5.30.9":
+  version: 5.30.9
+  resolution: "@eslint-react/eslint-plugin@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@eslint-react/shared": "npm:5.30.8"
-    "@typescript-eslint/scope-manager": "npm:^8.74.0"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
-    eslint-plugin-react-dom: "npm:5.30.8"
-    eslint-plugin-react-jsx: "npm:5.30.8"
-    eslint-plugin-react-naming-convention: "npm:5.30.8"
-    eslint-plugin-react-rsc: "npm:5.30.8"
-    eslint-plugin-react-web-api: "npm:5.30.8"
-    eslint-plugin-react-x: "npm:5.30.8"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@eslint-react/shared": "npm:5.30.9"
+    "@typescript-eslint/scope-manager": "npm:^8.75.0"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
+    eslint-plugin-react-dom: "npm:5.30.9"
+    eslint-plugin-react-jsx: "npm:5.30.9"
+    eslint-plugin-react-naming-convention: "npm:5.30.9"
+    eslint-plugin-react-rsc: "npm:5.30.9"
+    eslint-plugin-react-web-api: "npm:5.30.9"
+    eslint-plugin-react-x: "npm:5.30.9"
   peerDependencies:
     eslint: "*"
     typescript: "*"
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/10d2ce97904a973e5ef3b79302f6f7a7cef6e87578361fc9541acf8953f773178efc97c5f0e7ef73cfa06a255fff08d8aeabfb6dfb73cc198466d2f4d83bd125
+  checksum: 10/05e79b49e6de1edab0a0881e41810c754b8f07ca8e304e5dcf70b05de200adafd571ad23b36f711709dc208e5d305f6029b52b039e7a8d50b32f36ba927854c8
   languageName: node
   linkType: hard
 
-"@eslint-react/eslint@npm:5.30.8":
-  version: 5.30.8
-  resolution: "@eslint-react/eslint@npm:5.30.8"
+"@eslint-react/eslint@npm:5.30.9":
+  version: 5.30.9
+  resolution: "@eslint-react/eslint@npm:5.30.9"
   dependencies:
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
   peerDependencies:
     eslint: "*"
     typescript: "*"
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/85523563b1b46705f3f9b32c97e9119e9b98c2b62e96d8c268cf6dc17af34f1684570db4eeb8dd75b2c1f865c29ed3fe2e14fa39aa8eeced5039bd2b9ff02950
+  checksum: 10/0169957e1cd89a438efbc3a2cc4109477899fda95072070563b1e9530023ead6e7f50967e60dd33a71b068e0c8c3c05da22179a5c765359529ecdefc60cf0d21
   languageName: node
   linkType: hard
 
-"@eslint-react/jsx@npm:5.30.8":
-  version: 5.30.8
-  resolution: "@eslint-react/jsx@npm:5.30.8"
+"@eslint-react/jsx@npm:5.30.9":
+  version: 5.30.9
+  resolution: "@eslint-react/jsx@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
   peerDependencies:
     eslint: "*"
     typescript: "*"
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/bca893dcbaba52b6e3135bc63a99fe605593b44fe5506fdefca442ec1e95ce37ba8b30982204a0d3c452908cdad49dd15f3e5be99a5710077911af1b753278e3
+  checksum: 10/9df4b5aef50cdcfdbde9c9bd1137036833a233b51a26c6d231d382ac81b3a0d605f7899132ea0a5c313c23af3ed3c9ef0984d1744c65bf75fe192b155e7160ec
   languageName: node
   linkType: hard
 
-"@eslint-react/shared@npm:5.30.8":
-  version: 5.30.8
-  resolution: "@eslint-react/shared@npm:5.30.8"
+"@eslint-react/shared@npm:5.30.9":
+  version: 5.30.9
+  resolution: "@eslint-react/shared@npm:5.30.9"
   dependencies:
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@typescript-eslint/utils": "npm:^8.75.0"
     ts-pattern: "npm:^5.9.2"
     zod: "npm:^4.6.7"
   peerDependencies:
@@ -784,19 +784,19 @@ __metadata:
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/a3998aceac8a14d0599c211f7e6055772c403b36b648ffc4dedd3655f65f1e70131c49b1848520e9445107b484de5d0ca94713666b3f8ddabb386ea998df9234
+  checksum: 10/f717f59cdbe88a7210999fa0cb02e1a3bc21e3c3f78e52ca0b96ed28f4d65f03dcba0885dc80c065d59737b20a4ff3e38d382b24bf02ccbcac7411c4d256af0b
   languageName: node
   linkType: hard
 
-"@eslint-react/var@npm:5.30.8":
-  version: 5.30.8
-  resolution: "@eslint-react/var@npm:5.30.8"
+"@eslint-react/var@npm:5.30.9":
+  version: 5.30.9
+  resolution: "@eslint-react/var@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@typescript-eslint/scope-manager": "npm:^8.74.0"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@typescript-eslint/scope-manager": "npm:^8.75.0"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
     ts-pattern: "npm:^5.9.2"
   peerDependencies:
     eslint: "*"
@@ -804,7 +804,7 @@ __metadata:
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/772e467ec7d738e85704bac698975015f6ed57c1b9d7765b69c875aa4c8d54f00f96c1df413aa81d81e5b9c9951d9f1ac0ae2be1c737675f17c3fbe24157055c
+  checksum: 10/dca2c1ddc999add49c945c4ed7d073ab624c9d3b0603479d58af80a063d1a41ddfa4e64b6f3220d0cfe7423bd12b6ec4ffdacea3436d6c54c977ad09dfe4c1aa
   languageName: node
   linkType: hard
 
@@ -1258,6 +1258,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@isaacs/nonrecursive-glob-match@npm:^1.1.8":
+  version: 1.1.9
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.9"
+  checksum: 10/e1b9a02ee31c08e1ed8c2c0475d54ba86dff82f3039c6a75666f568210043c81772a43b1c6cb1872e167d79ba6c2f9158948ca2e1500e169bc800111d6fcd2f1
+  languageName: node
+  linkType: hard
+
 "@jridgewell/gen-mapping@npm:^0.3.12, @jridgewell/gen-mapping@npm:^0.3.5":
   version: 0.3.13
   resolution: "@jridgewell/gen-mapping@npm:0.3.13"
@@ -1500,22 +1507,22 @@ __metadata:
     "@navikt/fp-sak-infosider": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
-    "@tanstack/react-query": "npm:5.108.6"
-    "@tanstack/react-query-devtools": "npm:5.108.6"
+    "@storybook/react-vite": "npm:11.0.7"
+    "@tanstack/react-query": "npm:5.108.8"
+    "@tanstack/react-query-devtools": "npm:5.108.8"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
-    ky: "npm:2.2.0"
+    ky: "npm:2.3.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1545,27 +1552,27 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
-    "@tanstack/react-query": "npm:5.108.6"
+    "@storybook/react-vite": "npm:11.0.7"
+    "@tanstack/react-query": "npm:5.108.8"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
-    es-toolkit: "npm:1.53.2"
+    es-toolkit: "npm:1.54.0"
     eslint: "npm:10.16.0"
-    ky: "npm:2.2.0"
-    msw: "npm:3.0.9"
+    ky: "npm:2.3.0"
+    msw: "npm:3.0.11"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     tailwindcss: "npm:4.3.5"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1587,26 +1594,26 @@ __metadata:
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/css-tree": "npm:3.2.0"
     "@types/react": "npm:19.3.3"
     css-tree: "npm:3.2.1"
     dayjs: "npm:1.11.23"
     editorjs-html: "npm:4.0.5"
     editorjs-undo: "npm:2.0.28"
-    es-toolkit: "npm:1.53.2"
+    es-toolkit: "npm:1.54.0"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1615,18 +1622,18 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@navikt/fp-config-eslint@workspace:packages/config/eslint"
   dependencies:
-    "@eslint-react/eslint-plugin": "npm:5.30.8"
+    "@eslint-react/eslint-plugin": "npm:5.30.9"
     "@eslint/js": "npm:10.0.1"
     "@vitest/eslint-plugin": "npm:1.6.28"
     eslint: "npm:10.16.0"
-    eslint-config-prettier: "npm:10.1.9"
-    eslint-plugin-import-x: "npm:4.19.0"
+    eslint-config-prettier: "npm:10.2.0"
+    eslint-plugin-import-x: "npm:4.20.3"
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-plugin-simple-import-sort: "npm:14.0.0"
     eslint-plugin-unicorn: "npm:80.0.0"
     globals: "npm:17.15.0"
     typescript: "npm:6.0.3"
-    typescript-eslint: "npm:8.74.0"
+    typescript-eslint: "npm:8.76.0"
   peerDependencies:
     eslint: 10.x
   languageName: unknown
@@ -1637,7 +1644,7 @@ __metadata:
   resolution: "@navikt/fp-config-typescript@workspace:packages/config/typescript"
   dependencies:
     "@testing-library/jest-dom": "npm:8.0.0"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1646,15 +1653,15 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@navikt/fp-config-vite@workspace:packages/config/vite"
   dependencies:
-    "@storybook/react": "npm:11.0.3"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react": "npm:11.0.7"
+    "@storybook/react-vite": "npm:11.0.7"
     "@tailwindcss/vite": "npm:4.3.5"
     "@vitejs/plugin-react": "npm:6.3.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vite-plugin-compression2: "npm:2.5.4"
     vitest: "npm:5.1.2"
   languageName: unknown
@@ -1678,19 +1685,19 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1716,10 +1723,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -1727,10 +1734,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1750,19 +1757,19 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1786,10 +1793,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -1797,10 +1804,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1823,21 +1830,21 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
-    es-toolkit: "npm:1.53.2"
+    es-toolkit: "npm:1.54.0"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1863,10 +1870,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -1874,10 +1881,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1898,20 +1905,20 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1936,10 +1943,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -1947,9 +1954,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -1975,10 +1982,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -1986,10 +1993,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2013,10 +2020,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2024,9 +2031,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2051,7 +2058,7 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -2061,9 +2068,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2087,10 +2094,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2098,9 +2105,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2126,10 +2133,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2137,10 +2144,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2166,10 +2173,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2177,9 +2184,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2204,10 +2211,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2215,10 +2222,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2244,10 +2251,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2255,10 +2262,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2284,10 +2291,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2295,10 +2302,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2324,10 +2331,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2335,9 +2342,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2362,10 +2369,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2373,9 +2380,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2391,7 +2398,7 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -2400,9 +2407,9 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2506,29 +2513,29 @@ __metadata:
     "@navikt/ft-types": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/addon-a11y": "npm:11.0.3"
-    "@storybook/react": "npm:11.0.3"
-    "@storybook/react-vite": "npm:11.0.3"
-    "@tanstack/react-query": "npm:5.108.6"
+    "@storybook/addon-a11y": "npm:11.0.7"
+    "@storybook/react": "npm:11.0.7"
+    "@storybook/react-vite": "npm:11.0.7"
+    "@tanstack/react-query": "npm:5.108.8"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
-    ky: "npm:2.2.0"
-    msw: "npm:3.0.9"
+    ky: "npm:2.3.0"
+    msw: "npm:3.0.11"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
     react-responsive: "npm:10.0.1"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     tailwindcss: "npm:4.3.5"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2556,26 +2563,26 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
-    "@tanstack/react-query": "npm:5.108.6"
+    "@storybook/react-vite": "npm:11.0.7"
+    "@tanstack/react-query": "npm:5.108.8"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
-    ky: "npm:2.2.0"
-    msw: "npm:3.0.9"
+    ky: "npm:2.3.0"
+    msw: "npm:3.0.11"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     tailwindcss: "npm:4.3.5"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2622,25 +2629,25 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
-    "@tanstack/react-query": "npm:5.108.6"
+    "@storybook/react-vite": "npm:11.0.7"
+    "@tanstack/react-query": "npm:5.108.8"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     echarts: "npm:6.1.0"
     eslint: "npm:10.16.0"
-    ky: "npm:2.2.0"
-    msw: "npm:3.0.9"
+    ky: "npm:2.3.0"
+    msw: "npm:3.0.11"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2664,24 +2671,24 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
-    "@tanstack/react-query": "npm:5.108.6"
+    "@storybook/react-vite": "npm:11.0.7"
+    "@tanstack/react-query": "npm:5.108.8"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
-    ky: "npm:2.2.0"
-    msw: "npm:3.0.9"
+    ky: "npm:2.3.0"
+    msw: "npm:3.0.11"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2703,10 +2710,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2714,9 +2721,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2738,10 +2745,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2749,10 +2756,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2776,9 +2783,9 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2786,10 +2793,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2807,7 +2814,7 @@ __metadata:
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -2816,9 +2823,9 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2836,7 +2843,7 @@ __metadata:
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -2845,9 +2852,9 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2865,7 +2872,7 @@ __metadata:
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -2874,9 +2881,9 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2894,7 +2901,7 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -2903,10 +2910,10 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -2961,10 +2968,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -2972,10 +2979,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3002,10 +3009,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3013,9 +3020,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3040,10 +3047,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3051,10 +3058,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3078,10 +3085,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3089,10 +3096,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3117,10 +3124,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3128,10 +3135,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3152,19 +3159,19 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3190,10 +3197,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3201,10 +3208,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3231,10 +3238,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3242,9 +3249,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3270,10 +3277,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3281,9 +3288,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3305,19 +3312,19 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3344,10 +3351,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3355,10 +3362,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3382,10 +3389,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3393,9 +3400,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3419,10 +3426,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3430,10 +3437,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3458,10 +3465,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3469,10 +3476,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3496,10 +3503,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3507,9 +3514,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3533,10 +3540,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3544,9 +3551,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3570,10 +3577,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3581,9 +3588,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3605,7 +3612,7 @@ __metadata:
     "@navikt/ft-plattform-komponenter": "npm:15.0.3"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -3614,9 +3621,9 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3636,20 +3643,20 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3667,19 +3674,19 @@ __metadata:
     "@navikt/ft-plattform-komponenter": "npm:15.0.3"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3699,7 +3706,7 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -3708,9 +3715,9 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3730,8 +3737,8 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react": "npm:11.0.3"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react": "npm:11.0.7"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -3741,9 +3748,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
     react-responsive: "npm:10.0.1"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3763,7 +3770,7 @@ __metadata:
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -3772,10 +3779,10 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3790,7 +3797,7 @@ __metadata:
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -3799,10 +3806,10 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3826,11 +3833,11 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react": "npm:11.0.3"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react": "npm:11.0.7"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3838,10 +3845,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3858,19 +3865,19 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3891,10 +3898,10 @@ __metadata:
     "@navikt/ft-form-hooks": "npm:16.0.1"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3902,9 +3909,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3926,10 +3933,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3937,9 +3944,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3954,19 +3961,19 @@ __metadata:
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -3988,10 +3995,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -3999,10 +4006,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4020,19 +4027,19 @@ __metadata:
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4055,10 +4062,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -4066,9 +4073,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4088,10 +4095,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -4099,10 +4106,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4126,10 +4133,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -4137,9 +4144,9 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4161,10 +4168,10 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -4172,10 +4179,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4199,11 +4206,11 @@ __metadata:
     "@navikt/ft-form-validators": "npm:8.0.8"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react": "npm:11.0.3"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react": "npm:11.0.7"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
@@ -4211,10 +4218,10 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     react-intl: "npm:12.2.3"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4229,8 +4236,8 @@ __metadata:
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react": "npm:11.0.3"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react": "npm:11.0.7"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -4239,9 +4246,9 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4260,7 +4267,7 @@ __metadata:
     "@navikt/ft-plattform-komponenter": "npm:15.0.3"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -4269,10 +4276,10 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4287,17 +4294,17 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
-    "@storybook/react": "npm:11.0.3"
-    "@tanstack/react-query": "npm:5.108.6"
-    "@tanstack/react-query-devtools": "npm:5.108.6"
+    "@storybook/react": "npm:11.0.7"
+    "@tanstack/react-query": "npm:5.108.8"
+    "@tanstack/react-query-devtools": "npm:5.108.8"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    react-router: "npm:8.5.3"
-    storybook: "npm:11.0.3"
+    react-router: "npm:8.5.5"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft
@@ -4367,7 +4374,7 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4385,19 +4392,19 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
-    "@storybook/react-vite": "npm:11.0.3"
+    "@storybook/react-vite": "npm:11.0.7"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
-    "@testing-library/user-event": "npm:14.6.14"
+    "@testing-library/user-event": "npm:14.6.15"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.1"
+    vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -4920,9 +4927,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-android-arm-eabi@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-android-arm-eabi@npm:0.161.0"
+"@oxc-parser/binding-android-arm-eabi@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-android-arm-eabi@npm:0.162.0"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
@@ -4934,9 +4941,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-android-arm64@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-android-arm64@npm:0.161.0"
+"@oxc-parser/binding-android-arm64@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-android-arm64@npm:0.162.0"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
@@ -4948,9 +4955,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-darwin-arm64@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-darwin-arm64@npm:0.161.0"
+"@oxc-parser/binding-darwin-arm64@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-darwin-arm64@npm:0.162.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
@@ -4962,9 +4969,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-darwin-x64@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-darwin-x64@npm:0.161.0"
+"@oxc-parser/binding-darwin-x64@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-darwin-x64@npm:0.162.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
@@ -4976,9 +4983,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-freebsd-x64@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-freebsd-x64@npm:0.161.0"
+"@oxc-parser/binding-freebsd-x64@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-freebsd-x64@npm:0.162.0"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
@@ -4990,9 +4997,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-arm-gnueabihf@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-arm-gnueabihf@npm:0.161.0"
+"@oxc-parser/binding-linux-arm-gnueabihf@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-arm-gnueabihf@npm:0.162.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
@@ -5004,9 +5011,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-arm-musleabihf@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-arm-musleabihf@npm:0.161.0"
+"@oxc-parser/binding-linux-arm-musleabihf@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-arm-musleabihf@npm:0.162.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
@@ -5018,9 +5025,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-arm64-gnu@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-arm64-gnu@npm:0.161.0"
+"@oxc-parser/binding-linux-arm64-gnu@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-arm64-gnu@npm:0.162.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
@@ -5032,9 +5039,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-arm64-musl@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-arm64-musl@npm:0.161.0"
+"@oxc-parser/binding-linux-arm64-musl@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-arm64-musl@npm:0.162.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
@@ -5046,9 +5053,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-ppc64-gnu@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-ppc64-gnu@npm:0.161.0"
+"@oxc-parser/binding-linux-ppc64-gnu@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-ppc64-gnu@npm:0.162.0"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
@@ -5060,9 +5067,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-riscv64-gnu@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-riscv64-gnu@npm:0.161.0"
+"@oxc-parser/binding-linux-riscv64-gnu@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-riscv64-gnu@npm:0.162.0"
   conditions: os=linux & cpu=riscv64 & libc=glibc
   languageName: node
   linkType: hard
@@ -5074,9 +5081,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-riscv64-musl@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-riscv64-musl@npm:0.161.0"
+"@oxc-parser/binding-linux-riscv64-musl@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-riscv64-musl@npm:0.162.0"
   conditions: os=linux & cpu=riscv64 & libc=musl
   languageName: node
   linkType: hard
@@ -5088,9 +5095,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-s390x-gnu@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-s390x-gnu@npm:0.161.0"
+"@oxc-parser/binding-linux-s390x-gnu@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-s390x-gnu@npm:0.162.0"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
@@ -5102,9 +5109,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-x64-gnu@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-x64-gnu@npm:0.161.0"
+"@oxc-parser/binding-linux-x64-gnu@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-x64-gnu@npm:0.162.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
@@ -5116,9 +5123,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-x64-musl@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-linux-x64-musl@npm:0.161.0"
+"@oxc-parser/binding-linux-x64-musl@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-linux-x64-musl@npm:0.162.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
@@ -5130,9 +5137,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-openharmony-arm64@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-openharmony-arm64@npm:0.161.0"
+"@oxc-parser/binding-openharmony-arm64@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-openharmony-arm64@npm:0.162.0"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
@@ -5144,9 +5151,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-win32-arm64-msvc@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-win32-arm64-msvc@npm:0.161.0"
+"@oxc-parser/binding-win32-arm64-msvc@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-win32-arm64-msvc@npm:0.162.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
@@ -5158,9 +5165,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-win32-ia32-msvc@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-win32-ia32-msvc@npm:0.161.0"
+"@oxc-parser/binding-win32-ia32-msvc@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-win32-ia32-msvc@npm:0.162.0"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
@@ -5172,17 +5179,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-win32-x64-msvc@npm:0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-parser/binding-win32-x64-msvc@npm:0.161.0"
+"@oxc-parser/binding-win32-x64-msvc@npm:0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-parser/binding-win32-x64-msvc@npm:0.162.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@oxc-project/types@npm:0.160.0, @oxc-project/types@npm:=0.160.0":
-  version: 0.160.0
-  resolution: "@oxc-project/types@npm:0.160.0"
-  checksum: 10/60139ff418ea5e4c10a5fa745d36bbf48b1a2b7540cd36f94bea8fb5388ded03fc0615cb639d50ca1eb58c5589f25a300b59ff5b2bb24385d947a118ffe24401
+"@oxc-project/types@npm:0.163.0, @oxc-project/types@npm:=0.163.0":
+  version: 0.163.0
+  resolution: "@oxc-project/types@npm:0.163.0"
+  checksum: 10/f9580afccd38b049faa015023da0d9136e886e9883e5d3912fcd8189d92930df94e3bfece5eae4f48919f86b27f1740b09007f73fa12440ca136120e88013bc1
   languageName: node
   linkType: hard
 
@@ -5193,10 +5200,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-project/types@npm:^0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-project/types@npm:0.161.0"
-  checksum: 10/d43ae5912679f13ebdccc38c1737241a15b8c7d4d47744d6b918c5aabfb2f9da0a78760f83f5dbc658cd72a6b5eac0a7b491a44da1078a565529b69346d88991
+"@oxc-project/types@npm:^0.162.0":
+  version: 0.162.0
+  resolution: "@oxc-project/types@npm:0.162.0"
+  checksum: 10/5b6974855f28b4f46aeef6cfa2836d5bd5274debdd30476fc48f26f7a4c572eb989839d4bb3f7ec7c7438c1567553a76484a49f1a1d91b1c8c49fad7534571f5
   languageName: node
   linkType: hard
 
@@ -5481,116 +5488,116 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rolldown/binding-android-arm-eabi@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-android-arm-eabi@npm:1.3.4"
+"@rolldown/binding-android-arm-eabi@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-android-arm-eabi@npm:1.5.1"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
 
-"@rolldown/binding-android-arm64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-android-arm64@npm:1.3.4"
+"@rolldown/binding-android-arm64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-android-arm64@npm:1.5.1"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-darwin-arm64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-darwin-arm64@npm:1.3.4"
+"@rolldown/binding-darwin-arm64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-darwin-arm64@npm:1.5.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-darwin-x64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-darwin-x64@npm:1.3.4"
+"@rolldown/binding-darwin-x64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-darwin-x64@npm:1.5.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-freebsd-x64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-freebsd-x64@npm:1.3.4"
+"@rolldown/binding-freebsd-x64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-freebsd-x64@npm:1.5.1"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm-gnueabihf@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.3.4"
+"@rolldown/binding-linux-arm-gnueabihf@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.5.1"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm64-gnu@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.3.4"
+"@rolldown/binding-linux-arm64-gnu@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.5.1"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm64-musl@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.3.4"
+"@rolldown/binding-linux-arm64-musl@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.5.1"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-ppc64-gnu@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.3.4"
+"@rolldown/binding-linux-ppc64-gnu@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.5.1"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-s390x-gnu@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.3.4"
+"@rolldown/binding-linux-s390x-gnu@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.5.1"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-x64-gnu@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.3.4"
+"@rolldown/binding-linux-x64-gnu@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.5.1"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-x64-musl@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-x64-musl@npm:1.3.4"
+"@rolldown/binding-linux-x64-musl@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-x64-musl@npm:1.5.1"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rolldown/binding-openharmony-arm64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-openharmony-arm64@npm:1.3.4"
+"@rolldown/binding-openharmony-arm64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-openharmony-arm64@npm:1.5.1"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-wasm32-wasi@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-wasm32-wasi@npm:1.3.4"
+"@rolldown/binding-wasm32-wasi@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-wasm32-wasi@npm:1.5.1"
   dependencies:
-    "@oxc-project/types": "npm:0.160.0"
+    "@oxc-project/types": "npm:0.163.0"
   conditions: cpu=wasm32
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-arm64-msvc@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-win32-arm64-msvc@npm:1.3.4"
+"@rolldown/binding-win32-arm64-msvc@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-win32-arm64-msvc@npm:1.5.1"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-x64-msvc@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-win32-x64-msvc@npm:1.3.4"
+"@rolldown/binding-win32-x64-msvc@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-win32-x64-msvc@npm:1.5.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -5775,40 +5782,40 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/addon-a11y@npm:11.0.3":
-  version: 11.0.3
-  resolution: "@storybook/addon-a11y@npm:11.0.3"
+"@storybook/addon-a11y@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/addon-a11y@npm:11.0.7"
   dependencies:
     axe-core: "npm:^4.2.0"
   peerDependencies:
-    storybook: ^11.0.3
-  checksum: 10/239ae2231617e6238fa2f82f68cf7a939249e5c4942e95717ece77bf3c21666030f4ad6bbde78d1925aab6fb453901bafcea96c24f098fb8f929e8757f3de7fa
+    storybook: ^11.0.7
+  checksum: 10/aa5dd00461031e6e3e195395e182c80631c4198c649268bab95c990194c7008d84fe0278658cb0cb5242d30645f2935ffc09c00e1eeccc7e7a8a1382280f9c62
   languageName: node
   linkType: hard
 
-"@storybook/addon-links@npm:11.0.3":
-  version: 11.0.3
-  resolution: "@storybook/addon-links@npm:11.0.3"
+"@storybook/addon-links@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/addon-links@npm:11.0.7"
   peerDependencies:
     "@types/react": ^18.0.0 || ^19.0.0
     react: ^18.0.0 || ^19.0.0
-    storybook: ^11.0.3
+    storybook: ^11.0.7
   peerDependenciesMeta:
     "@types/react":
       optional: true
     react:
       optional: true
-  checksum: 10/1ee843d9d4d3085029333f7766d98c3c20ca4f34e35549fbabaa36c52b3d1e1e6d2f635435f5964127107369831a4e66e7686322b8085ba5b8d7d9035a8881fb
+  checksum: 10/ae93b5c886c3fa30eaf45e05a7538f0a1e074490b6b64f475dd128722c50a997cc04fad7f127198bb894ea476888441ff0afbf77ae9f081f8b509024e935c478
   languageName: node
   linkType: hard
 
-"@storybook/builder-vite@npm:11.0.3":
-  version: 11.0.3
-  resolution: "@storybook/builder-vite@npm:11.0.3"
+"@storybook/builder-vite@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/builder-vite@npm:11.0.7"
   peerDependencies:
-    storybook: ^11.0.3
+    storybook: ^11.0.7
     vite: ^6.3.0 || ^7.0.0 || ^8.0.0
-  checksum: 10/4ed2e971db23d0237afdc08f031a0943272091b00f6689bf1bf8f206f943029e7acab4cf682d7d926a498c8bf8cd20d6a4f01e8004a84bf8f8a3abc0871a6b10
+  checksum: 10/5ef6b0e0321e23d396c4e72ccb28678223c57772f85a3f1f03bb6a05e8570b884b84a8019c0ab37c92d2bcc15eeb7c3c2bf5302d2424dd13ffbd2a02ed19307c
   languageName: node
   linkType: hard
 
@@ -5828,19 +5835,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/react-vite@npm:11.0.3":
-  version: 11.0.3
-  resolution: "@storybook/react-vite@npm:11.0.3"
+"@storybook/react-vite@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/react-vite@npm:11.0.7"
   dependencies:
-    "@storybook/builder-vite": "npm:11.0.3"
-    "@storybook/react": "npm:11.0.3"
+    "@storybook/builder-vite": "npm:11.0.7"
+    "@storybook/react": "npm:11.0.7"
   peerDependencies:
     "@joshwooding/vite-plugin-react-docgen-typescript": ^0.7.0
     react: ^18.0.0 || ^19.0.0
     react-docgen: ^8.0.2
     react-docgen-typescript: ^2.2.2
     react-dom: ^18.0.0 || ^19.0.0
-    storybook: ^11.0.3
+    storybook: ^11.0.7
     typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
     vite: ^6.3.0 || ^7.0.0 || ^8.0.0
   peerDependenciesMeta:
@@ -5850,13 +5857,13 @@ __metadata:
       optional: true
     react-docgen-typescript:
       optional: true
-  checksum: 10/c1000056d0cf31ce9506332f1db6f77378155079d426569ec2e63da66c0fba54e83e01eeb7e71fc411cbe32c5fb041c2f29f91894a6aa5f226db16c2f288ec92
+  checksum: 10/2e4279708704403d50fa4aac58cfbc259b3834810c90ad355a1a15caa23820ae383cec3d027b7086339ebcbcf725ffcdc01a043b16fb3b3ca3be7971b900c38f
   languageName: node
   linkType: hard
 
-"@storybook/react@npm:11.0.3":
-  version: 11.0.3
-  resolution: "@storybook/react@npm:11.0.3"
+"@storybook/react@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/react@npm:11.0.7"
   peerDependencies:
     "@types/react": ^18.0.0 || ^19.0.0
     "@types/react-dom": ^18.0.0 || ^19.0.0
@@ -5864,7 +5871,7 @@ __metadata:
     react-docgen: ^8.0.2
     react-docgen-typescript: ^2.2.2
     react-dom: ^18.0.0 || ^19.0.0
-    storybook: ^11.0.3
+    storybook: ^11.0.7
     typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
   peerDependenciesMeta:
     "@types/react":
@@ -5875,7 +5882,7 @@ __metadata:
       optional: true
     react-docgen-typescript:
       optional: true
-  checksum: 10/5065b8d87c338eba2c1f78c91de517f30c648845d2fa8e1e4c42c5e50e2bb06c675cdd128efffd9e1305fefe05220e9b579b7ddc9324bb4f907669b29b292beb
+  checksum: 10/0e6a7bb66b148147be56c58e3aededc0f50e2f294a8b2b460a719ed90efb41831a2ee5151dcd663a6838c350b1c6ebc90ccd1a8401274f5e1841293e814c4e01
   languageName: node
   linkType: hard
 
@@ -6061,59 +6068,59 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-core@npm:5.108.6":
-  version: 5.108.6
-  resolution: "@tanstack/query-core@npm:5.108.6"
-  checksum: 10/4ef53add93959b5f04dcff836dbad90d7aca0d51404daed235a9c6b51076588f73d122c6ac1a961937fd772e7e66321cf6d0d6053ff62324adb69fbe1d000723
+"@tanstack/query-core@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/query-core@npm:5.108.8"
+  checksum: 10/23fb3da642c70ce89c7476c386181cd80bae7632b1e07d7c25b4781d22fa2c2ac3a28c0cbdd7126e363066e31e0c0a3384396b5cac488d5bc5ef4241045852c5
   languageName: node
   linkType: hard
 
-"@tanstack/query-devtools@npm:5.108.6":
-  version: 5.108.6
-  resolution: "@tanstack/query-devtools@npm:5.108.6"
+"@tanstack/query-devtools@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/query-devtools@npm:5.108.8"
   dependencies:
     "@kobalte/core": "npm:^0.13.14"
     "@solid-primitives/keyed": "npm:^1.5.3"
     "@solid-primitives/resize-observer": "npm:^2.2.0"
     "@solid-primitives/storage": "npm:^1.3.11"
     "@tanstack/match-sorter-utils": "npm:^9.1.2"
-    "@tanstack/query-core": "npm:5.108.6"
+    "@tanstack/query-core": "npm:5.108.8"
     "@tanstack/solid-virtual": "npm:^3.13.52"
     solid-js: "npm:^1.9.20"
     solid-transition-group: "npm:^0.2.3"
     superjson: "npm:^2.2.6"
-  checksum: 10/8fe1f4c2c180ac5281f50abc5887fe995e302759f78c9577a8bbe7a549fed2db39531d1a799d32fef13390cb2d674b556050a8d4955a7927d87fced22560f848
+  checksum: 10/4be2269d4f11f381a5ad4899266ee8ca3807671280b66bb43bc445490c63b55e03743b49c53b376de6801bc36992b8381a64ec91b638dfc6636fd2262dfc0aea
   languageName: node
   linkType: hard
 
-"@tanstack/react-query-devtools@npm:5.108.6":
-  version: 5.108.6
-  resolution: "@tanstack/react-query-devtools@npm:5.108.6"
+"@tanstack/react-query-devtools@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/react-query-devtools@npm:5.108.8"
   dependencies:
-    "@tanstack/query-devtools": "npm:5.108.6"
+    "@tanstack/query-devtools": "npm:5.108.8"
   peerDependencies:
-    "@tanstack/react-query": ^5.108.6
+    "@tanstack/react-query": ^5.108.8
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/9291d2c74dca843c2811baf9b11d23beb0d5205ccb2a2f2f8455c486f0a2242444597a5282066c863795926f764f408592be053bfb396b9625d803960e42893d
+  checksum: 10/0312a23d7ac5329534f82f3133588be54914e9c1f06a080ecd09ebf5aad019a4210ad73f84b1dd1896ae6cbd1db51ed20c4da783c80ad32325159a43908ed61b
   languageName: node
   linkType: hard
 
-"@tanstack/react-query@npm:5.108.6":
-  version: 5.108.6
-  resolution: "@tanstack/react-query@npm:5.108.6"
+"@tanstack/react-query@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/react-query@npm:5.108.8"
   dependencies:
-    "@tanstack/query-core": "npm:5.108.6"
+    "@tanstack/query-core": "npm:5.108.8"
   peerDependencies:
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/e92ea44489fd0e7c5532553ca51537c6b281ac7244c8bab24c58645a48382b448f305daff40cb9a2962134869922973388837bf4c12667bad77a0ff0b08e3f32
+  checksum: 10/6ffd575917f7063dc073abe8a9703418438568941b273a0bf05f61c3191d10c038dcb7f446c78a34e3f4714e6079bda5e3e30337654872f24e258e5126e6487d
   languageName: node
   linkType: hard
 
@@ -6191,53 +6198,53 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testing-library/user-event@npm:14.6.14":
-  version: 14.6.14
-  resolution: "@testing-library/user-event@npm:14.6.14"
+"@testing-library/user-event@npm:14.6.15":
+  version: 14.6.15
+  resolution: "@testing-library/user-event@npm:14.6.15"
   peerDependencies:
     "@testing-library/dom": ">=7.21.4"
-  checksum: 10/1895918881aec25c2110c5ea64fb91c1fa90b8556753b46c4e14a70ee5679acf059b03fce3327b9b08f1445ebf7928f7d3562ef084fcf0d23136fd28f1f39477
+  checksum: 10/3b6e40885d6321d544ea956e88fefe00de65681b45506299e79eafa0088ca81ad8d1cd9bc5d07bde40241d45d25410f3fbb4594ca019ab921d117c28dd526d52
   languageName: node
   linkType: hard
 
-"@turbo/darwin-64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/darwin-64@npm:2.11.14"
+"@turbo/darwin-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/darwin-64@npm:2.11.17"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/darwin-arm64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/darwin-arm64@npm:2.11.14"
+"@turbo/darwin-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/darwin-arm64@npm:2.11.17"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/linux-64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/linux-64@npm:2.11.14"
+"@turbo/linux-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/linux-64@npm:2.11.17"
   conditions: (os=android | os=linux) & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/linux-arm64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/linux-arm64@npm:2.11.14"
+"@turbo/linux-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/linux-arm64@npm:2.11.17"
   conditions: (os=android | os=linux) & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/windows-64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/windows-64@npm:2.11.14"
+"@turbo/windows-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/windows-64@npm:2.11.17"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/windows-arm64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/windows-arm64@npm:2.11.14"
+"@turbo/windows-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/windows-arm64@npm:2.11.17"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
@@ -6371,39 +6378,39 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/eslint-plugin@npm:8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/eslint-plugin@npm:8.74.0"
+"@typescript-eslint/eslint-plugin@npm:8.76.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/eslint-plugin@npm:8.76.0"
   dependencies:
     "@eslint-community/regexpp": "npm:^4.12.2"
-    "@typescript-eslint/scope-manager": "npm:8.74.0"
-    "@typescript-eslint/type-utils": "npm:8.74.0"
-    "@typescript-eslint/utils": "npm:8.74.0"
-    "@typescript-eslint/visitor-keys": "npm:8.74.0"
+    "@typescript-eslint/scope-manager": "npm:8.76.0"
+    "@typescript-eslint/type-utils": "npm:8.76.0"
+    "@typescript-eslint/utils": "npm:8.76.0"
+    "@typescript-eslint/visitor-keys": "npm:8.76.0"
     ignore: "npm:^7.0.5"
     natural-compare: "npm:^1.4.0"
     ts-api-utils: "npm:^2.5.0"
   peerDependencies:
-    "@typescript-eslint/parser": ^8.74.0
+    "@typescript-eslint/parser": ^8.76.0
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10/589161458c4dbad97d165da2ae778fa188a481fe82f39f07e60dc9ddff6942feb50e7b19ba34dbbaccc85ea995a7bd6e8da659ab85759535541f17d78631457f
+  checksum: 10/6aec1677b9d501fc188a4f8f0a7efcfbda71bd09ea4faa21ec67fd61a9c73bcb7cdb763ff70efe0ac936411560a79b6438c77514be1c9a784a95564d95b02cf8
   languageName: node
   linkType: hard
 
-"@typescript-eslint/parser@npm:8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/parser@npm:8.74.0"
+"@typescript-eslint/parser@npm:8.76.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/parser@npm:8.76.0"
   dependencies:
-    "@typescript-eslint/scope-manager": "npm:8.74.0"
-    "@typescript-eslint/types": "npm:8.74.0"
-    "@typescript-eslint/typescript-estree": "npm:8.74.0"
-    "@typescript-eslint/visitor-keys": "npm:8.74.0"
+    "@typescript-eslint/scope-manager": "npm:8.76.0"
+    "@typescript-eslint/types": "npm:8.76.0"
+    "@typescript-eslint/typescript-estree": "npm:8.76.0"
+    "@typescript-eslint/visitor-keys": "npm:8.76.0"
     debug: "npm:^4.4.3"
   peerDependencies:
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10/1a1b5272aeb3c1b695c5c2b12aa3cb411b0b162db3f7cde718fd2a847af3b2057887b59c7f438537011f49c780be297dd97abd282f583e130ac3f87158f69ed5
+  checksum: 10/a775d5b463a3901cbc65ed96b80506c0a67bc603c32a3929a7cc15de20ca00fe0e85c6f1db91bf7d64d06f5c3f69033fe51bc79dbe454fc8d4f618d445b25ce0
   languageName: node
   linkType: hard
 
@@ -6420,16 +6427,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/project-service@npm:8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/project-service@npm:8.74.0"
+"@typescript-eslint/project-service@npm:8.76.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/project-service@npm:8.76.0"
   dependencies:
-    "@typescript-eslint/tsconfig-utils": "npm:^8.74.0"
-    "@typescript-eslint/types": "npm:^8.74.0"
+    "@typescript-eslint/tsconfig-utils": "npm:^8.76.0"
+    "@typescript-eslint/types": "npm:^8.76.0"
     debug: "npm:^4.4.3"
   peerDependencies:
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10/8d5b68b894f61eb15584a0f5e2549b2b7ef072ba53850744593c22f7b8cb43a20e79375c9ec6220801ed2d894d84b688b00e77eed463a88fb1a727a756e43439
+  checksum: 10/2395db1d53816bd3ad077619f9586550452672de3dbf955f8bbaa070a7bcf41e2ac0492a6b6542fe1c9d719693c83cbd1c9adf1ea45ab3b77d199346006b5ed8
   languageName: node
   linkType: hard
 
@@ -6443,13 +6450,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/scope-manager@npm:8.74.0, @typescript-eslint/scope-manager@npm:^8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/scope-manager@npm:8.74.0"
+"@typescript-eslint/scope-manager@npm:8.76.0, @typescript-eslint/scope-manager@npm:^8.75.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/scope-manager@npm:8.76.0"
   dependencies:
-    "@typescript-eslint/types": "npm:8.74.0"
-    "@typescript-eslint/visitor-keys": "npm:8.74.0"
-  checksum: 10/6421d3db1dfc88a74cf27adc185b7a37abba5278f50b42c69bf376bcebfc61aa990d668b67ca955409d362d72d719d68b0a49fa19bf81668cd0f415ad4c263b6
+    "@typescript-eslint/types": "npm:8.76.0"
+    "@typescript-eslint/visitor-keys": "npm:8.76.0"
+  checksum: 10/e5b38168f9f7f4c809e032660552aeec25af64eda3c42b31416d20ee131f612b72e9d2c81be097cffaa1d5b74f7458885d0737a32b5fc3e57de084350d593509
   languageName: node
   linkType: hard
 
@@ -6472,32 +6479,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/tsconfig-utils@npm:8.74.0, @typescript-eslint/tsconfig-utils@npm:^8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/tsconfig-utils@npm:8.74.0"
+"@typescript-eslint/tsconfig-utils@npm:8.76.0, @typescript-eslint/tsconfig-utils@npm:^8.76.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/tsconfig-utils@npm:8.76.0"
   peerDependencies:
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10/9b0db369cf1adeafa481c4d2a508b21f1641f1b1621579ed6d18fbf8d888950cba5dce8d358090c0cd4713c414dae172424b8f93b47026da1da62cd2dbe02f20
+  checksum: 10/3bd5f9ca599b057d78aeea934da0d99ea653cc3037c3cb1972002815046d5f061d6a7c155446d4c17d796b602f82105ed20b546b15e33a9db956eac1cffc3cad
   languageName: node
   linkType: hard
 
-"@typescript-eslint/type-utils@npm:8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/type-utils@npm:8.74.0"
+"@typescript-eslint/type-utils@npm:8.76.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/type-utils@npm:8.76.0"
   dependencies:
-    "@typescript-eslint/types": "npm:8.74.0"
-    "@typescript-eslint/typescript-estree": "npm:8.74.0"
-    "@typescript-eslint/utils": "npm:8.74.0"
+    "@typescript-eslint/types": "npm:8.76.0"
+    "@typescript-eslint/typescript-estree": "npm:8.76.0"
+    "@typescript-eslint/utils": "npm:8.76.0"
     debug: "npm:^4.4.3"
     ts-api-utils: "npm:^2.5.0"
   peerDependencies:
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10/a14668d1e418c428d52c55f342b05e84ac9e95af914d90af4ca4d5106d08cf5f6557ea279346a886c0ac14903aeb9acceda6ac0fce9641eb99de4e0a8688d477
+  checksum: 10/d76531c81e2a2a6b8a64553590017030d5bab57ab4189ac99852166637756755bef5dd59be7a6cddc9f1cec455eff31b70133727483a1119a717a353f1f885ff
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:8.71.2, @typescript-eslint/types@npm:^8.56.0":
+"@typescript-eslint/types@npm:8.71.2":
   version: 8.71.2
   resolution: "@typescript-eslint/types@npm:8.71.2"
   checksum: 10/23bd123ce82a6e92b53b5a3f04573603b463beaf94c0f24f8943c65dbb27dde22d8c70a00fedb34fb966ee3339fe5b056e4526370219c06919b7e48d1a16ed55
@@ -6511,10 +6518,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:8.74.0, @typescript-eslint/types@npm:^8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/types@npm:8.74.0"
-  checksum: 10/40354e378ab6df941c552ca03c6cc666b6bf51628a6f2040fe6f007330eb811e12aeef36ec4d9954be708577436096ef474c88f0102d918ebe1047253fbf6017
+"@typescript-eslint/types@npm:8.76.0, @typescript-eslint/types@npm:^8.75.0, @typescript-eslint/types@npm:^8.76.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/types@npm:8.76.0"
+  checksum: 10/eed6de8a930b68547874423a706c80b1b35f42ce68e2ea32f93a18899b645c6c88c4f772b8ebd139065ed8c3755bf7dc7a8033ebdf450056e16ac31266af3eb6
   languageName: node
   linkType: hard
 
@@ -6541,14 +6548,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/typescript-estree@npm:8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/typescript-estree@npm:8.74.0"
+"@typescript-eslint/typescript-estree@npm:8.76.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/typescript-estree@npm:8.76.0"
   dependencies:
-    "@typescript-eslint/project-service": "npm:8.74.0"
-    "@typescript-eslint/tsconfig-utils": "npm:8.74.0"
-    "@typescript-eslint/types": "npm:8.74.0"
-    "@typescript-eslint/visitor-keys": "npm:8.74.0"
+    "@typescript-eslint/project-service": "npm:8.76.0"
+    "@typescript-eslint/tsconfig-utils": "npm:8.76.0"
+    "@typescript-eslint/types": "npm:8.76.0"
+    "@typescript-eslint/visitor-keys": "npm:8.76.0"
     debug: "npm:^4.4.3"
     minimatch: "npm:^11.0.1"
     semver: "npm:^7.7.3"
@@ -6556,26 +6563,29 @@ __metadata:
     ts-api-utils: "npm:^2.5.0"
   peerDependencies:
     "@typescript/native": "*"
+    tsrs: ">=7.1.0-beta.tsrs2"
     typescript: ">=4.8.4 <6.1.0"
   peerDependenciesMeta:
     "@typescript/native":
       optional: true
-  checksum: 10/1f82f7b8e52ad07a171e919c9bf3b45b27f0865015095a575b47a11f87d6997c99ff5a875729789d79df72d73bd74e2874b6c48e3139ab62956c59da57e4af2c
+    tsrs:
+      optional: true
+  checksum: 10/35a34d198a0c9269a97d199f1b8d62ab95b8aacb3dac13e094ce3a890fbbffbbf2c8d2faed15fa90921edc17fd143d5141ced7d4c907426eb9a048a659d9f6fb
   languageName: node
   linkType: hard
 
-"@typescript-eslint/utils@npm:8.74.0, @typescript-eslint/utils@npm:^8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/utils@npm:8.74.0"
+"@typescript-eslint/utils@npm:8.76.0, @typescript-eslint/utils@npm:^8.75.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/utils@npm:8.76.0"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.9.1"
-    "@typescript-eslint/scope-manager": "npm:8.74.0"
-    "@typescript-eslint/types": "npm:8.74.0"
-    "@typescript-eslint/typescript-estree": "npm:8.74.0"
+    "@typescript-eslint/scope-manager": "npm:8.76.0"
+    "@typescript-eslint/types": "npm:8.76.0"
+    "@typescript-eslint/typescript-estree": "npm:8.76.0"
   peerDependencies:
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10/793e7a99dae5488e63258ccc55d115990869d419bdf463f0e3a0c2a6ed1b2b765486a8db45bb10ce59f1e818b0bdd1037e800137a96265b945cdf8548336641b
+  checksum: 10/eb99d9fb2d0af3ecfff48bdc88c91bc871dd921eb3bbc672bfaa1939b8ccf8c88f26a1f420d642c51c5724bb36a9b77f268e07f10c45c9cc404ee655344a3df4
   languageName: node
   linkType: hard
 
@@ -6614,13 +6624,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/visitor-keys@npm:8.74.0, @typescript-eslint/visitor-keys@npm:^8.74.0":
-  version: 8.74.0
-  resolution: "@typescript-eslint/visitor-keys@npm:8.74.0"
+"@typescript-eslint/visitor-keys@npm:8.76.0, @typescript-eslint/visitor-keys@npm:^8.75.0":
+  version: 8.76.0
+  resolution: "@typescript-eslint/visitor-keys@npm:8.76.0"
   dependencies:
-    "@typescript-eslint/types": "npm:8.74.0"
+    "@typescript-eslint/types": "npm:8.76.0"
     eslint-visitor-keys: "npm:^5.0.0"
-  checksum: 10/d5af2d85f2e55d71f8f155a158dc43f2d4a5883826361da3b6b67653c33674d5cd6ba4180e267dc9b97269d97516d78feb6a1df1122b0d05496b5cbc0affb650
+  checksum: 10/7819e99876ca5d542b20b59d7a49e154fe2f7cf2ff1573f817960812ecd46a22c9c05fb43f8c6c628568f98c9a8afa6887aed1fc39d390c9e36d623781e844ac
   languageName: node
   linkType: hard
 
@@ -6996,21 +7006,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bcp-47-match@npm:^2.0.3":
-  version: 2.0.3
-  resolution: "bcp-47-match@npm:2.0.3"
-  checksum: 10/fb47d31946268865c45df4c5d447964656ea357871bbd6969dc4ea2fb6b581fda385174ed43bc1dc1a7ed75c1a93a51fef18eec0fbd24352725dfceb2246cf2e
+"bcp-47-match@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "bcp-47-match@npm:3.0.0"
+  checksum: 10/b083083f3c52dedeb56603ca462fdd9cc1583f4626d63445121b2df3c2070bd69ed8c01b75441b7d4d52d25e32a14681694690f247aeeda0d368e87bcc41d5d0
   languageName: node
   linkType: hard
 
-"bcp-47@npm:^2.1.2":
-  version: 2.1.2
-  resolution: "bcp-47@npm:2.1.2"
+"bcp-47@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "bcp-47@npm:3.0.1"
   dependencies:
     is-alphabetical: "npm:^2.0.0"
     is-alphanumerical: "npm:^2.0.0"
     is-decimal: "npm:^2.0.0"
-  checksum: 10/d05a8db3793e3a9249edb9b6569c911dd3a5c5cede44c651abd3f5c0b78d7860e6f249bb4ed4f2e63163708ff3e8d2260364a7311658079da90630cd226a7e91
+  checksum: 10/aba40510fa493ca72af313a2432be920bbc4f79c5feaafc0d00101a2b15c18bf1b6c08d07a2a5277cf08b5d6eb2e3b434784a186bc136eeb2ffabcb72c0a22f3
   languageName: node
   linkType: hard
 
@@ -7559,13 +7569,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"es-toolkit@npm:1.53.2":
-  version: 1.53.2
-  resolution: "es-toolkit@npm:1.53.2"
+"es-toolkit@npm:1.54.0":
+  version: 1.54.0
+  resolution: "es-toolkit@npm:1.54.0"
   dependenciesMeta:
     vitepress-plugin-sandpack@1.1.4:
       unplugged: true
-  checksum: 10/a97323e731b1dfeb153674920134fb1ba0dd16d4981bd79823f0fcae372951f910a5f8bc2a6ac8f515e8525f462ed716c100b629276323005aa3e83243d87cc2
+  checksum: 10/0c44538ce3a7ff7706f3da6779281476ac13392ba3374b51945bf4e9346621134f4c126f5d8007cf766dcc1f446bc79ee0b505379e852f75f06106901dc379c0
   languageName: node
   linkType: hard
 
@@ -7672,14 +7682,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-config-prettier@npm:10.1.9":
-  version: 10.1.9
-  resolution: "eslint-config-prettier@npm:10.1.9"
+"eslint-config-prettier@npm:10.2.0":
+  version: 10.2.0
+  resolution: "eslint-config-prettier@npm:10.2.0"
   peerDependencies:
     eslint: ">=7.0.0"
   bin:
     eslint-config-prettier: bin/cli.js
-  checksum: 10/f6ed0e629bc5386f4edd4242c66b62aa6752a313a4fda2a49fe0518ed83c10044c587e2ebf20b0ac989cbc2f5f9343e0427760f1420638e1474ba34ef0b90baf
+  checksum: 10/b9ced6e85464bd425786532e70b5e84f4e418e13adfe195af773c3a2ce3c25c544e36b2bf7a24a8f9544a74e9840dcb5ec9c9be5daf328ef61613ca3a6bf661b
   languageName: node
   linkType: hard
 
@@ -7701,18 +7711,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:4.19.0":
-  version: 4.19.0
-  resolution: "eslint-plugin-import-x@npm:4.19.0"
+"eslint-plugin-import-x@npm:4.20.3":
+  version: 4.20.3
+  resolution: "eslint-plugin-import-x@npm:4.20.3"
   dependencies:
-    "@typescript-eslint/types": "npm:^8.56.0"
     cjs-module-lexer: "npm:^2.2.1"
     comment-parser: "npm:^1.4.1"
     debug: "npm:^4.4.1"
     es-module-lexer: "npm:^3.0.3"
     eslint-import-context: "npm:^0.1.9 || ^0.2.2"
     is-glob: "npm:^4.0.3"
-    minimatch: "npm:^9.0.3 || ^10.1.2 || ^11.0.8"
+    minimatch: "npm:^9.0.9 || ^10.2.6 || ^11.0.12"
     semver: "npm:^7.7.2"
     stable-hash-x: "npm:^0.2.0"
     unrs-resolver: "npm:^1.13.0"
@@ -7728,21 +7737,21 @@ __metadata:
       optional: true
     eslint-import-resolver-node:
       optional: true
-  checksum: 10/5773843bf5a335c634578032d5beb00731c8dd24356fc482b4a14f9a6c60b4dacf7eab7a4b4abd3b25de6d2f3e4c22d1f33815dd4a000d080f69e5828bf19ecb
+  checksum: 10/8573d26befabdfcc228d44cf411d1d855bdf15fa880cc4b712f570fac3b9f2bfdc55f1ec9ffc1f18749dfc410ecfa0c4eafbe4492b1b0866e58abb36c9b2b909
   languageName: node
   linkType: hard
 
-"eslint-plugin-react-dom@npm:5.30.8":
-  version: 5.30.8
-  resolution: "eslint-plugin-react-dom@npm:5.30.8"
+"eslint-plugin-react-dom@npm:5.30.9":
+  version: 5.30.9
+  resolution: "eslint-plugin-react-dom@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@eslint-react/jsx": "npm:5.30.8"
-    "@eslint-react/shared": "npm:5.30.8"
-    "@eslint-react/var": "npm:5.30.8"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@eslint-react/jsx": "npm:5.30.9"
+    "@eslint-react/shared": "npm:5.30.9"
+    "@eslint-react/var": "npm:5.30.9"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
     compare-versions: "npm:^6.1.1"
     ts-pattern: "npm:^5.9.2"
   peerDependencies:
@@ -7751,7 +7760,7 @@ __metadata:
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/7c9048a4f98b37f4c00629cf62a610b5e306429911bbbaa56a1fa08aa4cc2e71480cc92f6812abcc3bada2d0777d99819ca50aeb97d310f7872d516cebc08cf8
+  checksum: 10/e25f6bdd8da6c7f9e2c45ff042d30759fad001593a15479353145f18a76d0d91928bd5006104a6c1206b9594f89cbce8c6fb80d95a02081015208ee7c381d060
   languageName: node
   linkType: hard
 
@@ -7770,38 +7779,38 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-react-jsx@npm:5.30.8":
-  version: 5.30.8
-  resolution: "eslint-plugin-react-jsx@npm:5.30.8"
+"eslint-plugin-react-jsx@npm:5.30.9":
+  version: 5.30.9
+  resolution: "eslint-plugin-react-jsx@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/core": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@eslint-react/jsx": "npm:5.30.8"
-    "@eslint-react/shared": "npm:5.30.8"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/core": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@eslint-react/jsx": "npm:5.30.9"
+    "@eslint-react/shared": "npm:5.30.9"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
   peerDependencies:
     eslint: "*"
     typescript: "*"
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/cd747fcd1848153a9b83bfb9e2985ceb7e32292baf3b7b643a49958a3cc566b1ddffc73167450bbde0b3b51f860d65fad0194e9ada6656e4eda797c796dbf19d
+  checksum: 10/79d55944f469ec672968f1ba59abad921996d4d2a8c14f46fce46319b11239e332c0a1045d05a80e8e5685b2f74fa99a674aa8e3fc41af470fa530f02e6cb94e
   languageName: node
   linkType: hard
 
-"eslint-plugin-react-naming-convention@npm:5.30.8":
-  version: 5.30.8
-  resolution: "eslint-plugin-react-naming-convention@npm:5.30.8"
+"eslint-plugin-react-naming-convention@npm:5.30.9":
+  version: 5.30.9
+  resolution: "eslint-plugin-react-naming-convention@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/core": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@eslint-react/shared": "npm:5.30.8"
-    "@eslint-react/var": "npm:5.30.8"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/core": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@eslint-react/shared": "npm:5.30.9"
+    "@eslint-react/var": "npm:5.30.9"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
     ts-pattern: "npm:^5.9.2"
   peerDependencies:
     eslint: "*"
@@ -7809,42 +7818,42 @@ __metadata:
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/18d86e4267d9c087cc98a553d7ec7e0e164de938ce0abd0011e8a23e45dc5bb7be361c036a9dd393d7815db73ac79b80e1203c7740cfa953748a191fb8499f4b
+  checksum: 10/7896d9b0dfc58130475dd6876a8c5be338365ba789980b8523b871783d4aaa6152dae0fd9804445a44dbcd6cbaaebf38c107e43eb2ed44fb6939f4c8f2807153
   languageName: node
   linkType: hard
 
-"eslint-plugin-react-rsc@npm:5.30.8":
-  version: 5.30.8
-  resolution: "eslint-plugin-react-rsc@npm:5.30.8"
+"eslint-plugin-react-rsc@npm:5.30.9":
+  version: 5.30.9
+  resolution: "eslint-plugin-react-rsc@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/core": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@eslint-react/shared": "npm:5.30.8"
-    "@eslint-react/var": "npm:5.30.8"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/core": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@eslint-react/shared": "npm:5.30.9"
+    "@eslint-react/var": "npm:5.30.9"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
   peerDependencies:
     eslint: "*"
     typescript: "*"
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/e1af9053adbd299ca6801e5fd96a3224f59631a799959b1a4ba414cd06dbd30b2de62fe1177b08ce1e14b9b831b7a4787a4a2704134fce2ac0b116984abb5681
+  checksum: 10/29b8b29931601494592804377afa788a98a5499f30fa7f75233d0804e37a7a8834826978e9bef084aeeebc1eda1835cbcb67b039173a25e46277dd61611decfe
   languageName: node
   linkType: hard
 
-"eslint-plugin-react-web-api@npm:5.30.8":
-  version: 5.30.8
-  resolution: "eslint-plugin-react-web-api@npm:5.30.8"
+"eslint-plugin-react-web-api@npm:5.30.9":
+  version: 5.30.9
+  resolution: "eslint-plugin-react-web-api@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/core": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@eslint-react/shared": "npm:5.30.8"
-    "@eslint-react/var": "npm:5.30.8"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/core": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@eslint-react/shared": "npm:5.30.9"
+    "@eslint-react/var": "npm:5.30.9"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
     ts-pattern: "npm:^5.9.2"
   peerDependencies:
     eslint: "*"
@@ -7852,25 +7861,25 @@ __metadata:
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/7c3f3770a99a0c892bddacac89e377c462f04e847448110a212d41326b5f16898aecb6af5ae4f967c57d37085881c25150e6541967b6d61350ba833685ba2430
+  checksum: 10/da36146338350d1e46f42f684d0f1a9b1c3abc3e920afa605f901db37f3c80214ab0400fbefa2b5fa1bba7faed2fd152689cff7b452bf63c5973568d2c4dfa04
   languageName: node
   linkType: hard
 
-"eslint-plugin-react-x@npm:5.30.8":
-  version: 5.30.8
-  resolution: "eslint-plugin-react-x@npm:5.30.8"
+"eslint-plugin-react-x@npm:5.30.9":
+  version: 5.30.9
+  resolution: "eslint-plugin-react-x@npm:5.30.9"
   dependencies:
-    "@eslint-react/ast": "npm:5.30.8"
-    "@eslint-react/core": "npm:5.30.8"
-    "@eslint-react/eslint": "npm:5.30.8"
-    "@eslint-react/jsx": "npm:5.30.8"
-    "@eslint-react/shared": "npm:5.30.8"
-    "@eslint-react/var": "npm:5.30.8"
-    "@typescript-eslint/scope-manager": "npm:^8.74.0"
-    "@typescript-eslint/types": "npm:^8.74.0"
-    "@typescript-eslint/utils": "npm:^8.74.0"
+    "@eslint-react/ast": "npm:5.30.9"
+    "@eslint-react/core": "npm:5.30.9"
+    "@eslint-react/eslint": "npm:5.30.9"
+    "@eslint-react/jsx": "npm:5.30.9"
+    "@eslint-react/shared": "npm:5.30.9"
+    "@eslint-react/var": "npm:5.30.9"
+    "@typescript-eslint/scope-manager": "npm:^8.75.0"
+    "@typescript-eslint/types": "npm:^8.75.0"
+    "@typescript-eslint/utils": "npm:^8.75.0"
     compare-versions: "npm:^6.1.1"
-    string-ts: "npm:^2.4.0"
+    string-ts: "npm:^3.0.0"
     ts-api-utils: "npm:^2.5.0"
     ts-pattern: "npm:^5.9.2"
   peerDependencies:
@@ -7879,7 +7888,7 @@ __metadata:
   peerDependenciesMeta:
     eslint:
       optional: true
-  checksum: 10/c474e11fd8679060298417b20a9cd85ea271b9762687f6e7cf808db75dfdd0ad5480f77949d0a7c5820239ff0b849b937ffa6bfb33a9f5d0bf32325d9a57b8c8
+  checksum: 10/9d2d04be792409be8be8548c7550cf9c675bc70c6f750f1c220982d849cf0100d20213a524ec5aed1494539c5b6dd691765f8559baaf7c02c2e77cb1f6dd2726
   languageName: node
   linkType: hard
 
@@ -8217,26 +8226,26 @@ __metadata:
   dependencies:
     "@navikt/aksel-stylelint": "npm:8.24.0"
     "@navikt/ds-react": "npm:8.24.0"
-    "@storybook/addon-a11y": "npm:11.0.3"
-    "@storybook/addon-links": "npm:11.0.3"
-    "@storybook/react": "npm:11.0.3"
+    "@storybook/addon-a11y": "npm:11.0.7"
+    "@storybook/addon-links": "npm:11.0.7"
+    "@storybook/react": "npm:11.0.7"
     "@testing-library/jest-dom": "npm:8.0.0"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
     eslint: "npm:10.16.0"
     husky: "npm:9.1.7"
-    jsdom: "npm:31.0.1"
-    knip: "npm:6.53.0"
+    jsdom: "npm:31.1.0"
+    knip: "npm:6.56.2"
     lint-staged: "npm:17.7.0"
-    msw: "npm:3.0.9"
-    msw-storybook-addon: "npm:3.0.3"
-    prettier: "npm:3.10.2"
+    msw: "npm:3.0.11"
+    msw-storybook-addon: "npm:3.0.4"
+    prettier: "npm:3.10.3"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    storybook: "npm:11.0.3"
+    storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     stylelint-order: "npm:9.0.0"
-    turbo: "npm:2.11.14"
+    turbo: "npm:2.11.17"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft
@@ -8290,12 +8299,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-tsconfig@npm:4.14.3":
-  version: 4.14.3
-  resolution: "get-tsconfig@npm:4.14.3"
+"get-tsconfig@npm:4.14.7":
+  version: 4.14.7
+  resolution: "get-tsconfig@npm:4.14.7"
   dependencies:
     resolve-pkg-maps: "npm:^1.0.0"
-  checksum: 10/ac18243ffd5c2e7c0cbecc11d053599c73a4c534a626988fe545b686695bf2fa789ba47bc2af87e30d85c657dbcadc26b4e3e328096894fde6a9229615c67253
+  checksum: 10/b886edd8938f215bf727acdc19c3054136fb10a560794eb75f5b391c6f153751ae52239ce80e2fed1445972932213a4abb10185c9c5e62182a4684cc31882bd2
   languageName: node
   linkType: hard
 
@@ -8660,34 +8669,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsdom@npm:31.0.1":
-  version: 31.0.1
-  resolution: "jsdom@npm:31.0.1"
+"jsdom@npm:31.1.0":
+  version: 31.1.0
+  resolution: "jsdom@npm:31.1.0"
   dependencies:
     "@exodus/bytes": "npm:^1.16.0"
-    bcp-47: "npm:^2.1.2"
-    bcp-47-match: "npm:^2.0.3"
+    bcp-47: "npm:^3.0.1"
+    bcp-47-match: "npm:^3.0.0"
     data-urls: "npm:^8.0.0"
     decimal.js: "npm:^10.6.0"
     html-encoding-sniffer: "npm:^7.0.0"
     is-potential-custom-element-name: "npm:^1.0.1"
-    lru-cache: "npm:^11.5.3"
-    parse5: "npm:^8.1.0"
-    parse5-parser-stream: "npm:^8.1.0"
+    lru-cache: "npm:^11.6.0"
+    parse5: "npm:^8.1.1"
+    parse5-parser-stream: "npm:^8.1.1"
     saxes: "npm:^6.0.0"
-    tough-cookie: "npm:^6.0.2"
-    undici: "npm:^8.12.3"
+    tough-cookie: "npm:^6.1.0"
+    undici: "npm:^8.14.1"
     w3c-xmlserializer: "npm:^6.0.0"
     webidl-conversions: "npm:^8.0.1"
     whatwg-mimetype: "npm:^5.0.0"
-    whatwg-url: "npm:^17.3.0"
+    whatwg-url: "npm:^17.3.1"
     xml-name-validator: "npm:^5.0.0"
   peerDependencies:
     "@napi-rs/canvas": ^1.0.13
   peerDependenciesMeta:
     "@napi-rs/canvas":
       optional: true
-  checksum: 10/7f7ced67dc65bc02fc08430b7974eee062cf822454545468b2c3a07993fc6b29ac2aa8dbc60a04c8dcbc9bc42a5162c7fc38ad81098bcb84b603b2d83bd30d30
+  checksum: 10/756ae691c673fa196d996c0159af71f550a6eea78b89d6864486c2dc91cf4834be9244377517dd4552b057cdc4247a8633d48376bfb22108b2ec099245b4ae61
   languageName: node
   linkType: hard
 
@@ -8732,32 +8741,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:6.53.0":
-  version: 6.53.0
-  resolution: "knip@npm:6.53.0"
+"knip@npm:6.56.2":
+  version: 6.56.2
+  resolution: "knip@npm:6.56.2"
   dependencies:
     formatly: "npm:^0.12.3"
-    get-tsconfig: "npm:4.14.3"
+    get-tsconfig: "npm:4.14.7"
     globster: "npm:^1.0.1"
     jiti: "npm:^2.7.0"
-    oxc-parser: "npm:^0.161.0"
+    oxc-parser: "npm:^0.162.0"
     oxc-resolver: "npm:11.25.0"
     picomatch: "npm:^4.0.7"
     smol-toml: "npm:^1.9.1"
     strip-json-comments: "npm:5.0.3"
-    unbash: "npm:^6.0.5"
+    unbash: "npm:^6.0.6"
     yaml: "npm:^2.9.1"
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10/16f230e6e73efc03d4d014a79e5999d409193e9f8bd079fa8e2fa214ed25ae55b549b4f6a742891e179ebe2535dc0374d53959c4e492a6c9a29cfe3866183b0d
+  checksum: 10/5615a91228552e461ad4bb5b51e9fbe4b9fb57d5fad9271a4393abeebc066570c971a052ec98e1e914fd42d3ece9489f41b350e2ab6860a591c09e9aefc18d25
   languageName: node
   linkType: hard
 
-"ky@npm:2.2.0":
-  version: 2.2.0
-  resolution: "ky@npm:2.2.0"
-  checksum: 10/bf4c40d66af5727cb38e7c4b754694d89bd3589dbc005e42a29e5a24a1f3ae436dea743061711bfc16efd11b3116d4523ffe6398d165b7e096d5625eb75a69a3
+"ky@npm:2.3.0":
+  version: 2.3.0
+  resolution: "ky@npm:2.3.0"
+  checksum: 10/90457ae9bf79035ead33b530717aa2e5a2bf34d17d0a26b54ec51b06828e5660940b2387affc70cdd1723a091fef7dd2f415b454b02a9bca4886057254ec2559
   languageName: node
   linkType: hard
 
@@ -8928,10 +8937,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lru-cache@npm:^11.5.3":
-  version: 11.5.3
-  resolution: "lru-cache@npm:11.5.3"
-  checksum: 10/824394f43827de37e961e9e344d4f0d2afb0347106ddafae620d0035c36337bc64e64cddbc17f6c630a73c9db34cf3f81211e3d43699a32e9f3641f391415b82
+"lru-cache@npm:^11.6.0":
+  version: 11.6.0
+  resolution: "lru-cache@npm:11.6.0"
+  checksum: 10/83755dc4cd3b983833decbc117b5e060cb29dd0c5aaeebdee8087b57bb82e5ec39decffa48d611467ee4f2763b4267e222ac53e752a9b20262958294af4c90be
   languageName: node
   linkType: hard
 
@@ -9001,13 +9010,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5, minimatch@npm:^9.0.3 || ^10.1.2 || ^11.0.8":
+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5":
   version: 11.0.10
   resolution: "minimatch@npm:11.0.10"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
     brace-expansion: "npm:^5.0.12"
   checksum: 10/1729832b0d6d1b0b66949f994d69d129d12c90f695bab5470a6cd9127f9ee5bd88ed85b7dc00774c66c5926491eeaa4000f11b28ecf754ecffbb24cab0c0c81b
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
+  version: 11.0.18
+  resolution: "minimatch@npm:11.0.18"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
+    brace-expansion: "npm:^5.0.12"
+  checksum: 10/230ca88c97ea80d26d3f5567211664a327309ad898dfd7f1cf7268fbdd292ebd2c14e0373c78766fafcea2b1e1ddce9ec685c8d25a5204a383a0356183373044
   languageName: node
   linkType: hard
 
@@ -9032,21 +9051,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"msw-storybook-addon@npm:3.0.3":
-  version: 3.0.3
-  resolution: "msw-storybook-addon@npm:3.0.3"
+"msw-storybook-addon@npm:3.0.4":
+  version: 3.0.4
+  resolution: "msw-storybook-addon@npm:3.0.4"
   peerDependencies:
-    msw: ">=2"
+    msw: ^2.0.0
     storybook: ^9.0.0 || ^10.0.0 || ^11.0.0-0
   bin:
     msw-storybook-addon: ./build/migrate.mjs
-  checksum: 10/9e371a847b75dc0c72c72c5c90e62690c2c5a2a05c42a22cb3af5973a84bad862b7e5f352b881f9976d3968fd21f53d4966a12e34ae8c8e713a3fe831e8756a7
+  checksum: 10/0ab000a9e241a04a6988ceb7ce557c37193adc3cebc381d9759fec8a17e2b27ffa5d439287c5647e24e65f1f7aa4df4bbc7d168bc3f76ce64e203a24128afb4f
   languageName: node
   linkType: hard
 
-"msw@npm:3.0.9":
-  version: 3.0.9
-  resolution: "msw@npm:3.0.9"
+"msw@npm:3.0.11":
+  version: 3.0.11
+  resolution: "msw@npm:3.0.11"
   dependencies:
     "@inquirer/confirm": "npm:^6.4.1"
     "@msw/url": "npm:^0.1.3"
@@ -9073,7 +9092,7 @@ __metadata:
       optional: true
   bin:
     msw: cli/index.js
-  checksum: 10/ab0bd27ae5a1d25c09bddc67a01be3d48fc07aab8f9388062a5d2c1070856fb4c47ac83503d28c005d0148fb625bf11ec786a490fb1f8d8d601f1bceb50f71d7
+  checksum: 10/b611c3b203386bd1c07db16a8650a563b36d5796c1ca8ece23c919895f88ef9bd8f8136c27c3bfb4af66753bf3ad72fc7bbbf355aa60942fc85c4c581da7a122
   languageName: node
   linkType: hard
 
@@ -9285,30 +9304,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"oxc-parser@npm:^0.161.0":
-  version: 0.161.0
-  resolution: "oxc-parser@npm:0.161.0"
+"oxc-parser@npm:^0.162.0":
+  version: 0.162.0
+  resolution: "oxc-parser@npm:0.162.0"
   dependencies:
-    "@oxc-parser/binding-android-arm-eabi": "npm:0.161.0"
-    "@oxc-parser/binding-android-arm64": "npm:0.161.0"
-    "@oxc-parser/binding-darwin-arm64": "npm:0.161.0"
-    "@oxc-parser/binding-darwin-x64": "npm:0.161.0"
-    "@oxc-parser/binding-freebsd-x64": "npm:0.161.0"
-    "@oxc-parser/binding-linux-arm-gnueabihf": "npm:0.161.0"
-    "@oxc-parser/binding-linux-arm-musleabihf": "npm:0.161.0"
-    "@oxc-parser/binding-linux-arm64-gnu": "npm:0.161.0"
-    "@oxc-parser/binding-linux-arm64-musl": "npm:0.161.0"
-    "@oxc-parser/binding-linux-ppc64-gnu": "npm:0.161.0"
-    "@oxc-parser/binding-linux-riscv64-gnu": "npm:0.161.0"
-    "@oxc-parser/binding-linux-riscv64-musl": "npm:0.161.0"
-    "@oxc-parser/binding-linux-s390x-gnu": "npm:0.161.0"
-    "@oxc-parser/binding-linux-x64-gnu": "npm:0.161.0"
-    "@oxc-parser/binding-linux-x64-musl": "npm:0.161.0"
-    "@oxc-parser/binding-openharmony-arm64": "npm:0.161.0"
-    "@oxc-parser/binding-win32-arm64-msvc": "npm:0.161.0"
-    "@oxc-parser/binding-win32-ia32-msvc": "npm:0.161.0"
-    "@oxc-parser/binding-win32-x64-msvc": "npm:0.161.0"
-    "@oxc-project/types": "npm:^0.161.0"
+    "@oxc-parser/binding-android-arm-eabi": "npm:0.162.0"
+    "@oxc-parser/binding-android-arm64": "npm:0.162.0"
+    "@oxc-parser/binding-darwin-arm64": "npm:0.162.0"
+    "@oxc-parser/binding-darwin-x64": "npm:0.162.0"
+    "@oxc-parser/binding-freebsd-x64": "npm:0.162.0"
+    "@oxc-parser/binding-linux-arm-gnueabihf": "npm:0.162.0"
+    "@oxc-parser/binding-linux-arm-musleabihf": "npm:0.162.0"
+    "@oxc-parser/binding-linux-arm64-gnu": "npm:0.162.0"
+    "@oxc-parser/binding-linux-arm64-musl": "npm:0.162.0"
+    "@oxc-parser/binding-linux-ppc64-gnu": "npm:0.162.0"
+    "@oxc-parser/binding-linux-riscv64-gnu": "npm:0.162.0"
+    "@oxc-parser/binding-linux-riscv64-musl": "npm:0.162.0"
+    "@oxc-parser/binding-linux-s390x-gnu": "npm:0.162.0"
+    "@oxc-parser/binding-linux-x64-gnu": "npm:0.162.0"
+    "@oxc-parser/binding-linux-x64-musl": "npm:0.162.0"
+    "@oxc-parser/binding-openharmony-arm64": "npm:0.162.0"
+    "@oxc-parser/binding-win32-arm64-msvc": "npm:0.162.0"
+    "@oxc-parser/binding-win32-ia32-msvc": "npm:0.162.0"
+    "@oxc-parser/binding-win32-x64-msvc": "npm:0.162.0"
+    "@oxc-project/types": "npm:^0.162.0"
   dependenciesMeta:
     "@oxc-parser/binding-android-arm-eabi":
       optional: true
@@ -9348,7 +9367,7 @@ __metadata:
       optional: true
     "@oxc-parser/binding-win32-x64-msvc":
       optional: true
-  checksum: 10/47c5a09f7527fb8166d2ac740801744e14638c9f4287f14b474a7e9de50da2485e0985f3a9246d37d7182c2bba617f7d0cea249c59b703a10f8dbddeee8761ef
+  checksum: 10/b7bfc124218e900dc84db1a8b1a622cf3589c670e09cf03a99e5ad9bc8623a4e0e79fe1c2efb4cc1789d4ed22a671ad472d04709bc2946c09327965a634049e3
   languageName: node
   linkType: hard
 
@@ -9523,7 +9542,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parse5-parser-stream@npm:^8.1.0":
+"parse5-parser-stream@npm:^8.1.1":
   version: 8.1.1
   resolution: "parse5-parser-stream@npm:8.1.1"
   dependencies:
@@ -9541,7 +9560,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parse5@npm:^8.1.0, parse5@npm:^8.1.1":
+"parse5@npm:^8.1.1":
   version: 8.1.1
   resolution: "parse5@npm:8.1.1"
   dependencies:
@@ -9677,6 +9696,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"postcss@npm:^8.5.35":
+  version: 8.5.35
+  resolution: "postcss@npm:8.5.35"
+  dependencies:
+    nanoid: "npm:^3.3.20"
+    picocolors: "npm:^1.1.1"
+    source-map-js: "npm:^1.3.0"
+  checksum: 10/805eb45fd74ef3382441bf5a527072126178fd3350c512c24da271b72fb29b862e2b96fd58fa06effd6c85726bdc96a2103b8830d4aecad0e9efd3277e18a722
+  languageName: node
+  linkType: hard
+
 "powershell-utils@npm:^0.1.0":
   version: 0.1.0
   resolution: "powershell-utils@npm:0.1.0"
@@ -9691,12 +9721,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:3.10.2":
-  version: 3.10.2
-  resolution: "prettier@npm:3.10.2"
+"prettier@npm:3.10.3":
+  version: 3.10.3
+  resolution: "prettier@npm:3.10.3"
   bin:
     prettier: bin/prettier.cjs
-  checksum: 10/c8fcdb1d94dcbd1c1b5a3b78b4a40ddc7b449b67859210e1b4ee4892bb50d328842f6b917ae63592bb98fb1e53a067ab27eeb77ef740e807546c00508b312111
+  checksum: 10/45b173b97062db81e82d58d46ee6d88c6053d6607973aa22fa86e33e9ec6fcc52fa52bb2314053c9665766df3e58b264945ec095e8325df3e1f26b7a40ff8947
   languageName: node
   linkType: hard
 
@@ -9844,9 +9874,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-router@npm:8.5.3":
-  version: 8.5.3
-  resolution: "react-router@npm:8.5.3"
+"react-router@npm:8.5.5":
+  version: 8.5.5
+  resolution: "react-router@npm:8.5.5"
   dependencies:
     "@remix-run/route-pattern": "npm:^0.22.1"
     cookie-es: "npm:^3.1.1"
@@ -9862,7 +9892,7 @@ __metadata:
       optional: true
     react-dom:
       optional: true
-  checksum: 10/324e3ff2ded5e88f688517a688069850452df1535dce01b4bf3d1461cdbd7553cbde31d642878f73a5c4c7f5284d3023eabff9f82c65e33ffb2fdbb6adf348ed
+  checksum: 10/1ad711d2da4c80676fb066063c271f09c451f020be52d7318d9057af331faa43a6d9181a7fa5af1f727ac3b6d11ccca9918e1449f29b312e3e771804faa216f7
   languageName: node
   linkType: hard
 
@@ -9946,27 +9976,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.3.4":
-  version: 1.3.4
-  resolution: "rolldown@npm:1.3.4"
+"rolldown@npm:~1.5.0":
+  version: 1.5.1
+  resolution: "rolldown@npm:1.5.1"
   dependencies:
-    "@oxc-project/types": "npm:=0.160.0"
-    "@rolldown/binding-android-arm-eabi": "npm:1.3.4"
-    "@rolldown/binding-android-arm64": "npm:1.3.4"
-    "@rolldown/binding-darwin-arm64": "npm:1.3.4"
-    "@rolldown/binding-darwin-x64": "npm:1.3.4"
-    "@rolldown/binding-freebsd-x64": "npm:1.3.4"
-    "@rolldown/binding-linux-arm-gnueabihf": "npm:1.3.4"
-    "@rolldown/binding-linux-arm64-gnu": "npm:1.3.4"
-    "@rolldown/binding-linux-arm64-musl": "npm:1.3.4"
-    "@rolldown/binding-linux-ppc64-gnu": "npm:1.3.4"
-    "@rolldown/binding-linux-s390x-gnu": "npm:1.3.4"
-    "@rolldown/binding-linux-x64-gnu": "npm:1.3.4"
-    "@rolldown/binding-linux-x64-musl": "npm:1.3.4"
-    "@rolldown/binding-openharmony-arm64": "npm:1.3.4"
-    "@rolldown/binding-wasm32-wasi": "npm:1.3.4"
-    "@rolldown/binding-win32-arm64-msvc": "npm:1.3.4"
-    "@rolldown/binding-win32-x64-msvc": "npm:1.3.4"
+    "@oxc-project/types": "npm:=0.163.0"
+    "@rolldown/binding-android-arm-eabi": "npm:1.5.1"
+    "@rolldown/binding-android-arm64": "npm:1.5.1"
+    "@rolldown/binding-darwin-arm64": "npm:1.5.1"
+    "@rolldown/binding-darwin-x64": "npm:1.5.1"
+    "@rolldown/binding-freebsd-x64": "npm:1.5.1"
+    "@rolldown/binding-linux-arm-gnueabihf": "npm:1.5.1"
+    "@rolldown/binding-linux-arm64-gnu": "npm:1.5.1"
+    "@rolldown/binding-linux-arm64-musl": "npm:1.5.1"
+    "@rolldown/binding-linux-ppc64-gnu": "npm:1.5.1"
+    "@rolldown/binding-linux-s390x-gnu": "npm:1.5.1"
+    "@rolldown/binding-linux-x64-gnu": "npm:1.5.1"
+    "@rolldown/binding-linux-x64-musl": "npm:1.5.1"
+    "@rolldown/binding-openharmony-arm64": "npm:1.5.1"
+    "@rolldown/binding-wasm32-wasi": "npm:1.5.1"
+    "@rolldown/binding-win32-arm64-msvc": "npm:1.5.1"
+    "@rolldown/binding-win32-x64-msvc": "npm:1.5.1"
     "@rolldown/pluginutils": "npm:^1.0.0"
   dependenciesMeta:
     "@rolldown/binding-android-arm-eabi":
@@ -10003,7 +10033,7 @@ __metadata:
       optional: true
   bin:
     rolldown: ./bin/cli.mjs
-  checksum: 10/34dd025ede37ead205a38f28434a1d6619b24c7b9b687857e1e21fd1938e86b8c69ac80d083e6ac5b840e6fb6aef076457cf52e4965729a9fb3338fbc1dd33f4
+  checksum: 10/77a0f3187e4864620792a199054aa4aaf363b0868ab5ee42a7e571e81e03a4e529e25cb6f0849affbc768d83e9ca8a24479b1d735f608c90a706b5127aae8c82
   languageName: node
   linkType: hard
 
@@ -10169,7 +10199,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"source-map-js@npm:^1.2.4":
+"source-map-js@npm:^1.2.4, source-map-js@npm:^1.3.0":
   version: 1.3.0
   resolution: "source-map-js@npm:1.3.0"
   checksum: 10/69446094b672c6f6117282462f8b4c97d6cc4a03ef376b14cc1ce7f35e10931bb4cc5e03dffcc6477692653bf88e1597d613bf714683e6815f492ed6aed062f2
@@ -10190,9 +10220,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"storybook@npm:11.0.3":
-  version: 11.0.3
-  resolution: "storybook@npm:11.0.3"
+"storybook@npm:11.0.7":
+  version: 11.0.7
+  resolution: "storybook@npm:11.0.7"
   dependencies:
     "@storybook/global": "npm:^5.0.0"
     "@storybook/icons": "npm:^2.0.2"
@@ -10209,7 +10239,7 @@ __metadata:
       optional: true
   bin:
     storybook: ./dist/bin/dispatcher.js
-  checksum: 10/09883b117f604f9cc4ef3b831177279dec14d2260fa94c1e2603d71d4803d021d7063bd55de79351a14daafbf361bcb3117ef3dac8b5f1766527efcfedb1c19b
+  checksum: 10/181869cf7a406106f65ff0b47a72f45b58b7ec423e3ad59c0125e94a3b16325f7f17c0b400dc01173c6deefb4dcd0c67332d6892f4eaafe832a29b1959442d8d
   languageName: node
   linkType: hard
 
@@ -10220,10 +10250,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"string-ts@npm:^2.4.0":
-  version: 2.4.0
-  resolution: "string-ts@npm:2.4.0"
-  checksum: 10/6ae819a63f6b752c4883745e911be589ae3bebe52752c86dbaa498a22a47866417b87e86e96d67247df88ef686a456a147eee736aed2f904ccf432b89e2fba11
+"string-ts@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "string-ts@npm:3.0.0"
+  checksum: 10/6124b4ed05b20b7cbd635f2091ddad59b56d953f6bbc71c877fdee06c75004c22e9086e80b56ecea5be7ce0a287bb6d64355ed1b60d30db39187d8b71d7bced6
   languageName: node
   linkType: hard
 
@@ -10421,15 +10451,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tough-cookie@npm:^6.0.2":
-  version: 6.0.2
-  resolution: "tough-cookie@npm:6.0.2"
-  dependencies:
-    tldts: "npm:^7.0.5"
-  checksum: 10/b231eb744709ce2369ea063f7a3d3816c0c7801a22ccd30a7ab46e90a5bbc531fcbbcc26520f79cfd8516de4340eb9f3568616beb93302548fc989ccb6a974b8
-  languageName: node
-  linkType: hard
-
 "tough-cookie@npm:^6.1.0":
   version: 6.1.0
   resolution: "tough-cookie@npm:6.1.0"
@@ -10478,16 +10499,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"turbo@npm:2.11.14":
-  version: 2.11.14
-  resolution: "turbo@npm:2.11.14"
+"turbo@npm:2.11.17":
+  version: 2.11.17
+  resolution: "turbo@npm:2.11.17"
   dependencies:
-    "@turbo/darwin-64": "npm:2.11.14"
-    "@turbo/darwin-arm64": "npm:2.11.14"
-    "@turbo/linux-64": "npm:2.11.14"
-    "@turbo/linux-arm64": "npm:2.11.14"
-    "@turbo/windows-64": "npm:2.11.14"
-    "@turbo/windows-arm64": "npm:2.11.14"
+    "@turbo/darwin-64": "npm:2.11.17"
+    "@turbo/darwin-arm64": "npm:2.11.17"
+    "@turbo/linux-64": "npm:2.11.17"
+    "@turbo/linux-arm64": "npm:2.11.17"
+    "@turbo/windows-64": "npm:2.11.17"
+    "@turbo/windows-arm64": "npm:2.11.17"
   dependenciesMeta:
     "@turbo/darwin-64":
       optional: true
@@ -10503,7 +10524,7 @@ __metadata:
       optional: true
   bin:
     turbo: bin/turbo
-  checksum: 10/857e468868d83b59d0b5fe968645ba31306eb6c8290e6bbc32274fe6eed86d86562054fd50752a4f80e496470c948215e84866170d0c5198783f1c5486e5d80a
+  checksum: 10/6f8a97bff43d47758c4bab1ed8f502f834f1b5f7a55cdb258a78c396d445f4fc1b3a79f6643d494b29ef5a7c2aa3f92271f7942bb8a889a4c3be05407a992342
   languageName: node
   linkType: hard
 
@@ -10525,18 +10546,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript-eslint@npm:8.74.0":
-  version: 8.74.0
-  resolution: "typescript-eslint@npm:8.74.0"
+"typescript-eslint@npm:8.76.0":
+  version: 8.76.0
+  resolution: "typescript-eslint@npm:8.76.0"
   dependencies:
-    "@typescript-eslint/eslint-plugin": "npm:8.74.0"
-    "@typescript-eslint/parser": "npm:8.74.0"
-    "@typescript-eslint/typescript-estree": "npm:8.74.0"
-    "@typescript-eslint/utils": "npm:8.74.0"
+    "@typescript-eslint/eslint-plugin": "npm:8.76.0"
+    "@typescript-eslint/parser": "npm:8.76.0"
+    "@typescript-eslint/typescript-estree": "npm:8.76.0"
+    "@typescript-eslint/utils": "npm:8.76.0"
   peerDependencies:
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10/1b8724879dbcb76cbc9534813de857907b33ce7eec944d92a39e49c9f89e72e865f4828af9568d6dfc0c44b4ad4d816026438b21c4c56eb39583f014f0fe99c7
+  checksum: 10/882e7c978cacf11f1da3ca6b020af7f5017e6b8e807b6d30200f0d42893e821157ecf98320556bd86b02ab622766548749a6ebaa8cb8450cd56b0e506fde6138
   languageName: node
   linkType: hard
 
@@ -10569,10 +10590,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unbash@npm:^6.0.5":
-  version: 6.0.5
-  resolution: "unbash@npm:6.0.5"
-  checksum: 10/8b2c792ff8c0fc1ddf5b624b8a8cba646e5822b5d76c4af8546100a3769a6715560b2f73eecfb92b7cc0e86b773834c48e9a7d70b7245a10d9eb579ff73f067f
+"unbash@npm:^6.0.6":
+  version: 6.0.6
+  resolution: "unbash@npm:6.0.6"
+  checksum: 10/f4fb593bd7b9aa200ee0c173830710c4c28cf87472734542743de0601e4de2270e5c10d0d3d7482082099faca1da5ddedf793c00677457af16ff00fe3cea1ac7
   languageName: node
   linkType: hard
 
@@ -10590,10 +10611,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici@npm:^8.12.3":
-  version: 8.12.4
-  resolution: "undici@npm:8.12.4"
-  checksum: 10/f99eb6c2351b933bf9d6e95aa34361af9be9edc6bfe34e25fca1f1cd8aeae5e547850cd317d6e0d7189267bb9dbfd6e3400869156e43e095d151b0d66471bf97
+"undici@npm:^8.14.1":
+  version: 8.14.1
+  resolution: "undici@npm:8.14.1"
+  checksum: 10/1a45107ebb486f4ed6061952b16416c5c5a2f18f117a866af7e00fc1e4b6c2a18f20f1f19785c45bd6160ffa2ac63b52495eceb64f64528e1cb70982e704f513
   languageName: node
   linkType: hard
 
@@ -10745,20 +10766,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:8.4.1":
-  version: 8.4.1
-  resolution: "vite@npm:8.4.1"
+"vite@npm:8.4.4":
+  version: 8.4.4
+  resolution: "vite@npm:8.4.4"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     napi-windows-process-start-time: "npm:^0.1.0"
     picomatch: "npm:^4.0.7"
-    postcss: "npm:^8.5.34"
-    rolldown: "npm:~1.3.4"
+    postcss: "npm:^8.5.35"
+    rolldown: "npm:~1.5.0"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
-    "@vitejs/devtools": ^0.7.1 || ^0.8.0
+    "@vitejs/devtools": ^0.7.1 || ^0.8.0 || ^0.9.0
     esbuild: ^0.27.0 || ^0.28.0
     jiti: ">=1.21.0"
     less: ^4.0.0
@@ -10801,7 +10822,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10/27255dcf0ad1ce5e8b53c560160713db1a4a8bf76f6b6469fd0f8a7d3db7ad1cec91a8cb71c1d48c22eec11d568d91a20db8a79f087d1f590159dd3fee617b0c
+  checksum: 10/b43a248adb283cbd0bf78fa0aa5b89916b3419c9372979d84ee7628c5160fa752f56565b1d258d7d0dfecc915348f248167ded1820afc2d5779ea758b43193ad
   languageName: node
   linkType: hard
 
@@ -10914,14 +10935,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"whatwg-url@npm:^17.3.0":
-  version: 17.3.0
-  resolution: "whatwg-url@npm:17.3.0"
+"whatwg-url@npm:^17.3.1":
+  version: 17.3.2
+  resolution: "whatwg-url@npm:17.3.2"
   dependencies:
     "@exodus/bytes": "npm:^1.16.0"
     tr46: "npm:^7.0.0"
     webidl-conversions: "npm:^8.0.1"
-  checksum: 10/dbbd7b43d02e091628d1f14b3d34017b66d78ee3ec15d08318f1e1504c6586b610430d6913f2ccdf7f9efb5b3d48df7aa8b8c318fc4dc389ad3a8c7e9011538c
+  checksum: 10/dbc0e771bfab2348256c3678555d0d4460fa318ea3a2e641383708fdb96b91ac4f51b097abb4c461ef76169e3aedf5f48101f2e65c6ae397cc3b4677037ee9fe
   languageName: node
   linkType: hard
 

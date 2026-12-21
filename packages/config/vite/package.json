@@ -5,18 +5,18 @@
   "type": "module",
   "version": "1.0.0",
   "dependencies": {
-    "@storybook/react": "11.0.3",
-    "@storybook/react-vite": "11.0.3",
+    "@storybook/react": "11.0.7",
+    "@storybook/react-vite": "11.0.7",
     "@tailwindcss/vite": "4.3.5",
     "@vitejs/plugin-react": "6.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "vite": "8.4.1",
+    "vite": "8.4.4",
     "vite-plugin-compression2": "2.5.4",
     "vitest": "5.1.2"
   },
   "devDependencies": {
-    "storybook": "11.0.3",
+    "storybook": "11.0.7",
     "typescript": "6.0.3"
   }
 }
