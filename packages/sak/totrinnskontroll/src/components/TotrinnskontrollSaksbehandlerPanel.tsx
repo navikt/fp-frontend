@@ -12,6 +12,7 @@ import type {
   SkjermlenkeTypeFpTilbake,
   TotrinnskontrollSkjermlenkeContext,
   TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
+  VurderÅrsak,
 } from '@navikt/fp-types';
 
 import { type GetAksjonspunkttekstFn } from './aksjonspunktTekster/aksjonspunktTekstUtleder';
@@ -76,14 +77,10 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
                       </BodyShort>
                     </HStack>
                   ) : (
-                    <div>
-                      {aksjonspunkt.vurderPaNyttArsaker.map(item => (
-                        <HStack gap="space-8" align="center" key={item}>
-                          <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" aria-hidden />
-                          <BodyShort as="span">{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</BodyShort>
-                        </HStack>
-                      ))}
-                    </div>
+                    <VurderPåNyttPunkter
+                      vurderPaNyttArsaker={aksjonspunkt.vurderPaNyttArsaker}
+                      vurderArsaker={vurderArsaker}
+                    />
                   )}
 
                   {aksjonspunkt.besluttersBegrunnelse && (
@@ -100,3 +97,20 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
     </VStack>
   );
 };
+
+const VurderPåNyttPunkter = ({
+  vurderPaNyttArsaker,
+  vurderArsaker,
+}: {
+  vurderPaNyttArsaker: VurderÅrsak[];
+  vurderArsaker: Props['vurderArsaker'];
+}) => (
+  <div>
+    {vurderPaNyttArsaker.map(item => (
+      <HStack gap="space-8" align="center" key={item}>
+        <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" aria-hidden />
+        <BodyShort as="span">{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</BodyShort>
+      </HStack>
+    ))}
+  </div>
+);
