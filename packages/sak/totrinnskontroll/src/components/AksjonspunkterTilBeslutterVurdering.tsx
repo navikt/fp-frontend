@@ -17,8 +17,7 @@ import { GodkjenningPanel } from './GodkjenningPanel';
 interface Props {
   behandling: FagsakBehandlingDto;
   totrinnskontrollSkjermlenkeContext: (
-    | TotrinnskontrollSkjermlenkeContext
-    | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
+    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
   )[];
   readOnly: boolean;
   erTilbakekreving: boolean;
@@ -27,7 +26,7 @@ interface Props {
   lagLenke: (skjermlenkeCode: SkjermlenkeType) => Location | undefined;
 }
 
-export const AksjonspunktGodkjenningFieldArray = ({
+export const AksjonspunkterTilBeslutterVurdering = ({
   behandling,
   totrinnskontrollSkjermlenkeContext,
   readOnly,
@@ -65,17 +64,16 @@ export const AksjonspunktGodkjenningFieldArray = ({
                 behandling.behandlingsresultat,
               );
               return (
-                <VStack gap="space-8" key={aksjonspunkt.aksjonspunktKode}>
-                  <GodkjenningPanel
-                    readOnly={readOnly}
-                    aksjonspunktKode={aksjonspunkt.aksjonspunktKode}
-                    label={aksjonspunktTexts.map((formattedMessage, i) => (
-                      <BodyShort key={lagKey(aksjonspunkt.aksjonspunktKode, i)} size="small">
-                        {formattedMessage}
-                      </BodyShort>
-                    ))}
-                  />
-                </VStack>
+                <GodkjenningPanel
+                  key={aksjonspunkt.aksjonspunktKode}
+                  readOnly={readOnly}
+                  aksjonspunktKode={aksjonspunkt.aksjonspunktKode}
+                  label={aksjonspunktTexts.map((formattedMessage, i) => (
+                    <BodyShort as="span" key={lagKey(aksjonspunkt.aksjonspunktKode, i)} size="small">
+                      {formattedMessage}
+                    </BodyShort>
+                  ))}
+                />
               );
             })}
           </VStack>

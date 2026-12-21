@@ -38,6 +38,8 @@ describe('TotrinnskontrollSakIndex', () => {
 
     const termin = screen.getByRole('radiogroup', { name: 'Opplysninger om termin er endret' });
     const fødsel = screen.getByRole('radiogroup', { name: 'Manglende opplysninger om fødsel er endret' });
+    expect(termin.querySelector('legend div, legend p')).toBeNull();
+
     await userEvent.click(within(termin).getByRole('radio', { name: 'Godkjent' }));
     await userEvent.click(within(fødsel).getByRole('radio', { name: 'Vurder på nytt' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Fakta' }));

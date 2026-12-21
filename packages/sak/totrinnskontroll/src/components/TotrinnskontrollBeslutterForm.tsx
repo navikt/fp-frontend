@@ -21,7 +21,7 @@ import type {
 import { erTilbakekrevingBehandling } from '@navikt/fp-utils';
 
 import type { AksjonspunktGodkjenningData, FormValues } from '../types/formValues';
-import { AksjonspunktGodkjenningFieldArray } from './AksjonspunktGodkjenningFieldArray';
+import { AksjonspunkterTilBeslutterVurdering } from './AksjonspunkterTilBeslutterVurdering.tsx';
 
 const erAlleGodkjent = (aksjonspunktGodkjenning: Record<string, AksjonspunktGodkjenningData>) =>
   Object.values(aksjonspunktGodkjenning).every(ap => ap.totrinnskontrollGodkjent);
@@ -72,8 +72,7 @@ const finnArsaker = (vurderPaNyttArsaker: VurderÅrsak[]) =>
 interface Props {
   behandling: FagsakBehandlingDto;
   totrinnskontrollSkjermlenkeContext: (
-    | TotrinnskontrollSkjermlenkeContext
-    | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
+    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
   )[];
   forhandsvisVedtaksbrev: () => void;
   readOnly: boolean;
@@ -128,7 +127,7 @@ export const TotrinnskontrollBeslutterForm = ({
           </AksjonspunktHelpTextHTML>
         )}
 
-        <AksjonspunktGodkjenningFieldArray
+        <AksjonspunkterTilBeslutterVurdering
           behandling={behandling}
           erTilbakekreving={erTilbakekreving}
           readOnly={readOnly}
