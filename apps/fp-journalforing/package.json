@@ -36,14 +36,14 @@
     "@navikt/ft-form-validators": "8.0.8",
     "@navikt/ft-ui-komponenter": "11.0.3",
     "@navikt/ft-utils": "9.0.1",
-    "@tanstack/react-query": "5.108.6",
+    "@tanstack/react-query": "5.108.8",
     "dayjs": "1.11.23",
-    "ky": "2.2.0",
+    "ky": "2.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.93.0",
     "react-intl": "12.2.3",
-    "react-router": "8.5.3"
+    "react-router": "8.5.5"
   },
   "devDependencies": {
     "@navikt/ds-css": "8.24.0",
@@ -52,18 +52,18 @@
     "@navikt/fp-config-vite": "workspace:*",
     "@navikt/fp-storybook-utils": "workspace:*",
     "@navikt/fp-utils-test": "workspace:*",
-    "@storybook/react-vite": "11.0.3",
+    "@storybook/react-vite": "11.0.7",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@testing-library/user-event": "14.6.14",
+    "@testing-library/user-event": "14.6.15",
     "@types/react": "19.3.3",
     "eslint": "10.16.0",
-    "msw": "3.0.9",
-    "storybook": "11.0.3",
+    "msw": "3.0.11",
+    "storybook": "11.0.7",
     "stylelint": "18.2.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.4",
     "vitest": "5.1.2"
   }
 }
