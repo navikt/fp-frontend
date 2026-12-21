@@ -1,0 +1,101 @@
+.iconBackground {
+  background-color: var(--ax-bg-neutral-moderate-hoverA);
+  border-radius: 9999px;
+  height: 30px;
+  padding-left: 3px;
+  padding-top: 3px;
+  width: 30px;
+}
+
+.headerIcon {
+  color: var(--ax-text-neutral-subtle);
+  height: 25px;
+  width: 25px;
+}
+
+.liste {
+  margin: 0;
+}
+
+.rad {
+  align-items: baseline;
+  border-bottom: 1px solid var(--ax-border-neutral-subtle);
+  display: flex;
+  justify-content: space-between;
+  padding: var(--ax-space-12) var(--ax-space-24) var(--ax-space-12) var(--ax-space-8);
+}
+
+/* display: flex over overstyrer hidden-attributtet */
+.rad[hidden] {
+  display: none;
+}
+
+.verdi {
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.klikkbar {
+  position: relative;
+}
+
+.klikkbar:hover {
+  background-color: var(--ax-bg-neutral-moderate-hover);
+}
+
+.ekspander {
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: var(--ax-space-4);
+  padding: 0;
+}
+
+/* Gjør hele raden klikkbar */
+.ekspander::after {
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+.ekspander:focus-visible {
+  outline: none;
+}
+
+.klikkbar:has(.ekspander:focus-visible) {
+  outline: 3px solid var(--ax-border-focus);
+  outline-offset: -3px;
+}
+
+.chevron {
+  color: var(--ax-text-neutral-subtle);
+  height: 1rem;
+  width: 1rem;
+}
+
+.detalj {
+  padding-left: var(--ax-space-24);
+}
+
+.panelKnapp {
+  background: none;
+  border: none;
+  border-radius: var(--ax-radius-8);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  margin: calc(-1 * var(--ax-space-4));
+  padding: var(--ax-space-4);
+  text-align: left;
+}
+
+.panelKnapp:hover {
+  background-color: var(--ax-bg-neutral-moderate-hover);
+}
+
+.panelKnapp:focus-visible {
+  outline: 3px solid var(--ax-border-focus);
+}

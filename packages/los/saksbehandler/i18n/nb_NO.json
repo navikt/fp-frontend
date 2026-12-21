@@ -95,5 +95,15 @@
   "NotatModal.SkrivNotat": "Legg til notat på reservasjon",
   "NotatModal.Notat": "Notat",
 
-  "AvsluttedeOppgaverDialog.Tittel": "Avsluttede oppgaver – {sakslisteNavn}"
+  "AvsluttedeOppgaverDialog.Tittel": "Avsluttede oppgaver – {sakslisteNavn}",
+
+  "MinAktivitet.Besluttet": "Besluttet",
+  "MinAktivitet.Ferdigbehandlet": "Ferdigbehandlet",
+  "MinAktivitet.MedTotrinn": "Med totrinn",
+  "MinAktivitet.PåVent": "Satt på vent",
+  "MinAktivitet.ReturnertFraBeslutter": "Retur fra beslutter",
+  "MinAktivitet.ReturnertSomBeslutter": "Retur som beslutter",
+  "MinAktivitet.Tittel": "Dine saker i dag",
+  "MinAktivitet.UtenTotrinn": "Uten totrinn",
+  "MinAktivitet.VenterPåBeslutter": "Venter på beslutter"
 }
