@@ -34,7 +34,7 @@ const buildUttakText = (
   aksjonspunkt: TotrinnskontrollAksjonspunkt,
 ): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>[] =>
   aksjonspunkt.uttakPerioder.map(
-    (uttakperiode, index): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage> => {
+    (uttakperiode): ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage> => {
       const fom = dateFormat(uttakperiode.fom);
       const tom = dateFormat(uttakperiode.tom);
       let id: keyof typeof messages;
@@ -54,7 +54,7 @@ const buildUttakText = (
         id = 'ToTrinnsForm.AvklarUttak.PeriodeEndret';
       }
 
-      return <FormattedMessage key={`${id}-${fom}-${tom}-${index}`} id={id} values={{ a: fom, b: tom }} />;
+      return <FormattedMessage key={`${id}-${fom}-${tom}`} id={id} values={{ a: fom, b: tom }} />;
     },
   );
 
@@ -93,7 +93,7 @@ const getFaktaOmBeregningText = (
 
   return beregningDto.faktaOmBeregningTilfeller.flatMap(kode => {
     const t = faktaOmBeregningTilfeller.find(tilfelle => tilfelle.kode === kode);
-    return t ? [<div key={t.navn}>{t.navn}</div>] : [];
+    return t ? [<span key={t.navn}>{t.navn}</span>] : [];
   });
 };
 

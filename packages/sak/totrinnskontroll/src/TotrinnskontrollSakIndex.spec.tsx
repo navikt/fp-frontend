@@ -1,11 +1,77 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { AksjonspunktKode } from '@navikt/fp-kodeverk';
+import { lagFagsakBehandling } from '@navikt/fp-storybook-utils';
+
+import { lagTotrinnskontrollContext } from '../testdata/lagTotrinnskontrollContext';
 import * as stories from './TotrinnskontrollSakIndex.stories';
 
-const { FatterVedtakSomBeslutter, FatterVedtakSomBeslutterEtterRetur, UtredningSomSaksbehandlerEtterRetur } = stories;
+const {
+  FatterVedtakSomBeslutter,
+  FatterVedtakSomBeslutterEtterRetur,
+  FatterVedtakSomBeslutterMedAllePunkter,
+  UtredningSomSaksbehandlerEtterRetur,
+} = stories;
 
 describe('TotrinnskontrollSakIndex', () => {
+  it('skal vise én skjermlenke og sende inn egne vurderinger for aksjonspunktene under lenken', async () => {
+    const lagre = vi.fn<typeof FatterVedtakSomBeslutterMedAllePunkter.composed.args.onSubmit>();
+
+    render(
+      <FatterVedtakSomBeslutterMedAllePunkter.Component
+        behandling={lagFagsakBehandling({
+          status: 'FVED',
+          toTrinnsBehandling: true,
+          totrinnskontrollÅrsaker: [
+            lagTotrinnskontrollContext('FAKTA_OM_FOEDSEL', [
+              AksjonspunktKode.SJEKK_TERMINBEKREFTELSE,
+              AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL,
+            ]),
+          ],
+        })}
+        onSubmit={lagre}
+      />,
+    );
+
+    expect(await screen.findAllByRole('link', { name: 'Fakta om fødsel' })).toHaveLength(1);
+
+    const termin = screen.getByRole('radiogroup', { name: 'Opplysninger om termin er endret' });
+    const fødsel = screen.getByRole('radiogroup', { name: 'Manglende opplysninger om fødsel er endret' });
+    expect(termin.querySelector('legend div, legend p')).toBeNull();
+
+    await userEvent.click(within(termin).getByRole('radio', { name: 'Godkjent' }));
+    await userEvent.click(within(fødsel).getByRole('radio', { name: 'Vurder på nytt' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Fakta' }));
+    await userEvent.type(screen.getByRole('textbox', { name: 'Begrunnelse' }), 'Fødselsdatoen må kontrolleres.');
+    await userEvent.click(screen.getByRole('button', { name: 'Send til saksbehandler' }));
+
+    await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
+
+    expect(lagre).toHaveBeenNthCalledWith(1, {
+      erAlleAksjonspunktGodkjent: false,
+      fatterVedtakAksjonspunktDto: {
+        '@type': '5016',
+        kode: '5016',
+        begrunnelse: undefined,
+        aksjonspunktGodkjenningDtos: [
+          {
+            aksjonspunktKode: AksjonspunktKode.SJEKK_TERMINBEKREFTELSE,
+            godkjent: true,
+            arsaker: [],
+            begrunnelse: undefined,
+          },
+          {
+            aksjonspunktKode: AksjonspunktKode.SJEKK_MANGLENDE_FØDSEL,
+            godkjent: false,
+            arsaker: ['FEIL_FAKTA'],
+            begrunnelse: 'Fødselsdatoen må kontrolleres.',
+          },
+        ],
+      },
+    });
+  });
+
   it('skal godkjenne begge aksjonspunktene', async () => {
     const lagre = vi.fn();
 
@@ -34,13 +100,13 @@ describe('TotrinnskontrollSakIndex', () => {
         '@type': '5016',
         aksjonspunktGodkjenningDtos: [
           {
-            aksjonspunktKode: '5082',
+            aksjonspunktKode: '5035',
             arsaker: [],
             begrunnelse: undefined,
             godkjent: true,
           },
           {
-            aksjonspunktKode: '5035',
+            aksjonspunktKode: '5082',
             arsaker: [],
             begrunnelse: undefined,
             godkjent: true,
@@ -81,16 +147,16 @@ describe('TotrinnskontrollSakIndex', () => {
         '@type': '5016',
         aksjonspunktGodkjenningDtos: [
           {
-            aksjonspunktKode: '5082',
-            arsaker: [],
-            begrunnelse: undefined,
-            godkjent: true,
-          },
-          {
             aksjonspunktKode: '5035',
             arsaker: ['FEIL_FAKTA', 'FEIL_LOV'],
             begrunnelse: 'Dette er en begrunnelse',
             godkjent: false,
+          },
+          {
+            aksjonspunktKode: '5082',
+            arsaker: [],
+            begrunnelse: undefined,
+            godkjent: true,
           },
         ],
         begrunnelse: undefined,
@@ -132,7 +198,7 @@ describe('TotrinnskontrollSakIndex', () => {
     expect(screen.getByText(/Denne er ikke godkjent fordi/)).toBeInTheDocument();
 
     expect(screen.getByText('Klageresultat NFP')).toBeInTheDocument();
-    expect(screen.getAllByText('Godkjent')).toHaveLength(2);
+    expect(screen.getByText('Godkjent')).toBeVisible();
   });
 
   it('skal ikke forhåndsvise åpne "Vurder på nytt"-bokser når AP aldri har vært sendt tilbake (FAGSYSTEM-424226)', async () => {
