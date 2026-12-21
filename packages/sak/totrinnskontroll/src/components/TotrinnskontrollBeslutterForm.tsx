@@ -24,8 +24,9 @@ import type { FatterVedtakAp } from '@navikt/fp-types-avklar-aksjonspunkter';
 import { erTilbakekrevingBehandling } from '@navikt/fp-utils';
 
 import type { AksjonspunktGodkjenningData, FormValues } from '../types/formValues';
-import { AksjonspunkterTilBeslutterVurdering } from './AksjonspunkterTilBeslutterVurdering.tsx';
 import type { GetAksjonspunkttekstFn } from './aksjonspunktTekster/aksjonspunktTekstUtleder.tsx';
+import { GodkjenningPanel } from './GodkjenningPanel';
+import { TotrinnskontrollPanel } from './TotrinnskontrollPanel';
 
 const erAlleGodkjent = (aksjonspunktGodkjenning: Record<string, AksjonspunktGodkjenningData>) =>
   Object.values(aksjonspunktGodkjenning).every(ap => ap.totrinnskontrollGodkjent);
@@ -142,12 +143,14 @@ export const TotrinnskontrollBeslutterForm = ({
           </AksjonspunktHelpTextHTML>
         )}
 
-        <AksjonspunkterTilBeslutterVurdering
-          readOnly={readOnly}
+        <TotrinnskontrollPanel
           totrinnskontrollSkjermlenkeContext={totrinnskontrollSkjermlenkeContext}
-          skjemalenkeTyper={skjermlenkeTyper}
+          skjermlenkeTyper={skjermlenkeTyper}
           lagLenke={lagLenke}
           getAksjonspunkttekstFn={getAksjonspunkttekstFn}
+          renderVurdering={({ aksjonspunktKode }, label) => (
+            <GodkjenningPanel readOnly={readOnly} aksjonspunktKode={aksjonspunktKode} label={label} />
+          )}
         />
 
         <HStack gap="space-16" className="mb-12">
