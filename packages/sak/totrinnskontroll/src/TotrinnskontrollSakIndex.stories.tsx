@@ -10,7 +10,7 @@ import preview from '../.storybook/preview';
 import {
   lagTotrinnskontrollContext,
   lagTotrinnskontrollTilbakekrevingContext,
-} from '../testdata/lagTotrinnskontrollContext.ts';
+} from '../testdata/lagTotrinnskontrollContext';
 import { TotrinnskontrollSakIndex } from './TotrinnskontrollSakIndex';
 
 const LOCATION = {

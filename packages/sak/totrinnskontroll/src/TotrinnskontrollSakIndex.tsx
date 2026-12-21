@@ -11,7 +11,7 @@ import type {
   SkjermlenkeTypeFpTilbake,
 } from '@navikt/fp-types';
 
-import { getAksjonspunkttekst } from './components/aksjonspunktTekster/aksjonspunktTekstUtleder.tsx';
+import { getAksjonspunkttekst } from './components/aksjonspunktTekster/aksjonspunktTekstUtleder';
 import { type ApData, TotrinnskontrollBeslutterForm } from './components/TotrinnskontrollBeslutterForm';
 import { TotrinnskontrollSaksbehandlerPanel } from './components/TotrinnskontrollSaksbehandlerPanel';
 import type { FormValues } from './types/formValues';
