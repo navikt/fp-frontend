@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import { CheckmarkIcon, XMarkOctagonIcon } from '@navikt/aksel-icons';
@@ -61,14 +60,11 @@ export const TotrinnskontrollSaksbehandlerPanel = ({ vurderArsaker, ...panelProp
   );
 };
 
-const BesluttersBegrunnelse = ({ begrunnelse }: { begrunnelse: string }) => {
-  const labelId = useId();
-  return (
-    <div role="group" aria-labelledby={labelId} className="mt-2 border-l-4 border-ax-border-neutral-subtle pl-2">
-      <BodyShort size="small" id={labelId}>
-        <FormattedMessage id="ToTrinnsForm.BesluttersBegrunnelse" />
-      </BodyShort>
-      <BodyLong className="whitespace-pre-wrap">{decodeHtmlEntity(begrunnelse)}</BodyLong>
-    </div>
-  );
-};
+const BesluttersBegrunnelse = ({ begrunnelse }: { begrunnelse: string }) => (
+  <fieldset className="mt-2 min-w-0 border-l-4 border-ax-border-neutral-subtle pl-2">
+    <BodyShort as="legend" size="small">
+      <FormattedMessage id="ToTrinnsForm.BesluttersBegrunnelse" />
+    </BodyShort>
+    <BodyLong className="whitespace-pre-wrap">{decodeHtmlEntity(begrunnelse)}</BodyLong>
+  </fieldset>
+);

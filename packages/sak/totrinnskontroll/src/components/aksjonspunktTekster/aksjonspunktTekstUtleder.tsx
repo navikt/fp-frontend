@@ -42,15 +42,13 @@ const buildUttakText = ({ aksjonspunktKode, uttakPerioder }: TotrinnskontrollAks
       id = 'ToTrinnsForm.AvklarUttak.PeriodeSlettet';
     } else if (uttakperiode.typeEndring === 'LAGT_TIL') {
       id = 'ToTrinnsForm.AvklarUttak.PeriodeLagtTil';
+    } else if (
+      aksjonspunktKode === AksjonspunktKode.FASTSETT_UTTAKPERIODER ||
+      aksjonspunktKode === AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT
+    ) {
+      id = 'ToTrinnsForm.ManueltFastsattUttak.PeriodeEndret';
     } else {
-      if (
-        aksjonspunktKode === AksjonspunktKode.FASTSETT_UTTAKPERIODER ||
-        aksjonspunktKode === AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT
-      ) {
-        id = 'ToTrinnsForm.ManueltFastsattUttak.PeriodeEndret';
-      } else {
-        id = 'ToTrinnsForm.AvklarUttak.PeriodeEndret';
-      }
+      id = 'ToTrinnsForm.AvklarUttak.PeriodeEndret';
     }
 
     return <FormattedMessage key={`${id}-${fom}-${tom}`} id={id} values={{ a: fom, b: tom }} />;

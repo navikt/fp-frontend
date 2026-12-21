@@ -3853,10 +3853,6 @@ export const alleKodeverk: AlleKodeverk = {
       navn: 'Fakta om fordeling',
     },
     {
-      kode: 'FAKTA_OM_REFUSJON',
-      navn: 'Fakta om refusjon',
-    },
-    {
       kode: 'FAKTA_OM_MEDLEMSKAP',
       navn: 'Fakta om medlemskap',
     },
