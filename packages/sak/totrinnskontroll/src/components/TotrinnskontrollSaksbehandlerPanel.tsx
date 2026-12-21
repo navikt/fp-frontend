@@ -12,6 +12,7 @@ import type {
   SkjermlenkeTypeFpTilbake,
   TotrinnskontrollSkjermlenkeContext,
   TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
+  VurderÅrsak,
 } from '@navikt/fp-types';
 
 import { type GetAksjonspunkttekstFn } from './aksjonspunktTekster/aksjonspunktTekstUtleder';
@@ -80,7 +81,7 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
                       {aksjonspunkt.vurderPaNyttArsaker.map(item => (
                         <HStack gap="space-8" align="center" key={item}>
                           <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" aria-hidden />
-                          <BodyShort as="span">{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</BodyShort>
+                          <BodyShort as="span">{finnÅrsaksnavn(item, vurderArsaker)}</BodyShort>
                         </HStack>
                       ))}
                     </div>
@@ -100,3 +101,6 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
     </VStack>
   );
 };
+
+const finnÅrsaksnavn = (kode: VurderÅrsak, vurderArsaker: Props['vurderArsaker']) =>
+  vurderArsaker.find(arsak => kode === arsak.kode)?.navn;
