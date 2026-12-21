@@ -3,63 +3,22 @@ import { type Location } from 'react-router';
 
 import { createIntl } from '@navikt/ft-utils';
 
-import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import type {
   AlleKodeverk,
   AlleKodeverkTilbakekreving,
   FagsakBehandlingDto,
   SkjermlenkeType,
   SkjermlenkeTypeFpTilbake,
-  VurderÅrsakFpSak,
 } from '@navikt/fp-types';
-import type { FatterVedtakAp } from '@navikt/fp-types-avklar-aksjonspunkter';
 
-import { TotrinnskontrollBeslutterForm } from './components/TotrinnskontrollBeslutterForm';
+import { getAksjonspunkttekst } from './components/aksjonspunktTekster/aksjonspunktTekstUtleder.tsx';
+import { type ApData, TotrinnskontrollBeslutterForm } from './components/TotrinnskontrollBeslutterForm';
 import { TotrinnskontrollSaksbehandlerPanel } from './components/TotrinnskontrollSaksbehandlerPanel';
-import type { AksjonspunktGodkjenningData, FormValues } from './types/formValues';
+import type { FormValues } from './types/formValues';
 
 import messages from '../i18n/nb_NO.json';
 
 const intl = createIntl(messages);
-
-const sorterteSkjermlenkeCodesForTilbakekreving: SkjermlenkeTypeFpTilbake[] = [
-  'FAKTA_OM_FEILUTBETALING',
-  'FORELDELSE',
-  'TILBAKEKREVING',
-  'VEDTAK',
-];
-
-const getArsaker = (apData: AksjonspunktGodkjenningData): VurderÅrsakFpSak[] => {
-  const arsaker = new Array<VurderÅrsakFpSak>();
-  if (apData.feilFakta) {
-    arsaker.push('FEIL_FAKTA');
-  }
-  if (apData.feilLov) {
-    arsaker.push('FEIL_LOV');
-  }
-  if (apData.feilSkjønn) {
-    arsaker.push('SKJØNN');
-  }
-  if (apData.feilUtredning) {
-    arsaker.push('UTREDNING');
-  }
-  if (apData.feilSaksflyt) {
-    arsaker.push('SAKSFLYT');
-  }
-  if (apData.feilBegrunnelse) {
-    arsaker.push('BEGRUNNELSE');
-  }
-  return arsaker;
-};
-const finnFaktaOmBeregningTilfeller = (alleKodeverk: AlleKodeverk | AlleKodeverkTilbakekreving) =>
-  'FaktaOmBeregningTilfelle' in alleKodeverk ? alleKodeverk['FaktaOmBeregningTilfelle'] : [];
-
-type ApData = {
-  fatterVedtakAksjonspunktDto: {
-    '@type': typeof AksjonspunktKode.FATTER_VEDTAK | '5005';
-  } & FatterVedtakAp;
-  erAlleAksjonspunktGodkjent: boolean;
-};
 
 interface Props {
   behandling: FagsakBehandlingDto;
@@ -88,51 +47,30 @@ export const TotrinnskontrollSakIndex = ({
   setBeslutterFormData,
 }: Props) => {
   const erTilbakekreving = 'BT-007' === behandling.type || 'BT-009' === behandling.type;
-
-  const submitHandler = (values: FormValues) => {
-    const aksjonspunktGodkjenningDtos = Object.entries(values.aksjonspunktGodkjenning).map(
-      ([aksjonspunktKode, apData]) => ({
-        aksjonspunktKode,
-        godkjent: !!apData.totrinnskontrollGodkjent,
-        begrunnelse: apData.besluttersBegrunnelse,
-        arsaker: getArsaker(apData),
-      }),
-    );
-
-    const kode = erTilbakekreving ? ('5005' as const) : AksjonspunktKode.FATTER_VEDTAK;
-    const fatterVedtakAksjonspunktDto = {
-      '@type': kode,
-      kode,
-      begrunnelse: undefined,
-      aksjonspunktGodkjenningDtos,
-    };
-
-    return onSubmit({
-      fatterVedtakAksjonspunktDto,
-      erAlleAksjonspunktGodkjent: Object.values(values.aksjonspunktGodkjenning).every(
-        ap => ap.totrinnskontrollGodkjent,
-      ),
-    });
-  };
-
-  const erBehandlingEtterKlage = behandling.behandlingÅrsaker
-    .map(({ behandlingArsakType }) => behandlingArsakType)
-    .some(bt => bt === 'ETTER_KLAGE' || bt === 'RE-KLAG-U-INNTK' || bt === 'RE-KLAG-M-INNTK');
+  const erBehandlingEtterKlage = behandling.behandlingÅrsaker.some(
+    ({ behandlingArsakType }) =>
+      behandlingArsakType === 'ETTER_KLAGE' ||
+      behandlingArsakType === 'RE-KLAG-U-INNTK' ||
+      behandlingArsakType === 'RE-KLAG-M-INNTK',
+  );
 
   const sorterteTotrinnskontrollSkjermlenkeContext = erTilbakekreving
-    ? sorterteSkjermlenkeCodesForTilbakekreving.flatMap(s => {
-        const context = behandling.totrinnskontrollÅrsaker.find(el => el.skjermlenkeType === s);
-        return context ? [context] : [];
-      })
+    ? behandling.totrinnskontrollÅrsaker.toSorted((a, b) => a.skjermlenkeType.localeCompare(b.skjermlenkeType))
     : behandling.totrinnskontrollÅrsaker;
 
   const lagLenke = (skjermlenkeCode: SkjermlenkeType | SkjermlenkeTypeFpTilbake): Location | undefined =>
     createLocationForSkjermlenke(location, skjermlenkeCode);
 
   const erStatusFatterVedtak = behandling.status === 'FVED';
-  const skjemalenkeTyper = alleKodeverk['SkjermlenkeType'];
+  const skjermlenkeTyper = alleKodeverk['SkjermlenkeType'];
   const vurderArsaker = alleKodeverk['VurderÅrsak'];
-  const faktaOmBeregningTilfeller = finnFaktaOmBeregningTilfeller(alleKodeverk);
+
+  const getAksjonspunkttekstFn = getAksjonspunkttekst(
+    behandling.status,
+    finnFaktaOmBeregningTilfeller(alleKodeverk),
+    erTilbakekreving,
+    behandling.behandlingsresultat,
+  );
 
   return (
     <RawIntlProvider value={intl}>
@@ -142,29 +80,30 @@ export const TotrinnskontrollSakIndex = ({
             behandling={behandling}
             totrinnskontrollSkjermlenkeContext={sorterteTotrinnskontrollSkjermlenkeContext}
             readOnly={readOnly}
-            onSubmit={submitHandler}
+            onSubmit={onSubmit}
             forhandsvisVedtaksbrev={forhandsvisVedtaksbrev}
-            skjemalenkeTyper={skjemalenkeTyper}
+            skjermlenkeTyper={skjermlenkeTyper}
             erBehandlingEtterKlage={erBehandlingEtterKlage}
-            faktaOmBeregningTilfeller={faktaOmBeregningTilfeller}
             erTilbakekreving={erTilbakekreving}
             lagLenke={lagLenke}
             beslutterFormData={beslutterFormData}
             setBeslutterFormData={setBeslutterFormData}
+            getAksjonspunkttekstFn={getAksjonspunkttekstFn}
           />
         )}
         {!erStatusFatterVedtak && (
           <TotrinnskontrollSaksbehandlerPanel
-            behandling={behandling}
             totrinnskontrollSkjermlenkeContext={sorterteTotrinnskontrollSkjermlenkeContext}
-            erTilbakekreving={erTilbakekreving}
-            skjemalenkeTyper={skjemalenkeTyper}
-            lagLenke={lagLenke}
+            skjermlenkeTyper={skjermlenkeTyper}
             vurderArsaker={vurderArsaker}
-            faktaOmBeregningTilfeller={faktaOmBeregningTilfeller}
+            lagLenke={lagLenke}
+            getAksjonspunkttekstFn={getAksjonspunkttekstFn}
           />
         )}
       </div>
     </RawIntlProvider>
   );
 };
+
+const finnFaktaOmBeregningTilfeller = (alleKodeverk: AlleKodeverk | AlleKodeverkTilbakekreving) =>
+  'FaktaOmBeregningTilfelle' in alleKodeverk ? alleKodeverk['FaktaOmBeregningTilfelle'] : [];

@@ -44,12 +44,12 @@ export const totrinnskontrollaksjonspunktTextCodes: Record<string, keyof typeof 
   [AksjonspunktKode.KONTROLLER_OPPLYSNINGER_OM_DØD]: 'ToTrinnsForm.Uttak.Dod',
   [AksjonspunktKode.KONTROLLER_OPPLYSNINGER_OM_SØKNADSFRIST]: 'ToTrinnsForm.Uttak.Soknadsfrist',
   [AksjonspunktKode.KONTROLLER_REALITETSBEHANDLING_ELLER_KLAGE]: 'ToTrinnsForm.Uttak.Klage',
+  [AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT]: 'ToTrinnsForm.Uttak.Stortinget',
   [AksjonspunktKode.UTGÅTT_5069]: 'ToTrinnsForm.Uttak.AnnenpartEØS',
   [AksjonspunktKode.UTGÅTT_5067]: 'ToTrinnsForm.Uttak.TetteStønadsperioder',
   [AksjonspunktKode.UTGÅTT_5075]: 'ToTrinnsForm.Uttak.FordelingStonadsperioder',
   [AksjonspunktKode.UTGÅTT_5078]: 'ToTrinnsForm.Uttak.TilstotendeYtelser.Innvilget',
   [AksjonspunktKode.UTGÅTT_5079]: 'ToTrinnsForm.Uttak.TilstotendeYtelser.Opphort',
-  [AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT]: 'ToTrinnsForm.Uttak.Stortinget',
 
   [AksjonspunktKode.UTGÅTT_5090]: 'ToTrinnsForm.TilkjentYtelse.Tilbaketrekk',
 
@@ -60,6 +60,8 @@ export const totrinnskontrollaksjonspunktTextCodes: Record<string, keyof typeof 
   [AksjonspunktKode.VURDER_REFUSJON_BERGRUNN]: 'ToTrinnsForm.Beregningsgrunnlag.Refusjonsstart',
   [AksjonspunktKode.OVERSTYRING_AV_REFUSJON]: 'ToTrinnsForm.Refusjon.OverstyrtRefusjonskrav',
   [AksjonspunktKode.VURDER_ARBEIDSFORHOLD_INNTEKTSMELDING]: 'ToTrinnsForm.ArbeidOgInntekt.ManueltOpprettet',
+  [AksjonspunktKode.AVKLAR_FAKTA_ANNEN_FORELDER_HAR_RETT]: 'ToTrinnsForm.AvklarUttak.AnnenForelderHarRett',
+  [AksjonspunktKode.OVERSTYRING_AV_RETT_OG_OMSORG]: 'ToTrinnsForm.AvklarUttak.EndretRettOgOmsorg',
 };
 
 export const totrinnsTilbakekrevingkontrollaksjonspunktTextCodes: Record<string, keyof typeof messages> = {};
