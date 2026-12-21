@@ -1,6 +1,11 @@
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
-import type { TotrinnskontrollAksjonspunkt, TotrinnskontrollSkjermlenkeContext } from '@navikt/fp-types';
+import type {
+  AksjonspunktKodeTilbakekreving,
+  TotrinnskontrollAksjonspunkt,
+  TotrinnskontrollSkjermlenkeContext,
+  TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
+} from '@navikt/fp-types';
 
 export const lagTotrinnskontrollContext = (
   skjermlenkeType: TotrinnskontrollSkjermlenkeContext['skjermlenkeType'],
@@ -70,4 +75,25 @@ export const lagTotrinnskontrollContext = (
     }
     return aksjonspunkt;
   }),
+});
+
+export const lagTotrinnskontrollTilbakekrevingContext = (
+  skjermlenkeType: TotrinnskontrollSkjermlenkeContextDtoFpTilbake['skjermlenkeType'],
+  aksjonspunktKoder: AksjonspunktKodeTilbakekreving[],
+  behandlet?: 'GODKJENT' | 'VURDER_PÅ_NYTT',
+): TotrinnskontrollSkjermlenkeContextDtoFpTilbake => ({
+  skjermlenkeType,
+  totrinnskontrollAksjonspunkter: aksjonspunktKoder.map(aksjonspunktKode => ({
+    aksjonspunktKode,
+    totrinnskontrollGodkjent: behandlet === 'GODKJENT',
+    vurderPaNyttArsaker: behandlet === 'VURDER_PÅ_NYTT' ? ['FEIL_FAKTA', 'FEIL_LOV'] : [],
+    besluttersBegrunnelse:
+      behandlet === 'VURDER_PÅ_NYTT'
+        ? 'Denne er ikke godkjent fordi det er feil i fakta og lovanvendelse. \n' +
+          'Det er feil i beregning og det er ikke korrekt oppfølgning av loven.'
+        : undefined,
+    opptjeningAktiviteter: [],
+    beregningDto: { fastsattVarigEndringNæring: false },
+    uttakPerioder: [],
+  })),
 });
