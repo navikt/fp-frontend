@@ -3,10 +3,14 @@ import { action } from 'storybook/actions';
 import type { DecoratorFunction } from 'storybook/internal/types';
 
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
-import { alleKodeverk, lagFagsakBehandling, withRouter } from '@navikt/fp-storybook-utils';
+import { alleKodeverk, alleKodeverkTilbakekreving, lagFagsakBehandling, withRouter } from '@navikt/fp-storybook-utils';
+import type { FagsakBehandlingDtoFpTilbake } from '@navikt/fp-types';
 
 import preview from '../.storybook/preview';
-import { lagTotrinnskontrollContext } from '../testdata/lagTotrinnskontrollContext.ts';
+import {
+  lagTotrinnskontrollContext,
+  lagTotrinnskontrollTilbakekrevingContext,
+} from '../testdata/lagTotrinnskontrollContext';
 import { TotrinnskontrollSakIndex } from './TotrinnskontrollSakIndex';
 
 const LOCATION = {
@@ -200,6 +204,30 @@ export const FatterVedtakSomBeslutterMedAllePunkter = meta.story({
         ]),
       ],
     },
+    readOnly: false,
+  },
+});
+
+export const FatterVedtakTilbakekreving = meta.story({
+  args: {
+    alleKodeverk: alleKodeverkTilbakekreving,
+    behandling: {
+      ...DEFAULT_BEHANDLING,
+      status: 'FVED',
+      type: 'BT-007',
+      totrinnskontrollÅrsaker: [
+        lagTotrinnskontrollTilbakekrevingContext('FAKTA_OM_FEILUTBETALING', ['7003']),
+        lagTotrinnskontrollTilbakekrevingContext('VEDTAK', ['5004']),
+        lagTotrinnskontrollTilbakekrevingContext('TILBAKEKREVING', ['5002']),
+        lagTotrinnskontrollTilbakekrevingContext('FORELDELSE', ['5003']),
+      ],
+      behandlingKøet: false,
+      harVerge: true,
+      kanHenleggeBehandling: false,
+      behandlingsresultat: { type: 'FULL_TILBAKEBETALING' },
+      behandlingÅrsaker: [],
+      førsteÅrsak: undefined,
+    } satisfies FagsakBehandlingDtoFpTilbake,
     readOnly: false,
   },
 });

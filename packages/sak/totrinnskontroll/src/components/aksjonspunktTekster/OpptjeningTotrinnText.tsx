@@ -1,34 +1,58 @@
 import { FormattedMessage } from 'react-intl';
 
+import { BTag } from '@navikt/ft-utils';
+
 import type { OpptjeningAktiviteter } from '@navikt/fp-types';
 
-const mapAktivitetTextEndring = (aktivitetType?: string, arbeidsgiverNavn?: string, orgnr?: string) => {
+interface Props {
+  aktivitet: OpptjeningAktiviteter;
+}
+
+export const OpptjeningTotrinnText = ({
+  aktivitet: { aktivitetType, arbeidsgiverNavn, orgnr, erEndring, godkjent },
+}: Props) => {
+  if (erEndring) {
+    return mapAktivitetTextEndring(aktivitetType.toLowerCase(), arbeidsgiverNavn, orgnr);
+  }
+  if (godkjent) {
+    return mapAktivitetTextGodkjenning(aktivitetType.toLowerCase(), arbeidsgiverNavn, orgnr);
+  }
+  return mapAktivitetTextUnderkjenning(aktivitetType.toLowerCase(), arbeidsgiverNavn, orgnr);
+};
+
+const mapAktivitetTextEndring = (
+  aktivitetType: string,
+  arbeidsgiverNavn: string | undefined,
+  orgnr: string | undefined,
+) => {
   if (arbeidsgiverNavn && orgnr) {
     return (
       <FormattedMessage
-        id="ToTrinnsForm.Opptjening.EndringArbeidMedNavn"
-        values={{ a: aktivitetType, b: arbeidsgiverNavn, c: orgnr }}
+        id="ToTrinnsForm.Opptjening.Endring.ArbeidMedNavn"
+        values={{ aktivitetType, arbeidsgiverNavn, orgnr }}
       />
     );
   }
   if (orgnr) {
-    return (
-      <FormattedMessage id="ToTrinnsForm.Opptjening.EndringArbeidUtenNavn" values={{ a: aktivitetType, b: orgnr }} />
-    );
+    return <FormattedMessage id="ToTrinnsForm.Opptjening.Endring.ArbeidUtenNavn" values={{ aktivitetType, orgnr }} />;
   }
-  return <FormattedMessage id="ToTrinnsForm.Opptjening.EndringAktivitet" values={{ a: aktivitetType }} />;
+  return <FormattedMessage id="ToTrinnsForm.Opptjening.Endring.Aktivitet" values={{ aktivitetType }} />;
 };
 
-const mapAktivitetTextUnderkjenning = (aktivitetType?: string, arbeidsgiverNavn?: string, orgnr?: string) => {
+const mapAktivitetTextUnderkjenning = (
+  aktivitetType: string,
+  arbeidsgiverNavn: string | undefined,
+  orgnr: string | undefined,
+) => {
   if (arbeidsgiverNavn && orgnr) {
     return (
       <FormattedMessage
-        id="ToTrinnsForm.Opptjening.UnderkjenningArbeidMedNavn"
+        id="ToTrinnsForm.Opptjening.Underkjenning.ArbeidMedNavn"
         values={{
-          a: aktivitetType,
-          bb: arbeidsgiverNavn,
-          c: orgnr,
-          b: chunks => <b>{chunks}</b>,
+          aktivitetType,
+          arbeidsgiverNavn,
+          orgnr,
+          b: BTag,
         }}
       />
     );
@@ -36,61 +60,31 @@ const mapAktivitetTextUnderkjenning = (aktivitetType?: string, arbeidsgiverNavn?
   if (orgnr) {
     return (
       <FormattedMessage
-        id="ToTrinnsForm.Opptjening.UnderkjenningArbeidUtenNavn"
-        values={{ a: aktivitetType, bb: orgnr, b: chunks => <b>{chunks}</b> }}
+        id="ToTrinnsForm.Opptjening.Underkjenning.ArbeidUtenNavn"
+        values={{ aktivitetType, orgnr, b: BTag }}
       />
     );
   }
-  return (
-    <FormattedMessage
-      id="ToTrinnsForm.Opptjening.UnderkjenningAktivitet"
-      values={{ a: aktivitetType, b: chunks => <b>{chunks}</b> }}
-    />
-  );
+  return <FormattedMessage id="ToTrinnsForm.Opptjening.Underkjenning.Aktivitet" values={{ aktivitetType, b: BTag }} />;
 };
 
-const mapAktivitetTextGodkjenning = (aktivitetType?: string, arbeidsgiverNavn?: string, orgnr?: string) => {
+const mapAktivitetTextGodkjenning = (
+  aktivitetType: string,
+  arbeidsgiverNavn: string | undefined,
+  orgnr: string | undefined,
+) => {
   if (arbeidsgiverNavn && orgnr) {
     return (
       <FormattedMessage
-        id="ToTrinnsForm.Opptjening.GodkjenningArbeidMedNavn"
-        values={{ a: aktivitetType, b: arbeidsgiverNavn, c: orgnr }}
+        id="ToTrinnsForm.Opptjening.Godkjenning.ArbeidMedNavn"
+        values={{ aktivitetType, arbeidsgiverNavn, orgnr }}
       />
     );
   }
   if (orgnr) {
     return (
-      <FormattedMessage
-        id="ToTrinnsForm.Opptjening.GodkjenningArbeidUtenNavn"
-        values={{ a: aktivitetType, b: orgnr }}
-      />
+      <FormattedMessage id="ToTrinnsForm.Opptjening.Godkjenning.ArbeidUtenNavn" values={{ aktivitetType, orgnr }} />
     );
   }
-  return <FormattedMessage id="ToTrinnsForm.Opptjening.GodkjenningAktivitet" values={{ a: aktivitetType }} />;
-};
-
-interface Props {
-  aktivitet: OpptjeningAktiviteter;
-}
-
-export const OpptjeningTotrinnText = ({ aktivitet }: Props) => {
-  if (aktivitet.erEndring) {
-    return mapAktivitetTextEndring(
-      aktivitet.aktivitetType ? aktivitet.aktivitetType.toLowerCase() : undefined,
-      aktivitet.arbeidsgiverNavn ?? '',
-      aktivitet.orgnr ?? '',
-    );
-  }
-  if (aktivitet.godkjent) {
-    return mapAktivitetTextGodkjenning(
-      aktivitet.aktivitetType ? aktivitet.aktivitetType.toLowerCase() : undefined,
-      aktivitet.arbeidsgiverNavn ?? '',
-      aktivitet.orgnr ?? '',
-    );
-  }
-  return mapAktivitetTextUnderkjenning(
-    aktivitet.aktivitetType ? aktivitet.aktivitetType.toLowerCase() : undefined,
-    aktivitet.arbeidsgiverNavn ?? '',
-    aktivitet.orgnr ?? '',
-  );
+  return <FormattedMessage id="ToTrinnsForm.Opptjening.Godkjenning.Aktivitet" values={{ aktivitetType }} />;
 };

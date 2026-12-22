@@ -11,6 +11,7 @@ const {
   FatterVedtakSomBeslutter,
   FatterVedtakSomBeslutterEtterRetur,
   FatterVedtakSomBeslutterMedAllePunkter,
+  FatterVedtakTilbakekreving,
   UtredningSomSaksbehandlerEtterRetur,
 } = stories;
 
@@ -114,6 +115,46 @@ describe('TotrinnskontrollSakIndex', () => {
         ],
         begrunnelse: undefined,
         kode: '5016',
+      },
+    });
+  });
+
+  it('skal sortere skjermlenkene og kreve vurdering av alle aksjonspunkter før godkjenning av tilbakekreving', async () => {
+    const lagre = vi.fn();
+
+    render(<FatterVedtakTilbakekreving.Component onSubmit={lagre} />);
+
+    const lenker = await screen.findAllByRole('link');
+    expect(lenker.map(lenke => lenke.textContent)).toEqual([
+      'Fakta om feilutbetaling',
+      'Foreldelse',
+      'Tilbakekreving',
+      'Vedtak',
+    ]);
+
+    const godkjennVedtaket = screen.getByRole('button', { name: 'Godkjenn vedtaket' });
+    for (const kode of ['7003', '5002', '5004', '5003']) {
+      expect(godkjennVedtaket).toBeDisabled();
+      const gruppe = screen.getByRole('radiogroup', { name: `Aksjonspunkt ${kode}` });
+      await userEvent.click(within(gruppe).getByRole('radio', { name: 'Godkjent' }));
+    }
+
+    expect(godkjennVedtaket).toBeEnabled();
+    await userEvent.click(godkjennVedtaket);
+
+    await waitFor(() => expect(lagre).toHaveBeenCalledTimes(1));
+    expect(lagre).toHaveBeenCalledWith({
+      erAlleAksjonspunktGodkjent: true,
+      fatterVedtakAksjonspunktDto: {
+        '@type': '5005',
+        kode: '5005',
+        begrunnelse: undefined,
+        aksjonspunktGodkjenningDtos: ['5002', '5003', '5004', '7003'].map(aksjonspunktKode => ({
+          aksjonspunktKode,
+          godkjent: true,
+          begrunnelse: undefined,
+          arsaker: [],
+        })),
       },
     });
   });

@@ -26,6 +26,8 @@ const defaultAksjonspunkt = {
   uttakPerioder: [],
 } satisfies TotrinnskontrollAksjonspunkt;
 
+const getAksjonspunkttekstFn = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving);
+
 describe('aksjonspunktTekstUtleder', () => {
   describe('Tekstoppslag', () => {
     it.each(Object.entries(totrinnskontrollaksjonspunktTextCodes))(
@@ -33,12 +35,7 @@ describe('aksjonspunktTekstUtleder', () => {
       (aksjonspunktKode, tekstId) => {
         const aksjonspunkt = { ...defaultAksjonspunkt, aksjonspunktKode };
 
-        const meldinger = getAksjonspunkttekst(
-          behandlingStatus,
-          faktaOmBeregningTilfeller,
-          erTilbakekreving,
-          aksjonspunkt,
-        );
+        const meldinger = getAksjonspunkttekstFn(aksjonspunkt);
 
         expect(meldinger.map(melding => melding.props.id)).toEqual([tekstId]);
       },
@@ -52,7 +49,7 @@ describe('aksjonspunktTekstUtleder', () => {
         [AksjonspunktKode.FASTSETT_UTTAKPERIODER, 'SLETTET', 'ToTrinnsForm.AvklarUttak.PeriodeSlettet'],
         [AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER, 'LAGT_TIL', 'ToTrinnsForm.AvklarUttak.PeriodeLagtTil'],
         [AksjonspunktKode.FASTSETT_UTTAKPERIODER, 'LAGT_TIL', 'ToTrinnsForm.AvklarUttak.PeriodeLagtTil'],
-        [AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER, 'ENDRET', 'ToTrinnsForm.EndreUttak.PeriodeEndret'],
+        [AksjonspunktKode.OVERSTYRING_AV_UTTAKPERIODER, 'ENDRET', 'ToTrinnsForm.AvklarUttak.PeriodeEndret'],
         [AksjonspunktKode.FASTSETT_UTTAKPERIODER, 'ENDRET', 'ToTrinnsForm.ManueltFastsattUttak.PeriodeEndret'],
         [
           AksjonspunktKode.FASTSETT_UTTAK_STORTINGSREPRESENTANT,
@@ -80,12 +77,7 @@ describe('aksjonspunktTekstUtleder', () => {
             uttakPerioder: [{ fom: '2024-05-01', tom: '2025-01-20', typeEndring }],
           } satisfies TotrinnskontrollAksjonspunkt;
 
-          const message = getAksjonspunkttekst(
-            behandlingStatus,
-            faktaOmBeregningTilfeller,
-            erTilbakekreving,
-            aksjonspunkt,
-          );
+          const message = getAksjonspunkttekstFn(aksjonspunkt);
           expect(message.map(melding => melding.props.id)).toEqual([forventetId]);
         },
       );
@@ -126,12 +118,7 @@ describe('aksjonspunktTekstUtleder', () => {
             uttakPerioder: harEndretPeriode ? [endretPeriode] : [],
           } satisfies TotrinnskontrollAksjonspunkt;
 
-          const message = getAksjonspunkttekst(
-            behandlingStatus,
-            faktaOmBeregningTilfeller,
-            erTilbakekreving,
-            aksjonspunkt,
-          );
+          const message = getAksjonspunkttekstFn(aksjonspunkt);
           expect(message.map(melding => melding.props.id)).toEqual(forventedeIder);
         },
       );
@@ -168,9 +155,12 @@ describe('aksjonspunktTekstUtleder', () => {
       } satisfies Behandlingsresultat;
       const aksjonspunkt = { ...defaultAksjonspunkt, aksjonspunktKode };
 
-      return getAksjonspunkttekst('FVED', [], erTilbakekreving, aksjonspunkt, behandlingsresultat).map(
-        melding => melding.props.id,
-      );
+      return getAksjonspunkttekst(
+        'FVED',
+        [],
+        erTilbakekreving,
+        behandlingsresultat,
+      )(aksjonspunkt).map(melding => melding.props.id);
     };
   });
 
@@ -183,7 +173,7 @@ describe('aksjonspunktTekstUtleder', () => {
         opptjeningAktiviteter: [aktivitet],
       } satisfies TotrinnskontrollAksjonspunkt;
 
-      const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+      const message = getAksjonspunkttekstFn(aksjonspunkt);
       expect(message).toEqual([<OpptjeningTotrinnText key="Arbeid" aktivitet={aktivitet} />]);
     });
   });
@@ -201,12 +191,7 @@ describe('aksjonspunktTekstUtleder', () => {
           beregningDto: { fastsattVarigEndringNæring },
         } satisfies TotrinnskontrollAksjonspunkt;
 
-        const message = getAksjonspunkttekst(
-          behandlingStatus,
-          faktaOmBeregningTilfeller,
-          erTilbakekreving,
-          aksjonspunkt,
-        );
+        const message = getAksjonspunkttekstFn(aksjonspunkt);
         expect(message[0]!.props.id).toEqual(forventetId);
       },
     );
@@ -220,7 +205,7 @@ describe('aksjonspunktTekstUtleder', () => {
           fastsattVarigEndringNæring: false,
         },
       } satisfies TotrinnskontrollAksjonspunkt;
-      const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+      const message = getAksjonspunkttekstFn(aksjonspunkt);
       const forventetTekst = 'Vurder om bruker er arbeidstaker og frilanser i samme organisasjon';
       expect(message[0]!).toEqual(<span key={forventetTekst}>{forventetTekst}</span>);
     });
@@ -234,7 +219,7 @@ describe('aksjonspunktTekstUtleder', () => {
           fastsattVarigEndringNæring: false,
         },
       } satisfies TotrinnskontrollAksjonspunkt;
-      const message = getAksjonspunkttekst(behandlingStatus, faktaOmBeregningTilfeller, erTilbakekreving, aksjonspunkt);
+      const message = getAksjonspunkttekstFn(aksjonspunkt);
       expect(message).toEqual([
         <span key="Vurder om søker skal ha besteberegning">Vurder om søker skal ha besteberegning</span>,
         <span key="Vurder tidsbegrenset arbeidsforhold">Vurder tidsbegrenset arbeidsforhold</span>,
