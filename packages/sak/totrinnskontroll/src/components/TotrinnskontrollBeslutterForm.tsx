@@ -7,6 +7,7 @@ import { RhfForm } from '@navikt/ft-form-hooks';
 import { AksjonspunktHelpTextHTML } from '@navikt/ft-ui-komponenter';
 import { decodeHtmlEntity } from '@navikt/ft-utils';
 
+import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import type {
   FagsakBehandlingDto,
   KodeverkMedNavn,
@@ -17,11 +18,14 @@ import type {
   TotrinnskontrollSkjermlenkeContext,
   TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
   VurderÅrsak,
+  VurderÅrsakFpSak,
 } from '@navikt/fp-types';
+import type { FatterVedtakAp } from '@navikt/fp-types-avklar-aksjonspunkter';
 import { erTilbakekrevingBehandling } from '@navikt/fp-utils';
 
 import type { AksjonspunktGodkjenningData, FormValues } from '../types/formValues';
 import { AksjonspunkterTilBeslutterVurdering } from './AksjonspunkterTilBeslutterVurdering.tsx';
+import type { GetAksjonspunkttekstFn } from './aksjonspunktTekster/aksjonspunktTekstUtleder.tsx';
 
 const erAlleGodkjent = (aksjonspunktGodkjenning: Record<string, AksjonspunktGodkjenningData>) =>
   Object.values(aksjonspunktGodkjenning).every(ap => ap.totrinnskontrollGodkjent);
@@ -69,6 +73,13 @@ const finnArsaker = (vurderPaNyttArsaker: VurderÅrsak[]) =>
     return {};
   }, {});
 
+export type ApData = {
+  fatterVedtakAksjonspunktDto: {
+    '@type': typeof AksjonspunktKode.FATTER_VEDTAK | '5005';
+  } & FatterVedtakAp;
+  erAlleAksjonspunktGodkjent: boolean;
+};
+
 interface Props {
   behandling: FagsakBehandlingDto;
   totrinnskontrollSkjermlenkeContext: (
@@ -77,13 +88,13 @@ interface Props {
   forhandsvisVedtaksbrev: () => void;
   readOnly: boolean;
   erTilbakekreving: boolean;
-  skjemalenkeTyper: KodeverkMedNavn<'SkjermlenkeType'>[] | KodeverkMedNavnTilbakekreving<'SkjermlenkeType'>[];
+  skjermlenkeTyper: KodeverkMedNavn<'SkjermlenkeType'>[] | KodeverkMedNavnTilbakekreving<'SkjermlenkeType'>[];
   erBehandlingEtterKlage: boolean;
-  faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
   lagLenke: (skjermlenkeCode: SkjermlenkeType | SkjermlenkeTypeFpTilbake) => Location | undefined;
-  onSubmit: (data: FormValues) => Promise<void>;
+  onSubmit: (data: ApData) => Promise<void>;
   beslutterFormData?: FormValues;
   setBeslutterFormData: (data?: FormValues) => void;
+  getAksjonspunkttekstFn: GetAksjonspunkttekstFn;
 }
 
 export const TotrinnskontrollBeslutterForm = ({
@@ -92,13 +103,13 @@ export const TotrinnskontrollBeslutterForm = ({
   forhandsvisVedtaksbrev,
   readOnly,
   erBehandlingEtterKlage,
-  skjemalenkeTyper,
+  skjermlenkeTyper,
   erTilbakekreving,
   totrinnskontrollSkjermlenkeContext,
-  faktaOmBeregningTilfeller,
   lagLenke,
   beslutterFormData,
   setBeslutterFormData,
+  getAksjonspunkttekstFn,
 }: Props) => {
   const erKlage = behandling.type === 'BT-003';
   const erAnke = behandling.type === 'BT-008';
@@ -119,7 +130,11 @@ export const TotrinnskontrollBeslutterForm = ({
   }
 
   return (
-    <RhfForm formMethods={formMethods} onSubmit={onSubmit} setDataOnUnmount={setBeslutterFormData}>
+    <RhfForm
+      formMethods={formMethods}
+      onSubmit={data => onSubmit(transformValues(data, erTilbakekreving))}
+      setDataOnUnmount={setBeslutterFormData}
+    >
       <VStack gap="space-24">
         {!readOnly && (
           <AksjonspunktHelpTextHTML>
@@ -128,13 +143,11 @@ export const TotrinnskontrollBeslutterForm = ({
         )}
 
         <AksjonspunkterTilBeslutterVurdering
-          behandling={behandling}
-          erTilbakekreving={erTilbakekreving}
           readOnly={readOnly}
           totrinnskontrollSkjermlenkeContext={totrinnskontrollSkjermlenkeContext}
-          skjemalenkeTyper={skjemalenkeTyper}
-          faktaOmBeregningTilfeller={faktaOmBeregningTilfeller}
+          skjemalenkeTyper={skjermlenkeTyper}
           lagLenke={lagLenke}
+          getAksjonspunkttekstFn={getAksjonspunkttekstFn}
         />
 
         <HStack gap="space-16" className="mb-12">
@@ -188,3 +201,50 @@ const buildInitialValues = (skjermlenker: Props['totrinnskontrollSkjermlenkeCont
       ]),
   ),
 });
+
+const transformValues = (values: FormValues, erTilbakekreving: boolean) => {
+  const aksjonspunktGodkjenningDtos = Object.entries(values.aksjonspunktGodkjenning).map(
+    ([aksjonspunktKode, apData]) => ({
+      aksjonspunktKode,
+      godkjent: !!apData.totrinnskontrollGodkjent,
+      begrunnelse: apData.besluttersBegrunnelse,
+      arsaker: getArsaker(apData),
+    }),
+  );
+
+  const kode = erTilbakekreving ? ('5005' as const) : AksjonspunktKode.FATTER_VEDTAK;
+  const fatterVedtakAksjonspunktDto = {
+    '@type': kode,
+    kode,
+    begrunnelse: undefined,
+    aksjonspunktGodkjenningDtos,
+  };
+
+  return {
+    fatterVedtakAksjonspunktDto,
+    erAlleAksjonspunktGodkjent: Object.values(values.aksjonspunktGodkjenning).every(ap => ap.totrinnskontrollGodkjent),
+  };
+};
+
+const getArsaker = (apData: AksjonspunktGodkjenningData): VurderÅrsakFpSak[] => {
+  const arsaker = new Array<VurderÅrsakFpSak>();
+  if (apData.feilFakta) {
+    arsaker.push('FEIL_FAKTA');
+  }
+  if (apData.feilLov) {
+    arsaker.push('FEIL_LOV');
+  }
+  if (apData.feilSkjønn) {
+    arsaker.push('SKJØNN');
+  }
+  if (apData.feilUtredning) {
+    arsaker.push('UTREDNING');
+  }
+  if (apData.feilSaksflyt) {
+    arsaker.push('SAKSFLYT');
+  }
+  if (apData.feilBegrunnelse) {
+    arsaker.push('BEGRUNNELSE');
+  }
+  return arsaker;
+};

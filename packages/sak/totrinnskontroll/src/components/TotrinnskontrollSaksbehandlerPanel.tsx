@@ -6,55 +6,33 @@ import { BodyLong, BodyShort, HStack, Link, VStack } from '@navikt/ds-react';
 import { BTag, decodeHtmlEntity } from '@navikt/ft-utils';
 
 import type {
-  FagsakBehandlingDto,
   KodeverkMedNavn,
   KodeverkMedNavnTilbakekreving,
   SkjermlenkeType,
+  SkjermlenkeTypeFpTilbake,
   TotrinnskontrollSkjermlenkeContext,
   TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
   VurderÅrsak,
 } from '@navikt/fp-types';
 
-import { getAksjonspunkttekst } from './aksjonspunktTekster/aksjonspunktTekstUtleder';
-
-const VurderPåNyttPunkter = ({
-  vurderPaNyttArsaker,
-  vurderArsaker,
-}: {
-  vurderPaNyttArsaker: VurderÅrsak[];
-  vurderArsaker: KodeverkMedNavn<'VurderÅrsak'>[] | KodeverkMedNavnTilbakekreving<'VurderÅrsak'>[];
-}) => (
-  <div>
-    {vurderPaNyttArsaker.map(item => (
-      <HStack gap="space-8" align="center" key={item}>
-        <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" aria-hidden />
-        <BodyShort as="span">{vurderArsaker.find(arsak => item === arsak.kode)?.navn}</BodyShort>
-      </HStack>
-    ))}
-  </div>
-);
+import { type GetAksjonspunkttekstFn } from './aksjonspunktTekster/aksjonspunktTekstUtleder';
 
 interface Props {
-  behandling: FagsakBehandlingDto;
   totrinnskontrollSkjermlenkeContext: (
-    | TotrinnskontrollSkjermlenkeContext
-    | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
+    TotrinnskontrollSkjermlenkeContext | TotrinnskontrollSkjermlenkeContextDtoFpTilbake
   )[];
-  erTilbakekreving: boolean;
-  skjemalenkeTyper: KodeverkMedNavn<'SkjermlenkeType'>[] | KodeverkMedNavnTilbakekreving<'SkjermlenkeType'>[];
+  skjermlenkeTyper: KodeverkMedNavn<'SkjermlenkeType'>[] | KodeverkMedNavnTilbakekreving<'SkjermlenkeType'>[];
   vurderArsaker: KodeverkMedNavn<'VurderÅrsak'>[] | KodeverkMedNavnTilbakekreving<'VurderÅrsak'>[];
-  faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[];
-  lagLenke: (skjermlenkeCode: SkjermlenkeType) => Location | undefined;
+  lagLenke: (skjermlenkeCode: SkjermlenkeType | SkjermlenkeTypeFpTilbake) => Location | undefined;
+  getAksjonspunkttekstFn: GetAksjonspunkttekstFn;
 }
 
 export const TotrinnskontrollSaksbehandlerPanel = ({
-  behandling,
   totrinnskontrollSkjermlenkeContext,
-  erTilbakekreving,
-  skjemalenkeTyper,
+  skjermlenkeTyper,
   vurderArsaker,
-  faktaOmBeregningTilfeller,
   lagLenke,
+  getAksjonspunkttekstFn,
 }: Props) => {
   return (
     <VStack gap="space-24">
@@ -64,7 +42,7 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
 
       {totrinnskontrollSkjermlenkeContext.map(context => {
         const aksjonspunkter = context.totrinnskontrollAksjonspunkter;
-        const skjermlenkeTypeKodeverk = skjemalenkeTyper.find(
+        const skjermlenkeTypeKodeverk = skjermlenkeTyper.find(
           skjemalenkeType => skjemalenkeType.kode === context.skjermlenkeType,
         );
 
@@ -81,13 +59,7 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
             )}
 
             {aksjonspunkter.map(aksjonspunkt => {
-              const aksjonspunktTexts = getAksjonspunkttekst(
-                behandling.status,
-                faktaOmBeregningTilfeller,
-                erTilbakekreving,
-                aksjonspunkt,
-                behandling.behandlingsresultat,
-              );
+              const aksjonspunktTexts = getAksjonspunkttekstFn(aksjonspunkt);
 
               return (
                 <VStack gap="space-8" key={aksjonspunkt.aksjonspunktKode}>
@@ -105,10 +77,14 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
                       </BodyShort>
                     </HStack>
                   ) : (
-                    <VurderPåNyttPunkter
-                      vurderPaNyttArsaker={aksjonspunkt.vurderPaNyttArsaker}
-                      vurderArsaker={vurderArsaker}
-                    />
+                    <div>
+                      {aksjonspunkt.vurderPaNyttArsaker.map(item => (
+                        <HStack gap="space-8" align="center" key={item}>
+                          <XMarkOctagonIcon color="var(--ax-danger-700)" fontSize="2rem" aria-hidden />
+                          <BodyShort as="span">{finnÅrsaksnavn(item, vurderArsaker)}</BodyShort>
+                        </HStack>
+                      ))}
+                    </div>
                   )}
 
                   {aksjonspunkt.besluttersBegrunnelse && (
@@ -125,3 +101,6 @@ export const TotrinnskontrollSaksbehandlerPanel = ({
     </VStack>
   );
 };
+
+const finnÅrsaksnavn = (kode: VurderÅrsak, vurderArsaker: Props['vurderArsaker']) =>
+  vurderArsaker.find(arsak => kode === arsak.kode)?.navn;
