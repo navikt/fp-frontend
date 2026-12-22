@@ -5,26 +5,26 @@ const repoRoot = resolve(import.meta.dirname, '../../../..');
 const appPaths = ['apps/fp-frontend', 'apps/fp-avdelingsleder', 'apps/fp-journalforing'];
 const domainAreas = ['fakta', 'prosess', 'sak'];
 
-const panelPolicy = {
-  allowedInOwnArea: ['felles'],
-  message: 'Innenfor fakta, prosess og sak kan en pakke bare importere fra egen pakke eller felles i eget område.',
-};
-
-const domainPolicies = {
-  fakta: panelPolicy,
-  prosess: {
-    ...panelPolicy,
-    extraAllowedImports: { 'vilkar-overstyring': ['fakta/medlemskap'] },
-  },
-  sak: {
-    ...panelPolicy,
-    extraAllowedImports: { meny: ['fakta/verge'] },
-  },
+const extraAllowedImports = {
+  'prosess/vilkar-overstyring': ['fakta/medlemskap'],
+  'sak/aktor': ['sak/visittkort'],
+  'sak/meldinger': ['sak/ukjent-adresse'],
+  'sak/meny': ['fakta/verge'],
 };
 
 const sourceExtensions = '{js,jsx,cjs,mjs,ts,tsx,cts,mts}';
 const workspaceSourceFiles = [`{apps,packages}/**/*.${sourceExtensions}`];
 const testHelperPaths = ['packages/utils-test', 'packages/storybook-utils'];
+const testPackages = [
+  'msw',
+  'msw-storybook-addon',
+  'storybook',
+  'vitest',
+  'jsdom',
+  '@navikt/fp-utils-test',
+  '@navikt/fp-storybook-utils',
+];
+const testPackageScopes = ['@storybook', '@testing-library', '@vitest'];
 const filesAllowedToImportTestCode = [
   `**/*.{spec,test,stories}.${sourceExtensions}`,
   `**/*.config.${sourceExtensions}`,
@@ -34,8 +34,6 @@ const filesAllowedToImportTestCode = [
   'packages/config/**',
 ];
 
-const domainZones = Object.entries(domainPolicies).flatMap(([area, policy]) => createDomainZones(area, policy));
-
 const architectureZones = [
   ...appPaths.map(target => ({
     target,
@@ -43,7 +41,7 @@ const architectureZones = [
     message: 'Apper skal ikke importere fra hverandre. Flytt delt kode til packages/.',
   })),
   { target: 'packages', from: 'apps', message: 'Pakker skal ikke importere fra apps/.' },
-  ...domainZones,
+  ...domainAreas.flatMap(createDomainZones),
 ];
 
 const testCodeMessage = 'Testkode og testbiblioteker skal ikke importeres i produksjonskode.';
@@ -58,6 +56,7 @@ const testCodeZones = [
 
 export default [
   {
+    name: 'fp/importgrenser',
     basePath: repoRoot,
     files: workspaceSourceFiles,
     rules: {
@@ -66,6 +65,7 @@ export default [
     },
   },
   {
+    name: 'fp/testkode-i-produksjon',
     basePath: repoRoot,
     files: workspaceSourceFiles,
     ignores: filesAllowedToImportTestCode,
@@ -79,8 +79,7 @@ export default [
         {
           patterns: [
             {
-              regex:
-                '^(?:(?:msw(?:-storybook-addon)?|storybook|vitest|jsdom|@navikt/fp-(?:utils-test|storybook-utils))(?:/|$)|@(?:storybook|testing-library|vitest)/)',
+              regex: createPackagePattern(testPackages, testPackageScopes),
               message: testCodeMessage,
             },
           ],
@@ -89,6 +88,7 @@ export default [
     },
   },
   {
+    name: 'fp/storybook-oppsett',
     basePath: repoRoot,
     files: ['{apps,packages}/**/.storybook/{main,preview}.{ts,tsx}'],
     rules: {
@@ -98,15 +98,16 @@ export default [
   },
 ];
 
-function createDomainZones(area, { allowedInOwnArea = [], extraAllowedImports = {}, message }) {
+function createDomainZones(area) {
   return readdirSync(resolve(repoRoot, 'packages', area), { withFileTypes: true })
     .filter(entry => entry.isDirectory())
     .flatMap(({ name }) => {
-      const target = `packages/${area}/${name}`;
+      const workspace = `${area}/${name}`;
+      const target = `packages/${workspace}`;
       const allowedImports = new Set([
         target,
-        ...allowedInOwnArea.map(packageName => `packages/${area}/${packageName}`),
-        ...(extraAllowedImports[name] ?? []).map(path => `packages/${path}`),
+        `packages/${area}/felles`,
+        ...(extraAllowedImports[workspace] ?? []).map(path => `packages/${path}`),
       ]);
 
       return domainAreas.map(importArea => {
@@ -114,7 +115,19 @@ function createDomainZones(area, { allowedInOwnArea = [], extraAllowedImports = 
         const except = [...allowedImports]
           .filter(path => path.startsWith(`${from}/`))
           .map(path => relative(from, path));
-        return { target, from, except, message };
+        return {
+          target,
+          from,
+          except,
+          message:
+            'Innenfor fakta, prosess og sak kan en pakke bare importere fra egen pakke eller felles i eget område.',
+        };
       });
     });
+}
+
+function createPackagePattern(packages, scopes) {
+  const packageNames = packages.map(name => RegExp.escape(name)).join('|');
+  const scopeNames = scopes.map(scope => RegExp.escape(scope)).join('|');
+  return `^(?:(?:${packageNames})(?:/|$)|(?:${scopeNames})/)`;
 }

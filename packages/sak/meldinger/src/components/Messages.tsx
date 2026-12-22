@@ -8,7 +8,6 @@ import { hasValidText, maxLength, minLength, required } from '@navikt/ft-form-va
 import { formaterFritekst, getLanguageFromSprakkode } from '@navikt/ft-utils';
 
 import { BrevRedigeringModal } from '@navikt/fp-brev-editor';
-// eslint-disable-next-line import-x/no-restricted-paths -- TODO: Flytt visningen for ukjent adresse til en fellespakke.
 import { UkjentAdresseMeldingIndex } from '@navikt/fp-sak-ukjent-adresse';
 import type {
   BrevOverstyring,
