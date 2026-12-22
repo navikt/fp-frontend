@@ -22,6 +22,8 @@ import { OpptjeningTotrinnText } from './OpptjeningTotrinnText';
 import type messages from '../../../i18n/nb_NO.json';
 
 type FormattedMessageElement = ReactElement<React.ComponentProps<typeof FormattedMessage>, typeof FormattedMessage>;
+type Aksjonpunkt = TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake;
+export type GetAksjonspunkttekstFn = (aksjonspunkt: Aksjonpunkt) => FormattedMessageElement[];
 
 const buildVarigEndringBeregningText = (
   beregningDto?: TotrinnskontrollAksjonspunkt['beregningDto'],
@@ -57,9 +59,7 @@ const buildUttakText = ({ aksjonspunktKode, uttakPerioder }: TotrinnskontrollAks
 const buildOpptjeningText = ({ opptjeningAktiviteter }: TotrinnskontrollAksjonspunkt): FormattedMessageElement[] =>
   opptjeningAktiviteter.map(aktivitet => <OpptjeningTotrinnText key={aktivitet.aktivitetType} aktivitet={aktivitet} />);
 
-const getTextFromAksjonspunktkode = ({
-  aksjonspunktKode,
-}: TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake): FormattedMessageElement[] => {
+const getTextFromAksjonspunktkode = ({ aksjonspunktKode }: Aksjonpunkt): FormattedMessageElement[] => {
   const aksjonspunktTextId = totrinnskontrollaksjonspunktTextCodes[aksjonspunktKode];
   return aksjonspunktTextId && typeof aksjonspunktTextId === 'string'
     ? [<FormattedMessage key={aksjonspunktTextId} id={aksjonspunktTextId} />]
@@ -129,9 +129,7 @@ const getTextForKlage = (
   return [];
 };
 
-const erKlageAksjonspunkt = (
-  aksjonspunkt: TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake,
-): boolean =>
+const erKlageAksjonspunkt = (aksjonspunkt: Aksjonpunkt) =>
   aksjonspunkt.aksjonspunktKode === AksjonspunktKode.MANUELL_VURDERING_AV_KLAGE_NFP ||
   aksjonspunkt.aksjonspunktKode === AksjonspunktKode.VURDERING_AV_FORMKRAV_KLAGE_NFP;
 
@@ -169,19 +167,14 @@ const getFpSakAksjonspunkttekst = (
   return undefined;
 };
 
-export type GetAksjonspunkttekstFn = (
-  aksjonspunkt: TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake,
-) => FormattedMessageElement[];
 export const getAksjonspunkttekst =
   (
     behandlingStatus: BehandlingStatus,
     faktaOmBeregningTilfeller: KodeverkMedNavn<'FaktaOmBeregningTilfelle'>[],
     erTilbakekreving: boolean,
     behandlingsresultat?: Behandlingsresultat | BehandlingsresultatDtoFpTilbake,
-  ) =>
-  (
-    aksjonspunkt: TotrinnskontrollAksjonspunkt | TotrinnskontrollAksjonspunkterDtoFpTilbake,
-  ): FormattedMessageElement[] => {
+  ): GetAksjonspunkttekstFn =>
+  (aksjonspunkt: Aksjonpunkt) => {
     if ('beregningDto' in aksjonspunkt) {
       const fpSakTekster = getFpSakAksjonspunkttekst(faktaOmBeregningTilfeller, aksjonspunkt);
       if (fpSakTekster) {

@@ -191,11 +191,7 @@ describe('aksjonspunktTekstUtleder', () => {
           beregningDto: { fastsattVarigEndringNæring },
         } satisfies TotrinnskontrollAksjonspunkt;
 
-        const message = getAksjonspunkttekst(
-          behandlingStatus,
-          faktaOmBeregningTilfeller,
-          erTilbakekreving,
-        )(aksjonspunkt);
+        const message = getAksjonspunkttekstFn(aksjonspunkt);
         expect(message[0]!.props.id).toEqual(forventetId);
       },
     );
