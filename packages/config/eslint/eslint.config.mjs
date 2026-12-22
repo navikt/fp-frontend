@@ -109,7 +109,6 @@ const sharedRulesConfig = {
     'max-len': [ERROR, 160],
     'no-console': ERROR,
     'no-debugger': WARNING,
-    'import-x/no-cycle': WARNING,
     'import-x/no-duplicates': ERROR,
     '@typescript-eslint/no-restricted-types': [
       'error',
