@@ -11,6 +11,7 @@ import type {
   GetReserverteOppgaverResponses,
   HentAktuelleSaksbehandlereResponses,
   HentAntallOppgaverForAvdelingResponses,
+  HentAntallOppgaverForSaksliste1Responses,
   HentAntallOppgaverForSakslisteResponses,
   HentAvdelingensReservasjonerResponses,
   HentAvdelingensSaksbehandlereResponses,
@@ -50,8 +51,7 @@ type LosEndepunkterSaksbehandler = {
   OPPGAVER_FOR_FAGSAKER: { GET: Respons<HentOppgaverForFagsakerResponses> };
   HENT_RESERVASJONSSTATUS: { GET: Respons<HentReservasjonResponses> };
   OPPHEV_OPPGAVERESERVASJON: { POST: Respons<OpphevReservasjonTilknyttetOppgaveResponses> | null };
-  // Endepunktet mangler i OpenAPI-spesifikasjonen
-  BEHANDLINGSKO_OPPGAVE_ANTALL: { GET: number };
+  BEHANDLINGSKO_OPPGAVE_ANTALL: { GET: Respons<HentAntallOppgaverForSaksliste1Responses> };
   // Svarer 202 uten innhold, med lenke til polling i location-headeren
   OPPGAVER_TIL_BEHANDLING: { GET: null };
   HENT_AKTUELLE_SAKSBEHANDLERE: { GET: Respons<HentAktuelleSaksbehandlereResponses> };
