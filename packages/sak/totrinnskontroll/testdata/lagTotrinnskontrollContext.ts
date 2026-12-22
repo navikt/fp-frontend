@@ -1,8 +1,9 @@
 import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import { alleKodeverk } from '@navikt/fp-storybook-utils';
 import type {
-  AksjonspunktKodeTilbakekreving,
+  BehandlingFpTilbake,
   TotrinnskontrollAksjonspunkt,
+  TotrinnskontrollAksjonspunkterDtoFpTilbake,
   TotrinnskontrollSkjermlenkeContext,
   TotrinnskontrollSkjermlenkeContextDtoFpTilbake,
 } from '@navikt/fp-types';
@@ -79,21 +80,20 @@ export const lagTotrinnskontrollContext = (
 
 export const lagTotrinnskontrollTilbakekrevingContext = (
   skjermlenkeType: TotrinnskontrollSkjermlenkeContextDtoFpTilbake['skjermlenkeType'],
-  aksjonspunktKoder: AksjonspunktKodeTilbakekreving[],
+  aksjonspunktKoder: BehandlingFpTilbake['aksjonspunkt'][number]['definisjon'][],
   behandlet?: 'GODKJENT' | 'VURDER_PÅ_NYTT',
 ): TotrinnskontrollSkjermlenkeContextDtoFpTilbake => ({
   skjermlenkeType,
-  totrinnskontrollAksjonspunkter: aksjonspunktKoder.map(aksjonspunktKode => ({
-    aksjonspunktKode,
-    totrinnskontrollGodkjent: behandlet === 'GODKJENT',
-    vurderPaNyttArsaker: behandlet === 'VURDER_PÅ_NYTT' ? ['FEIL_FAKTA', 'FEIL_LOV'] : [],
-    besluttersBegrunnelse:
-      behandlet === 'VURDER_PÅ_NYTT'
-        ? 'Denne er ikke godkjent fordi det er feil i fakta og lovanvendelse. \n' +
-          'Det er feil i beregning og det er ikke korrekt oppfølgning av loven.'
-        : undefined,
-    opptjeningAktiviteter: [],
-    beregningDto: { fastsattVarigEndringNæring: false },
-    uttakPerioder: [],
-  })),
+  totrinnskontrollAksjonspunkter: aksjonspunktKoder.map(
+    (aksjonspunktKode): TotrinnskontrollAksjonspunkterDtoFpTilbake => ({
+      aksjonspunktKode,
+      totrinnskontrollGodkjent: behandlet === 'GODKJENT',
+      vurderPaNyttArsaker: behandlet === 'VURDER_PÅ_NYTT' ? ['FEIL_FAKTA', 'FEIL_LOV'] : [],
+      besluttersBegrunnelse:
+        behandlet === 'VURDER_PÅ_NYTT'
+          ? 'Denne er ikke godkjent fordi det er feil i fakta og lovanvendelse. \n' +
+            'Det er feil i beregning og det er ikke korrekt oppfølgning av loven.'
+          : undefined,
+    }),
+  ),
 });
