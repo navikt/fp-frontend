@@ -29,6 +29,14 @@ export const EtterFatterVedtakOgGodkjent = meta.story({
   },
 });
 
+export const EtterGodkjenningNårBehandlingIverksettes = meta.story({
+  tags: ['!dev', '!autodocs'],
+  args: {
+    behandling: lagFagsakBehandling({ status: 'IVED' }),
+    allAksjonspunktApproved: true,
+  },
+});
+
 export const EtterGodkjenning = meta.story({
   args: {
     behandling: { ...DEFAULT_BEHANDLING, behandlingsresultat: BEHANDLINGSRESULTAT_OPPHØR },

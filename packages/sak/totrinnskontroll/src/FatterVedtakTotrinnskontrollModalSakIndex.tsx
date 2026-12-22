@@ -27,7 +27,6 @@ export const FatterVedtakTotrinnskontrollModalSakIndex = ({
       closeEvent={closeEvent}
       allAksjonspunktApproved={allAksjonspunktApproved}
       behandlingsresultat={behandling.behandlingsresultat ?? undefined}
-      behandlingStatusKode={behandling.status}
       behandlingTypeKode={behandling.type}
       harSammeResultatSomOriginalBehandling={
         erTilbakekrevingBehandling(behandling) ? false : behandling.behandlingsresultat?.erRevurderingMedUendretUtfall

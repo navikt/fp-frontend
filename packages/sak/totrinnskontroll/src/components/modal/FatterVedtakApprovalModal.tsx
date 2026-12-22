@@ -3,12 +3,7 @@ import { FormattedMessage } from 'react-intl';
 import { CheckmarkCircleFillIcon } from '@navikt/aksel-icons';
 import { Button, Dialog, HStack } from '@navikt/ds-react';
 
-import type {
-  Behandlingsresultat,
-  BehandlingsresultatDtoFpTilbake,
-  BehandlingStatus,
-  BehandlingType,
-} from '@navikt/fp-types';
+import type { Behandlingsresultat, BehandlingsresultatDtoFpTilbake, BehandlingType } from '@navikt/fp-types';
 
 const getInfoTextCode = (
   behandlingtypeKode: BehandlingType,
@@ -40,25 +35,20 @@ const getInfoTextCode = (
   return 'FatterVedtakApprovalModal.InnvilgetVedtak';
 };
 
-const isStatusFatterVedtak = (behandlingStatusKode: BehandlingStatus) => behandlingStatusKode === 'FVED';
-
 const utledInfoTextCode = (
   allAksjonspunktApproved: boolean,
-  behandlingStatusKode: BehandlingStatus,
   behandlingTypeKode: BehandlingType,
   isBehandlingsresultatOpphor: boolean,
   harSammeResultatSomOriginalBehandling?: boolean,
   behandlingsresultat?: Behandlingsresultat | BehandlingsresultatDtoFpTilbake,
 ) => {
   if (allAksjonspunktApproved) {
-    return isStatusFatterVedtak(behandlingStatusKode)
-      ? getInfoTextCode(
-          behandlingTypeKode,
-          isBehandlingsresultatOpphor,
-          harSammeResultatSomOriginalBehandling,
-          behandlingsresultat,
-        )
-      : undefined;
+    return getInfoTextCode(
+      behandlingTypeKode,
+      isBehandlingsresultatOpphor,
+      harSammeResultatSomOriginalBehandling,
+      behandlingsresultat,
+    );
   }
   return 'FatterVedtakApprovalModal.VedtakReturneresTilSaksbehandler';
 };
@@ -67,7 +57,6 @@ interface Props {
   closeEvent: () => void;
   allAksjonspunktApproved: boolean;
   behandlingsresultat?: Behandlingsresultat | BehandlingsresultatDtoFpTilbake;
-  behandlingStatusKode: BehandlingStatus;
   behandlingTypeKode: BehandlingType;
   harSammeResultatSomOriginalBehandling?: boolean;
 }
@@ -81,7 +70,6 @@ interface Props {
 export const FatterVedtakApprovalModal = ({
   closeEvent,
   allAksjonspunktApproved,
-  behandlingStatusKode,
   behandlingTypeKode,
   behandlingsresultat,
   harSammeResultatSomOriginalBehandling,
@@ -89,7 +77,6 @@ export const FatterVedtakApprovalModal = ({
   const isBehandlingsresultatOpphor = !!behandlingsresultat && behandlingsresultat.type === 'OPPHØR';
   const infoTextCode = utledInfoTextCode(
     allAksjonspunktApproved,
-    behandlingStatusKode,
     behandlingTypeKode,
     isBehandlingsresultatOpphor,
     harSammeResultatSomOriginalBehandling,
