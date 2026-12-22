@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 
-const repoRoot = resolve(import.meta.dirname, '../../..');
+const repoRoot = resolve(import.meta.dirname, '../../../..');
 const appPaths = ['apps/fp-frontend', 'apps/fp-avdelingsleder', 'apps/fp-journalforing'];
 const domainAreas = ['fakta', 'prosess', 'sak'];
 
@@ -56,7 +56,7 @@ const testCodeZones = [
   },
 ];
 
-export const importBoundariesConfigs = [
+export default [
   {
     basePath: repoRoot,
     files: workspaceSourceFiles,

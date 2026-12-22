@@ -8,7 +8,7 @@ import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import vitest from '@vitest/eslint-plugin';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
-import { importBoundariesConfigs } from './import-boundaries.mjs';
+import importBoundariesConfigs from './configs/import-boundaries.mjs';
 import describeNameMatchesFilename from './rules/describe-name-matches-filename.mjs';
 
 const OFF = 0;
