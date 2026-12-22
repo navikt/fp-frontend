@@ -12,8 +12,12 @@ const extraAllowedImports = {
   'sak/meny': ['fakta/verge'],
 };
 
-const sourceExtensions = '{js,jsx,cjs,mjs,ts,tsx,cts,mts}';
-const workspaceSourceFiles = [`{apps,packages}/**/*.${sourceExtensions}`];
+export const sourceExtensions = ['js', 'jsx', 'cjs', 'mjs', 'ts', 'tsx'];
+const sourceExtensionGlob = `{${sourceExtensions.join(',')}}`;
+export const sourceFilesGlob = `**/*.${sourceExtensionGlob}`;
+
+const workspaceSourceFiles = [`{apps,packages}/${sourceFilesGlob}`];
+const testCodeGlobs = [`**/*.{spec,test,stories}.${sourceExtensionGlob}`, '**/testdata/**/*', '**/.storybook/**/*'];
 const testHelperPaths = ['packages/utils-test', 'packages/storybook-utils'];
 const testPackages = [
   'msw',
@@ -26,10 +30,8 @@ const testPackages = [
 ];
 const testPackageScopes = ['@storybook', '@testing-library', '@vitest'];
 const filesAllowedToImportTestCode = [
-  `**/*.{spec,test,stories}.${sourceExtensions}`,
-  `**/*.config.${sourceExtensions}`,
-  '**/testdata/**',
-  '**/.storybook/**',
+  ...testCodeGlobs,
+  `**/*.config.${sourceExtensionGlob}`,
   ...testHelperPaths.map(path => `${path}/**`),
   'packages/config/**',
 ];
@@ -49,7 +51,7 @@ const testCodeZones = [
   { target: ['apps', 'packages'], from: testHelperPaths, message: testCodeMessage },
   {
     target: ['apps', 'packages'],
-    from: ['{apps,packages}/**/testdata/**/*', `{apps,packages}/**/*.stories.${sourceExtensions}`],
+    from: testCodeGlobs.map(glob => `{apps,packages}/${glob}`),
     message: testCodeMessage,
   },
 ];
@@ -87,15 +89,21 @@ export default [
       ],
     },
   },
-  {
-    name: 'fp/storybook-oppsett',
+  ...[
+    ['{apps,packages}/*', 3],
+    ['packages/*/*', 4],
+  ].map(([workspace, depth]) => ({
+    name: `fp/storybook-oppsett-${depth}`,
     basePath: repoRoot,
-    files: ['{apps,packages}/**/.storybook/{main,preview}.{ts,tsx}'],
+    files: [`${workspace}/.storybook/{main.ts,preview.tsx}`],
     rules: {
       // Storybook-oppsettene importerer felles konfigurasjon fra roten av repoet.
-      'import-x/no-relative-packages': 'off',
+      'import-x/no-relative-packages': [
+        'error',
+        { ignore: [`^(?:\\.\\./){${depth}}\\.storybook/(?:main|preview)-storybook$`] },
+      ],
     },
-  },
+  })),
 ];
 
 function createDomainZones(area) {

@@ -8,14 +8,14 @@ import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import vitest from '@vitest/eslint-plugin';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
-import importBoundariesConfigs from './configs/import-boundaries.mjs';
+import importBoundariesConfigs, { sourceExtensions, sourceFilesGlob } from './configs/import-boundaries.mjs';
 import describeNameMatchesFilename from './rules/describe-name-matches-filename.mjs';
 
 const OFF = 0;
 const WARNING = 1;
 const ERROR = 2;
 
-const importExtensions = ['.js', '.jsx', '.cjs', '.mjs', '.ts', '.tsx'];
+const importExtensions = sourceExtensions.map(extension => `.${extension}`);
 
 const DEFERRED_UNICORN_RULES = {
   'unicorn/consistent-boolean-name': OFF,
@@ -46,7 +46,7 @@ const DEFERRED_UNICORN_RULES = {
 
 const unicornRecommended = {
   ...eslintPluginUnicorn.configs['flat/recommended'],
-  files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
+  files: [sourceFilesGlob],
   ignores: ['**/*.gen.ts', '**/apiDtoGenerert.ts'],
 };
 
@@ -61,11 +61,15 @@ const baseConfig = [
     ],
   },
   {
-    files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
+    files: [sourceFilesGlob],
     settings: {
       'import-x/extensions': importExtensions,
       'import-x/resolver': {
-        node: { extensions: importExtensions, preserveSymlinks: false },
+        node: {
+          extensions: importExtensions,
+          extensionAlias: { '.js': ['.js', '.ts', '.tsx'], '.jsx': ['.jsx', '.tsx'] },
+          preserveSymlinks: false,
+        },
       },
       react: {
         version: 'detect',
