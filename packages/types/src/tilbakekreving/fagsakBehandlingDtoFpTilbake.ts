@@ -42,7 +42,7 @@ export type VurderÅrsakFpTilbake =
 export type TotrinnskontrollAksjonspunkterDtoFpTilbake = {
   aksjonspunktKode: string;
   besluttersBegrunnelse?: string;
-  totrinnskontrollGodkjent?: boolean;
+  totrinnskontrollGodkjent: boolean;
   vurderPaNyttArsaker: Array<VurderÅrsakFpTilbake>;
 };
 

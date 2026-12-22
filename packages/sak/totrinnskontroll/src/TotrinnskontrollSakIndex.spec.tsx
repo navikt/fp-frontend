@@ -127,12 +127,13 @@ describe('TotrinnskontrollSakIndex', () => {
     const lenker = await screen.findAllByRole('link');
     expect(lenker.map(lenke => lenke.textContent)).toEqual(['Fakta om feilutbetaling', 'Tilbakekreving', 'Vedtak']);
 
+    const godkjennVedtaket = screen.getByRole('button', { name: 'Godkjenn vedtaket' });
     for (const kode of ['7003', '5002', '5004']) {
+      expect(godkjennVedtaket).toBeDisabled();
       const gruppe = screen.getByRole('radiogroup', { name: `Aksjonspunkt ${kode}` });
       await userEvent.click(within(gruppe).getByRole('radio', { name: 'Godkjent' }));
     }
 
-    const godkjennVedtaket = screen.getByRole('button', { name: 'Godkjenn vedtaket' });
     expect(godkjennVedtaket).toBeEnabled();
     await userEvent.click(godkjennVedtaket);
 
