@@ -28,6 +28,7 @@ yarn eslint         # Lint all packages
 yarn eslint:fix     # Lint and autofix
 yarn prettier:fix   # Format all packages
 yarn stylelint      # Lint CSS modules
+yarn depcruise      # Check import boundaries (dependency-cruiser)
 
 # Dev servers (from root)
 yarn dev                    # fp-frontend (main app) on localhost:9010
@@ -77,6 +78,16 @@ Each `fakta/*` and `prosess/*` package exports a single index component (e.g. `A
 ### TypeScript types
 
 All DTO types from upstream services are in `packages/types`. The files `src/fpsak.gen.ts` and `src/los/fplos.gen.ts` are auto-generated from OpenAPI specs — do not edit either manually. Run `yarn generate` to update from the live dev environment, or `yarn generate:local` when fpsak (port 8080) and fplos (port 8071) run locally.
+
+### Architecture rules (dependency-cruiser)
+
+`yarn depcruise` checks import boundaries in `apps/` and `packages/`; CI runs it in `valider-klient.yml`. The rules live in `.dependency-cruiser.cjs`. `server/` has its own install and is not covered.
+
+- An app never imports from another app, and packages never import from `apps/`. Move shared code to `packages/`.
+- Import other workspaces by package name (`@navikt/fp-*`), never by relative path.
+- `fakta/*` and `prosess/*` packages only import from the `felles` package in their own area, not from other panels or `sak/*`. `sak/*` never imports from `fakta/*` or `prosess/*`. Existing exceptions: `prosess/vilkar-overstyring` → `fakta/medlemskap` and `sak/meny` → `fakta/verge`.
+- No circular imports across workspaces. Cycles inside one workspace are warnings and do not fail CI.
+- Production code never imports `msw`, Storybook, Vitest, Testing Library, jsdom, `@navikt/fp-utils-test`, `@navikt/fp-storybook-utils`, `testdata/` or stories.
 
 ## Key conventions
 

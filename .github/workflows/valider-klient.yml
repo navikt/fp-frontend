@@ -39,6 +39,9 @@ jobs:
       - name: ESLint
         run: yarn eslint
 
+      - name: Arkitekturregler (dependency-cruiser)
+        run: yarn depcruise
+
   knip-it:
     name: Kjør knip
     runs-on: ubuntu-latest

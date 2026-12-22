@@ -2,8 +2,7 @@ import { FileIcon } from '@navikt/aksel-icons';
 import { BodyShort, HStack } from '@navikt/ds-react';
 
 import type { HistorikkInnslagDokumentLink } from '@navikt/fp-types';
-
-import { DokumentLink } from '../../../../../ui-komponenter';
+import { DokumentLink } from '@navikt/fp-ui-komponenter';
 
 interface Props {
   dokumentLenke: HistorikkInnslagDokumentLink;
