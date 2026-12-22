@@ -60,6 +60,7 @@
   },
   "resolutions": {
     "@hey-api/json-schema-ref-parser/js-yaml": "^4.3.2",
+    "@hey-api/shared@npm:0.4.5/semver": "7.8.6",
     "cross-spawn": "7.1.2",
     "node-gyp/tar": "^8.0.2"
   },
