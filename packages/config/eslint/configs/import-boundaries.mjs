@@ -100,7 +100,7 @@ export default [
       // Storybook-oppsettene importerer felles konfigurasjon fra roten av repoet.
       'import-x/no-relative-packages': [
         'error',
-        { ignore: [`^(?:\\.\\./){${depth}}\\.storybook/(?:main|preview)-storybook$`] },
+        { ignore: [String.raw`^(?:\.\./){${depth}}\.storybook/(?:main|preview)-storybook$`] },
       ],
     },
   })),
