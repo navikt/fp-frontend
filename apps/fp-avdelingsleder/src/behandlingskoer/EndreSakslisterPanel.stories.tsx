@@ -1,6 +1,6 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import type { SakslisteDto } from '@navikt/fp-types';
@@ -8,8 +8,9 @@ import type { SakslisteDto } from '@navikt/fp-types';
 import preview from '../../.storybook/preview';
 import { kriterieFilter } from '../../testdata/kriterieFilter';
 import { lagNySaksliste } from '../../testdata/lagNySaksliste';
+import { mockHttp } from '../../testdata/mockHttp';
 import { statistikkOppgaveFilter } from '../../testdata/statistikkOppgaveFilter';
-import { losKodeverkOptions, LosUrl } from '../data/fplosAvdelingslederApi';
+import { losKodeverkOptions } from '../data/fplosAvdelingslederApi';
 import { EndreSakslisterPanel } from './EndreSakslisterPanel';
 
 import messages from '../../i18n/nb_NO.json';
@@ -19,16 +20,16 @@ const withIntl = getIntlDecorator(messages);
 const lagHandlersMedSakslister = (initialSakslister: SakslisteDto[]) => {
   const SAKSLISTER = initialSakslister;
   return [
-    http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-    http.get(LosUrl.OPPGAVE_AVDELING_ANTALL, () => HttpResponse.json(1)),
-    http.get(LosUrl.OPPGAVE_ANTALL, () => HttpResponse.json(1)),
-    http.get(LosUrl.SAKSLISTER_FOR_AVDELING, () => HttpResponse.json(SAKSLISTER)),
-    http.get(LosUrl.HENT_GRUPPER, () => HttpResponse.json({ saksbehandlerGrupper: [] })),
-    http.get(encodeURI(LosUrl.OPPGAVE_FILTER_STATISTIKK), () => HttpResponse.json(statistikkOppgaveFilter)),
-    http.post(LosUrl.ENDRE_EKSISTERENDE_SAKSLISTE, () => new HttpResponse(null, { status: 204 })),
-    http.post(LosUrl.SLETT_SAKSLISTE, () => new HttpResponse(null, { status: 204 })),
-    http.get(LosUrl.KODEVERK_KRITERIE_FILTER, () => HttpResponse.json(kriterieFilter)),
-    http.post(LosUrl.OPPRETT_NY_SAKSLISTE, () => {
+    mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+    mockHttp.get('OPPGAVE_AVDELING_ANTALL', () => HttpResponse.json(1)),
+    mockHttp.get('OPPGAVE_ANTALL', () => HttpResponse.json(1)),
+    mockHttp.get('SAKSLISTER_FOR_AVDELING', () => HttpResponse.json(SAKSLISTER)),
+    mockHttp.get('HENT_GRUPPER', () => HttpResponse.json({ saksbehandlerGrupper: [] })),
+    mockHttp.get('OPPGAVE_FILTER_STATISTIKK', () => HttpResponse.json(statistikkOppgaveFilter)),
+    mockHttp.post('ENDRE_EKSISTERENDE_SAKSLISTE', () => new HttpResponse(null, { status: 204 })),
+    mockHttp.post('SLETT_SAKSLISTE', () => new HttpResponse(null, { status: 204 })),
+    mockHttp.get('KODEVERK_KRITERIE_FILTER', () => HttpResponse.json(kriterieFilter)),
+    mockHttp.post('OPPRETT_NY_SAKSLISTE', () => {
       const nySakslisteId = (SAKSLISTER.at(-1)?.sakslisteId ?? 0) + 1;
       SAKSLISTER.push(lagNySaksliste({ sakslisteId: nySakslisteId }));
       return HttpResponse.json({ sakslisteId: nySakslisteId });

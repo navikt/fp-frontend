@@ -3,12 +3,13 @@ import { useForm } from 'react-hook-form';
 import { RhfForm } from '@navikt/ft-form-hooks';
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../../data/fplosAvdelingslederApi';
 import { FagsakYtelseTypeVelger } from './FagsakYtelseTypeVelger';
 
 import messages from '../../../../i18n/nb_NO.json';
@@ -22,8 +23,8 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.post(LosUrl.ENDRE_EKSISTERENDE_SAKSLISTE, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.post('ENDRE_EKSISTERENDE_SAKSLISTE', () => new HttpResponse(null, { status: 200 })),
     );
   },
 

@@ -1,10 +1,10 @@
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../../.storybook/preview';
 import { lagNySaksliste } from '../../../testdata/lagNySaksliste';
-import { LosUrl } from '../../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../../testdata/mockHttp';
 import { SaksbehandlereForSakslisteForm } from './SaksbehandlereForSakslisteForm';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -47,8 +47,8 @@ const SbhKari = {
 export const IngenSaksbehandlere = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.HENT_GRUPPER, () => HttpResponse.json()),
-      http.post(LosUrl.LAGRE_SAKSLISTE_SAKSBEHANDLER, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.get('HENT_GRUPPER', () => HttpResponse.json({ saksbehandlerGrupper: [] })),
+      mockHttp.post('LAGRE_SAKSLISTE_SAKSBEHANDLER', () => new HttpResponse(null, { status: 200 })),
     );
   },
 
@@ -76,8 +76,8 @@ export const IngenSaksbehandlere = meta.story({
 export const ToSaksbehandlere = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.HENT_GRUPPER, () => HttpResponse.json()),
-      http.post(LosUrl.LAGRE_SAKSLISTE_SAKSBEHANDLER, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.get('HENT_GRUPPER', () => HttpResponse.json({ saksbehandlerGrupper: [] })),
+      mockHttp.post('LAGRE_SAKSLISTE_SAKSBEHANDLER', () => new HttpResponse(null, { status: 200 })),
     );
   },
 
@@ -92,8 +92,8 @@ export const ToSaksbehandlere = meta.story({
 export const TreSaksbehandlere = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.HENT_GRUPPER, () => HttpResponse.json()),
-      http.post(LosUrl.LAGRE_SAKSLISTE_SAKSBEHANDLER, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.get('HENT_GRUPPER', () => HttpResponse.json({ saksbehandlerGrupper: [] })),
+      mockHttp.post('LAGRE_SAKSLISTE_SAKSBEHANDLER', () => new HttpResponse(null, { status: 200 })),
     );
   },
 
@@ -108,7 +108,7 @@ export const TreSaksbehandlere = meta.story({
 export const SaksbehandlereSomErGruppert = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.HENT_GRUPPER, () =>
+      mockHttp.get('HENT_GRUPPER', () =>
         HttpResponse.json({
           saksbehandlerGrupper: [
             {
@@ -170,7 +170,7 @@ export const SaksbehandlereSomErGruppert = meta.story({
           ],
         }),
       ),
-      http.post(LosUrl.LAGRE_SAKSLISTE_SAKSBEHANDLER, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.post('LAGRE_SAKSLISTE_SAKSBEHANDLER', () => new HttpResponse(null, { status: 200 })),
     );
   },
 

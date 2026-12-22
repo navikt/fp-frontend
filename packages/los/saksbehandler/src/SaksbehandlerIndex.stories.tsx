@@ -11,7 +11,7 @@ import {
 } from '@navikt/fp-types';
 
 import preview from '../.storybook/preview';
-import { LosUrl } from './data/fplosSaksbehandlerApi';
+import { mockHttp } from '../testdata/mockHttp';
 import { SaksbehandlerIndex } from './SaksbehandlerIndex';
 
 const SAKSLISTER = [
@@ -180,16 +180,16 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(LosUrl.SAKSLISTE, () => HttpResponse.json(SAKSLISTER)),
-      http.post(LosUrl.RESERVER_OPPGAVE, () =>
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('SAKSLISTE', () => HttpResponse.json(SAKSLISTER)),
+      mockHttp.post('RESERVER_OPPGAVE', () =>
         HttpResponse.json({ erReservert: true, erReservertAvInnloggetBruker: true }),
       ),
-      http.get(LosUrl.RESERVERTE_OPPGAVER, () => HttpResponse.json(RESERVERTE_OPPGAVER)),
-      http.get(LosUrl.BEHANDLINGSKO_OPPGAVE_ANTALL, () => HttpResponse.json(100)),
-      http.post(LosUrl.SØK_FAGSAK, () => HttpResponse.json([])),
-      http.get(LosUrl.OPPGAVER_FOR_FAGSAKER, () => HttpResponse.json([])),
-      http.get(LosUrl.OPPGAVER_TIL_BEHANDLING, t => {
+      mockHttp.get('RESERVERTE_OPPGAVER', () => HttpResponse.json(RESERVERTE_OPPGAVER)),
+      mockHttp.get('BEHANDLINGSKO_OPPGAVE_ANTALL', () => HttpResponse.json(100)),
+      mockHttp.post('SØK_FAGSAK', () => HttpResponse.json([])),
+      mockHttp.get('OPPGAVER_FOR_FAGSAKER', () => HttpResponse.json([])),
+      mockHttp.get('OPPGAVER_TIL_BEHANDLING', t => {
         const doPolling = t.request.url.includes('oppgaveIder');
         return doPolling
           ? new HttpResponse(null, { status: 202, headers: { location: 'https://www.test.com/api/status' } })
@@ -203,12 +203,12 @@ const meta = preview.meta({
         }),
       ),
       http.get('https://www.test.com/api/result', () => HttpResponse.json(OPPGAVER_TIL_BEHANDLING)),
-      http.get(LosUrl.HENT_RESERVASJONSSTATUS, () => HttpResponse.json({ erReservert: false })),
-      http.get(LosUrl.TIDLIGERE_RESERVERTE, () => HttpResponse.json(BEHANDLEDE_OPPGAVER)),
-      http.post(LosUrl.ENDRE_OPPGAVERESERVASJON, () => new HttpResponse(null, { status: 200 })),
-      http.post(LosUrl.OPPHEV_OPPGAVERESERVASJON, () => HttpResponse.json({})),
-      http.post(LosUrl.FLYTT_RESERVASJON, () => HttpResponse.json({})),
-      http.get(encodeURI(LosUrl.SAKSBEHANDLER_KØ_STATISTIKK), () => HttpResponse.json([])),
+      mockHttp.get('HENT_RESERVASJONSSTATUS', () => HttpResponse.json({ erReservert: false })),
+      mockHttp.get('TIDLIGERE_RESERVERTE', () => HttpResponse.json(BEHANDLEDE_OPPGAVER)),
+      mockHttp.post('ENDRE_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.post('OPPHEV_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: false })),
+      mockHttp.post('FLYTT_RESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.get('SAKSBEHANDLER_KØ_STATISTIKK', () => HttpResponse.json([])),
     );
   },
 

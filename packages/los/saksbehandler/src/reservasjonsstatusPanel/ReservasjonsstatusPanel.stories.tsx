@@ -1,13 +1,28 @@
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { withQueryClient } from '@navikt/fp-storybook-utils';
+import type { OppgaveDto } from '@navikt/fp-types';
 
 import preview from '../../.storybook/preview';
-import { LosUrl } from '../data/fplosSaksbehandlerApi';
+import { mockHttp } from '../../testdata/mockHttp';
 import { ReservasjonsstatusPanel } from './ReservasjonsstatusPanel';
+
+const FELLES_OPPGAVE = {
+  andreKriterier: [],
+  behandlingsfrist: '2024-02-01',
+  behandlingstype: 'BT-002',
+  erTilSaksbehandling: true,
+  fagsakYtelseType: 'FP',
+  navn: 'Kari Nordmann',
+  opprettetTidspunkt: '2024-01-01',
+  personnummer: '12345678910',
+  saksnummer: '12345',
+  system: 'FPSAK',
+} satisfies Partial<OppgaveDto>;
 
 const oppgaver = [
   {
+    ...FELLES_OPPGAVE,
     id: 0,
     behandlingId: '012',
     reservasjonStatus: {
@@ -16,27 +31,29 @@ const oppgaver = [
     },
   },
   {
+    ...FELLES_OPPGAVE,
     id: 1,
     behandlingId: '123',
     reservasjonStatus: {
       erReservert: true,
       erReservertAvInnloggetBruker: true,
-      reservertAvBrukerIdent: 'Z123456',
-      reservertTidspunkt: '2024-01-01T12:00:00',
+      reservertAvIdent: 'Z123456',
+      reservertTilTidspunkt: '2024-01-01T12:00:00',
     },
   },
   {
+    ...FELLES_OPPGAVE,
     id: 2,
     behandlingId: '456',
     reservasjonStatus: {
       erReservert: true,
       erReservertAvInnloggetBruker: false,
-      reservertAvBrukerIdent: 'Z123456',
-      reservertTidspunkt: '2024-01-01T12:00:00',
+      reservertAvIdent: 'Z123456',
+      reservertTilTidspunkt: '2024-01-01T12:00:00',
       reservertAvNavn: 'Ola Nordmann',
     },
   },
-];
+] satisfies OppgaveDto[];
 
 const meta = preview.meta({
   title: 'ReservasjonsstatusPanel',
@@ -44,7 +61,7 @@ const meta = preview.meta({
   decorators: [withQueryClient],
 
   beforeEach({ msw }) {
-    msw.use(http.get(LosUrl.OPPGAVER_FOR_FAGSAKER, () => HttpResponse.json(oppgaver)));
+    msw.use(mockHttp.get('OPPGAVER_FOR_FAGSAKER', () => HttpResponse.json(oppgaver)));
   },
 });
 

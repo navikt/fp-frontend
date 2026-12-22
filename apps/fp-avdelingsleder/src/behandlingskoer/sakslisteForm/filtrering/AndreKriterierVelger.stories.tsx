@@ -3,12 +3,14 @@ import { useForm } from 'react-hook-form';
 import { RhfForm } from '@navikt/ft-form-hooks';
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
+import type { KriterieFilterDto } from '@navikt/fp-types';
 
 import preview from '../../../../.storybook/preview';
-import { kriterieFilterOptions, losKodeverkOptions, LosUrl } from '../../../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../../../testdata/mockHttp';
+import { kriterieFilterOptions, losKodeverkOptions } from '../../../data/fplosAvdelingslederApi';
 import { AndreKriterierVelger } from './AndreKriterierVelger';
 
 import messages from '../../../../i18n/nb_NO.json';
@@ -22,12 +24,12 @@ const kriterieFilterMock = {
     valgbarForYtelseTyper: [],
     valgbarForBehandlingTyper: ['BT-003'],
   },
-};
+} satisfies Record<string, KriterieFilterDto>;
 
 const defaultMswHandlers = [
-  http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-  http.get(LosUrl.KODEVERK_KRITERIE_FILTER, () => HttpResponse.json(kriterieFilterMock)),
-  http.post(LosUrl.ENDRE_EKSISTERENDE_SAKSLISTE, () => new HttpResponse(null, { status: 200 })),
+  mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+  mockHttp.get('KODEVERK_KRITERIE_FILTER', () => HttpResponse.json(kriterieFilterMock)),
+  mockHttp.post('ENDRE_EKSISTERENDE_SAKSLISTE', () => new HttpResponse(null, { status: 200 })),
 ];
 
 const meta = preview.meta({

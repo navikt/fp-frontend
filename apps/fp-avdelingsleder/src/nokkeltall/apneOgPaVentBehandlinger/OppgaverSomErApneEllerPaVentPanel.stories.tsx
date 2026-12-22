@@ -2,12 +2,14 @@ import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
+import type { NøkkeltallBehandlingFørsteUttakDto } from '@navikt/fp-types';
 
 import preview from '../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../data/fplosAvdelingslederApi';
 import { OppgaverSomErApneEllerPaVentPanel } from './OppgaverSomErApneEllerPaVentPanel';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -46,7 +48,6 @@ const OPPGAVER_ÅPNE_ELLER_PÅ_VENT = [
   {
     behandlingVenteStatus: 'IKKE_PÅ_VENT',
     behandlingType: 'BT-004',
-    førsteUttakMåned: null,
     antall: 5,
   },
   {
@@ -67,7 +68,7 @@ const OPPGAVER_ÅPNE_ELLER_PÅ_VENT = [
     førsteUttakMåned: dayjs().startOf('month').subtract(10, 'M').format(ISO_DATE_FORMAT),
     antall: 5,
   },
-];
+] satisfies NøkkeltallBehandlingFørsteUttakDto[];
 
 const meta = preview.meta({
   title: 'los/avdelingsleder/nokkeltall/OppgaverSomErApneEllerPaVentPanel',
@@ -76,10 +77,8 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(encodeURI(LosUrl.HENT_OPPGAVER_APNE_ELLER_PA_VENT), () =>
-        HttpResponse.json(OPPGAVER_ÅPNE_ELLER_PÅ_VENT),
-      ),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('HENT_OPPGAVER_APNE_ELLER_PA_VENT', () => HttpResponse.json(OPPGAVER_ÅPNE_ELLER_PÅ_VENT)),
     );
   },
 

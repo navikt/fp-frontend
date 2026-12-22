@@ -1,10 +1,10 @@
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../.storybook/preview';
-import { LosUrlFelles } from '../api/fplosFellesApi';
+import { mockHttp } from '../../testdata/mockHttp';
 import { FlyttReservasjonModal } from './FlyttReservasjonModal';
 
 const meta = preview.meta({
@@ -13,7 +13,7 @@ const meta = preview.meta({
   decorators: [withQueryClient],
 
   beforeEach({ msw }) {
-    msw.use(http.post(LosUrlFelles.FLYTT_RESERVASJON, () => HttpResponse.json({})));
+    msw.use(mockHttp.post('FLYTT_RESERVASJON', () => HttpResponse.json({ erReservert: true })));
   },
 
   args: {

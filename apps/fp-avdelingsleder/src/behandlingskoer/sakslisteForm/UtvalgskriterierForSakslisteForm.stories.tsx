@@ -1,12 +1,13 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../../.storybook/preview';
 import { lagNySaksliste } from '../../../testdata/lagNySaksliste';
-import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../data/fplosAvdelingslederApi';
 import { UtvalgskriterierForSakslisteForm } from './UtvalgskriterierForSakslisteForm';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -20,9 +21,9 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(LosUrl.OPPGAVE_ANTALL, () => HttpResponse.json(1)),
-      http.post(LosUrl.ENDRE_EKSISTERENDE_SAKSLISTE, () => new HttpResponse(null, { status: 204 })),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('OPPGAVE_ANTALL', () => HttpResponse.json(1)),
+      mockHttp.post('ENDRE_EKSISTERENDE_SAKSLISTE', () => new HttpResponse(null, { status: 204 })),
     );
   },
 

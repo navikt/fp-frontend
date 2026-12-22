@@ -1,11 +1,13 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
+import type { NøkkeltallBehandlingVentefristUtløperDto } from '@navikt/fp-types';
 
 import preview from '../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../data/fplosAvdelingslederApi';
 import { VentefristUtløperPanel } from './VentefristUtløperPanel';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -73,7 +75,7 @@ const BEHANDLINGER_PÅ_VENT = [
     fristUke: '2025-27',
     antall: 12,
   },
-];
+] satisfies NøkkeltallBehandlingVentefristUtløperDto[];
 
 const meta = preview.meta({
   title: 'los/avdelingsleder/nokkeltall/VentefristUtløperPanel',
@@ -82,8 +84,8 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(encodeURI(LosUrl.HENT_BEHANDLINGER_FRISTUTLOP), () => HttpResponse.json(BEHANDLINGER_PÅ_VENT)),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('HENT_BEHANDLINGER_FRISTUTLOP', () => HttpResponse.json(BEHANDLINGER_PÅ_VENT)),
     );
   },
 
