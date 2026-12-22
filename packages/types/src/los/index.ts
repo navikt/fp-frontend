@@ -1,4 +1,5 @@
 export type { AlleKodeverkLos, LosKodeverkType, LosKodeverkMedNavn } from './kodeverkAlleLos';
+export type { LosEndepunkter } from './losEndepunkter';
 
 export type {
   oppgave_FagsakYtelseType as LosFagsakYtelseType,

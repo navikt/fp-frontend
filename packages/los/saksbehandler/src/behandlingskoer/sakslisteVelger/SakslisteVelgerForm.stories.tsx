@@ -1,14 +1,15 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import type { KøStatistikkDto, SakslisteDto } from '@navikt/fp-types';
 
 import preview from '../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../data/fplosSaksbehandlerApi';
+import { mockHttp } from '../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../data/fplosSaksbehandlerApi';
 import { SakslisteVelgerForm } from './SakslisteVelgerForm';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -82,8 +83,8 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(encodeURI(LosUrl.SAKSBEHANDLER_KØ_STATISTIKK), () => HttpResponse.json([])),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('SAKSBEHANDLER_KØ_STATISTIKK', () => HttpResponse.json([])),
     );
   },
 
@@ -112,8 +113,8 @@ export const Default = meta.story({
 export const MedAvsluttedeOppgaver = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(encodeURI(LosUrl.SAKSBEHANDLER_KØ_STATISTIKK), () => HttpResponse.json(køStatistikkMock)),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('SAKSBEHANDLER_KØ_STATISTIKK', () => HttpResponse.json(køStatistikkMock)),
     );
   },
 

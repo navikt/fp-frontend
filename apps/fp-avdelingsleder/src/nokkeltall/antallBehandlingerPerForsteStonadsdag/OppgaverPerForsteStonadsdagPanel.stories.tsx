@@ -1,12 +1,13 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../../.storybook/preview';
+import { mockHttp } from '../../../testdata/mockHttp';
 import { oppgaverFørsteStønadsdagPerMnd } from '../../../testdata/oppgaverFørsteStønadsdagPerMnd';
-import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
+import { losKodeverkOptions } from '../../data/fplosAvdelingslederApi';
 import { OppgaverPerForsteStonadsdagPanel } from './OppgaverPerForsteStonadsdagPanel';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -20,10 +21,8 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(encodeURI(LosUrl.HENT_OPPGAVER_PER_FORSTE_STONADSDAG_MND), () =>
-        HttpResponse.json(oppgaverFørsteStønadsdagPerMnd),
-      ),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('HENT_OPPGAVER_PER_FORSTE_STONADSDAG_MND', () => HttpResponse.json(oppgaverFørsteStønadsdagPerMnd)),
     );
   },
 

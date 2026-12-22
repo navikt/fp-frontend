@@ -2,14 +2,15 @@ import { type ComponentProps } from 'react';
 
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import { type OppgaveDto } from '@navikt/fp-types';
 
 import preview from '../../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../../data/fplosSaksbehandlerApi';
+import { mockHttp } from '../../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../../data/fplosSaksbehandlerApi';
 import { ReservertOppgaveTabell } from './ReservertOppgaveTabell';
 
 import messages from '../../../../i18n/nb_NO.json';
@@ -97,9 +98,9 @@ const meta = preview.type<{ args: ComponentProps<typeof ReservertOppgaveTabell> 
 export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.post(LosUrl.ENDRE_OPPGAVERESERVASJON, () => new HttpResponse(null, { status: 200 })),
-      http.get(LosUrl.RESERVERTE_OPPGAVER, () => HttpResponse.json(RESERVERTE_OPPGAVER)),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.post('ENDRE_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.get('RESERVERTE_OPPGAVER', () => HttpResponse.json(RESERVERTE_OPPGAVER)),
     );
   },
 });
@@ -107,9 +108,9 @@ export const Default = meta.story({
 export const TomOppgaveTabell = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.post(LosUrl.ENDRE_OPPGAVERESERVASJON, () => new HttpResponse(null, { status: 200 })),
-      http.get(LosUrl.RESERVERTE_OPPGAVER, () => HttpResponse.json([])),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.post('ENDRE_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.get('RESERVERTE_OPPGAVER', () => HttpResponse.json([])),
     );
   },
 });
@@ -124,9 +125,9 @@ const oppdatertId = (oppgaver: OppgaveDto[], idnumber: number): OppgaveDto[] => 
 export const VisPagineringNårMerEnn15Oppgaver = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.post(LosUrl.ENDRE_OPPGAVERESERVASJON, () => new HttpResponse(null, { status: 200 })),
-      http.get(LosUrl.RESERVERTE_OPPGAVER, () =>
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.post('ENDRE_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.get('RESERVERTE_OPPGAVER', () =>
         HttpResponse.json([
           ...RESERVERTE_OPPGAVER,
           ...oppdatertId(RESERVERTE_OPPGAVER, 10),

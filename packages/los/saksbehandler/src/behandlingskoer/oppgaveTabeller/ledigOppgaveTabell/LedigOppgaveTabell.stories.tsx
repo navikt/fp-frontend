@@ -9,7 +9,8 @@ import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-s
 import { type LosAsyncPollingStatus, type OppgaveDto } from '@navikt/fp-types';
 
 import preview from '../../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../../data/fplosSaksbehandlerApi';
+import { mockHttp } from '../../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../../data/fplosSaksbehandlerApi';
 import { LedigOppgaveTabell } from './LedigOppgaveTabell';
 
 import messages from '../../../../i18n/nb_NO.json';
@@ -60,9 +61,9 @@ const meta = preview.type<{ args: ComponentProps<typeof LedigOppgaveTabell> }>()
 export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.post(LosUrl.ENDRE_OPPGAVERESERVASJON, () => new HttpResponse(null, { status: 200 })),
-      http.get(LosUrl.OPPGAVER_TIL_BEHANDLING, t => {
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.post('ENDRE_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.get('OPPGAVER_TIL_BEHANDLING', t => {
         const doPolling = t.request.url.includes('oppgaveIder');
         return doPolling
           ? new HttpResponse(null, { status: 202, headers: { location: 'https://www.test.com/api/status' } })
@@ -88,11 +89,11 @@ export const TomOppgaveTabell = meta.story({
   beforeEach({ msw }) {
     let erFørsteKall = true;
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.post(LosUrl.ENDRE_OPPGAVERESERVASJON, () => new HttpResponse(null, { status: 200 })),
-      http.get(LosUrl.RESERVERTE_OPPGAVER, () => HttpResponse.json([])),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.post('ENDRE_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.get('RESERVERTE_OPPGAVER', () => HttpResponse.json([])),
       // Tom kø gir ingen oppgaveIder. Svarar alle kall med resultat, pollar hooken i ei tett løkke.
-      http.get(LosUrl.OPPGAVER_TIL_BEHANDLING, () => {
+      mockHttp.get('OPPGAVER_TIL_BEHANDLING', () => {
         const location = erFørsteKall ? 'https://www.test.com/api/result' : 'https://www.test.com/api/status';
         erFørsteKall = false;
         return new HttpResponse(null, { status: 202, headers: { location } });

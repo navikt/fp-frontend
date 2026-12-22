@@ -1,9 +1,9 @@
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../.storybook/preview';
-import { LosUrl } from '../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../testdata/mockHttp';
 import { SaksbehandlereTabell } from './SaksbehandlereTabell';
 
 import messages from '../../i18n/nb_NO.json';
@@ -17,8 +17,8 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.post(LosUrl.SLETT_SAKSBEHANDLER, () => new HttpResponse(null, { status: 200 })),
-      http.get(LosUrl.SAKSBEHANDLERE_FOR_AVDELING, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.post('SLETT_SAKSBEHANDLER', () => new HttpResponse(null, { status: 200 })),
+      mockHttp.get('SAKSBEHANDLERE_FOR_AVDELING', () => HttpResponse.json([])),
     );
   },
 

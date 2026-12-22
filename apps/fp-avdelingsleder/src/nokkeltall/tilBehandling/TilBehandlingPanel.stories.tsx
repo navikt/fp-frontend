@@ -2,13 +2,14 @@ import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import type { OppgaverForAvdelingPerDato } from '@navikt/fp-types';
 
 import preview from '../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../data/fplosAvdelingslederApi';
 import { TilBehandlingPanel } from './TilBehandlingPanel';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -145,8 +146,8 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(LosUrl.HENT_OPPGAVER_PER_DATO.replaceAll('ø', '%C3%B8'), () => HttpResponse.json(OPPGAVER_PER_DATO)),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('HENT_OPPGAVER_PER_DATO', () => HttpResponse.json(OPPGAVER_PER_DATO)),
     );
   },
 

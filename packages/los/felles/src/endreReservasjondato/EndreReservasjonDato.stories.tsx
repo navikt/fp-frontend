@@ -1,11 +1,11 @@
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../.storybook/preview';
-import { LosUrlFelles } from '../api/fplosFellesApi';
+import { mockHttp } from '../../testdata/mockHttp';
 import { EndreReservasjonDato } from './EndreReservasjonDato';
 
 const meta = preview.meta({
@@ -14,7 +14,7 @@ const meta = preview.meta({
   decorators: [withQueryClient],
 
   beforeEach({ msw }) {
-    msw.use(http.post(LosUrlFelles.ENDRE_OPPGAVERESERVASJON, () => HttpResponse.json({})));
+    msw.use(mockHttp.post('ENDRE_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: true })));
   },
 
   args: {
