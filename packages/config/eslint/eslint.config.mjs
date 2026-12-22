@@ -8,11 +8,14 @@ import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import vitest from '@vitest/eslint-plugin';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import { importBoundariesConfigs } from './import-boundaries.mjs';
 import describeNameMatchesFilename from './rules/describe-name-matches-filename.mjs';
 
 const OFF = 0;
 const WARNING = 1;
 const ERROR = 2;
+
+const importExtensions = ['.js', '.jsx', '.cjs', '.mjs', '.ts', '.tsx'];
 
 const DEFERRED_UNICORN_RULES = {
   'unicorn/consistent-boolean-name': OFF,
@@ -60,6 +63,10 @@ const baseConfig = [
   {
     files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
     settings: {
+      'import-x/extensions': importExtensions,
+      'import-x/resolver': {
+        node: { extensions: importExtensions, preserveSymlinks: false },
+      },
       react: {
         version: 'detect',
       },
@@ -98,6 +105,7 @@ const sharedRulesConfig = {
     'max-len': [ERROR, 160],
     'no-console': ERROR,
     'no-debugger': WARNING,
+    'import-x/no-cycle': WARNING,
     'import-x/no-duplicates': ERROR,
     '@typescript-eslint/no-restricted-types': [
       'error',
@@ -188,7 +196,7 @@ const fileOverrides = [
   },
 ];
 
-export default [...baseConfig, eslintConfigPrettier, sharedRulesConfig, ...fileOverrides];
+export default [...baseConfig, eslintConfigPrettier, sharedRulesConfig, ...importBoundariesConfigs, ...fileOverrides];
 
 export const unicornConfig = [
   ...baseConfig,
@@ -201,5 +209,6 @@ export const unicornConfig = [
     },
   },
   sharedRulesConfig,
+  ...importBoundariesConfigs,
   ...fileOverrides,
 ];

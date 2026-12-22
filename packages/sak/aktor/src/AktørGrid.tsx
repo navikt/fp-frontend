@@ -3,6 +3,7 @@ import { FormattedMessage } from 'react-intl';
 
 import { BodyShort, VStack } from '@navikt/ds-react';
 
+// eslint-disable-next-line import-x/no-restricted-paths -- TODO: Flytt det delte visittkortet til en fellespakke.
 import { VisittkortSakIndex } from '@navikt/fp-sak-visittkort';
 import type { Aktor, KodeverkMedNavn } from '@navikt/fp-types';
 
