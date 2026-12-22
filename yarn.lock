@@ -963,14 +963,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/intl@npm:6.2.1":
-  version: 6.2.1
-  resolution: "@formatjs/intl@npm:6.2.1"
+"@formatjs/intl@npm:6.2.2":
+  version: 6.2.2
+  resolution: "@formatjs/intl@npm:6.2.2"
   dependencies:
     "@formatjs/fast-memoize": "npm:3.1.8"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-    intl-messageformat: "npm:12.2.1"
-  checksum: 10/3f8a63c82fb4ff05fa7f4878cc8a60b55f214acfda8dc90ea0304f9741da336713b5171acf4e0ac6eeb5d5396258785f9c9a591dc22e179255284337756ba401
+    intl-messageformat: "npm:12.2.2"
+  checksum: 10/bf003eeadbfc2d636194733377684ba9c77fd922668e66b682d82f35e3ea66d12d785ed24704b5877623a17a25a3dbf8f01ee16188999862d9470f00ea1eb05f
   languageName: node
   linkType: hard
 
@@ -1508,8 +1508,8 @@ __metadata:
     "@navikt/fp-utils-test": "workspace:*"
     "@navikt/ft-utils": "npm:9.0.1"
     "@storybook/react-vite": "npm:11.0.7"
-    "@tanstack/react-query": "npm:5.108.8"
-    "@tanstack/react-query-devtools": "npm:5.108.8"
+    "@tanstack/react-query": "npm:5.108.9"
+    "@tanstack/react-query-devtools": "npm:5.108.9"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
@@ -1518,7 +1518,7 @@ __metadata:
     ky: "npm:2.3.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
@@ -1553,7 +1553,7 @@ __metadata:
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
     "@storybook/react-vite": "npm:11.0.7"
-    "@tanstack/react-query": "npm:5.108.8"
+    "@tanstack/react-query": "npm:5.108.9"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@testing-library/user-event": "npm:14.6.15"
@@ -1562,11 +1562,11 @@ __metadata:
     es-toolkit: "npm:1.54.0"
     eslint: "npm:10.16.0"
     ky: "npm:2.3.0"
-    msw: "npm:3.0.11"
+    msw: "npm:3.0.12"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
@@ -1608,7 +1608,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
@@ -1630,7 +1630,7 @@ __metadata:
     eslint-plugin-import-x: "npm:4.20.3"
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-plugin-simple-import-sort: "npm:14.0.0"
-    eslint-plugin-unicorn: "npm:80.0.0"
+    eslint-plugin-unicorn: "npm:81.0.2"
     globals: "npm:17.15.0"
     typescript: "npm:6.0.3"
     typescript-eslint: "npm:8.76.0"
@@ -1693,8 +1693,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -1732,8 +1732,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -1766,7 +1766,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -1802,8 +1802,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -1839,8 +1839,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -1879,8 +1879,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -1914,7 +1914,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -1952,8 +1952,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -1991,8 +1991,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2029,8 +2029,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2066,8 +2066,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2103,8 +2103,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2142,8 +2142,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2182,8 +2182,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2220,8 +2220,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2260,8 +2260,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2300,8 +2300,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2340,8 +2340,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2378,8 +2378,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2406,7 +2406,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2516,7 +2516,7 @@ __metadata:
     "@storybook/addon-a11y": "npm:11.0.7"
     "@storybook/react": "npm:11.0.7"
     "@storybook/react-vite": "npm:11.0.7"
-    "@tanstack/react-query": "npm:5.108.8"
+    "@tanstack/react-query": "npm:5.108.9"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@testing-library/user-event": "npm:14.6.15"
@@ -2524,11 +2524,11 @@ __metadata:
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     ky: "npm:2.3.0"
-    msw: "npm:3.0.11"
+    msw: "npm:3.0.12"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     react-responsive: "npm:10.0.1"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
@@ -2564,7 +2564,7 @@ __metadata:
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
     "@storybook/react-vite": "npm:11.0.7"
-    "@tanstack/react-query": "npm:5.108.8"
+    "@tanstack/react-query": "npm:5.108.9"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@testing-library/user-event": "npm:14.6.15"
@@ -2572,11 +2572,11 @@ __metadata:
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     ky: "npm:2.3.0"
-    msw: "npm:3.0.11"
+    msw: "npm:3.0.12"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
@@ -2630,7 +2630,7 @@ __metadata:
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
     "@storybook/react-vite": "npm:11.0.7"
-    "@tanstack/react-query": "npm:5.108.8"
+    "@tanstack/react-query": "npm:5.108.9"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@testing-library/user-event": "npm:14.6.15"
@@ -2639,11 +2639,11 @@ __metadata:
     echarts: "npm:6.1.0"
     eslint: "npm:10.16.0"
     ky: "npm:2.3.0"
-    msw: "npm:3.0.11"
+    msw: "npm:3.0.12"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2672,7 +2672,7 @@ __metadata:
     "@navikt/ft-ui-komponenter": "npm:11.0.3"
     "@navikt/ft-utils": "npm:9.0.1"
     "@storybook/react-vite": "npm:11.0.7"
-    "@tanstack/react-query": "npm:5.108.8"
+    "@tanstack/react-query": "npm:5.108.9"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@testing-library/user-event": "npm:14.6.15"
@@ -2680,11 +2680,11 @@ __metadata:
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     ky: "npm:2.3.0"
-    msw: "npm:3.0.11"
+    msw: "npm:3.0.12"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2719,8 +2719,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2754,8 +2754,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2791,8 +2791,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
@@ -2822,7 +2822,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2851,7 +2851,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2880,7 +2880,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -2909,7 +2909,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -2940,8 +2940,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
     vitest: "npm:5.1.2"
@@ -2977,8 +2977,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3018,8 +3018,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3056,8 +3056,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3094,8 +3094,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3133,8 +3133,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3168,7 +3168,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3206,8 +3206,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3247,8 +3247,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3286,8 +3286,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3321,7 +3321,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3360,8 +3360,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3398,8 +3398,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3435,8 +3435,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3474,8 +3474,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3512,8 +3512,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3549,8 +3549,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3586,8 +3586,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3620,7 +3620,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3652,7 +3652,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3683,7 +3683,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3714,7 +3714,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3746,7 +3746,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     react-responsive: "npm:10.0.1"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
@@ -3778,7 +3778,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
@@ -3805,7 +3805,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3843,8 +3843,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -3874,7 +3874,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3907,8 +3907,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3942,8 +3942,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -3970,7 +3970,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -4004,8 +4004,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -4036,7 +4036,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -4071,8 +4071,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -4104,8 +4104,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -4142,8 +4142,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -4177,8 +4177,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -4216,8 +4216,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
@@ -4245,7 +4245,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -4275,7 +4275,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     stylelint: "npm:18.2.0"
     typescript: "npm:6.0.3"
@@ -4295,14 +4295,14 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@storybook/react": "npm:11.0.7"
-    "@tanstack/react-query": "npm:5.108.8"
-    "@tanstack/react-query-devtools": "npm:5.108.8"
+    "@tanstack/react-query": "npm:5.108.9"
+    "@tanstack/react-query-devtools": "npm:5.108.9"
     "@types/react": "npm:19.3.3"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     react-router: "npm:8.5.5"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
@@ -4336,8 +4336,8 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    react-intl: "npm:12.2.3"
+    react-hook-form: "npm:7.94.0"
+    react-intl: "npm:12.2.4"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft
@@ -4372,7 +4372,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
@@ -4401,7 +4401,7 @@ __metadata:
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     storybook: "npm:11.0.7"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
@@ -4418,9 +4418,9 @@ __metadata:
     "@types/node": "npm:24.19.2"
     "@types/react": "npm:19.3.3"
     eslint: "npm:10.16.0"
-    msw: "npm:3.0.11"
+    msw: "npm:3.0.12"
     react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft
@@ -4443,7 +4443,7 @@ __metadata:
     dayjs: "npm:1.11.23"
     eslint: "npm:10.16.0"
     react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
+    react-intl: "npm:12.2.4"
     typescript: "npm:6.0.3"
     vitest: "npm:5.1.2"
   languageName: unknown
@@ -6069,59 +6069,59 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-core@npm:5.108.8":
-  version: 5.108.8
-  resolution: "@tanstack/query-core@npm:5.108.8"
-  checksum: 10/23fb3da642c70ce89c7476c386181cd80bae7632b1e07d7c25b4781d22fa2c2ac3a28c0cbdd7126e363066e31e0c0a3384396b5cac488d5bc5ef4241045852c5
+"@tanstack/query-core@npm:5.108.9":
+  version: 5.108.9
+  resolution: "@tanstack/query-core@npm:5.108.9"
+  checksum: 10/e8d834f7d3be1fe611fee52507a72955da2f85e56ea4f1fce50805c1488b6a8b941bc8afb1763decc0760482a263ba8fead28d7c527f018082d87a250b8f6193
   languageName: node
   linkType: hard
 
-"@tanstack/query-devtools@npm:5.108.8":
-  version: 5.108.8
-  resolution: "@tanstack/query-devtools@npm:5.108.8"
+"@tanstack/query-devtools@npm:5.108.9":
+  version: 5.108.9
+  resolution: "@tanstack/query-devtools@npm:5.108.9"
   dependencies:
     "@kobalte/core": "npm:^0.13.14"
     "@solid-primitives/keyed": "npm:^1.5.3"
     "@solid-primitives/resize-observer": "npm:^2.2.0"
     "@solid-primitives/storage": "npm:^1.3.11"
     "@tanstack/match-sorter-utils": "npm:^9.1.2"
-    "@tanstack/query-core": "npm:5.108.8"
+    "@tanstack/query-core": "npm:5.108.9"
     "@tanstack/solid-virtual": "npm:^3.13.52"
     solid-js: "npm:^1.9.20"
     solid-transition-group: "npm:^0.2.3"
     superjson: "npm:^2.2.6"
-  checksum: 10/4be2269d4f11f381a5ad4899266ee8ca3807671280b66bb43bc445490c63b55e03743b49c53b376de6801bc36992b8381a64ec91b638dfc6636fd2262dfc0aea
+  checksum: 10/211e3dc16c95ae5edefafc614afd333a20cbbfcb1e0c01640b823fffb0288f1d301c13bd5aff901d06e5341b2ba84401f7dfac67abb7dbbdcdd9747017d971e4
   languageName: node
   linkType: hard
 
-"@tanstack/react-query-devtools@npm:5.108.8":
-  version: 5.108.8
-  resolution: "@tanstack/react-query-devtools@npm:5.108.8"
+"@tanstack/react-query-devtools@npm:5.108.9":
+  version: 5.108.9
+  resolution: "@tanstack/react-query-devtools@npm:5.108.9"
   dependencies:
-    "@tanstack/query-devtools": "npm:5.108.8"
+    "@tanstack/query-devtools": "npm:5.108.9"
   peerDependencies:
-    "@tanstack/react-query": ^5.108.8
+    "@tanstack/react-query": ^5.108.9
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/0312a23d7ac5329534f82f3133588be54914e9c1f06a080ecd09ebf5aad019a4210ad73f84b1dd1896ae6cbd1db51ed20c4da783c80ad32325159a43908ed61b
+  checksum: 10/9b4dee27801e1941f350a4690e04cf4cc8c87be8f834b83b92589be43812d35d7403b4918447be823f3ce153b87f382f1a847fe7624b8c9b27b861fe78e512ac
   languageName: node
   linkType: hard
 
-"@tanstack/react-query@npm:5.108.8":
-  version: 5.108.8
-  resolution: "@tanstack/react-query@npm:5.108.8"
+"@tanstack/react-query@npm:5.108.9":
+  version: 5.108.9
+  resolution: "@tanstack/react-query@npm:5.108.9"
   dependencies:
-    "@tanstack/query-core": "npm:5.108.8"
+    "@tanstack/query-core": "npm:5.108.9"
   peerDependencies:
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/6ffd575917f7063dc073abe8a9703418438568941b273a0bf05f61c3191d10c038dcb7f446c78a34e3f4714e6079bda5e3e30337654872f24e258e5126e6487d
+  checksum: 10/584ff7720673cc45d3ce03905ea2c40e7327825ba5bff4120750ccbf48c8c919efb2f0d65ce6c66de477be387db0af2c4bc8b71776c0749bd5feb2bdfc334d94
   languageName: node
   linkType: hard
 
@@ -7146,6 +7146,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"character-entities-html4@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "character-entities-html4@npm:2.1.0"
+  checksum: 10/7034aa7c7fa90309667f6dd50499c8a760c3d3a6fb159adb4e0bada0107d194551cdbad0714302f62d06ce4ed68565c8c2e15fdef2e8f8764eb63fa92b34b11d
+  languageName: node
+  linkType: hard
+
 "chokidar@npm:^5.0.0":
   version: 5.0.0
   resolution: "chokidar@npm:5.0.0"
@@ -7895,14 +7902,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-unicorn@npm:80.0.0":
-  version: 80.0.0
-  resolution: "eslint-plugin-unicorn@npm:80.0.0"
+"eslint-plugin-unicorn@npm:81.0.2":
+  version: 81.0.2
+  resolution: "eslint-plugin-unicorn@npm:81.0.2"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.10.1"
     "@eslint/css-tree": "npm:^4.1.1"
     browserslist: "npm:^4.29.1"
     change-case: "npm:^5.4.4"
+    character-entities-html4: "npm:^2.1.0"
     ci-info: "npm:^4.4.0"
     core-js-compat: "npm:^3.50.0"
     detect-indent: "npm:^7.0.2"
@@ -7912,6 +7920,7 @@ __metadata:
     identifier-regex: "npm:^1.1.0"
     indent-string: "npm:^5.0.0"
     is-builtin-module: "npm:^5.0.0"
+    minimatch: "npm:^11.0.8"
     parse5: "npm:^8.0.1"
     pluralize: "npm:^8.0.0"
     quote-js-string: "npm:^0.1.0"
@@ -7926,7 +7935,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/cada4c072baba86ad87b553b80e9729cc3ef7fcd2f3960b785de59783b42b37cc522f9cbfdb9776cfdebfd2b7ea6f5e732d513509c34d25fe2667abfffaa03c7
+  checksum: 10/9faedd7873c4a8eedec7199356625f306f061701340b8de645ca5c237e59d0967c287c026c3de24c0039da437aac137b816e739402b7a19191b8eee1d4fdca92
   languageName: node
   linkType: hard
 
@@ -8231,7 +8240,7 @@ __metadata:
     jsdom: "npm:31.0.1"
     knip: "npm:6.56.2"
     lint-staged: "npm:17.7.0"
-    msw: "npm:3.0.11"
+    msw: "npm:3.0.12"
     msw-storybook-addon: "npm:3.0.4"
     prettier: "npm:3.10.3"
     react: "npm:19.3.1"
@@ -8502,13 +8511,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"intl-messageformat@npm:12.2.1":
-  version: 12.2.1
-  resolution: "intl-messageformat@npm:12.2.1"
+"intl-messageformat@npm:12.2.2":
+  version: 12.2.2
+  resolution: "intl-messageformat@npm:12.2.2"
   dependencies:
     "@formatjs/fast-memoize": "npm:3.1.8"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-  checksum: 10/81fd33f64a8d71075cd6039833318cf2b78ccf8eddb0bd03fafb4a6face98bfb0b3a5faaae9f466511de08582d72ff973490da7ba199dc0c9f638f77b8cfa29b
+  checksum: 10/0652217f8fe19b5901862e052910914209466c2ca2cb5b006eeeb949a89308303ac120062736d18c5c7f4d5393086bda08803f24516443eafc42231304182691
   languageName: node
   linkType: hard
 
@@ -9014,6 +9023,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"minimatch@npm:^11.0.8":
+  version: 11.0.19
+  resolution: "minimatch@npm:11.0.19"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
+    brace-expansion: "npm:^5.0.12"
+  checksum: 10/a8f03606bcc0d9e82edad9e09b615ce56552030865b82ec97fb7932728a95a540e429ddad3f60220100a26d38efbbb46b38194ceac0f3406fbf704a8f6566188
+  languageName: node
+  linkType: hard
+
 "minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
   version: 11.0.18
   resolution: "minimatch@npm:11.0.18"
@@ -9057,9 +9076,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"msw@npm:3.0.11":
-  version: 3.0.11
-  resolution: "msw@npm:3.0.11"
+"msw@npm:3.0.12":
+  version: 3.0.12
+  resolution: "msw@npm:3.0.12"
   dependencies:
     "@inquirer/confirm": "npm:^6.4.1"
     "@msw/url": "npm:^0.1.3"
@@ -9086,7 +9105,7 @@ __metadata:
       optional: true
   bin:
     msw: cli/index.js
-  checksum: 10/b611c3b203386bd1c07db16a8650a563b36d5796c1ca8ece23c919895f88ef9bd8f8136c27c3bfb4af66753bf3ad72fc7bbbf355aa60942fc85c4c581da7a122
+  checksum: 10/7df92b6df3764b2f96b3d9ded4d005430cf296ecc3ae53d584602dc53a41a61c197e0b7107f727ae833f1d72646899b8f9ddfcac2cb7df59ee961b46c1401cbf
   languageName: node
   linkType: hard
 
@@ -9804,30 +9823,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-hook-form@npm:7.93.0":
-  version: 7.93.0
-  resolution: "react-hook-form@npm:7.93.0"
+"react-hook-form@npm:7.94.0":
+  version: 7.94.0
+  resolution: "react-hook-form@npm:7.94.0"
   peerDependencies:
     "@types/react": "*"
     react: ^16.8.0 || ^17 || ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/323bdebbda67e8c447632a71c3ed12c6213274d15548087bcc86830aa878e34290655f906f726a12bbd4b708c6d0afd90ec773883bd7a943ac1e99c582a26fe0
+  checksum: 10/c62045ccded404edadbf62962dfcefe74c88a5907de1db85e21ff515fda9c99c2d6dd6d162f21e8a83092ac9ead06be03f14e701e482bd29c2b900b24dd0366d
   languageName: node
   linkType: hard
 
-"react-intl@npm:12.2.3":
-  version: 12.2.3
-  resolution: "react-intl@npm:12.2.3"
+"react-intl@npm:12.2.4":
+  version: 12.2.4
+  resolution: "react-intl@npm:12.2.4"
   dependencies:
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-    "@formatjs/intl": "npm:6.2.1"
-    intl-messageformat: "npm:12.2.1"
+    "@formatjs/intl": "npm:6.2.2"
+    intl-messageformat: "npm:12.2.2"
   peerDependencies:
     "@types/react": ">=18.0.0"
     react: ">=18.0.0"
-  checksum: 10/8fe4bcc02fa38be5d6d349350a3e786d5537e0437e7bb4595af7cf050f7091cce85bc4a6ee0145777abe874eb1b7824607f415f54e5e1af79706ec44c10bdbde
+  checksum: 10/106a629354fb0aa985a77702c7c485de09d90950b67ee923b8aee4043109fc676f4be90404d72e1c6e7246844a22bf17004c38be942dfb06a748af1461ea7c1a
   languageName: node
   linkType: hard
 
