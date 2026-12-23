@@ -30,8 +30,8 @@
     "@navikt/fp-config-typescript": "workspace:*",
     "@navikt/fp-config-vite": "workspace:*",
     "@navikt/fp-utils-test": "workspace:*",
-    "@types/react": "19.3.3",
-    "eslint": "10.16.0",
+    "@types/react": "19.3.4",
+    "eslint": "10.17.0",
     "typescript": "6.0.3",
     "vite": "8.4.4",
     "vitest": "5.1.2"
