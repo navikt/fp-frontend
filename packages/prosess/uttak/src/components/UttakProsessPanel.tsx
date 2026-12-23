@@ -22,7 +22,7 @@ import type {
   UttakStonadskontoer,
 } from '@navikt/fp-types';
 import type { UttakAp } from '@navikt/fp-types-avklar-aksjonspunkter';
-import { RedigerKnapp } from '@navikt/fp-ui-komponenter';
+import { RedigerKnapp, usePeriodevalg } from '@navikt/fp-ui-komponenter';
 import { erAksjonspunktÅpent, notEmpty, useMellomlagretFormData, usePanelDataContext } from '@navikt/fp-utils';
 
 import { UttakPeriodePanel } from './periodeDetaljer/UttakPeriodePanel';
@@ -228,27 +228,14 @@ export const UttakProsessPanel = ({
   const perioderAnnenpart = getPerioderAnnenpart(uttaksresultat, annenForelderUttakEøs);
   const allePerioder = perioderAnnenpart.concat(perioder);
 
-  const [valgtPeriodeIndex, setValgtPeriodeIndex] = useState<number | undefined>(() => {
-    const index = allePerioder.findIndex(
-      period => erOrdinærPeriode(period) && period.periodeResultatType === 'MANUELL_BEHANDLING',
-    );
-    return index === -1 ? undefined : index;
-  });
+  const { valgtPeriodeIndex, velgPeriode, velgForrigePeriode, velgNestePeriode, lukkPeriode } = usePeriodevalg(
+    allePerioder.length,
+    () => finnFørsteManuellePeriodeIndex(allePerioder),
+  );
 
   const [stønadskonto, setStønadskonto] = useState(uttakStonadskontoer);
 
   useEffect(() => () => setMellomlagretFormData(perioder), [perioder, setMellomlagretFormData]);
-
-  const visPeriode = (per: (PeriodeSoker | AnnenforelderUttakEøsPeriode)[]) => {
-    const index = per.findIndex(
-      period => erOrdinærPeriode(period) && period.periodeResultatType === 'MANUELL_BEHANDLING',
-    );
-    if (index !== -1) {
-      setValgtPeriodeIndex(index);
-    } else if (valgtPeriodeIndex !== undefined) {
-      setValgtPeriodeIndex(undefined);
-    }
-  };
 
   const bekreftAksjonspunkter = async () => {
     if (saldoStatus !== 'oppdatert' || isSubmitting) {
@@ -305,9 +292,9 @@ export const UttakProsessPanel = ({
     oppdaterSaldo(nyePerioder);
     if (oppdatertePerioder.length === 2) {
       const index = nyePerioder.findIndex(p => p.fom === oppdatertePerioder[0]?.fom);
-      setValgtPeriodeIndex(perioderAnnenpart.length + index);
+      velgPeriode(index === -1 ? undefined : perioderAnnenpart.length + index);
     } else {
-      visPeriode(perioderAnnenpart.concat(nyePerioder));
+      velgPeriode(finnFørsteManuellePeriodeIndex(perioderAnnenpart.concat(nyePerioder)));
     }
   };
 
@@ -389,7 +376,7 @@ export const UttakProsessPanel = ({
         perioderSøker={perioder}
         perioderAnnenpart={perioderAnnenpart}
         valgtPeriodeIndex={valgtPeriodeIndex}
-        setValgtPeriodeIndex={setValgtPeriodeIndex}
+        velgPeriode={velgPeriode}
         behandling={behandling}
         søknad={soknad}
         familiehendelse={familiehendelse}
@@ -412,7 +399,9 @@ export const UttakProsessPanel = ({
           arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
           uttakStonadskontoer={stønadskonto}
           erSaldoOppdatert={saldoStatus === 'oppdatert'}
-          setValgtPeriodeIndex={setValgtPeriodeIndex}
+          velgForrigePeriode={velgForrigePeriode}
+          velgNestePeriode={velgNestePeriode}
+          lukkPeriode={lukkPeriode}
           erTilknyttetStortinget={erTilknyttetStortinget}
           harÅpentAksjonspunkt={harÅpentAksjonspunkt}
           endringsdato={uttaksresultat.endringsdato}
@@ -452,6 +441,15 @@ export const UttakProsessPanel = ({
       )}
     </VStack>
   );
+};
+
+const finnFørsteManuellePeriodeIndex = (
+  perioder: (PeriodeSoker | AnnenforelderUttakEøsPeriode)[],
+): number | undefined => {
+  const index = perioder.findIndex(
+    periode => erOrdinærPeriode(periode) && periode.periodeResultatType === 'MANUELL_BEHANDLING',
+  );
+  return index === -1 ? undefined : index;
 };
 
 const mapPerioderTilBekreftelse = (periode: PeriodeSoker): UttakResultatPeriodeLagreDto => {

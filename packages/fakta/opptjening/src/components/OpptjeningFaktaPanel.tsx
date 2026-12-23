@@ -15,6 +15,7 @@ import type {
   OpptjeningAktivitet,
 } from '@navikt/fp-types';
 import type { AvklarAktivitetsPerioderAp, OpptjeningAktivitetAp } from '@navikt/fp-types-avklar-aksjonspunkter';
+import { usePeriodevalg } from '@navikt/fp-ui-komponenter';
 import { useMellomlagretFormData, usePanelDataContext } from '@navikt/fp-utils';
 
 import { type FormValues, ValgtAktivitetForm } from './aktivitet/ValgtAktivitetForm';
@@ -89,14 +90,8 @@ export const OpptjeningFaktaPanel = ({
   fastsattOpptjening,
   ferdiglignetNæring,
 }: Props) => {
-  const {
-    aksjonspunkterForPanel,
-    alleMerknaderFraBeslutter,
-    harÅpentAksjonspunkt,
-    submitCallback,
-    isReadOnly,
-    alleKodeverk,
-  } = usePanelDataContext<AvklarAktivitetsPerioderAp>();
+  const { aksjonspunkterForPanel, harÅpentAksjonspunkt, submitCallback, isReadOnly, alleKodeverk } =
+    usePanelDataContext<AvklarAktivitetsPerioderAp>();
 
   const harAksjonspunkt = aksjonspunkterForPanel.length > 0;
 
@@ -120,8 +115,9 @@ export const OpptjeningFaktaPanel = ({
       })),
   );
 
-  const [valgtAktivitetIndex, setValgtAktivitetIndex] = useState(() =>
-    finnFørsteIkkeBehandledeIndex(formVerdierForAlleAktiviteter),
+  const { valgtPeriodeIndex, velgPeriode, velgForrigePeriode, velgNestePeriode, lukkPeriode } = usePeriodevalg(
+    filtrerteOgSorterteOpptjeningsaktiviteter.length,
+    () => finnFørsteIkkeBehandledeIndex(formVerdierForAlleAktiviteter),
   );
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -139,7 +135,7 @@ export const OpptjeningFaktaPanel = ({
   const [forrigeFormVerdier, setForrigeFormVerdier] = useState(formVerdierForAlleAktiviteter);
   if (formVerdierForAlleAktiviteter !== forrigeFormVerdier) {
     setForrigeFormVerdier(formVerdierForAlleAktiviteter);
-    setValgtAktivitetIndex(finnFørsteIkkeBehandledeIndex(formVerdierForAlleAktiviteter));
+    velgPeriode(finnFørsteIkkeBehandledeIndex(formVerdierForAlleAktiviteter));
   }
 
   const bekreft = () => {
@@ -154,31 +150,12 @@ export const OpptjeningFaktaPanel = ({
       .finally(() => setIsSubmitting(false));
   };
 
-  const velgNesteAktivitet = () => {
-    if (
-      valgtAktivitetIndex !== undefined &&
-      valgtAktivitetIndex < filtrerteOgSorterteOpptjeningsaktiviteter.length - 1
-    ) {
-      setValgtAktivitetIndex(valgtAktivitetIndex + 1);
-    }
-  };
-  const velgForrigeAktivitet = () => {
-    if (valgtAktivitetIndex !== undefined && valgtAktivitetIndex > 0) {
-      setValgtAktivitetIndex(valgtAktivitetIndex - 1);
-    }
-  };
-
   const oppdaterAktivitet = (formValues: FormValues) => {
-    if (valgtAktivitetIndex !== undefined) {
+    if (valgtPeriodeIndex !== undefined) {
       setFormVerdierForAlleAktiviteter((oldValues: FormValues[]) =>
-        Object.assign([], oldValues, { [valgtAktivitetIndex]: formValues }),
+        Object.assign([], oldValues, { [valgtPeriodeIndex]: formValues }),
       );
     }
-  };
-
-  const avbrytAktivitet = () => setValgtAktivitetIndex(undefined);
-  const lukkPeriode = () => {
-    setValgtAktivitetIndex(undefined);
   };
 
   const harIkkeBehandletAlle = formVerdierForAlleAktiviteter.some(a => a.erGodkjent === undefined);
@@ -202,24 +179,22 @@ export const OpptjeningFaktaPanel = ({
         opptjeningPerioder={filtrerteOgSorterteOpptjeningsaktiviteter}
         formVerdierForAlleAktiviteter={formVerdierForAlleAktiviteter}
         opptjeningAktivitetTypes={opptjeningAktivitetTypes}
-        setValgtAktivitetIndex={setValgtAktivitetIndex}
-        valgtAktivitetIndex={valgtAktivitetIndex}
+        velgPeriode={velgPeriode}
+        valgtPeriodeIndex={valgtPeriodeIndex}
         fastsattOpptjening={fastsattOpptjening}
       />
-      {valgtAktivitetIndex !== undefined && (
+      {valgtPeriodeIndex !== undefined && (
         <ValgtAktivitetForm
-          key={valgtAktivitetIndex}
-          valgtOpptjeningAktivitet={filtrerteOgSorterteOpptjeningsaktiviteter[valgtAktivitetIndex]!}
-          valgteFormValues={formVerdierForAlleAktiviteter[valgtAktivitetIndex]!}
+          key={valgtPeriodeIndex}
+          valgtOpptjeningAktivitet={filtrerteOgSorterteOpptjeningsaktiviteter[valgtPeriodeIndex]!}
+          valgteFormValues={formVerdierForAlleAktiviteter[valgtPeriodeIndex]!}
           readOnly={isReadOnly}
           opptjeningAktivitetTyper={opptjeningAktivitetTypes}
-          avbrytAktivitet={avbrytAktivitet}
           oppdaterAktivitet={oppdaterAktivitet}
           fastsattOpptjening={fastsattOpptjening}
-          velgNesteAktivitet={velgNesteAktivitet}
-          velgForrigeAktivitet={velgForrigeAktivitet}
+          velgNestePeriode={velgNestePeriode}
+          velgForrigePeriode={velgForrigePeriode}
           harAksjonspunkt={harAksjonspunkt}
-          alleMerknaderFraBeslutter={alleMerknaderFraBeslutter}
           arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
           ferdiglignetNæring={ferdiglignetNæring}
           lukkPeriode={lukkPeriode}
@@ -231,7 +206,7 @@ export const OpptjeningFaktaPanel = ({
             size="small"
             variant="primary"
             onClick={bekreft}
-            disabled={valgtAktivitetIndex !== undefined || isSubmitting || isReadOnly || harIkkeBehandletAlle}
+            disabled={valgtPeriodeIndex !== undefined || isSubmitting || isReadOnly || harIkkeBehandletAlle}
             loading={isSubmitting}
             type="button"
           >

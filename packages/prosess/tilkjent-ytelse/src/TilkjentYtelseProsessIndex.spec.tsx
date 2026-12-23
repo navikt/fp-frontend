@@ -44,7 +44,9 @@ describe('TilkjentYtelseProsessIndex', () => {
 
     const forrige = screen.getByRole('button', { name: 'Scroll til venstre' });
     const neste = screen.getByRole('button', { name: 'Scroll til høyre' });
-    const valgtPeriode = screen.getByText('01.01.2018 - 10.01.2019');
+    const valgtPeriode = within(screen.getByRole('region', { name: 'Detaljer for valgt periode' })).getByText(
+      '01.01.2018 - 10.01.2019',
+    );
     expect(forrige).toBeDisabled();
     expect(neste).toBeDisabled();
 
@@ -93,14 +95,39 @@ describe('TilkjentYtelseProsessIndex', () => {
 
     expect(await screen.findByText('Tilkjent ytelse')).toBeInTheDocument();
 
-    // Trykk på periode i tidslinja
-    await userEvent.click(screen.getAllByRole('button')[2]!);
+    const periodenavn = /fra 01\.01\.2018 til 10\.01\.2019/;
+    await userEvent.click(screen.getByRole('button', { name: periodenavn }));
 
-    expect(await screen.findByText('Detaljer for valgt periode')).toBeInTheDocument();
-    expect(screen.getByText('01.01.2018 - 10.01.2019')).toBeInTheDocument();
-    expect(screen.getByText(/^1\s*000$/)).toHaveTextContent(/1\s*000\s*kr/);
-    expect(screen.getByText('Fellesperiode')).toBeInTheDocument();
-    expect(screen.getByText('Nei')).toBeInTheDocument();
+    const popover = within(screen.getByRole('dialog', { name: periodenavn }));
+    expect(popover.getByText('01.01.2018 - 10.01.2019')).toBeInTheDocument();
+
+    const detaljer = within(screen.getByRole('region', { name: 'Detaljer for valgt periode' }));
+    expect(detaljer.getByText('01.01.2018 - 10.01.2019')).toBeInTheDocument();
+    expect(detaljer.getByText(/^1\s*000$/)).toHaveTextContent(/1\s*000\s*kr/);
+    expect(detaljer.getByText('Fellesperiode')).toBeInTheDocument();
+    expect(detaljer.getByText('Nei')).toBeInTheDocument();
+  });
+
+  it('skal navigere mellom periodene uten å gå forbi første eller siste periode', async () => {
+    render(<UtenAksjonspunkt.Component />);
+
+    await userEvent.click(screen.getByRole('button', { name: /fra 01\.01\.2018/ }));
+
+    const detaljer = within(screen.getByRole('region', { name: 'Detaljer for valgt periode' }));
+    await userEvent.click(detaljer.getByRole('button', { name: 'Forrige' }));
+    expect(detaljer.getByText('01.01.2018 - 10.01.2019')).toBeInTheDocument();
+
+    await userEvent.click(detaljer.getByRole('button', { name: 'Neste' }));
+    expect(detaljer.getByText('01.02.2019 - 10.06.2019')).toBeInTheDocument();
+
+    await userEvent.click(detaljer.getByRole('button', { name: 'Neste' }));
+    expect(detaljer.getByText('01.02.2019 - 10.06.2019')).toBeInTheDocument();
+
+    await userEvent.click(detaljer.getByRole('button', { name: 'Forrige' }));
+    expect(detaljer.getByText('01.01.2018 - 10.01.2019')).toBeInTheDocument();
+
+    await userEvent.click(detaljer.getByRole('button', { name: 'Lukk periode' }));
+    expect(screen.queryByRole('region', { name: 'Detaljer for valgt periode' })).not.toBeInTheDocument();
   });
 
   it('skal lese tidligere løst aksjonspunkt', async () => {
@@ -129,11 +156,11 @@ describe('TilkjentYtelseProsessIndex', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /fra 11\.06\.2019/ }));
 
-    expect(screen.getByText('Detaljer for valgt periode')).toBeInTheDocument();
-    expect(screen.getByText('11.06.2019 - 01.07.2019')).toBeInTheDocument();
-    expect(screen.getByText(/^0$/)).toHaveTextContent(/0\s*kr/);
-    expect(screen.getByText('Foreldrepenger')).toBeInTheDocument();
-    expect(screen.getByText('Nei')).toBeInTheDocument();
+    const detaljer = within(screen.getByRole('region', { name: 'Detaljer for valgt periode' }));
+    expect(detaljer.getByText('11.06.2019 - 01.07.2019')).toBeInTheDocument();
+    expect(detaljer.getByText(/^0$/)).toHaveTextContent(/0\s*kr/);
+    expect(detaljer.getByText('Foreldrepenger')).toBeInTheDocument();
+    expect(detaljer.getByText('Nei')).toBeInTheDocument();
   });
 
   it('skal ikke vise advarsel eller periode når nullperioden har alle andeler avslått', async () => {

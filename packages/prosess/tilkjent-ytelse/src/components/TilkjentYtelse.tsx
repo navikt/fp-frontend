@@ -1,9 +1,8 @@
-import { useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
 import { CheckmarkCircleIcon, PercentIcon } from '@navikt/aksel-icons';
-import { HStack, Timeline, VStack } from '@navikt/ds-react';
-import { DateLabel, GenderIcon, LabeledValue, useTidslinje } from '@navikt/ft-ui-komponenter';
+import { BodyShort, HStack, Timeline, VStack } from '@navikt/ds-react';
+import { BeløpLabel, DateLabel, GenderIcon, LabeledValue, PeriodLabel, useTidslinje } from '@navikt/ft-ui-komponenter';
 import { ISO_DATE_FORMAT } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -15,6 +14,7 @@ import {
   type FamilieHendelse,
   type RelasjonsRolleType,
 } from '@navikt/fp-types';
+import { usePeriodevalg } from '@navikt/fp-ui-komponenter';
 
 import { erAlleAndelerAvslått } from '../utils/tilkjentYtelseUtils';
 import { TilkjentYtelseTimelineData } from './TilkjentYtelseTimelineData';
@@ -52,38 +52,19 @@ export const TilkjentYtelse = ({
   fagsak,
 }: Props) => {
   const intl = useIntl();
-  const [valgtPeriode, setValgtPeriode] = useState<Periode | null>();
-
   const perioder = formatPerioder(beregningsresultatPeriode);
+  const { valgtPeriodeIndex, velgPeriode, velgForrigePeriode, velgNestePeriode, lukkPeriode } = usePeriodevalg(
+    perioder.length,
+  );
+  const valgtPeriode = valgtPeriodeIndex === undefined ? undefined : perioder[valgtPeriodeIndex];
   const { timelineProps, controllerElement } = useTidslinje({
     perioder: perioder.map(periode => ({
       fom: dayjs(periode.start).format(ISO_DATE_FORMAT),
-      tom: dayjs(periode.end).format(ISO_DATE_FORMAT),
+      // Zoomvinduet skal omfatte hele sluttdagen, også ved månedsskifte.
+      tom: dayjs(periode.periode.tom).add(1, 'day').format(ISO_DATE_FORMAT),
     })),
   });
   const startDato = dayjs(timelineProps.startDate);
-
-  const lukkPeriode = (): void => {
-    setValgtPeriode(null);
-  };
-
-  const velgNestePeriode = (): void => {
-    const newIndex = perioder.findIndex(periode => periode.id === valgtPeriode?.id) + 1;
-    if (newIndex < perioder.length) {
-      setValgtPeriode(perioder[newIndex]);
-    }
-  };
-
-  const velgForrigePeriode = (): void => {
-    const newIndex = perioder.findIndex(periode => periode.id === valgtPeriode?.id) - 1;
-    if (newIndex >= 0) {
-      setValgtPeriode(perioder[newIndex]);
-    }
-  };
-
-  const velgPeriode = (id: number): void => {
-    setValgtPeriode(perioder.find(periode => periode.id === id));
-  };
 
   const familiehendelseData = getFamiliehendelseData(familieHendelse);
 
@@ -118,7 +99,24 @@ export const TilkjentYtelse = ({
               isActive={valgtPeriode?.id === periode.id}
               icon={periode.erGradert ? <PercentIcon aria-hidden /> : <CheckmarkCircleIcon aria-hidden />}
               title={periode.erGradert ? intl.formatMessage({ id: 'TilkjentYtelse.GradertPeriode' }) : ''}
-            />
+            >
+              <LabeledValue
+                horizontal
+                label={<FormattedMessage id="TilkjentYtelse.Periode" />}
+                value={<PeriodLabel dateStringFom={periode.periode.fom} dateStringTom={periode.periode.tom} />}
+              />
+              <LabeledValue
+                horizontal
+                label={<FormattedMessage id="TilkjentYtelse.Dagsats" />}
+                value={<BeløpLabel beløp={periode.periode.dagsats} kr />}
+              />
+
+              {periode.erGradert && (
+                <BodyShort size="small">
+                  <FormattedMessage id="TilkjentYtelse.GradertPeriode" />
+                </BodyShort>
+              )}
+            </Timeline.Period>
           ))}
         </Timeline.Row>
       </Timeline>
@@ -164,7 +162,7 @@ const formatPerioder = (perioder: BeregningsresultatPeriode[] = []): Periode[] =
     .map((periode, index: number) => ({
       erGradert: sjekkOmGradert(periode),
       start: dayjs(periode.fom).toDate(),
-      end: dayjs(periode.tom).add(1, 'days').toDate(),
+      end: dayjs(periode.tom).endOf('day').toDate(),
       id: index,
       periode,
     }));

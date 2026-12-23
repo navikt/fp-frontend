@@ -1,52 +1,22 @@
-import React, { useState } from 'react';
+import type { ReactElement } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
 import { CheckmarkCircleIcon, DoorOpenIcon, XMarkOctagonIcon } from '@navikt/aksel-icons';
-import { Timeline } from '@navikt/ds-react';
-import { DateLabel, LabeledValue } from '@navikt/ft-ui-komponenter';
+import { BodyShort, Timeline } from '@navikt/ds-react';
+import { DateLabel, LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
 import dayjs from 'dayjs';
 
 import type { FastsattOpptjeningAktivitet } from '@navikt/fp-types';
+import { usePeriodevalg } from '@navikt/fp-ui-komponenter';
 
+import { lagTidslinjePerioder } from './tidslinjePerioder.tsx';
 import { TimeLineData } from './TimeLineData';
-
-type Periode = {
-  start: Date;
-  end: Date;
-  status: 'success' | 'danger' | 'info';
-  opptjeningsperiode?: FastsattOpptjeningAktivitet;
-};
 
 const PERIODE_STATUS_IKON_MAP = {
   danger: <XMarkOctagonIcon />,
   success: <CheckmarkCircleIcon />,
   info: <DoorOpenIcon />,
-} satisfies Record<string, React.ReactElement>;
-
-const getStatus = (klasseKode: FastsattOpptjeningAktivitet['klasse']) => {
-  if (klasseKode === 'BEKREFTET_AVVIST') {
-    return 'danger';
-  }
-  if (klasseKode === 'BEKREFTET_GODKJENT' || klasseKode === 'ANTATT_GODKJENT') {
-    return 'success';
-  }
-  return 'info';
-};
-
-const lagTidslinjePerioder = (opptjeningsperioder: FastsattOpptjeningAktivitet[]): Periode[] =>
-  opptjeningsperioder.map((opptjeningsperiode): Periode => ({
-    start: dayjs(opptjeningsperiode.fom).toDate(),
-    end: dayjs(opptjeningsperiode.tom).toDate(),
-    status: getStatus(opptjeningsperiode.klasse),
-    opptjeningsperiode,
-  }));
-
-const finnTitle = (status: 'success' | 'danger' | 'info') => {
-  if (status === 'info') {
-    return 'OpptjeningTimeLineLight.MellomliggendePeriode';
-  }
-  return status === 'success' ? 'OpptjeningTimeLineLight.Godkjent' : 'OpptjeningTimeLineLight.Avslatt';
-};
+} satisfies Record<string, ReactElement>;
 
 interface Props {
   opptjeningPeriods: FastsattOpptjeningAktivitet[];
@@ -61,32 +31,10 @@ export const OpptjeningTimeLineLight = ({ opptjeningPeriods, opptjeningFomDate, 
 
   const perioder = lagTidslinjePerioder(sorterteOpptjeningsperioder);
 
-  const [valgtPeriod, setValgtPeriod] = useState<Periode>();
-
-  const velgPeriode = (startDato: string | undefined): void => {
-    const valg = perioder.find(item => item.opptjeningsperiode?.fom === startDato);
-    if (valg) {
-      setValgtPeriod(valg);
-    }
-  };
-
-  const lukkPeriode = (): void => {
-    setValgtPeriod(undefined);
-  };
-
-  const velgNestePeriode = (): void => {
-    const nyIndex = perioder.findIndex(oa => oa.opptjeningsperiode?.fom === valgtPeriod?.opptjeningsperiode?.fom) + 1;
-    if (nyIndex < perioder.length) {
-      setValgtPeriod(perioder[nyIndex]);
-    }
-  };
-
-  const velgForrigePeriode = (): void => {
-    const nyIndex = perioder.findIndex(oa => oa.opptjeningsperiode?.fom === valgtPeriod?.opptjeningsperiode?.fom) - 1;
-    if (nyIndex >= 0) {
-      setValgtPeriod(perioder[nyIndex]);
-    }
-  };
+  const { valgtPeriodeIndex, velgPeriode, velgForrigePeriode, velgNestePeriode, lukkPeriode } = usePeriodevalg(
+    perioder.length,
+  );
+  const valgtPeriode = valgtPeriodeIndex === undefined ? undefined : perioder[valgtPeriodeIndex];
 
   return (
     <>
@@ -109,23 +57,32 @@ export const OpptjeningTimeLineLight = ({ opptjeningPeriods, opptjeningFomDate, 
           />
         </Timeline.Pin>
         <Timeline.Row label="">
-          {perioder.map(periode => (
+          {perioder.map((periode, index) => (
             <Timeline.Period
-              key={periode.opptjeningsperiode?.fom}
+              key={periode.start.toDateString()}
               start={periode.start}
               end={periode.end}
               status={periode.status}
-              onSelectPeriod={() => velgPeriode(periode.opptjeningsperiode?.fom)}
-              isActive={valgtPeriod?.opptjeningsperiode?.fom === periode.opptjeningsperiode?.fom}
+              onSelectPeriod={() => velgPeriode(index)}
+              isActive={valgtPeriodeIndex === index}
               icon={PERIODE_STATUS_IKON_MAP[periode.status]}
-              title={intl.formatMessage({ id: finnTitle(periode.status) })}
-            />
+              title={intl.formatMessage({ id: periode.title })}
+            >
+              <BodyShort size="small">
+                <PeriodLabel dateStringFom={periode.start.toDateString()} dateStringTom={periode.end.toDateString()} />
+              </BodyShort>
+              {periode.status === 'info' && (
+                <BodyShort size="small">
+                  <FormattedMessage id={periode.title} />
+                </BodyShort>
+              )}
+            </Timeline.Period>
           ))}
         </Timeline.Row>
       </Timeline>
-      {valgtPeriod?.opptjeningsperiode && (
+      {valgtPeriode && (
         <TimeLineData
-          fastsattOpptjeningAktivitet={valgtPeriod.opptjeningsperiode}
+          fastsattOpptjeningAktivitet={valgtPeriode.opptjeningsperiode}
           lukkPeriode={lukkPeriode}
           velgNestePeriode={velgNestePeriode}
           velgForrigePeriode={velgForrigePeriode}

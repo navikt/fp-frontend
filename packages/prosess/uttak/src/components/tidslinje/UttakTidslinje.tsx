@@ -1,4 +1,4 @@
-import React, { type ReactElement, type ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { FormattedMessage, type IntlShape, useIntl } from 'react-intl';
 
 import {
@@ -298,7 +298,7 @@ interface TidslinjeProps {
   selectedPeriod?: PeriodeSøkerMedTidslinjedata;
   uttakPerioder: PeriodeSøkerMedTidslinjedata[];
   tilknyttetStortinget: boolean;
-  setValgtPeriodeIndex: React.Dispatch<React.SetStateAction<number | undefined>>;
+  velgPeriode: (indeks: number) => void;
   behandlingStatusKode: string;
   fagsak: Fagsak;
   alleKodeverk: AlleKodeverk;
@@ -314,7 +314,7 @@ export const UttakTidslinje = ({
   selectedPeriod,
   uttakPerioder,
   tilknyttetStortinget,
-  setValgtPeriodeIndex,
+  velgPeriode,
   behandlingStatusKode,
   fagsak,
   alleKodeverk,
@@ -380,7 +380,7 @@ export const UttakTidslinje = ({
                     start={dayjs(periode.start).toDate()}
                     end={dayjs(periode.end).toDate()}
                     status={periode.status}
-                    onSelectPeriod={() => setValgtPeriodeIndex(periode.id)}
+                    onSelectPeriod={() => velgPeriode(periode.id)}
                     isActive={periode.id === valgtPeriode?.id}
                     icon={finnIkonForPeriode(periode, behandlingStatusKode)}
                     placement={index === 0 ? 'top' : 'bottom'}

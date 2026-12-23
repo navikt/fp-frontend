@@ -25,11 +25,5 @@
   "ActivityPanel.IngenFerdiglignetNæring": "Ingen ferdiglignet næringsinntekt",
 
   "OpptjeningTidslinje.StartDato": "Start opptjeningsperiode",
-  "OpptjeningTidslinje.SluttDato": "Slutt opptjeningsperiode",
-
-  "Timeline.lukkPeriode": "Lukk periode",
-  "Timeline.nextPeriod": "Neste periode",
-  "Timeline.nextPeriodShort": "Neste",
-  "Timeline.prevPeriod": "Forrige periode",
-  "Timeline.prevPeriodShort": "Forrige"
+  "OpptjeningTidslinje.SluttDato": "Slutt opptjeningsperiode"
 }

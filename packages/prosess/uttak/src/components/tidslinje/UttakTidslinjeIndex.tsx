@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { calcDays } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
 
@@ -104,7 +102,7 @@ interface Props {
   familiehendelse: FamilieHendelse;
   endringsdato: string;
   tilknyttetStortinget: boolean;
-  setValgtPeriodeIndex: React.Dispatch<React.SetStateAction<number | undefined>>;
+  velgPeriode: (indeks: number) => void;
   fagsak: Fagsak;
   alleKodeverk: AlleKodeverk;
 }
@@ -118,7 +116,7 @@ export const UttakTidslinjeIndex = ({
   familiehendelse,
   endringsdato,
   tilknyttetStortinget,
-  setValgtPeriodeIndex,
+  velgPeriode,
   fagsak,
   alleKodeverk,
 }: Props) => {
@@ -141,7 +139,7 @@ export const UttakTidslinjeIndex = ({
       selectedPeriod={valgtPeriodeIndex === undefined ? undefined : alleUttaksperioderMedId[valgtPeriodeIndex]}
       uttakPerioder={alleUttaksperioderMedId}
       tilknyttetStortinget={tilknyttetStortinget}
-      setValgtPeriodeIndex={setValgtPeriodeIndex}
+      velgPeriode={velgPeriode}
       behandlingStatusKode={behandling.status}
       fagsak={fagsak}
       alleKodeverk={alleKodeverk}
