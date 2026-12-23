@@ -74,6 +74,15 @@ packages/
 
 Each `fakta/*` and `prosess/*` package exports a single index component (e.g. `ArbeidOgInntektFaktaIndex`). The main app (`apps/fp-frontend/src/behandling/`) assembles these into behandling views per ytelsetype (foreldrepenger, engangsstonad, klage, anke, etc.). API calls are defined centrally in `apps/fp-frontend/src/data/behandlingApi.ts` and `fagsakApi.ts` using TanStack Query's `queryOptions`.
 
+### Import boundaries
+
+- Apps must not import from other apps, and packages must not import from apps.
+- A package under `fakta/`, `prosess/`, or `sak/` must not import from another package in those areas. It can import from `felles` in its own area or from a package explicitly allowed in `extraAllowedImports`. Each exception applies only in the listed direction.
+- Use package names for imports between workspaces, not relative paths. Storybook wrappers may use relative paths to the two shared Storybook config modules at the repo root.
+- Production code must not import test libraries, test helpers, `.spec`, `.test`, or `.stories` files, or files under `testdata/` or `.storybook/`.
+
+Run `yarn eslint` to check the import boundaries. The rules live in [import-boundaries.mjs](../packages/config/eslint/configs/import-boundaries.mjs) and apply to files that ESLint checks under `apps/` and `packages/`, not `server/`.
+
 ### TypeScript types
 
 All DTO types from upstream services are in `packages/types`. The files `src/fpsak.gen.ts` and `src/los/fplos.gen.ts` are auto-generated from OpenAPI specs — do not edit either manually. Run `yarn generate` to update from the live dev environment, or `yarn generate:local` when fpsak (port 8080) and fplos (port 8071) run locally.
