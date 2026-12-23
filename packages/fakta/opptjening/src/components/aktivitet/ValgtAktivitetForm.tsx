@@ -1,15 +1,13 @@
 import type { ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
-import { ArrowLeftIcon, ArrowRightIcon, XMarkIcon } from '@navikt/aksel-icons';
-import { Button, Heading, HStack, Radio, VStack } from '@navikt/ds-react';
+import { Button, HStack, Radio, VStack } from '@navikt/ds-react';
 import { RhfForm, RhfRadioGroup, RhfTextarea } from '@navikt/ft-form-hooks';
 import { hasValidText, maxLength, minLength, required } from '@navikt/ft-form-validators';
-import { FaktaGruppe, LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
+import { LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
 import { BTag, findDifferenceInMonthsAndDays } from '@navikt/ft-utils';
 
-import { AksjonspunktKode } from '@navikt/fp-kodeverk';
 import type {
   ArbeidsgiverOpplysningerPerId,
   FerdiglignetNæring,
@@ -17,6 +15,7 @@ import type {
   Opptjening,
   OpptjeningAktivitet,
 } from '@navikt/fp-types';
+import { Periodedetaljer } from '@navikt/fp-ui-komponenter';
 
 import { finnOpptjeningFom, finnOpptjeningTom } from '../../utils/opptjeningDatoUtil';
 import { ValgtAktivitetSubForm } from './ValgtAktivitetSubForm';
@@ -67,11 +66,9 @@ interface Props {
   valgteFormValues: FormValues;
   readOnly: boolean;
   oppdaterAktivitet: (values: FormValues) => void;
-  avbrytAktivitet: () => void;
-  velgNesteAktivitet: () => void;
-  velgForrigeAktivitet: () => void;
+  velgNestePeriode: () => void;
+  velgForrigePeriode: () => void;
   harAksjonspunkt: boolean;
-  alleMerknaderFraBeslutter: { [key: string]: { notAccepted?: boolean } };
   opptjeningAktivitetTyper: KodeverkMedNavn<'OpptjeningAktivitetType'>[];
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
   ferdiglignetNæring: FerdiglignetNæring[];
@@ -87,11 +84,9 @@ interface Props {
 export const ValgtAktivitetForm = ({
   readOnly,
   opptjeningAktivitetTyper,
-  avbrytAktivitet,
-  velgNesteAktivitet,
-  velgForrigeAktivitet,
+  velgNestePeriode,
+  velgForrigePeriode,
   harAksjonspunkt,
-  alleMerknaderFraBeslutter,
   arbeidsgiverOpplysningerPerId,
   valgtOpptjeningAktivitet,
   ferdiglignetNæring,
@@ -100,8 +95,6 @@ export const ValgtAktivitetForm = ({
   fastsattOpptjening,
   lukkPeriode,
 }: Props) => {
-  const intl = useIntl();
-
   const formMethods = useForm<FormValues>({
     defaultValues: valgteFormValues,
   });
@@ -122,70 +115,34 @@ export const ValgtAktivitetForm = ({
 
   return (
     <RhfForm formMethods={formMethods} onSubmit={(values: FormValues) => oppdaterAktivitet(values)}>
-      <FaktaGruppe merknaderFraBeslutter={alleMerknaderFraBeslutter[AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING]}>
+      <Periodedetaljer
+        overskrift={<FormattedMessage id="ActivityPanel.Details" />}
+        velgForrigePeriode={velgForrigePeriode}
+        velgNestePeriode={velgNestePeriode}
+        lukkPeriode={lukkPeriode}
+      >
         <VStack gap="space-24">
-          <VStack gap="space-8">
-            <HStack justify="space-between">
-              <Heading size="small" level="3">
-                <FormattedMessage id="ActivityPanel.Details" />
-              </Heading>
-              <HStack gap="space-16">
-                <Button
-                  data-color="neutral"
-                  size="xsmall"
-                  icon={<ArrowLeftIcon aria-hidden />}
-                  onClick={velgForrigeAktivitet}
-                  variant="secondary"
-                  type="button"
-                  title={intl.formatMessage({ id: 'Timeline.prevPeriod' })}
-                >
-                  <FormattedMessage id="Timeline.prevPeriodShort" />
-                </Button>
-                <Button
-                  data-color="neutral"
-                  size="xsmall"
-                  icon={<ArrowRightIcon aria-hidden />}
-                  onClick={velgNesteAktivitet}
-                  variant="secondary"
-                  type="button"
-                  title={intl.formatMessage({ id: 'Timeline.nextPeriod' })}
-                  iconPosition="right"
-                >
-                  <FormattedMessage id="Timeline.nextPeriodShort" />
-                </Button>
-                <Button
-                  data-color="neutral"
-                  size="xsmall"
-                  icon={<XMarkIcon aria-hidden />}
-                  onClick={lukkPeriode}
-                  variant="tertiary"
-                  type="button"
-                  title={intl.formatMessage({ id: 'Timeline.lukkPeriode' })}
-                />
-              </HStack>
-            </HStack>
-            <HStack gap="space-32">
-              <LabeledValue
-                size="small"
-                label={<FormattedMessage id="ActivityPanel.Period" />}
-                value={
-                  opptjeningFom && opptjeningTom ? (
-                    <>
-                      <PeriodLabel dateStringFom={opptjeningFom} dateStringTom={opptjeningTom} />{' '}
-                      {finnMånederOgDager(opptjeningFom, opptjeningTom)}
-                    </>
-                  ) : (
-                    '-'
-                  )
-                }
-              />
-              <LabeledValue
-                size="small"
-                label={<FormattedMessage id="ActivityPanel.Activity" />}
-                value={opptjeningAktivitetTyper.find(oat => oat.kode === aktivitetType)?.navn ?? ''}
-              />
-            </HStack>
-          </VStack>
+          <HStack gap="space-32">
+            <LabeledValue
+              size="small"
+              label={<FormattedMessage id="ActivityPanel.Period" />}
+              value={
+                opptjeningFom && opptjeningTom ? (
+                  <>
+                    <PeriodLabel dateStringFom={opptjeningFom} dateStringTom={opptjeningTom} />{' '}
+                    {finnMånederOgDager(opptjeningFom, opptjeningTom)}
+                  </>
+                ) : (
+                  '-'
+                )
+              }
+            />
+            <LabeledValue
+              size="small"
+              label={<FormattedMessage id="ActivityPanel.Activity" />}
+              value={opptjeningAktivitetTyper.find(oat => oat.kode === aktivitetType)?.navn ?? ''}
+            />
+          </HStack>
           <ValgtAktivitetSubForm
             valgtAktivitetstype={aktivitetType}
             arbeidsgiverReferanse={arbeidsgiverReferanse}
@@ -224,13 +181,13 @@ export const ValgtAktivitetForm = ({
               <Button size="small" variant="primary" disabled={!formMethods.formState.isDirty}>
                 <FormattedMessage id="ActivityPanel.Oppdater" />
               </Button>
-              <Button size="small" variant="secondary" onClick={avbrytAktivitet} type="button">
+              <Button size="small" variant="secondary" onClick={lukkPeriode} type="button">
                 <FormattedMessage id="ActivityPanel.Avbryt" />
               </Button>
             </HStack>
           )}
         </VStack>
-      </FaktaGruppe>
+      </Periodedetaljer>
     </RhfForm>
   );
 };

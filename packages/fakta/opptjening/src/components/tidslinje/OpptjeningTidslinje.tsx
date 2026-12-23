@@ -13,7 +13,7 @@ import {
   XMarkOctagonIcon,
 } from '@navikt/aksel-icons';
 import { Timeline } from '@navikt/ds-react';
-import { DateLabel, LabeledValue } from '@navikt/ft-ui-komponenter';
+import { DateLabel, LabeledValue, PeriodLabel } from '@navikt/ft-ui-komponenter';
 import dayjs from 'dayjs';
 
 import type { KodeverkMedNavn, Opptjening, OpptjeningAktivitet, OpptjeningAktivitetType } from '@navikt/fp-types';
@@ -118,9 +118,9 @@ const lagRader = (
 interface Props {
   opptjeningPerioder: OpptjeningAktivitet[];
   formVerdierForAlleAktiviteter: FormValues[];
-  valgtAktivitetIndex?: number;
+  valgtPeriodeIndex?: number;
   opptjeningAktivitetTypes: KodeverkMedNavn<'OpptjeningAktivitetType'>[];
-  setValgtAktivitetIndex: (periodeIndex: number) => void;
+  velgPeriode: (indeks: number) => void;
   fastsattOpptjening?: Opptjening['fastsattOpptjening'];
 }
 
@@ -128,9 +128,9 @@ export const OpptjeningTidslinje = ({
   opptjeningPerioder,
   formVerdierForAlleAktiviteter,
   fastsattOpptjening,
-  valgtAktivitetIndex,
+  valgtPeriodeIndex,
   opptjeningAktivitetTypes,
-  setValgtAktivitetIndex,
+  velgPeriode,
 }: Props) => {
   const opptjeningFomDato = fastsattOpptjening?.opptjeningFom;
   const opptjeningTomDato = fastsattOpptjening?.opptjeningTom;
@@ -143,13 +143,6 @@ export const OpptjeningTidslinje = ({
     opptjeningFomDato,
     opptjeningTomDato,
   );
-
-  const velgPeriode = (periodeId: number): void => {
-    const valgtPeriode = perioder.find(item => item.id === periodeId);
-    if (valgtPeriode) {
-      setValgtAktivitetIndex(valgtPeriode.id);
-    }
-  };
 
   if (!opptjeningFomDato || !opptjeningTomDato) {
     return null;
@@ -186,9 +179,11 @@ export const OpptjeningTidslinje = ({
                 status={periode.status}
                 icon={PERIODE_STATUS_IKON_MAP[periode.status]}
                 onSelectPeriod={() => velgPeriode(periode.id)}
-                isActive={valgtAktivitetIndex === periode.id}
+                isActive={valgtPeriodeIndex === periode.id}
                 statusLabel={rad.label}
-              />
+              >
+                <PeriodLabel dateStringFom={periode.start.toDateString()} dateStringTom={periode.end.toDateString()} />
+              </Timeline.Period>
             ))}
         </Timeline.Row>
       ))}

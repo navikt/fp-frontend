@@ -13,10 +13,6 @@ import type { ArbeidsgiverOpplysningerPerId } from '@navikt/fp-types';
 import preview from '../.storybook/preview';
 import { OpptjeningFaktaIndex } from './OpptjeningFaktaIndex';
 
-const merknaderFraBeslutter = {
-  notAccepted: false,
-};
-
 const arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId = {
   123_456_789: lagArbeidsgiver('123456789', 'EQUINOR ASA AVD STATOIL SOKKELVIRKSOMHET'),
 };
@@ -27,9 +23,6 @@ const meta = preview.type<{ args: PanelDataArgs & ComponentProps<typeof Opptjeni
   decorators: [withMellomlagretFormData, withPanelData],
   args: {
     arbeidsgiverOpplysningerPerId,
-    alleMerknaderFraBeslutter: {
-      [AksjonspunktKode.VURDER_PERIODER_MED_OPPTJENING]: merknaderFraBeslutter,
-    },
   },
   render: args => <OpptjeningFaktaIndex {...args} />,
 });

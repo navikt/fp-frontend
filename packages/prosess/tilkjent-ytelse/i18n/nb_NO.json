@@ -30,10 +30,7 @@
   "TilkjentYtelse.Termindato": "Termindato",
   "TilkjentYtelse.GradertPeriode": "Gradert periode",
   "TilkjentYtelse.Omsorgsovertakelsesdato": "Omsorgsovertakelsesdato",
-  "Timeline.lukkPeriode": "Lukk periode",
 
-  "Timeline.nextPeriod": "Neste periode",
-  "Timeline.nextPeriodShort": "Neste",
-  "Timeline.prevPeriod": "Forrige periode",
-  "Timeline.prevPeriodShort": "Forrige"
+  "TilkjentYtelse.Periode": "Periode:",
+  "TilkjentYtelse.Dagsats": "Dagsats:"
 }

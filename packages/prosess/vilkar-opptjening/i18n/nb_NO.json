@@ -1,6 +1,4 @@
 {
-  "OpptjeningVilkarView.Godkjent": "Godkjent",
-  "OpptjeningVilkarView.Avslatt": "Avslått",
   "OpptjeningVilkarView.MonthsAndDaysLabel": "Aktivitet i opptjeningsperioden",
   "OpptjeningVilkarView.MonthsAndDays": "{months} måneder og {days} dager",
   "OpptjeningVilkarView.Opptjeningsperiode": "Opptjeningsperiode",
@@ -18,11 +16,5 @@
   "OpptjeningTimeLineLight.SluttDato": "Slutt opptjeningsperiode",
   "OpptjeningTimeLineLight.MellomliggendePeriode": "Mellomliggende periode",
   "OpptjeningTimeLineLight.Godkjent": "Godkjent",
-  "OpptjeningTimeLineLight.Avslatt": "Avslått",
-
-  "TimeLineData.nextPeriod": "Neste periode",
-  "TimeLineData.prevPeriod": "Forrige periode",
-  "TimeLineData.lukkPeriode": "Lukk periode",
-  "TimeLineData.nextPeriodShort": "Neste",
-  "TimeLineData.prevPeriodShort": "Forrige"
+  "OpptjeningTimeLineLight.Avslatt": "Avslått"
 }

@@ -1,5 +1,10 @@
 {
   "KommunikasjonsretningIkon.Inn": "Inn",
   "KommunikasjonsretningIkon.Ut": "Ut",
-  "KommunikasjonsretningIkon.Intern": "Intern"
+  "KommunikasjonsretningIkon.Intern": "Intern",
+  "Periodedetaljer.Forrige": "Forrige",
+  "Periodedetaljer.ForrigePeriode": "Forrige periode",
+  "Periodedetaljer.LukkPeriode": "Lukk periode",
+  "Periodedetaljer.Neste": "Neste",
+  "Periodedetaljer.NestePeriode": "Neste periode"
 }

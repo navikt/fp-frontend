@@ -1,8 +1,8 @@
 import React, { type ReactElement, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import { ArrowLeftIcon, ArrowRightIcon, ScissorsIcon, XMarkIcon } from '@navikt/aksel-icons';
-import { Box, Button, Heading, HStack, VStack } from '@navikt/ds-react';
+import { ScissorsIcon } from '@navikt/aksel-icons';
+import { Button } from '@navikt/ds-react';
 import { AksjonspunktHelpTextHTML, EditedIcon } from '@navikt/ft-ui-komponenter';
 import { calcDays } from '@navikt/ft-utils';
 import dayjs from 'dayjs';
@@ -19,6 +19,7 @@ import type {
   Uttaksresultat,
   UttakStonadskontoer,
 } from '@navikt/fp-types';
+import { Periodedetaljer } from '@navikt/fp-ui-komponenter';
 
 import { SplittPeriodeModal } from './splitt/SplittPeriodeModal';
 import { UttakPeriodeForm } from './UttakPeriodeForm';
@@ -161,7 +162,9 @@ interface Props {
   arbeidsgiverOpplysningerPerId: ArbeidsgiverOpplysningerPerId;
   uttakStonadskontoer: UttakStonadskontoer;
   erSaldoOppdatert: boolean;
-  setValgtPeriodeIndex: React.Dispatch<React.SetStateAction<number | undefined>>;
+  velgForrigePeriode: () => void;
+  velgNestePeriode: () => void;
+  lukkPeriode: () => void;
   erTilknyttetStortinget: boolean;
   harÅpentAksjonspunkt: boolean;
   endringsdato: string;
@@ -179,7 +182,9 @@ export const UttakPeriodePanel = ({
   arbeidsgiverOpplysningerPerId,
   uttakStonadskontoer,
   erSaldoOppdatert,
-  setValgtPeriodeIndex,
+  velgForrigePeriode,
+  velgNestePeriode,
+  lukkPeriode,
   erTilknyttetStortinget,
   harÅpentAksjonspunkt,
   endringsdato,
@@ -209,120 +214,83 @@ export const UttakPeriodePanel = ({
     toggleVisningAvModal();
   };
 
-  const lukkPeriode = () => setValgtPeriodeIndex(undefined);
-
   const harSoktOmFlerbarnsdager = erHovedsøkersPeriode
     ? perioderSøker.some(p => p.flerbarnsdager)
     : perioderAnnenpart.some(p => !erEøsPeriode(p) && p.flerbarnsdager);
 
   const erRevurderingFørEndringsdato = behandling.type === 'BT-004' && valgtPeriode.tom < endringsdato;
 
-  const visForrigePeriode = () => {
-    setValgtPeriodeIndex(index => (index === 0 || index === undefined ? index : index - 1));
-  };
-  const visNestePeriode = () => {
-    setValgtPeriodeIndex(index => (index === allePerioder.length - 1 || index === undefined ? index : index + 1));
-  };
+  const skalKunneSplittePeriode =
+    !isReadOnly && erHovedsøkersPeriode && !erValgtPeriodeEøsPeriode && !erRevurderingFørEndringsdato;
 
   return (
-    <Box borderWidth="1" padding="space-16">
-      <VStack gap="space-16">
-        <HStack align="center" justify="space-between">
-          <Heading level="3" size="xsmall">
-            <FormattedMessage id="UttakTimeLineData.PeriodeData.Detaljer" />
-            {!erValgtPeriodeEøsPeriode && !!valgtPeriode.begrunnelse && !harÅpentAksjonspunkt && <EditedIcon />}
-          </Heading>
-          {!isReadOnly && erHovedsøkersPeriode && !erValgtPeriodeEøsPeriode && !erRevurderingFørEndringsdato && (
-            <>
-              <Button
-                data-color="neutral"
-                size="xsmall"
-                icon={<ScissorsIcon aria-hidden />}
-                onClick={toggleVisningAvModal}
-                variant="tertiary"
-                type="button"
-                title={intl.formatMessage({ id: 'UttakTimeLineData.PeriodeData.DelOppPerioden' })}
-              >
-                <FormattedMessage id="UttakTimeLineData.PeriodeData.DelOppPerioden" />
-              </Button>
-              {visModal && (
-                <SplittPeriodeModal
-                  cancel={toggleVisningAvModal}
-                  fomDato={valgtPeriode.fom}
-                  tomDato={valgtPeriode.tom}
-                  submit={splittPeriode}
-                />
-              )}
-            </>
-          )}
-
-          <HStack gap="space-8">
+    <Periodedetaljer
+      overskrift={
+        <>
+          <FormattedMessage id="UttakTimeLineData.PeriodeData.Detaljer" />
+          {!erValgtPeriodeEøsPeriode && !!valgtPeriode.begrunnelse && !harÅpentAksjonspunkt && <EditedIcon />}
+        </>
+      }
+      velgForrigePeriode={velgForrigePeriode}
+      velgNestePeriode={velgNestePeriode}
+      lukkPeriode={lukkPeriode}
+      handling={
+        skalKunneSplittePeriode && (
+          <>
             <Button
               data-color="neutral"
               size="xsmall"
-              icon={<ArrowLeftIcon aria-hidden />}
-              onClick={visForrigePeriode}
-              variant="secondary"
-              type="button"
-              title={intl.formatMessage({ id: 'UttakPeriodePanel.prevPeriod' })}
-            >
-              <FormattedMessage id="UttakPeriodePanel.prevPeriodShort" />
-            </Button>
-            <Button
-              data-color="neutral"
-              size="xsmall"
-              icon={<ArrowRightIcon aria-hidden />}
-              onClick={visNestePeriode}
-              variant="secondary"
-              type="button"
-              title={intl.formatMessage({ id: 'UttakPeriodePanel.nextPeriod' })}
-              iconPosition="right"
-            >
-              <FormattedMessage id="UttakPeriodePanel.nextPeriodShort" />
-            </Button>
-            <Button
-              data-color="neutral"
-              size="xsmall"
-              icon={<XMarkIcon aria-hidden />}
-              onClick={lukkPeriode}
+              icon={<ScissorsIcon aria-hidden />}
+              onClick={toggleVisningAvModal}
               variant="tertiary"
               type="button"
-              title={intl.formatMessage({ id: 'UttakPeriodePanel.LukkPeriode' })}
-            />
-          </HStack>
-        </HStack>
-        {erValgtPeriodeEøsPeriode && <UttakPeriodeInfoEØS valgtPeriode={valgtPeriode} alleKodeverk={alleKodeverk} />}
-        {!erValgtPeriodeEøsPeriode && (
-          <>
-            {valgtPeriode.manuellBehandlingÅrsak &&
-              valgtPeriode.manuellBehandlingÅrsak !== '-' &&
-              (valgtPeriode.manuellBehandlingÅrsak !== '5001' || erSaldoOppdatert) && (
-                <AksjonspunktHelpTextHTML>
-                  {hentApTekst(
-                    valgtPeriode.manuellBehandlingÅrsak,
-                    alleKodeverk,
-                    arbeidsgiverOpplysningerPerId,
-                    uttakStonadskontoer,
-                    valgtPeriode.periodeType ?? '-',
-                  )}
-                </AksjonspunktHelpTextHTML>
-              )}
-            <UttakPeriodeForm
-              valgtPeriode={valgtPeriode}
-              oppdaterPeriode={oppdaterPeriode}
-              isReadOnly={isReadOnly || !erHovedsøkersPeriode || erRevurderingFørEndringsdato}
-              erHovedsøkersPeriode={erHovedsøkersPeriode}
-              lukkPeriodeVisning={lukkPeriode}
-              alleKodeverk={alleKodeverk}
-              muligeÅrsaker={uttaksresultat.muligeÅrsaker}
-              årsakFilter={uttaksresultat.årsakFilter}
-              arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
-              harSoktOmFlerbarnsdager={harSoktOmFlerbarnsdager}
-              erTilknyttetStortinget={erTilknyttetStortinget}
-            />
+              title={intl.formatMessage({ id: 'UttakTimeLineData.PeriodeData.DelOppPerioden' })}
+            >
+              <FormattedMessage id="UttakTimeLineData.PeriodeData.DelOppPerioden" />
+            </Button>
+            {visModal && (
+              <SplittPeriodeModal
+                cancel={toggleVisningAvModal}
+                fomDato={valgtPeriode.fom}
+                tomDato={valgtPeriode.tom}
+                submit={splittPeriode}
+              />
+            )}
           </>
-        )}
-      </VStack>
-    </Box>
+        )
+      }
+    >
+      {erValgtPeriodeEøsPeriode && <UttakPeriodeInfoEØS valgtPeriode={valgtPeriode} alleKodeverk={alleKodeverk} />}
+      {!erValgtPeriodeEøsPeriode && (
+        <>
+          {valgtPeriode.manuellBehandlingÅrsak &&
+            valgtPeriode.manuellBehandlingÅrsak !== '-' &&
+            (valgtPeriode.manuellBehandlingÅrsak !== '5001' || erSaldoOppdatert) && (
+              <AksjonspunktHelpTextHTML>
+                {hentApTekst(
+                  valgtPeriode.manuellBehandlingÅrsak,
+                  alleKodeverk,
+                  arbeidsgiverOpplysningerPerId,
+                  uttakStonadskontoer,
+                  valgtPeriode.periodeType ?? '-',
+                )}
+              </AksjonspunktHelpTextHTML>
+            )}
+          <UttakPeriodeForm
+            valgtPeriode={valgtPeriode}
+            oppdaterPeriode={oppdaterPeriode}
+            isReadOnly={isReadOnly || !erHovedsøkersPeriode || erRevurderingFørEndringsdato}
+            erHovedsøkersPeriode={erHovedsøkersPeriode}
+            lukkPeriodeVisning={lukkPeriode}
+            alleKodeverk={alleKodeverk}
+            muligeÅrsaker={uttaksresultat.muligeÅrsaker}
+            årsakFilter={uttaksresultat.årsakFilter}
+            arbeidsgiverOpplysningerPerId={arbeidsgiverOpplysningerPerId}
+            harSoktOmFlerbarnsdager={harSoktOmFlerbarnsdager}
+            erTilknyttetStortinget={erTilknyttetStortinget}
+          />
+        </>
+      )}
+    </Periodedetaljer>
   );
 };

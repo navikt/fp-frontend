@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import * as stories from './OpptjeningVilkarProsessIndex.stories';
@@ -6,12 +6,44 @@ import * as stories from './OpptjeningVilkarProsessIndex.stories';
 const {
   ÅpentAksjonspunkt,
   HarIkkeAksjonspunkt,
+  ÅpentAksjonspunktMedOppholdsperiode,
   ÅpentAksjonspunktMenUtenAktiviteter,
   ÅpentAksjonspunktMedKunUtenlandskArbeidsforhold,
   TidligereOppfyltMenKunUtenlandskArbeidsforhold,
 } = stories;
 
 describe('OpptjeningVilkarProsessIndex', () => {
+  it('skal vise, bla mellom og lukke periodedetaljene', async () => {
+    render(<HarIkkeAksjonspunkt.Component />);
+
+    await userEvent.click(await screen.findByRole('button', { name: /01\.01\.2018.*04\.04\.2018/ }));
+
+    const region = screen.getByRole('region', { name: 'Detaljer for valgt periode' });
+    const detaljer = within(region);
+    expect(detaljer.getByText('01.01.2018 - 04.04.2018')).toBeInTheDocument();
+    expect(detaljer.getByText('Godkjent')).toBeInTheDocument();
+
+    await userEvent.click(detaljer.getByRole('button', { name: 'Neste' }));
+    expect(detaljer.getByText('05.04.2018 - 10.04.2018')).toBeInTheDocument();
+    expect(detaljer.getByText('Avslått')).toBeInTheDocument();
+
+    await userEvent.click(detaljer.getByRole('button', { name: 'Forrige' }));
+    expect(detaljer.getByText('01.01.2018 - 04.04.2018')).toBeInTheDocument();
+
+    await userEvent.click(detaljer.getByRole('button', { name: 'Lukk periode' }));
+    expect(region).not.toBeInTheDocument();
+  });
+
+  it('skal vise en mellomliggende periode med informasjonsfarge, ikke godkjentfarge', async () => {
+    render(<ÅpentAksjonspunktMedOppholdsperiode.Component />);
+
+    await userEvent.click(await screen.findByRole('button', { name: /05\.04\.2018.*10\.04\.2018/ }));
+
+    const region = screen.getByRole('region', { name: 'Detaljer for valgt periode' });
+    expect(within(region).getByText('Mellomliggende periode')).toBeInTheDocument();
+    expect(region.querySelector('svg[color]')).toHaveAttribute('color', 'var(--ax-text-info-decoration)');
+  });
+
   it('skal løse aksjonspunkt', async () => {
     const lagre = vi.fn();
 
