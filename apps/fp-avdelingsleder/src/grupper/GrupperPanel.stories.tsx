@@ -1,10 +1,10 @@
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import { type SaksbehandlereOgSaksbehandlerGrupper } from '@navikt/fp-types';
 
 import preview from '../../.storybook/preview';
-import { LosUrl } from '../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../testdata/mockHttp';
 import { GrupperPanel } from './GrupperPanel';
 
 import messages from '../../i18n/nb_NO.json';
@@ -55,11 +55,11 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.HENT_GRUPPER, () => HttpResponse.json(SAKSBEHANDLERE_OG_SAKSBEHANDLER_GRUPPER)),
-      http.post(LosUrl.OPPRETT_GRUPPE, () => new HttpResponse(null, { status: 200 })),
-      http.post(LosUrl.LEGG_SAKSBEHANDLER_TIL_GRUPPE, () => new HttpResponse(null, { status: 200 })),
-      http.post(LosUrl.SLETT_GRUPPE, () => new HttpResponse(null, { status: 200 })),
-      http.post(LosUrl.FJERN_SAKSBEHANDLER_FRA_GRUPPE, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.get('HENT_GRUPPER', () => HttpResponse.json(SAKSBEHANDLERE_OG_SAKSBEHANDLER_GRUPPER)),
+      mockHttp.post('OPPRETT_GRUPPE', () => new HttpResponse(null, { status: 200 })),
+      mockHttp.post('LEGG_SAKSBEHANDLER_TIL_GRUPPE', () => new HttpResponse(null, { status: 200 })),
+      mockHttp.post('SLETT_GRUPPE', () => new HttpResponse(null, { status: 200 })),
+      mockHttp.post('FJERN_SAKSBEHANDLER_FRA_GRUPPE', () => new HttpResponse(null, { status: 200 })),
     );
   },
 

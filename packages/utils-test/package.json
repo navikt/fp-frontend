@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./index.ts"
+    ".": "./index.ts",
+    "./mock": "./src/mock/typetHttp.ts"
   },
   "scripts": {
     "eslint": "eslint . --color",
@@ -14,6 +15,7 @@
     "clean": "rm -rf ./dist ./node_modules ./.turbo ./.storybook-static-build"
   },
   "dependencies": {
+    "msw": "3.0.12",
     "react": "19.3.1",
     "react-intl": "12.2.4",
     "typescript": "6.0.3"

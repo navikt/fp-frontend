@@ -1,13 +1,14 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 import { type OppgaveDtoMedStatus } from '@navikt/fp-types';
 
 import preview from '../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../data/fplosSaksbehandlerApi';
+import { mockHttp } from '../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../data/fplosSaksbehandlerApi';
 import { SistBehandledeSaker } from './SistBehandledeSaker';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -31,8 +32,8 @@ const meta = preview.meta({
 export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(LosUrl.TIDLIGERE_RESERVERTE, () =>
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('TIDLIGERE_RESERVERTE', () =>
         HttpResponse.json([
           {
             id: 1,
@@ -62,8 +63,8 @@ export const Default = meta.story({
 export const IngenBehandlinger = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(LosUrl.TIDLIGERE_RESERVERTE, () => HttpResponse.json<OppgaveDtoMedStatus[]>([])),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('TIDLIGERE_RESERVERTE', () => HttpResponse.json<OppgaveDtoMedStatus[]>([])),
     );
   },
 });

@@ -1,9 +1,9 @@
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../../../../.storybook/preview';
-import { LosUrl } from '../../../../data/fplosSaksbehandlerApi';
+import { mockHttp } from '../../../../../testdata/mockHttp';
 import { OppgaveHandlingerMenu } from './OppgaveHandlingerMenu';
 
 import messages from '../../../../../i18n/nb_NO.json';
@@ -28,10 +28,10 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.post(LosUrl.OPPHEV_OPPGAVERESERVASJON, () => HttpResponse.json({})),
-      http.post(LosUrl.FLYTT_RESERVASJON, () => HttpResponse.json({})),
-      http.post(LosUrl.ENDRE_OPPGAVERESERVASJON, () => HttpResponse.json({})),
-      http.get(LosUrl.HENT_AKTUELLE_SAKSBEHANDLERE, () => HttpResponse.json(saksbehandlereForSaksliste)),
+      mockHttp.post('OPPHEV_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: false })),
+      mockHttp.post('FLYTT_RESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.post('ENDRE_OPPGAVERESERVASJON', () => HttpResponse.json({ erReservert: true })),
+      mockHttp.get('HENT_AKTUELLE_SAKSBEHANDLERE', () => HttpResponse.json(saksbehandlereForSaksliste)),
     );
   },
 

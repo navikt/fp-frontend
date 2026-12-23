@@ -1,11 +1,13 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
+import type { OppgaverForAvdeling } from '@navikt/fp-types';
 
 import preview from '../../.storybook/preview';
-import { losKodeverkOptions, LosUrl, oppgaverForAvdelingOptions } from '../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../testdata/mockHttp';
+import { losKodeverkOptions, oppgaverForAvdelingOptions } from '../data/fplosAvdelingslederApi';
 import { NøkkeltallbokserPanel } from './NøkkeltallbokserPanel';
 
 import messages from '../../i18n/nb_NO.json';
@@ -59,7 +61,7 @@ const OPPGAVER_FOR_AVDELING = [
     tilBehandling: true,
     antall: 1,
   },
-];
+] satisfies OppgaverForAvdeling[];
 
 const withIntl = getIntlDecorator(messages);
 
@@ -70,8 +72,8 @@ const meta = preview.meta({
 
   beforeEach({ msw }) {
     msw.use(
-      http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)),
-      http.get(encodeURI(LosUrl.HENT_OPPGAVER_FOR_AVDELING), () => HttpResponse.json(OPPGAVER_FOR_AVDELING)),
+      mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)),
+      mockHttp.get('HENT_OPPGAVER_FOR_AVDELING', () => HttpResponse.json(OPPGAVER_FOR_AVDELING)),
     );
   },
 

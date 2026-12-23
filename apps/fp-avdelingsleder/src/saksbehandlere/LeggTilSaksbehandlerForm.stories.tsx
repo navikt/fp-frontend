@@ -1,9 +1,9 @@
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../.storybook/preview';
-import { LosUrl } from '../data/fplosAvdelingslederApi';
+import { mockHttp } from '../../testdata/mockHttp';
 import { LeggTilSaksbehandlerForm } from './LeggTilSaksbehandlerForm';
 
 import messages from '../../i18n/nb_NO.json';
@@ -28,8 +28,8 @@ const meta = preview.meta({
 export const Default = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.post(encodeURI(LosUrl.SAKSBEHANDLER_SOK), () => HttpResponse.json(saksbehandler)),
-      http.post(LosUrl.OPPRETT_NY_SAKSBEHANDLER, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.post('SAKSBEHANDLER_SOK', () => HttpResponse.json(saksbehandler)),
+      mockHttp.post('OPPRETT_NY_SAKSBEHANDLER', () => new HttpResponse(null, { status: 200 })),
     );
   },
 
@@ -41,8 +41,8 @@ export const Default = meta.story({
 export const AlleredeLagtTil = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.post(encodeURI(LosUrl.SAKSBEHANDLER_SOK), () => HttpResponse.json(saksbehandler)),
-      http.post(LosUrl.OPPRETT_NY_SAKSBEHANDLER, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.post('SAKSBEHANDLER_SOK', () => HttpResponse.json(saksbehandler)),
+      mockHttp.post('OPPRETT_NY_SAKSBEHANDLER', () => new HttpResponse(null, { status: 200 })),
     );
   },
 
@@ -54,8 +54,8 @@ export const AlleredeLagtTil = meta.story({
 export const SaksbehandlerFinnesIkke = meta.story({
   beforeEach({ msw }) {
     msw.use(
-      http.post(encodeURI(LosUrl.SAKSBEHANDLER_SOK), () => new HttpResponse(null, { status: 204 })),
-      http.post(LosUrl.OPPRETT_NY_SAKSBEHANDLER, () => new HttpResponse(null, { status: 200 })),
+      mockHttp.post('SAKSBEHANDLER_SOK', () => new HttpResponse(null, { status: 204 })),
+      mockHttp.post('OPPRETT_NY_SAKSBEHANDLER', () => new HttpResponse(null, { status: 200 })),
     );
   },
 

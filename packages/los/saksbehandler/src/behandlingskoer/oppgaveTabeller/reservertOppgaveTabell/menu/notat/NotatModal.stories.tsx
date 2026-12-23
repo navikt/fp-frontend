@@ -1,10 +1,10 @@
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
-import { LosUrlFelles } from '@navikt/fp-los-felles';
 import { getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../../../../../.storybook/preview';
+import { mockHttp } from '../../../../../../testdata/mockHttp';
 import { NotatModal } from './NotatModal';
 
 import messages from '../../../../../../i18n/nb_NO.json';
@@ -17,7 +17,7 @@ const meta = preview.meta({
   decorators: [withIntl, withQueryClient],
 
   beforeEach({ msw }) {
-    msw.use(http.post(LosUrlFelles.FLYTT_RESERVASJON, () => HttpResponse.json({})));
+    msw.use(mockHttp.post('FLYTT_RESERVASJON', () => HttpResponse.json({ erReservert: true })));
   },
 
   args: {

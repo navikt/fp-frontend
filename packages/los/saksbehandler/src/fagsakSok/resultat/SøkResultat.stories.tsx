@@ -1,12 +1,13 @@
 import { LoadingPanel } from '@navikt/ft-ui-komponenter';
 import { useQuery } from '@tanstack/react-query';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse } from 'msw';
 import { action } from 'storybook/actions';
 
 import { alleKodeverkLos, getIntlDecorator, withQueryClient } from '@navikt/fp-storybook-utils';
 
 import preview from '../../../.storybook/preview';
-import { losKodeverkOptions, LosUrl } from '../../data/fplosSaksbehandlerApi';
+import { mockHttp } from '../../../testdata/mockHttp';
+import { losKodeverkOptions } from '../../data/fplosSaksbehandlerApi';
 import { SøkResultat } from './SøkResultat';
 
 import messages from '../../../i18n/nb_NO.json';
@@ -24,7 +25,7 @@ const meta = preview.meta({
   },
 
   beforeEach({ msw }) {
-    msw.use(http.get(LosUrl.KODEVERK_LOS, () => HttpResponse.json(alleKodeverkLos)));
+    msw.use(mockHttp.get('KODEVERK_LOS', () => HttpResponse.json(alleKodeverkLos)));
   },
 
   render: function Render(props) {
