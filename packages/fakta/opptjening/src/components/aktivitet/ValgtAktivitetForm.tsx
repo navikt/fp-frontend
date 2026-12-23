@@ -129,7 +129,7 @@ export const ValgtAktivitetForm = ({
               value={
                 opptjeningFom && opptjeningTom ? (
                   <>
-                    <PeriodLabel dateStringFom={opptjeningFom} dateStringTom={opptjeningTom} />
+                    <PeriodLabel dateStringFom={opptjeningFom} dateStringTom={opptjeningTom} />{' '}
                     {finnMånederOgDager(opptjeningFom, opptjeningTom)}
                   </>
                 ) : (
