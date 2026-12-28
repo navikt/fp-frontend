@@ -4353,6 +4353,7 @@ __metadata:
     "@navikt/fp-config-eslint": "workspace:*"
     "@navikt/fp-config-typescript": "workspace:*"
     eslint: "npm:10.17.0"
+    prettier: "npm:3.10.3"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft

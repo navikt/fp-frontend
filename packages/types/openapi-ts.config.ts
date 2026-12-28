@@ -1,23 +1,18 @@
-import { defineConfig } from '@hey-api/openapi-ts';
+import type { UserConfig } from '@hey-api/openapi-ts';
 
-export default defineConfig({
-  input: ['./fpsak-swagger.json', './fplos-swagger.json'],
+export const openApiConfig = {
   output: [
     {
       clean: false,
       postProcess: ['prettier', 'eslint'],
       path: 'src/',
-      fileName: {
-        name: 'fpsak',
-      },
+      fileName: { name: 'fpsak' },
     },
     {
       clean: false,
       postProcess: ['prettier', 'eslint'],
       path: 'src/los',
-      fileName: {
-        name: 'fplos',
-      },
+      fileName: { name: 'fplos' },
     },
   ],
   parser: {
@@ -34,4 +29,4 @@ export default defineConfig({
       exportFromIndex: false,
     },
   ],
-});
+} satisfies Omit<UserConfig, 'input'>;

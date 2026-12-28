@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /* eslint-disable no-console */
-import fs from 'node:fs';
+import { createClient } from '@hey-api/openapi-ts';
 import process from 'node:process';
+
+import { openApiConfig } from '../openapi-ts.config.ts';
 
 // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment,@typescript-eslint/no-unsafe-call,@typescript-eslint/no-unsafe-member-access
 const isLokal = process.argv.includes('lokal');
@@ -45,6 +47,9 @@ async function hentToken(aud) {
         scope: 'api://vtp.teamforeldrepenger.vtp/.default',
       }).toString(),
     });
+    if (!res.ok) {
+      throw new Error(`Kunne ikke hente token fra VTP (HTTP ${res.status})`);
+    }
     /** @type {{ id_token?: string }} */
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const data = await res.json();
@@ -64,6 +69,9 @@ async function hentToken(aud) {
         aud,
       }).toString(),
     });
+    if (!res.ok) {
+      throw new Error(`Kunne ikke hente token fra Azure Token Generator (HTTP ${res.status})`);
+    }
     return res.text();
   }
 }
@@ -73,7 +81,6 @@ async function hentToken(aud) {
  * @param {string} token
  */
 async function hentOpenAPISpec(source, token) {
-  const fileName = `${source.name}-swagger.json`;
   const url = isLokal ? source.localUrl : source.url;
   console.log(`Henter OpenAPI spec fra: ${url}`);
   const res = await fetch(url, {
@@ -83,21 +90,35 @@ async function hentOpenAPISpec(source, token) {
       'User-Agent': 'foreldrepengesoknad-script/1.0',
     },
   });
-  const json = await res.text();
-  console.log(`Oppdaterer ${fileName}`);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-call,@typescript-eslint/no-unsafe-member-access
-  fs.writeFileSync(fileName, json);
+  if (!res.ok) {
+    throw new Error(`Kunne ikke hente OpenAPI-spesifikasjon for ${source.name} (HTTP ${res.status})`);
+  }
+  /** @type {{ openapi?: string, info?: { title?: string, version?: string } } | null} */
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+  const spec = await res.json().catch(() => {
+    throw new Error(`OpenAPI-spesifikasjonen for ${source.name} er ikke gyldig JSON`);
+  });
+  if (
+    typeof spec?.openapi !== 'string' ||
+    typeof spec.info?.title !== 'string' ||
+    typeof spec.info.version !== 'string'
+  ) {
+    throw new Error(`Responsen for ${source.name} er ikke en OpenAPI-spesifikasjon`);
+  }
+  return spec;
 }
 
 try {
   console.log(`Kjører i ${isLokal ? 'lokal' : 'remote'} modus.`);
 
-  await Promise.all(
+  const specs = await Promise.all(
     SOURCES.map(async source => {
       const token = await hentToken(source.aud);
-      await hentOpenAPISpec(source, token);
+      return hentOpenAPISpec(source, token);
     }),
   );
+
+  await createClient({ ...openApiConfig, input: specs });
 } catch (error) {
   console.error(error);
   // eslint-disable-next-line @typescript-eslint/no-unsafe-call,@typescript-eslint/no-unsafe-member-access
