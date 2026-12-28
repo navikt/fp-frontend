@@ -103,7 +103,7 @@ async function hentOpenAPISpec(source, token) {
     typeof spec.info?.title !== 'string' ||
     typeof spec.info.version !== 'string'
   ) {
-    throw new Error(`Responsen for ${source.name} er ikke en OpenAPI-spesifikasjon`);
+    throw new TypeError(`Responsen for ${source.name} er ikke en OpenAPI-spesifikasjon`);
   }
   return spec;
 }
