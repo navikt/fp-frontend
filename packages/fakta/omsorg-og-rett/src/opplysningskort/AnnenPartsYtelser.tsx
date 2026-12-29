@@ -1,4 +1,4 @@
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
 import { LabeledValue } from '@navikt/ft-ui-komponenter';
 
@@ -11,8 +11,6 @@ interface Props {
 }
 
 export const AnnenPartsYtelser = ({ omsorgOgRett }: Props) => {
-  const intl = useIntl();
-
   if (!omsorgOgRett.registerdata) {
     return null;
   }
@@ -22,7 +20,7 @@ export const AnnenPartsYtelser = ({ omsorgOgRett }: Props) => {
   const harAnnenpartEngangsstønad = omsorgOgRett.registerdata.harAnnenpartEngangsstønad;
 
   return (
-    <EkspansjonsKort tittel={intl.formatMessage({ id: 'OpplysningsKort.AnnenPartTittel' })} defaultOpen>
+    <EkspansjonsKort tittel={<FormattedMessage id="OpplysningsKort.AnnenPartTittel" />} defaultOpen>
       {harAnnenpartUføretrygd !== 'IKKE_RELEVANT' && (
         <LabeledValue
           size="small"

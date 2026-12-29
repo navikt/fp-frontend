@@ -1,4 +1,4 @@
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
 import { LabeledValue } from '@navikt/ft-ui-komponenter';
 import { capitalizeFirstLetter } from '@navikt/ft-utils';
@@ -13,8 +13,6 @@ interface Props {
 }
 
 export const OpplysningerFraSoknad = ({ omsorgOgRett, alleKodeverk }: Props) => {
-  const intl = useIntl();
-
   const annenpartRettighet = omsorgOgRett.søknad.annenpartRettighet;
   const harRettNorge = annenpartRettighet?.harRettNorge ?? 'IKKE_RELEVANT';
   const harUføretrygd = annenpartRettighet?.harUføretrygd ?? 'IKKE_RELEVANT';
@@ -29,7 +27,7 @@ export const OpplysningerFraSoknad = ({ omsorgOgRett, alleKodeverk }: Props) => 
 
   return (
     <EkspansjonsKort
-      tittel={intl.formatMessage({ id: 'OpplysningsKort.OpplysningerFraSøknadTittel' })}
+      tittel={<FormattedMessage id="OpplysningsKort.OpplysningerFraSøknadTittel" />}
       kilde="SØKNAD"
       defaultOpen
     >

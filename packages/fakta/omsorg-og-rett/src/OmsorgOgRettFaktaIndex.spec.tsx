@@ -22,7 +22,11 @@ describe('OmsorgOgRettFaktaIndex', () => {
   it('skal vise svar rett under spørsmålene i søknadsopplysningene, uten tabell', async () => {
     render(<HarAksjonspunktForAvklarAleneomsorg.Component />);
 
-    const søknadsopplysninger = within(await screen.findByLabelText('Opplysninger fra søknad'));
+    const kort = await screen.findByRole('region', { name: 'Opplysninger fra søknad' });
+    const søknadsopplysninger = within(kort);
+    const overskrift = søknadsopplysninger.getByRole('heading', { name: 'Opplysninger fra søknad' });
+    expect(kort).toHaveAttribute('aria-labelledby', overskrift.id);
+
     const spørsmål = søknadsopplysninger.getByText('Har søker aleneomsorg for barnet?');
     expect(spørsmål.nextElementSibling).toHaveTextContent(/^Ja$/);
     expect(søknadsopplysninger.queryByRole('table')).not.toBeInTheDocument();
