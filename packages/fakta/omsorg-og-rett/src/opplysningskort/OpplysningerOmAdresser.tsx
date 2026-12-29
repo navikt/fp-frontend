@@ -1,6 +1,6 @@
 import { useIntl } from 'react-intl';
 
-import { AvsnittSkiller } from '@navikt/ft-ui-komponenter';
+import { HGrid } from '@navikt/ds-react';
 
 import { Personopplysninger } from '@navikt/fp-fakta-felles';
 import { type AlleKodeverk, type Personoversikt } from '@navikt/fp-types';
@@ -29,18 +29,16 @@ export const OpplysningerOmAdresser = ({ personoversikt: { bruker, annenPart, ba
       )}
       kilde="FOLKEREGISTER"
     >
-      <Personopplysninger
-        showIcon={false}
-        alleKodeverk={alleKodeverk}
-        rolle="BRUKER"
-        navn={bruker.navn}
-        adresser={bruker.adresser}
-        sivilstand={bruker.sivilstand}
-      />
-
-      {annenPart && annenPart.adresser.length > 0 && (
-        <>
-          <AvsnittSkiller dividerParagraf />
+      <HGrid columns="repeat(auto-fit, minmax(min(100%, 40rem), 1fr))" gap="space-16">
+        <Personopplysninger
+          showIcon={false}
+          alleKodeverk={alleKodeverk}
+          rolle="BRUKER"
+          navn={bruker.navn}
+          adresser={bruker.adresser}
+          sivilstand={bruker.sivilstand}
+        />
+        {annenPart && annenPart.adresser.length > 0 && (
           <Personopplysninger
             showIcon={false}
             navn={annenPart.navn}
@@ -49,19 +47,18 @@ export const OpplysningerOmAdresser = ({ personoversikt: { bruker, annenPart, ba
             sivilstand={annenPart.sivilstand}
             rolle="ANNEN_PART"
           />
-        </>
-      )}
-      <AvsnittSkiller dividerParagraf />
-      {barn.map(b => (
-        <Personopplysninger
-          key={b.aktørId}
-          showIcon={false}
-          navn={b.navn}
-          alleKodeverk={alleKodeverk}
-          adresser={b.adresser}
-          rolle="BARN"
-        />
-      ))}
+        )}
+        {barn.map(b => (
+          <Personopplysninger
+            key={b.aktørId}
+            showIcon={false}
+            navn={b.navn}
+            alleKodeverk={alleKodeverk}
+            adresser={b.adresser}
+            rolle="BARN"
+          />
+        ))}
+      </HGrid>
     </EkspansjonsKort>
   );
 };

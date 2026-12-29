@@ -19,6 +19,27 @@ const {
 } = stories;
 
 describe('OmsorgOgRettFaktaIndex', () => {
+  it('skal vise svar rett under spørsmålene i søknadsopplysningene, uten tabell', async () => {
+    render(<HarAksjonspunktForAvklarAleneomsorg.Component />);
+
+    const søknadsopplysninger = within(await screen.findByLabelText('Opplysninger fra søknad'));
+    const spørsmål = søknadsopplysninger.getByText('Har søker aleneomsorg for barnet?');
+    expect(spørsmål.nextElementSibling).toHaveTextContent(/^Ja$/);
+    expect(søknadsopplysninger.queryByRole('table')).not.toBeInTheDocument();
+  });
+
+  it('skal vise annen parts ytelser i et kort som kan lukkes', async () => {
+    render(<HarAksjonspunktForAvklarAnnenForelderRett.Component />);
+
+    const ytelser = within(await screen.findByRole('region', { name: 'Annen parts ytelser' }));
+    const spørsmål = ytelser.getByText('Er annen part innvilget foreldrepenger?');
+    expect(spørsmål.nextElementSibling).toHaveTextContent(/^Nei$/);
+    expect(ytelser.queryByText('Har annen part uføretrygd? (hentet fra pesys)')).not.toBeInTheDocument();
+
+    await userEvent.click(ytelser.getByRole('button', { expanded: true }));
+    expect(ytelser.getByRole('button', { expanded: false })).toBeInTheDocument();
+  });
+
   it('skal velge å ha aleneomsorg for barnet', async () => {
     const lagreVurdering = vi.fn(() => Promise.resolve());
 

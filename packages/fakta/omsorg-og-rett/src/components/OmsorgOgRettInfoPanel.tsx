@@ -71,7 +71,7 @@ export const OmsorgOgRettInfoPanel = ({ personoversikt, omsorgOgRett }: OmsorgOg
         </AksjonspunktHelpTextHTML>
       )}
       {!harUløsteAksjonspunkter && omsorgOgRett.rettighetstype && (
-        <Box background="neutral-moderate" padding="space-20">
+        <Box background="neutral-moderate" padding="space-20" borderRadius="4">
           <RettighetstypeForm omsorgOgRett={omsorgOgRett} aksjonspunkt={overstyringAksjonspunkter[0]} />
         </Box>
       )}

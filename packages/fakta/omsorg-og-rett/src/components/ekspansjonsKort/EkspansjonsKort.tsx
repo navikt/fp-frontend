@@ -5,7 +5,7 @@ import { Box, ExpansionCard, HStack, VStack } from '@navikt/ds-react';
 import { type FaktaKilde, getLabelForFaktaKilde } from '@navikt/fp-fakta-felles';
 
 interface Props {
-  kilde: FaktaKilde;
+  kilde?: FaktaKilde;
   tittel: string;
   defaultOpen?: boolean;
 }
@@ -17,7 +17,7 @@ export const EkspansjonsKort = ({ tittel, kilde, defaultOpen, children }: PropsW
         <HStack gap="space-16" wrap={false}>
           <div>
             <ExpansionCard.Title size="small">{tittel}</ExpansionCard.Title>
-            <ExpansionCard.Description>{getLabelForFaktaKilde(kilde)}</ExpansionCard.Description>
+            {kilde && <ExpansionCard.Description>{getLabelForFaktaKilde(kilde)}</ExpansionCard.Description>}
           </div>
         </HStack>
       </ExpansionCard.Header>

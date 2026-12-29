@@ -1,6 +1,6 @@
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import { BodyShort, Label, Table } from '@navikt/ds-react';
+import { LabeledValue } from '@navikt/ft-ui-komponenter';
 import { capitalizeFirstLetter } from '@navikt/ft-utils';
 
 import { type AlleKodeverk, type OmsorgOgRett } from '@navikt/fp-types';
@@ -33,156 +33,71 @@ export const OpplysningerFraSoknad = ({ omsorgOgRett, alleKodeverk }: Props) => 
       kilde="SØKNAD"
       defaultOpen
     >
-      <Table>
-        <Table.Header>
-          <Table.Row>
-            <Table.HeaderCell scope="col">
-              <FormattedMessage id="OpplysningerFraSøknad.Spørsmål" />
-            </Table.HeaderCell>
-            <Table.HeaderCell></Table.HeaderCell>
-
-            <Table.HeaderCell scope="col">
-              <FormattedMessage id="OpplysningerFraSøknad.Svar" />
-            </Table.HeaderCell>
-          </Table.Row>
-        </Table.Header>
-        <Table.Body>
-          {annenpartIdent !== undefined && (
-            <Table.Row>
-              <>
-                <Table.DataCell>
-                  <Label size="small">
-                    <FormattedMessage id="OpplysningerFraSøknad.Fødselsnummer" />
-                  </Label>
-                </Table.DataCell>
-                <Table.DataCell></Table.DataCell>
-                <Table.DataCell>
-                  <BodyShort size="small">
-                    <FormattedMessage id="OpplysningerFraSøknad.Fødselsnummer.Svar" values={{ fnr: annenpartIdent }} />
-                  </BodyShort>
-                </Table.DataCell>
-              </>
-            </Table.Row>
-          )}
-          {annenpartBostedsland !== undefined && (
-            <Table.Row>
-              <>
-                <Table.DataCell>
-                  <Label size="small">
-                    <FormattedMessage id="OpplysningerFraSøknad.Bostedsland" />
-                  </Label>
-                </Table.DataCell>
-                <Table.DataCell></Table.DataCell>
-                <Table.DataCell>
-                  <BodyShort size="small">
-                    <FormattedMessage
-                      id="OpplysningerFraSøknad.Bostedsland.Svar"
-                      values={{ bostedsland: formattedAnnenpartBostedsland }}
-                    />
-                  </BodyShort>
-                </Table.DataCell>
-              </>
-            </Table.Row>
-          )}
-          {harSøkerAleneOmsorg !== 'IKKE_RELEVANT' && (
-            <Table.Row>
-              <>
-                <Table.DataCell>
-                  <Label size="small">
-                    <FormattedMessage id="OpplysningerFraSøknad.HarSøkerAleneOmsorg" />
-                  </Label>
-                </Table.DataCell>
-                <Table.DataCell></Table.DataCell>
-                <Table.DataCell>
-                  <BodyShort size="small">
-                    <FormattedMessage
-                      id="OpplysningerFraSøknad.HarSøkerAleneOmsorg.Svar"
-                      values={{ aleneOmsorg: harSøkerAleneOmsorg }}
-                    />
-                  </BodyShort>
-                </Table.DataCell>
-              </>
-            </Table.Row>
-          )}
-          {harRettNorge !== 'IKKE_RELEVANT' && (
-            <Table.Row>
-              <>
-                <Table.DataCell>
-                  <Label size="small">
-                    <FormattedMessage id="HarAnnenForelderRettFelter.HarAnnenForelderRett" />
-                  </Label>
-                </Table.DataCell>
-                <Table.DataCell></Table.DataCell>
-                <Table.DataCell>
-                  <BodyShort size="small">
-                    <FormattedMessage
-                      id="OpplysningerFraSøknad.HarAnnenForelderRett.Svar"
-                      values={{ iNorge: harRettNorge }}
-                    />
-                  </BodyShort>
-                </Table.DataCell>
-              </>
-            </Table.Row>
-          )}
-          {harOppholdEØS !== 'IKKE_RELEVANT' && (
-            <Table.Row>
-              <>
-                <Table.DataCell textSize="small">
-                  <Label size="small">
-                    <FormattedMessage id="OpplysningerFraSøknad.HarOppholdIEØS" />
-                  </Label>
-                </Table.DataCell>
-                <Table.DataCell></Table.DataCell>
-                <Table.DataCell>
-                  <BodyShort size="small">
-                    <FormattedMessage
-                      id="OpplysningerFraSøknad.HarOppholdIEØS.Svar"
-                      values={{ oppholdEØS: harOppholdEØS }}
-                    />
-                  </BodyShort>
-                </Table.DataCell>
-              </>
-            </Table.Row>
-          )}
-          {harRettEØS !== 'IKKE_RELEVANT' && (
-            <Table.Row>
-              <>
-                <Table.DataCell>
-                  <Label size="small">
-                    <FormattedMessage id="OpplysningerFraSøknad.HarRettEØS" />
-                  </Label>
-                </Table.DataCell>
-                <Table.DataCell></Table.DataCell>
-                <Table.DataCell>
-                  <BodyShort size="small">
-                    <FormattedMessage id="OpplysningerFraSøknad.HarRettEØS.Svar" values={{ rettEØS: harRettEØS }} />
-                  </BodyShort>
-                </Table.DataCell>
-              </>
-            </Table.Row>
-          )}
-          {harUføretrygd !== 'IKKE_RELEVANT' && (
-            <Table.Row>
-              <>
-                <Table.DataCell>
-                  <Label size="small">
-                    <FormattedMessage id="OpplysningerFraSøknad.HarUføretrygd" />
-                  </Label>
-                </Table.DataCell>
-                <Table.DataCell></Table.DataCell>
-                <Table.DataCell>
-                  <BodyShort size="small">
-                    <FormattedMessage
-                      id="OpplysningerFraSøknad.HarUføretrygd.Svar"
-                      values={{ uføretrygd: harUføretrygd }}
-                    />
-                  </BodyShort>
-                </Table.DataCell>
-              </>
-            </Table.Row>
-          )}
-        </Table.Body>
-      </Table>
+      {annenpartIdent !== undefined && (
+        <LabeledValue
+          size="small"
+          label={<FormattedMessage id="OpplysningerFraSøknad.Fødselsnummer" />}
+          value={<FormattedMessage id="OpplysningerFraSøknad.Fødselsnummer.Svar" values={{ fnr: annenpartIdent }} />}
+        />
+      )}
+      {annenpartBostedsland !== undefined && (
+        <LabeledValue
+          size="small"
+          label={<FormattedMessage id="OpplysningerFraSøknad.Bostedsland" />}
+          value={
+            <FormattedMessage
+              id="OpplysningerFraSøknad.Bostedsland.Svar"
+              values={{ bostedsland: formattedAnnenpartBostedsland }}
+            />
+          }
+        />
+      )}
+      {harSøkerAleneOmsorg !== 'IKKE_RELEVANT' && (
+        <LabeledValue
+          size="small"
+          label={<FormattedMessage id="OpplysningerFraSøknad.HarSøkerAleneOmsorg" />}
+          value={
+            <FormattedMessage
+              id="OpplysningerFraSøknad.HarSøkerAleneOmsorg.Svar"
+              values={{ aleneOmsorg: harSøkerAleneOmsorg }}
+            />
+          }
+        />
+      )}
+      {harRettNorge !== 'IKKE_RELEVANT' && (
+        <LabeledValue
+          size="small"
+          label={<FormattedMessage id="HarAnnenForelderRettFelter.HarAnnenForelderRett" />}
+          value={
+            <FormattedMessage id="OpplysningerFraSøknad.HarAnnenForelderRett.Svar" values={{ iNorge: harRettNorge }} />
+          }
+        />
+      )}
+      {harOppholdEØS !== 'IKKE_RELEVANT' && (
+        <LabeledValue
+          size="small"
+          label={<FormattedMessage id="OpplysningerFraSøknad.HarOppholdIEØS" />}
+          value={
+            <FormattedMessage id="OpplysningerFraSøknad.HarOppholdIEØS.Svar" values={{ oppholdEØS: harOppholdEØS }} />
+          }
+        />
+      )}
+      {harRettEØS !== 'IKKE_RELEVANT' && (
+        <LabeledValue
+          size="small"
+          label={<FormattedMessage id="OpplysningerFraSøknad.HarRettEØS" />}
+          value={<FormattedMessage id="OpplysningerFraSøknad.HarRettEØS.Svar" values={{ rettEØS: harRettEØS }} />}
+        />
+      )}
+      {harUføretrygd !== 'IKKE_RELEVANT' && (
+        <LabeledValue
+          size="small"
+          label={<FormattedMessage id="OpplysningerFraSøknad.HarUføretrygd" />}
+          value={
+            <FormattedMessage id="OpplysningerFraSøknad.HarUføretrygd.Svar" values={{ uføretrygd: harUføretrygd }} />
+          }
+        />
+      )}
     </EkspansjonsKort>
   );
 };
