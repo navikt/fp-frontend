@@ -15,7 +15,7 @@
     "clean": "rm -rf ./dist ./node_modules ./.turbo ./.storybook-static-build"
   },
   "dependencies": {
-    "msw": "3.0.12",
+    "msw": "3.0.13",
     "react": "19.3.1",
     "react-intl": "12.2.4",
     "typescript": "6.0.3"
