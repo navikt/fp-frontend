@@ -39,7 +39,7 @@ export const AdresseTabell = ({
       {adresser.length > 0 && (
         <Table className="[&>tbody>tr:last-child>td]:border-0">
           <Table.Header>
-            <Table.Row>
+            <Table.Row shadeOnHover={false}>
               <Table.HeaderCell className="w-54">
                 <FormattedMessage id="AdresseTabell.PeriodeLabel" />
               </Table.HeaderCell>
@@ -53,7 +53,7 @@ export const AdresseTabell = ({
           </Table.Header>
           <Table.Body>
             {adresser.toSorted(sorterPerioder).map(adresse => (
-              <Table.Row key={adresse.adresseType + adresse.fom + adresse.tom}>
+              <Table.Row key={adresse.adresseType + adresse.fom + adresse.tom} shadeOnHover={false}>
                 <Table.DataCell>
                   <PeriodLabel dateStringFom={adresse.fom} dateStringTom={adresse.tom} />
                 </Table.DataCell>
