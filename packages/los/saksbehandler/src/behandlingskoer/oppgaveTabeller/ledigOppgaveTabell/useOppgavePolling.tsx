@@ -60,7 +60,7 @@ export const useOppgavePolling = (valgtSakslisteId: number) => {
   const getSakslisteId = () => idRef.current;
 
   const {
-    mutateAsync: pollEtterOppgaver,
+    mutate: pollEtterOppgaver,
     data: tilBehandling = EMPTY_ARRAY,
     isSuccess,
     error: tilBehandlingError,
@@ -70,7 +70,7 @@ export const useOppgavePolling = (valgtSakslisteId: number) => {
   });
 
   useEffect(() => {
-    void pollEtterOppgaver({ oppgaveIder: undefined });
+    pollEtterOppgaver({ oppgaveIder: undefined });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- skal kun starte polling ein gong ved montering
   }, []);
 
@@ -85,11 +85,11 @@ export const useOppgavePolling = (valgtSakslisteId: number) => {
 
       const oppgaveIder = tilBehandling.map(o => o.id).join(',');
       if (tilBehandling.length > 0) {
-        void pollEtterOppgaver({ oppgaveIder });
+        pollEtterOppgaver({ oppgaveIder });
       } else {
         // Uten oppgaveIder svarer fplos med resultat med en gang når køen har ledige oppgaver
         // som saksbehandler ikke har tilgang til. Uten pause blir det en tett løkke.
-        const timeoutId = setTimeout(() => void pollEtterOppgaver({ oppgaveIder }), VENTETID_VED_TOM_LISTE_MILLIS);
+        const timeoutId = setTimeout(() => pollEtterOppgaver({ oppgaveIder }), VENTETID_VED_TOM_LISTE_MILLIS);
         return () => clearTimeout(timeoutId);
       }
     }

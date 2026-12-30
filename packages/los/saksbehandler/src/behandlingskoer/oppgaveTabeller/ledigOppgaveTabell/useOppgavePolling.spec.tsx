@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { renderHook } from '@testing-library/react';
+import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { act, renderHook } from '@testing-library/react';
+import { HTTPError, type NormalizedOptions } from 'ky';
 
 import type { LosAsyncPollingStatus, OppgaveDto } from '@navikt/fp-types';
 
@@ -13,9 +14,9 @@ vi.mock('../../../data/fplosSaksbehandlerApi', () => ({
   doGetRequest: vi.fn(),
 }));
 
-const wrapper = ({ children }: { children: ReactNode }) => (
-  <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
-);
+const lagWrapper =
+  (queryClient: QueryClient = new QueryClient()) =>
+  ({ children }: { children: ReactNode }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
 
 describe('useOppgavePolling', () => {
   beforeEach(() => {
@@ -34,7 +35,7 @@ describe('useOppgavePolling', () => {
   });
 
   it('skal vente før neste runde når backend svarer med tom liste', async () => {
-    renderHook(() => useOppgavePolling(1), { wrapper });
+    renderHook(() => useOppgavePolling(1), { wrapper: lagWrapper() });
 
     await vi.advanceTimersByTimeAsync(4999);
     expect(getOppgaverTilBehandling).toHaveBeenCalledTimes(1);
@@ -44,7 +45,7 @@ describe('useOppgavePolling', () => {
   });
 
   it('skal stoppe ventetimeren når hooken avmonteres', async () => {
-    const { unmount } = renderHook(() => useOppgavePolling(1), { wrapper });
+    const { unmount } = renderHook(() => useOppgavePolling(1), { wrapper: lagWrapper() });
 
     await vi.advanceTimersByTimeAsync(0);
     expect(getOppgaverTilBehandling).toHaveBeenCalledTimes(1);
@@ -61,10 +62,35 @@ describe('useOppgavePolling', () => {
       .mockResolvedValueOnce([{ id: 1 } as OppgaveDto])
       .mockResolvedValue({ status: 'PENDING', pollIntervalMillis: 100_000_000 } satisfies LosAsyncPollingStatus);
 
-    renderHook(() => useOppgavePolling(1), { wrapper });
+    renderHook(() => useOppgavePolling(1), { wrapper: lagWrapper() });
 
     await vi.advanceTimersByTimeAsync(0);
     expect(getOppgaverTilBehandling).toHaveBeenCalledTimes(2);
     expect(getOppgaverTilBehandling).toHaveBeenLastCalledWith(1, '1');
+  });
+
+  it('skal sende 401-feil ved polling til MutationCache.onError uten ufanget promise-avvisning', async () => {
+    const onError = vi.fn();
+    const queryClient = new QueryClient({
+      mutationCache: new MutationCache({ onError }),
+    });
+    const httpFeil = new HTTPError(
+      new Response(null, { status: 401 }),
+      new Request('https://www.test.com/api/result'),
+      {} as NormalizedOptions,
+    );
+
+    vi.mocked(doGetRequest)
+      .mockResolvedValueOnce({ status: 'PENDING', pollIntervalMillis: 1000 } satisfies LosAsyncPollingStatus)
+      .mockRejectedValueOnce(httpFeil);
+
+    renderHook(() => useOppgavePolling(1), { wrapper: lagWrapper(queryClient) });
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+
+    expect(onError).toHaveBeenCalledTimes(1);
+    expect(onError.mock.calls[0]?.[0]).toBe(httpFeil);
   });
 });
