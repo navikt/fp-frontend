@@ -963,14 +963,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/intl@npm:6.2.2":
-  version: 6.2.2
-  resolution: "@formatjs/intl@npm:6.2.2"
+"@formatjs/intl@npm:6.2.3":
+  version: 6.2.3
+  resolution: "@formatjs/intl@npm:6.2.3"
   dependencies:
     "@formatjs/fast-memoize": "npm:3.1.8"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-    intl-messageformat: "npm:12.2.2"
-  checksum: 10/bf003eeadbfc2d636194733377684ba9c77fd922668e66b682d82f35e3ea66d12d785ed24704b5877623a17a25a3dbf8f01ee16188999862d9470f00ea1eb05f
+    intl-messageformat: "npm:13.0.0"
+  checksum: 10/8b6931573d919f6ef2d44e6ff0ebc7978c3149dc5652b6290c6a5de1690e9bd403f7e75239d111926c05b23cd05e48093c1e91a8dde0b64feb6cd2d25c869c4e
   languageName: node
   linkType: hard
 
@@ -1499,7 +1499,7 @@ __metadata:
     "@navikt/fp-sak-dekorator": "workspace:*"
     "@navikt/fp-sak-infosider": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@tanstack/react-query": "npm:5.108.10"
     "@tanstack/react-query-devtools": "npm:5.108.10"
@@ -1511,7 +1511,7 @@ __metadata:
     ky: "npm:2.3.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
@@ -1541,10 +1541,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@tanstack/react-query": "npm:5.108.10"
     "@testing-library/dom": "npm:10.4.2"
@@ -1559,7 +1559,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
@@ -1586,7 +1586,7 @@ __metadata:
     "@navikt/fp-storybook-utils": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1601,7 +1601,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
@@ -1675,9 +1675,9 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1687,7 +1687,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -1712,10 +1712,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1726,7 +1726,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -1748,8 +1748,8 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1759,7 +1759,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -1783,9 +1783,9 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1796,7 +1796,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -1819,10 +1819,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1833,7 +1833,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -1859,10 +1859,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1873,7 +1873,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -1896,8 +1896,8 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1907,7 +1907,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -1932,10 +1932,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1946,7 +1946,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -1971,10 +1971,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -1985,7 +1985,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2010,9 +2010,9 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2023,7 +2023,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2047,10 +2047,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2060,7 +2060,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2084,10 +2084,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2098,7 +2098,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2123,10 +2123,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2137,7 +2137,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2163,10 +2163,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2177,7 +2177,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2201,10 +2201,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2215,7 +2215,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2241,10 +2241,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2255,7 +2255,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2281,10 +2281,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2295,7 +2295,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2321,10 +2321,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2335,7 +2335,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2359,10 +2359,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2373,7 +2373,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2391,7 +2391,7 @@ __metadata:
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2400,7 +2400,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2492,21 +2492,21 @@ __metadata:
     "@navikt/fp-utbetalingsdata-is15": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-fakta-beregning": "npm:18.0.2"
-    "@navikt/ft-fakta-fordel-beregningsgrunnlag": "npm:19.0.3"
-    "@navikt/ft-fakta-refusjon": "npm:2.1.1"
-    "@navikt/ft-fakta-tilbakekreving-feilutbetaling": "npm:13.0.3"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-plattform-komponenter": "npm:15.0.3"
-    "@navikt/ft-prosess-beregning": "npm:5.0.3"
-    "@navikt/ft-prosess-beregningsgrunnlag": "npm:16.0.3"
-    "@navikt/ft-prosess-tilbakekreving": "npm:15.0.1"
-    "@navikt/ft-prosess-tilbakekreving-foreldelse": "npm:13.0.3"
-    "@navikt/ft-prosess-tilbakekreving-vedtak": "npm:12.0.3"
-    "@navikt/ft-types": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-fakta-beregning": "npm:19.0.0"
+    "@navikt/ft-fakta-fordel-beregningsgrunnlag": "npm:20.0.0"
+    "@navikt/ft-fakta-refusjon": "npm:3.0.0"
+    "@navikt/ft-fakta-tilbakekreving-feilutbetaling": "npm:14.0.0"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-plattform-komponenter": "npm:16.0.0"
+    "@navikt/ft-prosess-beregning": "npm:6.0.0"
+    "@navikt/ft-prosess-beregningsgrunnlag": "npm:17.0.0"
+    "@navikt/ft-prosess-tilbakekreving": "npm:16.0.0"
+    "@navikt/ft-prosess-tilbakekreving-foreldelse": "npm:14.0.0"
+    "@navikt/ft-prosess-tilbakekreving-vedtak": "npm:13.0.0"
+    "@navikt/ft-types": "npm:8.0.9"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/addon-a11y": "npm:11.1.0"
     "@storybook/react": "npm:11.1.0"
     "@storybook/react-vite": "npm:11.1.0"
@@ -2522,7 +2522,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-responsive: "npm:10.0.1"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
@@ -2553,10 +2553,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@tanstack/react-query": "npm:5.108.10"
     "@testing-library/dom": "npm:10.4.2"
@@ -2570,7 +2570,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
@@ -2619,10 +2619,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@tanstack/react-query": "npm:5.108.10"
     "@testing-library/dom": "npm:10.4.2"
@@ -2637,7 +2637,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2661,10 +2661,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@tanstack/react-query": "npm:5.108.10"
     "@testing-library/dom": "npm:10.4.2"
@@ -2678,7 +2678,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2700,10 +2700,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2714,7 +2714,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2735,10 +2735,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2749,7 +2749,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2773,10 +2773,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/react": "npm:16.3.3"
     "@testing-library/user-event": "npm:14.6.15"
@@ -2786,7 +2786,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
@@ -2807,7 +2807,7 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2816,7 +2816,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2836,7 +2836,7 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2845,7 +2845,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2865,7 +2865,7 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2874,7 +2874,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -2893,8 +2893,8 @@ __metadata:
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2903,7 +2903,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2925,17 +2925,17 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@types/react": "npm:19.3.4"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
     vitest: "npm:5.1.2"
@@ -2958,10 +2958,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -2972,7 +2972,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -2999,10 +2999,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3013,7 +3013,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3037,10 +3037,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3051,7 +3051,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3075,10 +3075,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3089,7 +3089,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3114,10 +3114,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3128,7 +3128,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3152,8 +3152,8 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3163,7 +3163,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3188,10 +3188,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3202,7 +3202,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3229,10 +3229,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3243,7 +3243,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3268,10 +3268,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3282,7 +3282,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3305,8 +3305,8 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3316,7 +3316,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3342,10 +3342,10 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3356,7 +3356,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3381,9 +3381,9 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3394,7 +3394,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3419,9 +3419,9 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3432,7 +3432,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3458,9 +3458,9 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3471,7 +3471,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3496,9 +3496,9 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3509,7 +3509,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3533,9 +3533,9 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3546,7 +3546,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3570,9 +3570,9 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3583,7 +3583,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3605,9 +3605,9 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-plattform-komponenter": "npm:15.0.3"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-plattform-komponenter": "npm:16.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3616,7 +3616,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3637,8 +3637,8 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3648,7 +3648,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3667,9 +3667,9 @@ __metadata:
     "@navikt/fp-config-typescript": "workspace:*"
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-plattform-komponenter": "npm:15.0.3"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-plattform-komponenter": "npm:16.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3679,7 +3679,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3700,8 +3700,8 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3710,7 +3710,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3731,8 +3731,8 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react": "npm:11.1.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
@@ -3742,7 +3742,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-responsive: "npm:10.0.1"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
@@ -3765,7 +3765,7 @@ __metadata:
     "@navikt/fp-ui-komponenter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3774,7 +3774,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
@@ -3792,7 +3792,7 @@ __metadata:
     "@navikt/fp-config-typescript": "workspace:*"
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3801,7 +3801,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3825,10 +3825,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react": "npm:11.1.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
@@ -3840,7 +3840,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -3859,8 +3859,8 @@ __metadata:
     "@navikt/fp-config-typescript": "workspace:*"
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3870,7 +3870,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3891,9 +3891,9 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3904,7 +3904,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3925,10 +3925,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3939,7 +3939,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3956,7 +3956,7 @@ __metadata:
     "@navikt/fp-config-typescript": "workspace:*"
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -3966,7 +3966,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -3987,10 +3987,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -4001,7 +4001,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -4022,7 +4022,7 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -4032,7 +4032,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -4054,10 +4054,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -4068,7 +4068,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -4087,10 +4087,10 @@ __metadata:
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -4101,7 +4101,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -4125,10 +4125,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -4139,7 +4139,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -4160,10 +4160,10 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -4174,7 +4174,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -4198,10 +4198,10 @@ __metadata:
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react": "npm:11.1.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
@@ -4213,7 +4213,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
@@ -4231,7 +4231,7 @@ __metadata:
     "@navikt/fp-config-typescript": "workspace:*"
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react": "npm:11.1.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
@@ -4241,7 +4241,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -4260,9 +4260,9 @@ __metadata:
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-plattform-komponenter": "npm:15.0.3"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-plattform-komponenter": "npm:16.0.0"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -4271,7 +4271,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     stylelint: "npm:18.3.0"
     typescript: "npm:6.0.3"
@@ -4298,7 +4298,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     react-router: "npm:8.5.5"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
@@ -4316,24 +4316,24 @@ __metadata:
     "@navikt/fp-config-typescript": "workspace:*"
     "@navikt/fp-kodeverk": "workspace:*"
     "@navikt/fp-types": "workspace:*"
-    "@navikt/ft-fakta-beregning": "npm:18.0.2"
-    "@navikt/ft-fakta-fordel-beregningsgrunnlag": "npm:19.0.3"
-    "@navikt/ft-fakta-tilbakekreving-feilutbetaling": "npm:13.0.3"
-    "@navikt/ft-form-hooks": "npm:16.0.1"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-plattform-komponenter": "npm:15.0.3"
-    "@navikt/ft-prosess-beregningsgrunnlag": "npm:16.0.3"
-    "@navikt/ft-prosess-tilbakekreving-vedtak": "npm:12.0.3"
-    "@navikt/ft-types": "npm:8.0.8"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-fakta-beregning": "npm:19.0.0"
+    "@navikt/ft-fakta-fordel-beregningsgrunnlag": "npm:20.0.0"
+    "@navikt/ft-fakta-tilbakekreving-feilutbetaling": "npm:14.0.0"
+    "@navikt/ft-form-hooks": "npm:17.0.0"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-plattform-komponenter": "npm:16.0.0"
+    "@navikt/ft-prosess-beregningsgrunnlag": "npm:17.0.0"
+    "@navikt/ft-prosess-tilbakekreving-vedtak": "npm:13.0.0"
+    "@navikt/ft-types": "npm:8.0.9"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@types/react": "npm:19.3.4"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.94.0"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft
@@ -4364,13 +4364,13 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@types/react": "npm:19.3.4"
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -4389,8 +4389,8 @@ __metadata:
     "@navikt/fp-config-vite": "workspace:*"
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-ui-komponenter": "npm:11.0.3"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-ui-komponenter": "npm:12.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@storybook/react-vite": "npm:11.1.0"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -4400,7 +4400,7 @@ __metadata:
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     storybook: "npm:11.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.6"
@@ -4419,7 +4419,7 @@ __metadata:
     eslint: "npm:10.17.0"
     msw: "npm:3.0.13"
     react: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft
@@ -4436,287 +4436,287 @@ __metadata:
     "@navikt/fp-types": "workspace:*"
     "@navikt/fp-types-avklar-aksjonspunkter": "workspace:*"
     "@navikt/fp-utils-test": "workspace:*"
-    "@navikt/ft-form-validators": "npm:8.0.8"
-    "@navikt/ft-utils": "npm:9.0.1"
+    "@navikt/ft-form-validators": "npm:9.0.0"
+    "@navikt/ft-utils": "npm:10.0.0"
     "@types/react": "npm:19.3.4"
     dayjs: "npm:1.11.23"
     eslint: "npm:10.17.0"
     react: "npm:19.3.1"
-    react-intl: "npm:12.2.4"
+    react-intl: "npm:13.0.0"
     typescript: "npm:6.0.3"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
 
-"@navikt/ft-fakta-beregning@npm:18.0.2":
-  version: 18.0.2
-  resolution: "@navikt/ft-fakta-beregning@npm:18.0.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-beregning%2F18.0.2%2Fe1f2e02ad8e86059998a8442161cca6ad89f75f0"
+"@navikt/ft-fakta-beregning@npm:19.0.0":
+  version: 19.0.0
+  resolution: "@navikt/ft-fakta-beregning@npm:19.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-beregning%2F19.0.0%2Faecdd4fb36131ef4f6a8069ac30b32acfa78e34b"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
-    "@navikt/ft-plattform-komponenter": 15.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
+    "@navikt/ft-plattform-komponenter": 16.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/5c8312b5a1bc5b0705ea75e358230815b52163f757bfb4c53ed89502a6165897cffb060caf1f4569ff80354ab4377d3ed488b154d8981594ab3fbdafaf51c39e
+    react-intl: 13.x
+  checksum: 10/64ea1f06e036f380c4c6e3ae53e329173bafbaee98891bd62c54aa68cf10fe189afe709f885e70081dc430a4c8c359af3f84bb669087ee29af4fad894d06a87f
   languageName: node
   linkType: hard
 
-"@navikt/ft-fakta-fordel-beregningsgrunnlag@npm:19.0.3":
-  version: 19.0.3
-  resolution: "@navikt/ft-fakta-fordel-beregningsgrunnlag@npm:19.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-fordel-beregningsgrunnlag%2F19.0.3%2F889fcb0a9ea2137dae109449b0d4b26552175f5f"
+"@navikt/ft-fakta-fordel-beregningsgrunnlag@npm:20.0.0":
+  version: 20.0.0
+  resolution: "@navikt/ft-fakta-fordel-beregningsgrunnlag@npm:20.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-fordel-beregningsgrunnlag%2F20.0.0%2Fc90b3417941904f084644ebcac6ad9ce0a63b1e8"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
-    "@navikt/ft-plattform-komponenter": 15.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
+    "@navikt/ft-plattform-komponenter": 16.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/ead8f51deecf294a59bbee5d75a6e463e67bc1e80ffaa8030e80db5f72c496b6e0f15ee3aaddaecb14eef01bf755023955550243c21ac8b8d8badf21b58e153f
+    react-intl: 13.x
+  checksum: 10/6e90f65b11801faf2f4cefea320b30bb643e71e73c5ed20ce4fa80b13f1a113a03b766e00d8df2c4857c1a3ce14b512c4176e6e2024bba33fd5a7ce9c05626bd
   languageName: node
   linkType: hard
 
-"@navikt/ft-fakta-refusjon@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@navikt/ft-fakta-refusjon@npm:2.1.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-refusjon%2F2.1.1%2Fc59cf2f2abb7f4b372f617f8eaf40f5fb103be24"
+"@navikt/ft-fakta-refusjon@npm:3.0.0":
+  version: 3.0.0
+  resolution: "@navikt/ft-fakta-refusjon@npm:3.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-refusjon%2F3.0.0%2Ff3a448d766d2e38f563748a2d98e69c9dfdb654b"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
-    "@navikt/ft-plattform-komponenter": 15.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
+    "@navikt/ft-plattform-komponenter": 16.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/1443e58e4ebe34598a5b9e38626f1a153b6d566e8569dec9bf13cd3bc0f020f3e25f7f60b6555e17e86d77701a86ef20eed7bba08946833309e7216f0840ee73
+    react-intl: 13.x
+  checksum: 10/4a565cd628fdbe98e3006231ee205fdef06de8b329c2bdcf2d1ae4f0c4d5ddd9c28fad73ed418d5d8a609e2f1866d059450cc6ecc81fc288b8bb1623e8c90096
   languageName: node
   linkType: hard
 
-"@navikt/ft-fakta-tilbakekreving-feilutbetaling@npm:13.0.3":
-  version: 13.0.3
-  resolution: "@navikt/ft-fakta-tilbakekreving-feilutbetaling@npm:13.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-tilbakekreving-feilutbetaling%2F13.0.3%2F14e9a11b7601ba4653799878834cd2764f3962cc"
+"@navikt/ft-fakta-tilbakekreving-feilutbetaling@npm:14.0.0":
+  version: 14.0.0
+  resolution: "@navikt/ft-fakta-tilbakekreving-feilutbetaling@npm:14.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-fakta-tilbakekreving-feilutbetaling%2F14.0.0%2F7381151016e7083da68006354df4e3dddeee7fd5"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/3db3b363f5846958a7a67607c2f544edc41060bf436e7a90c86676abde24f1b1ba7e3b5882b91af74ad07ecea4698efb6cb139d03401d3deaf296f338437afc1
+    react-intl: 13.x
+  checksum: 10/89de28d40cb5130368c16a1b3158a5c8881b18355bbfe789968b0a12d1060f431f6e070c07b70e6e952e162e6287d5ca25d3aca110d141ef1f9d051b1d7f1dda
   languageName: node
   linkType: hard
 
-"@navikt/ft-form-hooks@npm:16.0.1":
-  version: 16.0.1
-  resolution: "@navikt/ft-form-hooks@npm:16.0.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-form-hooks%2F16.0.1%2F59808b0a4988173c92280778f60b1d2574d4a428"
+"@navikt/ft-form-hooks@npm:17.0.0":
+  version: 17.0.0
+  resolution: "@navikt/ft-form-hooks@npm:17.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-form-hooks%2F17.0.0%2F9dec9ec03dc09f490c7eceec75782a7bb24034dc"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-  checksum: 10/54019fe6492dac578ac6b7e0ffa6deaa299fddaf8622e60e56b41e1f8bff97b8bc9f0f6122fc06ada602b1bd5bbee587d18884965115b6f65bfb4280312f8fab
+  checksum: 10/104f325f648c665d37ddc2cbd56b717b8cba09d05161ac1e0d8a6b66a6b450a33f89d800a427ff5242ba9b06e46258dc88c9734ab075b51f7453bb5ab5e6158a
   languageName: node
   linkType: hard
 
-"@navikt/ft-form-validators@npm:8.0.8":
-  version: 8.0.8
-  resolution: "@navikt/ft-form-validators@npm:8.0.8::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-form-validators%2F8.0.8%2F7dc3687dd923a68a87a4a9ccb65aa393540884e6"
+"@navikt/ft-form-validators@npm:9.0.0":
+  version: 9.0.0
+  resolution: "@navikt/ft-form-validators@npm:9.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-form-validators%2F9.0.0%2F10ad2484c804426cb343cc8d4c2adffa13a9e4f8"
   peerDependencies:
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
-  checksum: 10/254723b23ecdb1b0773954990f8b3e23b16e7322bd7070e5e8392a279bbbb114c9c5e75c6bee294029000814e6e6bee3bb05df571297724e7efddc6f31f5edf7
+  checksum: 10/6236b08f275e7614522f8ac535f3238dc8b009a7fd0834fa8e5804fb159193ef9a411393d5dbe3faedfaa7c35525de97998dc5be8c35618a42018b9264a582a7
   languageName: node
   linkType: hard
 
-"@navikt/ft-plattform-komponenter@npm:15.0.3":
-  version: 15.0.3
-  resolution: "@navikt/ft-plattform-komponenter@npm:15.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-plattform-komponenter%2F15.0.3%2F814ea868ae97b7fc7850ff52419c9c0672247992"
+"@navikt/ft-plattform-komponenter@npm:16.0.0":
+  version: 16.0.0
+  resolution: "@navikt/ft-plattform-komponenter@npm:16.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-plattform-komponenter%2F16.0.0%2Fb4613849b72704666d76b5d999cfb9921169e017"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
-    react-intl: 12.x
-  checksum: 10/d59528ae11c7b5a97bc140334ed921c782c0b4db4dbf1ff7ebcbea3c5277245e031015035356c45e83a39f642cbc6558d4c3244569ca3daed3c5ee7c7d5129a6
+    react-intl: 13.x
+  checksum: 10/7c811d4f72662bb078b1ff4b508b4edf1ce5cff91294aa5af206d617563624a6cd5aa810541ae115d5f994da3d20fd5a62df2b778c510e33db239b669e4f8712
   languageName: node
   linkType: hard
 
-"@navikt/ft-prosess-beregning@npm:5.0.3":
-  version: 5.0.3
-  resolution: "@navikt/ft-prosess-beregning@npm:5.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-beregning%2F5.0.3%2F0faa651e8185a120facd685800bab96e17d4f482"
+"@navikt/ft-prosess-beregning@npm:6.0.0":
+  version: 6.0.0
+  resolution: "@navikt/ft-prosess-beregning@npm:6.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-beregning%2F6.0.0%2F708129994075ea9dca8c2271aa410e8af505f04f"
   dependencies:
     echarts: "npm:6.1.0"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
-    "@navikt/ft-plattform-komponenter": 15.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
+    "@navikt/ft-plattform-komponenter": 16.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/c0f100a11f09ab4254deffd364b998e89d1c15bdc54560ed8d8460acd0329a7bfd6a364b97a2bba837a5f754b81be6a34a2a7437ce5010635828ca3a78a80206
+    react-intl: 13.x
+  checksum: 10/1a58ac8c5b13f67e7868c27f6e05963cb2cb661b1f3c5bac4f69854d9012f934f8b9fa5517b6b157193115c3497c9b496178bceb686eec8c5839149cc0f189b2
   languageName: node
   linkType: hard
 
-"@navikt/ft-prosess-beregningsgrunnlag@npm:16.0.3":
-  version: 16.0.3
-  resolution: "@navikt/ft-prosess-beregningsgrunnlag@npm:16.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-beregningsgrunnlag%2F16.0.3%2F0021665b496e713b591e651566d50480c7bdb441"
+"@navikt/ft-prosess-beregningsgrunnlag@npm:17.0.0":
+  version: 17.0.0
+  resolution: "@navikt/ft-prosess-beregningsgrunnlag@npm:17.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-beregningsgrunnlag%2F17.0.0%2F2e79b737e1b094b16bc53ad9328fe417b9ee2f5f"
   dependencies:
     echarts: "npm:6.1.0"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
-    "@navikt/ft-plattform-komponenter": 15.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
+    "@navikt/ft-plattform-komponenter": 16.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/0e0368b35d4dae733ae2f40bbd7defd728318a3f9d1259742b4a95ffeb6fc65fa59a66c2b1da701f6d5e9bc3bfd0d0c1d1b2dc5b263b5ef60a87ba12f1b94a4f
+    react-intl: 13.x
+  checksum: 10/e1c8a3f7f415643693a0bd24968a1d2ef49dddb13e555b4a421dd5964107e0dc20811ec8c24aa92a9d6e6edd8cbe28c744292e6a481f50fbd48933243df8adef
   languageName: node
   linkType: hard
 
-"@navikt/ft-prosess-tilbakekreving-foreldelse@npm:13.0.3":
-  version: 13.0.3
-  resolution: "@navikt/ft-prosess-tilbakekreving-foreldelse@npm:13.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving-foreldelse%2F13.0.3%2F0c786cb9e8e7b6c6eec104a7d13f4ba11e640b11"
+"@navikt/ft-prosess-tilbakekreving-foreldelse@npm:14.0.0":
+  version: 14.0.0
+  resolution: "@navikt/ft-prosess-tilbakekreving-foreldelse@npm:14.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving-foreldelse%2F14.0.0%2Fc781aaf792fcc9898ce2d3a5d2461ae069f9bb51"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/169cb12e6e264ab588f7fe83830224aba0d3f77b16dba5ca0d2b15c3ed7aa58b61e284613c19fad3b67f8db15c6ffa532085289c5bc8fbac1ffe672ff4b9ac09
+    react-intl: 13.x
+  checksum: 10/b4f559ffc4c51f3a98422dd2f1b35477801560d0188ba929d7db3f2ff1a6877297ec273a2dd5d27eac6b20d4bdd3c85c36675da32c15d2fee52f24c784c42373
   languageName: node
   linkType: hard
 
-"@navikt/ft-prosess-tilbakekreving-vedtak@npm:12.0.3":
-  version: 12.0.3
-  resolution: "@navikt/ft-prosess-tilbakekreving-vedtak@npm:12.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving-vedtak%2F12.0.3%2Fb830e48326aa7ed0f03e93970dc44ba5f4e037b8"
+"@navikt/ft-prosess-tilbakekreving-vedtak@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@navikt/ft-prosess-tilbakekreving-vedtak@npm:13.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving-vedtak%2F13.0.0%2Ffb7f59ca9acb8c6a81542bd938ae0092ca6be26a"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/b6c6dd118162a60ed8bbb6050819d270982611116e59acc6af5f6d421990b25c8ec723dad7dc0a165074f04ff13469cd779d6bf1901b5625ac81d8bd9a8aa64b
+    react-intl: 13.x
+  checksum: 10/4e42fefff477576cdee519657bab85f03598e05ed20949d1b1f3102f4b54462b3be820acf08d84159e5af7c61ae9125cac6c46512cd2e44e066e9fb5677b6528
   languageName: node
   linkType: hard
 
-"@navikt/ft-prosess-tilbakekreving@npm:15.0.1":
-  version: 15.0.1
-  resolution: "@navikt/ft-prosess-tilbakekreving@npm:15.0.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving%2F15.0.1%2F152785607aa1375e361ebe5177e1694b4f18a728"
+"@navikt/ft-prosess-tilbakekreving@npm:16.0.0":
+  version: 16.0.0
+  resolution: "@navikt/ft-prosess-tilbakekreving@npm:16.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-prosess-tilbakekreving%2F16.0.0%2F79671fecb4b65a1ed432d8e054fe9e5fe261add1"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-css": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-form-hooks": 16.x
-    "@navikt/ft-form-validators": 8.x
+    "@navikt/ft-form-hooks": 17.x
+    "@navikt/ft-form-validators": 9.x
     "@navikt/ft-types": 8.x
-    "@navikt/ft-ui-komponenter": 11.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-ui-komponenter": 12.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
     react-hook-form: 7.x
-    react-intl: 12.x
-  checksum: 10/3bded80c92a5c551439a442b347fd6fa3526e2ef2342cd7e2efa08b0b148747b939053af94ee4cee0663376a54ab78dd7f5865987ac705fa81f76db265631ecd
+    react-intl: 13.x
+  checksum: 10/252e5301bebfdb96a1bbb6b8e0b8e4ddba416c1824fe5f043fe95157d477fcc17521a8c3eeb34a8b4add8a102fac1d88906e2a7b5684d5a1734bf7e5d9c43d89
   languageName: node
   linkType: hard
 
-"@navikt/ft-types@npm:8.0.8":
-  version: 8.0.8
-  resolution: "@navikt/ft-types@npm:8.0.8::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-types%2F8.0.8%2F39ede080e1ae129144c64476bbdf1ca48bfb2d6b"
-  checksum: 10/36d891a939e7f5a1315ccd001bfb13cd2d6a6548a4bd7b30e12bc00833489734522a49b280ee8292b51e0d3a43a59ee5e2824cda42d1511f45c68833ffd6736c
+"@navikt/ft-types@npm:8.0.9":
+  version: 8.0.9
+  resolution: "@navikt/ft-types@npm:8.0.9::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-types%2F8.0.9%2F6a01deee92f927fa04c7f2f5df611ede2014c351"
+  checksum: 10/8c95a7b8e532419a255b4af86872691b35b330664e46e949d96a6aa22f347cb239eda582a2a627395fe4aa61db928453d0d6cf5f9c0b2b6f67fa6bdd24586a88
   languageName: node
   linkType: hard
 
-"@navikt/ft-ui-komponenter@npm:11.0.3":
-  version: 11.0.3
-  resolution: "@navikt/ft-ui-komponenter@npm:11.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-ui-komponenter%2F11.0.3%2F2d83c249ce8bc6d0f79e05aa2f87ca509b3d3a0d"
+"@navikt/ft-ui-komponenter@npm:12.0.0":
+  version: 12.0.0
+  resolution: "@navikt/ft-ui-komponenter@npm:12.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-ui-komponenter%2F12.0.0%2F7274f04df0437869fcc8ec3ced3089aee8d1a7fb"
   peerDependencies:
     "@navikt/aksel-icons": 8.x
     "@navikt/ds-react": 8.x
-    "@navikt/ft-utils": 9.x
+    "@navikt/ft-utils": 10.x
     dayjs: 1.x
     react: 19.x
     react-dom: 19.x
-    react-intl: 12.x
-  checksum: 10/0d84f85c810cada90c845d38e18f403fdb24fa5ca3abc6042932a6aa30b3bf23398d429555293d90e46ceeb702ff03a67e2da6f2473ae3b6ae2aca8deaf6ccca
+    react-intl: 13.x
+  checksum: 10/e9b71853b088f800d53e26e85b2e294a99893415010fd31f092733523fec7882f6f04555b7ea600f6e7b19c75143d6685a2752cc34f40ba3bdf7ca7ae1934a04
   languageName: node
   linkType: hard
 
-"@navikt/ft-utils@npm:9.0.1":
-  version: 9.0.1
-  resolution: "@navikt/ft-utils@npm:9.0.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-utils%2F9.0.1%2F3ca351caf000e377c403a23412f20fac327916c8"
+"@navikt/ft-utils@npm:10.0.0":
+  version: 10.0.0
+  resolution: "@navikt/ft-utils@npm:10.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fft-utils%2F10.0.0%2Fb3bd8f8960a2b78b3ac62e674de3f22c33d7d483"
   peerDependencies:
     dayjs: 1.x
     react: 19.x
-    react-intl: 12.x
-  checksum: 10/f204890bdbcb921e5b4efe138bbd6a3260a5c60e01ff01c50a5366fd4425f77948260a8d9b05592f6dbd19e1f150bf52eb9663d5eb0d2c8b76462af185044f9f
+    react-intl: 13.x
+  checksum: 10/6341faca342b85e3627cc70b8ae9deb55011984231760fac562d63ec2ff5fc76e16e699df1b152dd02d22b250801865e11aa388de895d47602f1e6cd7a91d656
   languageName: node
   linkType: hard
 
@@ -8492,13 +8492,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"intl-messageformat@npm:12.2.2":
-  version: 12.2.2
-  resolution: "intl-messageformat@npm:12.2.2"
+"intl-messageformat@npm:13.0.0":
+  version: 13.0.0
+  resolution: "intl-messageformat@npm:13.0.0"
   dependencies:
     "@formatjs/fast-memoize": "npm:3.1.8"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-  checksum: 10/0652217f8fe19b5901862e052910914209466c2ca2cb5b006eeeb949a89308303ac120062736d18c5c7f4d5393086bda08803f24516443eafc42231304182691
+  checksum: 10/52d0de7928b2c34244636d5bc2fd14f0237b2da50fc2f7d84e2e7ba917f76152687acc8db270429f1592cdaee181f4ade2f9b3964c52fe5fa6b46eaaf02d6c14
   languageName: node
   linkType: hard
 
@@ -9781,17 +9781,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-intl@npm:12.2.4":
-  version: 12.2.4
-  resolution: "react-intl@npm:12.2.4"
+"react-intl@npm:13.0.0":
+  version: 13.0.0
+  resolution: "react-intl@npm:13.0.0"
   dependencies:
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-    "@formatjs/intl": "npm:6.2.2"
-    intl-messageformat: "npm:12.2.2"
+    "@formatjs/intl": "npm:6.2.3"
+    intl-messageformat: "npm:13.0.0"
   peerDependencies:
     "@types/react": ">=18.0.0"
     react: ">=18.0.0"
-  checksum: 10/106a629354fb0aa985a77702c7c485de09d90950b67ee923b8aee4043109fc676f4be90404d72e1c6e7246844a22bf17004c38be942dfb06a748af1461ea7c1a
+  checksum: 10/15b4f8bfa945be96bd1726df023039466fa4942bc1a3667caf34ba6df529164f8250ad7b52a4f81b3a3b056a850642b1867540932509fb61c14c0439425d7942
   languageName: node
   linkType: hard
 
