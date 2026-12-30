@@ -23,11 +23,11 @@
     "@navikt/fp-types": "workspace:*",
     "@navikt/fp-ui-komponenter": "workspace:*",
     "@navikt/fp-utils": "workspace:*",
-    "@navikt/ft-utils": "9.0.1",
+    "@navikt/ft-utils": "10.0.0",
     "dayjs": "1.11.23",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-intl": "12.2.4",
+    "react-intl": "13.0.0",
     "react-router": "8.5.5"
   },
   "devDependencies": {
